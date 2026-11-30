@@ -422,3 +422,66 @@ Commons-এ প্রত্যেকটির জন্য exact-taxon ফাই
 | মিডিয়া-ক্রেডিট | ১,৯২৩ | **১,৯৩৭** (যাচাইকৃত ১,২৫৪ → **১,২৬৮**) |
 
 **পরবর্তী:** Siganidae (৫টি প্রস্তুত) + Nemipteridae-র বাকি পোর্টাল-প্রজাতি *Parascolopsis aspinosa* — একই ১৪-প্রজাতি ব্যাচ-ছন্দে, একই যাচাই-শৃঙ্খলে।
+
+## ১৪. মাছ ব্যাচ ২৯ — Siganidae ৫ + ৯ পরিবারের ১১ = ১৬টি
+
+### ১৪.১ প্রসঙ্গ
+
+ব্যাচ ২৮-এ ঘোষিত পরিকল্পনা ছিল পরের ধাপে Siganidae-র পাঁচটি অনুপস্থিত প্রজাতি। সেই ধাপ সম্পন্ন করে একই যাচাই-শৃঙ্খলে আরও ১১টি প্রজাতি যোগ করা হয়েছে — যেগুলোর প্রতিটির পোর্টাল-পাতা ও প্রজাতি-নির্দিষ্ট মুক্ত Commons ছবি দুটোই আগে যাচাই করা ছিল। মোট ১৬টি রেকর্ড, ১১টি পরিবার, ৯টি অর্ডার।
+
+Table-I row-নম্বর এখানেও দাবি করা হয়নি (PDF টেক্সট হিসেবে পড়া যায় না; পোর্টাল-সিরিয়াল Table-I নয় — Chrysiptera unimaculata প্রমাণ)। উপস্থিতি-প্রমাণ: Habib & Islam (2021) চেকলিস্ট + ১৬/১৬-তে পোর্টাল প্রজাতি-পাতা।
+
+### ১৪.২ যোগ করা ১৬টি প্রজাতি
+
+| # | বৈজ্ঞানিক নাম | বাংলা নাম | Family | IUCN | ছবি | লেখক | মাপ | লাইসেন্স |
+|---:|---|---|---|---|---|---|---|---|
+| 1 | *Siganus canaliculatus* | সাদা ফোঁটা বিশকাটালি | Siganidae | LC | Sigano pintado… DD 193 | Diego Delso | 4,415×2,943 | CC BY-SA 4.0 |
+| 2 | *Siganus javus* | ডোরা বিশকাটালি | Siganidae | LC | Java rabbitfish (…46722835271) | Rickard Zerpe | 4,021×3,016 | CC BY 2.0 |
+| 3 | *Siganus fuscescens* | ব্রিস্টি বিশকাটালি | Siganidae | LC | Siganus fuscescens, juvenil | Izuzuki | 640×426 | CC BY-SA 3.0 |
+| 4 | *Siganus stellatus* | খয়েরি ফোঁটা বিশকাটালি | Siganidae | LC | Pez conejo… DD 113 | Diego Delso | 4,860×4,860 | CC BY-SA 4.0 |
+| 5 | *Siganus vermiculatus* | সামুদ্রিক পান মাছ | Siganidae | LC | Vermiculate rabbitfish | Rickard Zerpe | 3,935×2,951 | CC BY 2.0 |
+| 6 | *Parascolopsis aspinosa* | সোনাভান মাছ | Nemipteridae | LC | Parascolopsis aspinosa.png | Hamid Badar Osmany | 600×342 | CC BY 3.0 |
+| 7 | *Psettodes erumei* | হ্যালিবাট | Psettodidae | **DD** | Psettodes erumei 250233792 | Ong Jyh Seng | 2,048×1,536 | CC BY-SA 4.0 |
+| 8 | *Chirocentrus dorab* | করাতি চেলা | Chirocentridae | LC | Chirocentrus dorab JNC3219 | Jean-Lou Justine | 1,600×482 | CC BY-SA 4.0 |
+| 9 | *Gerres oyena* | সুগন্ধি চাঁদা | Gerreidae | LC | Gerres oyena 361574457 | portioid | 2,048×1,351 | CC BY-SA 4.0 |
+| 10 | *Acanthurus mata* | লম্বা সার্জন মাছ | Acanthuridae | LC | Pez cirujano alargado DD 41 | Diego Delso | 4,282×2,855 | CC BY-SA 4.0 |
+| 11 | *Acanthurus lineatus* | ডোরা সুন্দরী মাছ | Acanthuridae | LC | Acanthurus lineatus Flynn Reef | Toby Hudson | 2,093×1,259 | CC BY-SA 3.0 |
+| 12 | *Parupeneus indicus* | তোতা বাটা | Mullidae | LC | Indian goatfish (5846792237) | Paul Asman & Jill Lenoble | 1,335×890 | CC BY 2.0 |
+| 13 | *Sillago sihama* | সুন্দরী বাইলা | Sillaginidae | LC | Sillago sihama 19527791 | 廖榮祥 | 2,048×1,536 | CC BY 4.0 |
+| 14 | *Ephippus orbis* | বাদুর মাছ | Ephippidae | **NE** | Ephippus orbis.png | Sahat Ratmuangkhwang | 600×450 | CC BY 3.0 |
+| 15 | *Pseudorhombus arsius* | লম্বাদন্তী সেরবতী | Paralichthyidae | LC | Pseudorhombus arsius | Hamid Badar Osmany | 640×390 | CC BY 3.0 |
+| 16 | *Brachirus orientalis* | বটপাতা | Soleidae | LC | Brachirus orientalis | BEDO (Thailand) | 640×426 | CC BY-SA 4.0 |
+
+লাইসেন্স-বণ্টন: CC BY-SA 4.0 ×৭ · CC BY-SA 3.0 ×২ · CC BY 4.0 ×১ · CC BY 3.0 ×৩ · CC BY 2.0 ×৩। সব ছবির MD5 upload path স্বাধীনভাবে পুনর্গণনা করে মিলিয়ে দেখা হয়েছে (১৬/১৬)। Siganidae-র পাঁচটিতে পৃষ্ঠ/পায়ু পাখনার বিষ-কাঁটার সতর্কতা যোগ করা হয়েছে; অন্য ১১টিতে ভুল-সতর্কতা নেই (চেকার ধরে)।
+
+### ১৪.৩ বাদ ও কারণ
+
+| প্রজাতি | কারণ |
+|---|---|
+| *Arius maculatus* | পোর্টালে Ariidae-র কোনো প্রজাতি-পাতা নেই (সার্চে শুধু Nassarius) |
+| *Upeneus supravittatus*, *Kowala coval* | প্রজাতি-নির্দিষ্ট মুক্ত Commons ছবি নেই |
+| *Solea ovata*, *Cynoglossus lingua*, *Nematalosa nasus* | কেবল পুরনো প্লেট, “identity need verification” |
+| *Escualosa thoracata* | নির্দিষ্ট Commons ফাইল `missing:true` |
+| *Gerres erythrourus* | একমাত্র ফাইলটি FishBase-উৎস ও ফাইলের নামেই ভুল বানান ⇒ ভুল-শনাক্তের ঝুঁকি |
+
+নাম-সংঘর্ষ: পোর্টালের “পান মাছ” (*S. vermiculatus*) ক্যাটালগে *Drepane longimana*-তে আগেই আছে ⇒ “সামুদ্রিক পান মাছ”; পোর্টালের “সুন্দরী মাছ” (Acanthurus) আগে থেকেই অন্য রেকর্ডে ⇒ “লম্বা সার্জন মাছ” / “ডোরা সুন্দরী মাছ”; *G. oyena*-র পোর্টাল-নাম “Not Known” ⇒ বাংলা নাম বানানো হয়নি।
+
+### ১৪.৪ যাচাই ও গেট
+
+- ১৬/১৬ **WoRMS** AphiaID + order/family (GBIF-এর `order` ব্যবহার করা হয়নি) এবং **GBIF usageKey**।
+- IUCN দুই উৎসে: GBIF `species/{key}/iucnRedListCategory` + IUCN assessment DOI (Crossref `prefix:10.2305`)। `Ephippus orbis`-এ মূল্যায়ন নেই ⇒ **NE**, IUCN পাতা ছাড়াই; `Psettodes erumei` ⇒ **DD**। কোনো জাতীয় শ্রেণি দাবি নয়।
+- নতুন চেকার `scripts/check-marine-fish-batch29.cjs` — উপরের সব নিয়ম + আগের ২৮ ব্যাচের বিরুদ্ধে ডিডুপ + বিষ-সতর্কতার সঠিক প্রয়োগ; `npm run test:contract`-এ যুক্ত।
+- **গেট:** `rm -rf .next` · `tsc --noEmit` ০ error · `eslint .` ০ error · `npm test` (Vitest + সব চুক্তি-চেকার) পাস · `stats:check` হালনাগাদ · `git diff --check` পরিষ্কার।
+
+### ১৪.৫ সংখ্যায় পরিবর্তন
+
+| সূচক | আগে | এখন |
+|---|---|---|
+| মোট রেকর্ড | ১,৯৫৩ | **১,৯৬৯** |
+| প্রাণী | ১,৭০৪ | **১,৭২০** |
+| **মাছ** | ৪১০ | **৪২৬** (+১১ পরিবার, ৯ অর্ডার) |
+| ছবিসহ রেকর্ড | ১,৯৫০ | **১,৯৬৬** |
+| মিডিয়া-ক্রেডিট | ১,৯৩৭ | **১,৯৫৩** (যাচাইকৃত ১,২৬৮ → **১,২৮৪**) |
+| তথ্যের অবস্থা | যাচাইকৃত ১,৯১৭ / পর্যালোচনাধীন ২৯ | যাচাইকৃত **১,৯৪০** / পর্যালোচনাধীন ২৯ |
+
+**পরবর্তী:** আগেই ছবি যাচাই হওয়া কিন্তু ব্যাচে না-আসা প্রজাতি (*Acanthurus xanthopterus*, *Arothron stellatus*, *Arothron immaculatus*, *Dussumieria acuta*) এবং Acanthuridae/Tetraodontidae-র বাকি পোর্টাল-প্রজাতি।

@@ -13,6 +13,7 @@ import { MORE_FISH25_MEDIA } from './more-fish25'
 import { MORE_FISH26_MEDIA } from './more-fish26'
 import { MORE_FISH27_MEDIA } from './more-fish27'
 import { MORE_FISH28_MEDIA } from './more-fish28'
+import { MORE_FISH29_MEDIA } from './more-fish29'
 import { MORE_AMPHIBIANS5_MEDIA } from './more-amphibians5'
 
 /**
@@ -13337,6 +13338,7 @@ export const MEDIA_LICENSES: MediaLicense[] = [
   ...MORE_FISH26_MEDIA,
   ...MORE_FISH27_MEDIA,
   ...MORE_FISH28_MEDIA,
+  ...MORE_FISH29_MEDIA,
   ...MORE_AMPHIBIANS5_MEDIA,
 ]
 

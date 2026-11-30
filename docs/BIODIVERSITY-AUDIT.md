@@ -1429,3 +1429,45 @@ Habib & Islam (2021)-এর সামুদ্রিক-মাছ চেকল�
 **ভবিষ্যৎ:** Siganidae-তে পোর্টালে ৬ প্রজাতি (canaliculatus, javus, fuscescens, sutor, stellatus, vermiculatus) — এর মধ্যে ৫টি ক্যাটালগে নেই এবং পাঁচটিরই Commons-এ গ্রহণযোগ্য ছবি পাওয়া গেছে (একটি ব্যাচের প্রায় অর্ধেক); Nemipteridae-তে বাকি পোর্টাল-প্রজাতি Parascolopsis aspinosa।
 
 **পরিসংখ্যান (ব্যাচ-পূর্ব → পরে):** রেকর্ড ১,৯৩৯ → **১,৯৫৩**; প্রাণী ১,৬৯০ → **১,৭০৪**; **মাছ ৩৯৬ → ৪১০** (Lethrinidae ০ → ৭, Nemipteridae ০ → ৭); ছবিসহ ১,৯৩৬ → **১,৯৫০**; মিডিয়া-ক্রেডিট ১,৯২৩ → **১,৯৩৭** (যাচাইকৃত ১,২৫৪ → **১,২৬৮**); তথ্যের অবস্থা — যাচাইকৃত ১,৯০৩ → ১,৯১৭, পর্যালোচনাধীন ৩৪ → ২৯। সব সংখ্যা `npm run stats` থেকে।
+
+## ৫১) মাছ ব্যাচ ২৯ — Siganidae (৫) + Nemipteridae (১) + Acanthuridae (২) + Gerreidae/Mullidae/Sillaginidae/Ephippidae (৪) + Pleuronectiformes (৩) + Clupeiformes (১) = ১৬টি
+
+**তারিখ:** ২০২৬-১১-৩০ · **ফাইল:** `data/seed/more-fish29.ts` · **চেকার:** `scripts/check-marine-fish-batch29.cjs`
+
+### পটভূমি
+ব্যাচ ২৮-এর শেষে ঘোষিত পরিকল্পনা অনুসারে প্রথমে **Siganidae** (পোর্টালে ৬ প্রজাতি, ৫টি ক্যাটালগে অনুপস্থিত) নেওয়া হয়, তারপর একই যাচাই-শৃঙ্খলে পোর্টালে প্রজাতি-পাতা ও Commons-এ প্রজাতি-নির্দিষ্ট মুক্ত ছবি — দুই-ই আছে এমন আরও ১১টি প্রজাতি যোগ করে ব্যাচ ১৬-তে দাঁড়ায়। **Table-I row দাবি করা হয়নি** — Supplementary Table-I PDF এই পরিবেশে টেক্সট হিসেবে খোলা যায় না, আর আগেই প্রমাণিত যে পোর্টাল-সিরিয়াল ≠ Table-I row (Chrysiptera unimaculata: পোর্টাল #367 বনাম Table-I 549)। উপস্থিতি-প্রমাণ = Habib & Islam (2021) চেকলিস্ট + ১৬/১৬-তে পোর্টাল প্রজাতি-পাতা।
+
+ট্যাক্সন-ক্রম **WoRMS** (FishBase ২০২৬) — এখানে গুরুত্বপূর্ণ: GBIF-এর `order` পুরোনো (`Perciformes`), তাই অর্ডার কেবল WoRMS থেকে নেওয়া হয়েছে। নতুন মান: Siganidae → `Eupercaria incertae sedis1`; Sillaginidae → `Moroniformes`; Gerreidae → `Gerreiformes`; Mullidae → `Mulliformes`; Acanthuridae → `Acanthuriformes`; Nemipteridae → `Spariformes`; Ephippidae → `Ephippiformes`; Psettodidae/Paralichthyidae/Soleidae → `Pleuronectiformes`; Chirocentridae → `Clupeiformes`।
+
+### যোগ করা ১৬টি রেকর্ড
+
+| # | Taxon (GBIF key / AphiaID) | বাংলা নাম | Family | IUCN | ছবি (Commons) | লেখক; মাপ; লাইসেন্স |
+|---:|---|---|---|---|---|---|
+| 1 | *Siganus canaliculatus* (2390233 / 219687) | সাদা ফোঁটা বিশকাটালি | Siganidae | LC | Sigano pintado… Anilao, Filipinas DD 193 | Diego Delso; 4,415×2,943; CC BY-SA 4.0 |
+| 2 | *Siganus javus* (2390192 / 273914) | ডোরা বিশকাটালি | Siganidae | LC | Java rabbitfish (Siganus javus) (46722835271).jpg | Rickard Zerpe; 4,021×3,016; CC BY 2.0 |
+| 3 | *Siganus fuscescens* (2390191 / 273912) | ব্রিস্টি বিশকাটালি | Siganidae | LC | Siganus fuscescens, juvenil.jpg | Izuzuki; 640×426; CC BY-SA 3.0 |
+| 4 | *Siganus stellatus* (2390297 / 219692) | খয়েরি ফোঁটা বিশকাটালি | Siganidae | LC | Pez conejo… mar Rojo DD 113 | Diego Delso; 4,860×4,860; CC BY-SA 4.0 |
+| 5 | *Siganus vermiculatus* (2390251 / 273927) | সামুদ্রিক পান মাছ | Siganidae | LC | Vermiculate rabbitfish (Siganus vermiculatus).jpg | Rickard Zerpe; 3,935×2,951; CC BY 2.0 |
+| 6 | *Parascolopsis aspinosa* (2380155 / 214689) | সোনাভান মাছ | Nemipteridae | LC | Parascolopsis aspinosa.png | Hamid Badar Osmany; 600×342; CC BY 3.0 |
+| 7 | *Psettodes erumei* (2409818 / 219788) | হ্যালিবাট | Psettodidae | **DD** | Psettodes erumei 250233792.jpg | Ong Jyh Seng; 2,048×1,536; CC BY-SA 4.0 |
+| 8 | *Chirocentrus dorab* (2413687 / 212257) | করাতি চেলা | Chirocentridae | LC | Chirocentrus dorab JNC3219.JPG | Jean-Lou Justine; 1,600×482; CC BY-SA 4.0 |
+| 9 | *Gerres oyena* (2369396 / 218535) | সুগন্ধি চাঁদা | Gerreidae | LC | Gerres oyena 361574457.jpg | portioid (iNaturalist); 2,048×1,351; CC BY-SA 4.0 |
+| 10 | *Acanthurus mata* (5209204 / 219651) | লম্বা সার্জন মাছ | Acanthuridae | LC | Pez cirujano alargado… Madagascar DD 41 | Diego Delso; 4,282×2,855; CC BY-SA 4.0 |
+| 11 | *Acanthurus lineatus* (5209244 / 159582) | ডোরা সুন্দরী মাছ | Acanthuridae | LC | Acanthurus lineatus Flynn Reef.jpg | Toby Hudson; 2,093×1,259; CC BY-SA 3.0 |
+| 12 | *Parupeneus indicus* (2396727 / 218658) | তোতা বাটা | Mullidae | LC | Indian goatfish Parupeneus indicus (5846792237).jpg | Paul Asman & Jill Lenoble; 1,335×890; CC BY 2.0 |
+| 13 | *Sillago sihama* (2391929 / 127046) | সুন্দরী বাইলা | Sillaginidae | LC | Sillago sihama 19527791.jpg | 廖榮祥; 2,048×1,536; CC BY 4.0 |
+| 14 | *Ephippus orbis* (5211220 / 280693) | বাদুর মাছ | Ephippidae | **NE** | Ephippus orbis.png | Sahat Ratmuangkhwang; 600×450; CC BY 3.0 |
+| 15 | *Pseudorhombus arsius* (2408813 / 220051) | লম্বাদন্তী সেরবতী | Paralichthyidae | LC | Pseudorhombus arsius.jpg | Hamid Badar Osmany; 640×390; CC BY 3.0 |
+| 16 | *Brachirus orientalis* (5962313 / 279967) | বটপাতা | Soleidae | LC | Brachirus orientalis.jpg | BEDO (Thailand); 640×426; CC BY-SA 4.0 |
+
+আইইউসিএন বণ্টন: **LC ১৪ · DD ১ (*Psettodes erumei*) · NE ১ (*Ephippus orbis*)** — কোনো জাতীয় শ্রেণি বানানো হয়নি; NE-র ক্ষেত্রে GBIF-এ মূল্যায়ন না থাকায় IUCN-এর কোনো প্রজাতি-পাতাও নেই, তাই সূত্র হিসেবে GBIF ট্যাক্সন-পাতাই রাখা হয়েছে এবং `conservationBn`-এ স্পষ্ট লেখা আছে যে অনুমান করা হয়নি।
+
+### চেকার যা যাচাই করে
+১৬টি slug/বৈজ্ঞানিক নাম/বাংলা নাম/ছবির অনন্যতা · ৩১-ফিল্ড টেমপ্লেট · `group='machh'`, `class='Actinopterygii'`, order/family WoRMS-ম্যাচ · AphiaID ও GBIF key উৎস-URL-এ হুবহু · চেকলিস্ট + পোর্টাল + Commons + WoRMS + GBIF + IUCN সূত্র বাধ্যতামূলক (NE-তে IUCN পাতা **থাকবে না**) · ক্যাটালগে প্রতিটি ট্যাক্সন ঠিক একবার · আগের ২৮ ব্যাচে ট্যাক্সনটি নতুন কিনা · ছবি Commons-হোস্টেড (MD5 upload path পুনর্গণনা) ও ক্রেডিট-রেজিস্টারে `verified: true` · মাপ রেকর্ডকৃত · লাইসেন্স-বণ্টন হুবহু (CC BY-SA 4.0 ×৭, CC BY-SA 3.0 ×২, CC BY 4.0 ×১, CC BY 3.0 ×৩, CC BY 2.0 ×৩) · Siganidae ৫টিতে বিষ-কাঁটা সতর্কতা আছে এবং বাকি ১১টিতে নেই।
+
+### বাদ/মুলতবি
+**ছবি নেই বা প্রজাতি-নিশ্চয়তা নেই ⇒ বাদ:** *Arius maculatus* (পোর্টালে Ariidae-র কোনো পাতা নেই, শুধু Nassarius-সদৃশ ফলাফল), *Upeneus supravittatus*, *Kowala coval* (প্রজাতি-নির্দিষ্ট মুক্ত Commons ছবি নেই), *Solea ovata*, *Cynoglossus lingua*, *Nematalosa nasus* (কেবল পুরনো প্লেট, “identity need verification”), *Escualosa thoracata* (নির্দিষ্ট Commons ফাইলটি `missing:true`)।
+**ভুল-চিহ্নিত ছবি এড়ানো:** *Gerres erythrourus*-এর `File:Gerreserytrhrourus.jpg` (FishBase-উৎস, নাম ভুল) ব্যবহার করা হয়নি; *G. erythrourus* নিজেও এই ব্যাচে নেওয়া হয়নি — বদলে *G. oyena* নেওয়া হয়েছে।
+**নাম-সংঘর্ষ ও সমাধান:** পোর্টালে *Siganus vermiculatus* = “পান মাছ”, কিন্তু ক্যাটালগের ডুপ্লিকেট-মার্জিং বাংলা নামেও চলে, আর “পান মাছ” আগেই *Drepane longimana*-তে আছে ⇒ প্রধান নাম **“সামুদ্রিক পান মাছ”** (পোর্টাল-নাম `otherNames`-এ)। একইভাবে পোর্টালের “সুন্দরী মাছ” (*A. mata*, *A. lineatus*) আগে থেকেই অন্য রেকর্ডে ⇒ **“লম্বা সার্জন মাছ”** ও **“ডোরা সুন্দরী মাছ”**। *Gerres oyena*-র পোর্টাল-পাতায় বাংলা নাম “Not Known” — তাই বাংলা নাম বানানো হয়নি, নিকট-সম্পর্কিত *G. filamentosus*-এর পরিচিত নামের সাদৃশ্য শুধু উল্লেখ করা হয়েছে।
+
+**পরিসংখ্যান (ব্যাচ-পূর্ব → পরে):** রেকর্ড ১,৯৫৩ → **১,৯৬৯**; প্রাণী ১,৭০৪ → **১,৭২০**; **মাছ ৪১০ → ৪২৬**; ছবিসহ ১,৯৫০ → **১,৯৬৬**; মিডিয়া-ক্রেডিট ১,৯৩৭ → **১,৯৫৩** (যাচাইকৃত ১,২৬৮ → **১,২৮৪**); তথ্যের অবস্থা — যাচাইকৃত ১,৯১৭ → **১,৯৪০**, পর্যালোচনাধীন ২৯ (অপরিবর্তিত)। সব সংখ্যা `npm run stats` থেকে।
