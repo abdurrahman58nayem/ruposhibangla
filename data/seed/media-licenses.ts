@@ -11,6 +11,10 @@ import { MORE_FISH23_MEDIA } from './more-fish23'
 import { MORE_FISH24_MEDIA } from './more-fish24'
 import { MORE_FISH25_MEDIA } from './more-fish25'
 import { MORE_FISH26_MEDIA } from './more-fish26'
+import { MORE_FISH27_MEDIA } from './more-fish27'
+import { MORE_FISH28_MEDIA } from './more-fish28'
+import { MORE_FISH29_MEDIA } from './more-fish29'
+import { MORE_AMPHIBIANS5_MEDIA } from './more-amphibians5'
 
 /**
  * মিডিয়া লাইসেন্স রেকর্ড (§12) — প্রকাশের আগে প্রতিটি ছবি/ভিডিওর উৎস, লেখক ও লাইসেন্স যাচাই করা বাধ্যতামূলক।
@@ -13332,6 +13336,10 @@ export const MEDIA_LICENSES: MediaLicense[] = [
   ...MORE_FISH24_MEDIA,
   ...MORE_FISH25_MEDIA,
   ...MORE_FISH26_MEDIA,
+  ...MORE_FISH27_MEDIA,
+  ...MORE_FISH28_MEDIA,
+  ...MORE_FISH29_MEDIA,
+  ...MORE_AMPHIBIANS5_MEDIA,
 ]
 
 export function licenseFor(file: string): MediaLicense | undefined {
