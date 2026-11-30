@@ -1302,3 +1302,130 @@ Paper-global categories: **LC 2, NE 11, VU 1**; no national IUCN status was adde
 **Not added:** row555 *Neopomacentrus taeniurus* surfaced only historical plates; row557 *Pomacentrus bangladeshius* had no Commons exact-name image; row560 *Pomacentrus proteus* had no eligible exact-name Commons image. Row565 *Pristotis obtusirostris* surfaced an exact 600×449 market/fish photo, below the selected-photo quality floor. Row567 *Stegastes lividus* surfaced only historical plates or a `Copyrighted free use` image, which is not an approved free license; row568 *Stegastes obreptus* has a WoRMS accepted-name change to *Plectroglyphidodon obreptus* (AphiaID 1605254) but no eligible Commons image surfaced. The taxonomy/candidates were recorded without adding those taxa.
 
 Batch26 adds 14 direct Table-I matches; Batch12–26 cumulative audited matches **198**. Next checklist candidate is row565; stop-marker712 remains mandatory. No earlier raw seed, media or credit record was deleted or overwritten.
+
+## ৪৮) Marine fish batch 27 — Priacanthidae + Haemulidae + Lutjanidae (১৫টি রেকর্ড; Table-I row দাবি নেই)
+
+**তারিখ:** ২০২৬-১১-৩০ · **ফাইল:** `data/seed/more-fish27.ts` · **চেকার:** `scripts/check-marine-fish-batch27.cjs`
+
+### কেন এবার Table-I row-নম্বর নেই
+
+- Habib & Islam (2021)-এর Supplementary Table-I PDF-এর ভিউয়ার-পাতা ও ডাউনলোড-পথ দুই-ই চেষ্টা করা হয়েছে; এই পরিবেশে PDF-টেক্সট পাওয়া যায়নি, তাই সরাসরি row crosswalk সম্ভব হয়নি।
+- বাংলাদেশের **Marine Biodiversity Portal**-এর সিরিয়াল নম্বর Table-I-এর row **নয়** — যাচাই করা হয়েছে: `Chrysiptera unimaculata` Table-I-এ row 549, পোর্টালে #367; মাছের পোর্টাল-সিরিয়াল মোট ~৭৪০+ (Table-I-এর ১–৭১২ নয়)।
+- তাই row-নম্বর **বানানো হয়নি**। প্রতিটি রেকর্ডের বাংলাদেশ-উপস্থিতির ভিত্তি: (১) Habib & Islam (2021) চেকলিস্ট (সাধারণ সূত্র), (২) যেখানে পাওয়া গেছে সেখানে Marine Biodiversity Portal-এর প্রজাতি-পাতা।
+
+### যোগ করা ১৫টি রেকর্ড
+
+| # | Taxon (WoRMS AphiaID) | বাংলা নাম | Order / Family | IUCN | ছবি (Commons) | লেখক; মাপ; লাইসেন্স |
+|---:|---|---|---|---|---|---|
+| 1 | *Heteropriacanthus cruentatus* (127004) | কাচচোখা বিগআই | Priacanthiformes / Priacanthidae | LC | Catalufa… Tenerife DD 40 | Diego Delso; 3,881×2,587; CC BY-SA 4.0 |
+| 2 | *Priacanthus hamrur* (218360) | রাঙ্গা পরী মাছ | Priacanthiformes / Priacanthidae | LC | Catalufa espejuelo… DD 48 | Diego Delso; 7,402×4,935; CC BY-SA 4.0 |
+| 3 | *Priacanthus macracanthus* (273765) | বড়আঁখি লাল মাছ | Priacanthiformes / Priacanthidae | LC | Priacanthus macracanthus (Red Bigeye)… | Obsidian Soul; 4,032×3,024; CC BY-SA 4.0 |
+| 4 | *Diagramma pictum* (218536) | রঙিন ঠুটা | Eupercaria incertae sedis / Haemulidae | LC | Diagramma pictum JNC1848 | Jean-Lou Justine; 2,282×1,882; CC BY-SA 4.0 |
+| 5 | *Plectorhinchus vittatus* (218545) | দাতিনা | Eupercaria incertae sedis / Haemulidae | LC | Plectorhinchus vittatus 263330574 | fishhead; 2,048×1,353; CC0 |
+| 6 | *Pomadasys argenteus* (218570) | রুপালী দাতিনা | Eupercaria incertae sedis / Haemulidae | LC | Pomadasys argenteus | jamesh111; 2,048×1,536; CC BY 4.0 |
+| 7 | *Pomadasys kaakan* (218566) | নাক কোরাল | Eupercaria incertae sedis / Haemulidae | LC | Pomadasys kaakan (FDA 148) | U.S. FDA; 1,280×960; Public domain |
+| 8 | *Lutjanus argentimaculatus* (218498) | রাঙ্গা কৈ | Eupercaria incertae sedis / Lutjanidae | LC | Mangrove Snapper… | Bernd; 3,532×2,052; CC BY-SA 2.0 |
+| 9 | *Lutjanus bohar* (218479) | রাঙ্গা চৈ | Eupercaria incertae sedis / Lutjanidae | LC | Pargo de dos manchas… DD 01 | Diego Delso; 4,114×2,743; CC BY-SA 4.0 |
+| 10 | *Lutjanus ehrenbergii* (218489) | কালোছোপ রাঙ্গা চৈ | Eupercaria incertae sedis / Lutjanidae | LC | Lutjanus ehrenbergii | Matthieu Sontag; 3,072×2,304; CC BY-SA 4.0 |
+| 11 | *Lutjanus fulviflamma* (218490) | রাশোরি | Eupercaria incertae sedis / Lutjanidae | LC | Pargo de mancha negra… DD 89 | Diego Delso; 3,835×2,557; CC BY-SA 4.0 |
+| 12 | *Lutjanus fulvus* (218475) | কালো লেঞ্জা চৌখা | Eupercaria incertae sedis / Lutjanidae | LC | Blacktail snapper… | Rickard Zerpe; 3,343×2,507; CC BY 2.0 |
+| 13 | *Lutjanus gibbus* (218480) | কুজো রাঙ্গা চৌখা | Eupercaria incertae sedis / Lutjanidae | LC | Lutjanus gibbus Maldives 2 | Julien Bidet / MDC Seamarc; 2,940×2,146; CC BY-SA 4.0 |
+| 14 | *Lutjanus indicus* (835109) | রাঙ্গা চৌখা | Eupercaria incertae sedis / Lutjanidae | LC | Lutjanus indicus 341445649 | portioid; 2,048×1,492; CC BY-SA 4.0 |
+| 15 | *Lutjanus lutjanus* (218495) | খলাদদিয়া মাছ | Eupercaria incertae sedis / Lutjanidae | LC | Lutjanus lutjanus 369585665 | Ditch Townsend; 2,048×1,532; CC BY-SA 4.0 |
+
+**লাইসেন্স-বণ্টন (১৫):** CC BY-SA 4.0 **১০**, CC BY-SA 2.0 **১**, CC BY 2.0 **১**, CC BY 4.0 **১**, Public domain **১**, CC0 **১**।
+**বৈশ্বিক IUCN:** ১৫টিই **LC** (জাতীয় মূল্যায়ন নয় — প্রতিটি রেকর্ডের `conservationBn`-এ স্পষ্ট)।
+**WoRMS order:** Priacanthidae → `Priacanthiformes`; Haemulidae ও Lutjanidae → `Eupercaria incertae sedis` (WoRMS-এর নিজস্ব রূপ, অন্যত্র থেকে ধার করা নয়)।
+
+### চেকার যা যাচাই করে
+১৫টি slug/বৈজ্ঞানিক নাম/বাংলা নামের অনন্যতা · আগের ২৬ ব্যাচের সঙ্গে কোনো ডুপ্লিকেট নেই · ক্যাটালগে প্রতিটি ট্যাক্সন ঠিক একবার · ৩১-ফিল্ড টেমপ্লেট · `group='machh'`, `class='Actinopterygii'`, `origin='native'` · checklist + Commons + WoRMS + IUCN সূত্র বাধ্যতামূলক (portal থাকলে সেটিও) · কোনো "জাতীয় IUCN" দাবি নেই · ১৫টি ক্রেডিট verified ও license-register-এ মিল · **Commons MD5 upload path** (ফাইলনামের MD5 → `x/xy`) · ছবির মাপ নোটে রেকর্ডকৃত।
+
+### বাদ/মুলতবি
+- **`Pristotis obtusirostris`** — স্পষ্ট Table-I row আছে (৫৬৫), কিন্তু Commons-এ প্রজাতি-নির্দিষ্ট ছবি নেই (শুধু প্লেট/স্ক্যান)।
+- **`Pomadasys maculatus`** (পোর্টালে আছে, বাংলা “গুটি দাতিনা”) — Commons-এ কেবল ১৮৭৮ Ford প্লেট/স্ক্যান পাওয়া গেছে; আধুনিক মুক্ত ছবি মিললে পরের ব্যাচে যোগযোগ্য।
+- **`Pomadasys guoraca` / `Pomadasys argyreus`** — পোর্টালে আছে, কিন্তু Commons exact-taxon ছবি মেলেনি।
+- **Table-I row crosswalk** (৫৬৯ থেকে) — Table-I PDF পাঠযোগ্য হলে আলাদা ব্যাচে করা যাবে; তখন পোর্টাল-সূত্রের সঙ্গে row-সূত্রও যোগ হবে।
+
+**পরিসংখ্যান (ব্যাচ-পূর্ব → পরে):** রেকর্ড ১,৯১০ → **১,৯২৫**; প্রাণী ১,৬৬১ → **১,৬৭৬**; মাছ ৩৮১ → **৩৯৬**; ছবিসহ ১,৯০৭ → **১,৯২২**; মিডিয়া-ক্রেডিট ১,৮৯৪ → **১,৯০৯** (যাচাইকৃত ১,২২৫ → **১,২৪০**)। সব সংখ্যা `npm run stats` থেকে।
+
+## ৪৯) উভচর ব্যাচ ৫ — Rayan & Islam (2026) ৯৬-চেকলিস্টের অবশিষ্ট থেকে ১৪টি (উভচর ক্যাটালগ সম্পূর্ণ)
+
+**তারিখ:** ২০২৬-১১-৩০ · **ফাইল:** `data/seed/more-amphibians5.ts` · **চেকার:** `scripts/check-amphibian-batch5.cjs`
+
+### পটভূমি
+Rayan & Islam (2026)-এর “An Updated Checklist of the Amphibians of Bangladesh” (৯৬ প্রজাতি, ২ orders, ৯ families, ৩৭ genera) ক্যাটালগের ৫১টি উভচরের সঙ্গে মিলিয়ে **৪৮টি অনুপস্থিত** ট্যাক্সনের তালিকা তৈরি হয়েছিল (ব্যাচ ১–৪-এর পরে)। এবার সেই ৪৮টির প্রত্যেকটির জন্য Wikimedia Commons মিডিয়া API (`action=query`, `prop=imageinfo`, `extmetadata`, `list=search`) দিয়ে exact-taxon ফাইল খোঁজা হয়েছে; গ্রহণযোগ্য মাপ (≥ ৮০০ px প্রস্থ) ও মুক্ত লাইসেন্স পাওয়া গেছে **১৪টিতে**। বাকি ৩৪টিতে কেবল বিস্তার-মানচিত্র, শব্দ-ফাইল, দুর্বল-পরিচয় ফাইল বা কিছুই নেই — বাদ।
+
+### যোগ করা ১৪টি রেকর্ড
+
+| # | Taxon (GBIF key) | বাংলা নাম | Family | IUCN | ছবি (Commons) | লেখক; মাপ; লাইসেন্স |
+|---:|---|---|---|---|---|---|
+| 1 | *Euphlyctis kalasgramensis* (8731654) | কালসগ্রাম ব্যাঙ | Dicroglossidae | LC¹ | PLOS ONE e0116666 চিত্র ৩D | Howlader et al.; 904×638; CC BY 4.0 |
+| 2 | *Hoplobatrachus litoralis* (8556406) | উপকূলীয় কোলা ব্যাঙ | Dicroglossidae | LC | Dorsal view of Coastal Bullfrog… | Kingshuk Mondal; 3,000×4,000; CC BY 4.0 |
+| 3 | *Sphaerotheca breviceps* (5218240) | ভারতীয় গর্তবাসী ব্যাঙ | Dicroglossidae | LC | Sphaerotheca breviceps at Blathur (14) | Vinayaraj; 4,000×2,664; CC BY-SA 4.0 |
+| 4 | *Hyla annectans* (2427569) | জাডনের গেছে ব্যাঙ | Hylidae | LC² | Hyla annectans (Jerdon, 1870) | Jayaditya Purkayastha; 3,508×2,480; CC BY 4.0 |
+| 5 | *Leptobrachium rakhinense* (10688033) | রাখাইন পাতাঝরা ব্যাঙ | Megophryidae | LC² | Leptobrachium rakhinense | Rejoice Gassah; 1,273×955; CC BY 4.0 |
+| 6 | *Leptobrachium sylheticum* (288504293) | সিলেটি লালচোখ ব্যাঙ | Megophryidae | NE | লাল চোখ ব্যাং (লাউয়াছড়া) | Adnan azad asif; 2,940×1,960; CC BY-SA 4.0 |
+| 7 | *Zhangixalus feae* (10809418) | ফেয়ার উড়ন্ত গাছ ব্যাঙ | Rhacophoridae | LC² | Fea's tree frog (Rhacophorus feae) | JSutton93; 6,000×4,000; CC BY-SA 4.0 |
+| 8 | *Microhyla mukhlesuri* (8028213) | মখলেসুরের লাউবিচি ব্যাঙ | Microhylidae | LC | Microhyla mukhlesuri 172773088 | anukma; 1,255×934; CC BY 4.0 |
+| 9 | *Microhyla mymensinghensis* (7981031) | ময়মনশিংহের লাউবিচি ব্যাঙ | Microhylidae | LC | Microhyla mymensinghensis 30916423 | Rejoice Gassah; 800×541; CC BY 4.0 |
+| 10 | *Microhyla nilphamariensis* (9052746) | নীলফামারীয়া সরুমাথা ব্যাঙ | Microhylidae | LC | Mycrohyla nilphamariensis | Anagha devi; 3,992×2,608; CC BY-SA 4.0 |
+| 11 | *Hylarana nicobariensis* (10782410) | নিকোবর ঝরনা ব্যাঙ | Ranidae | LC² | Hylar nicob 060324-4049 ckoep | Wibowo Djatmiko; 1,600×1,200; CC BY-SA 3.0 |
+| 12 | *Amolops marmoratus* (5217805) | মার্বেল ঝাঁ ব্যাঙ | Ranidae | LC² | Amolops marmoratus | Nelson Annandale; 858×684; Public domain |
+| 13 | *Raorchestes andersoni* (176671167) | অ্যান্ডারসনের বোপ ব্যাঙ | Rhacophoridae | LC | Theloderma andersoni (পুরোনো নাম) | Nelson Annandale; 912×696; Public domain |
+| 14 | *Raorchestes barakensis* (314511952) | বারাক বোপ ব্যাঙ | Rhacophoridae | NE² | Raorchestes barakensis | Ankur Nandi; 1,404×1,876; CC BY 4.0 |
+
+¹ IUCN এখনো *E. kalasgramensis*-কে আলাদা প্রজাতি হিসেবে মূল্যায়ন করেনি; GBIF-এ এটি *E. adolfi*-র অধীনে LC — রেকর্ডে দুই-মত খোলাখুলি লেখা।
+² IUCN/ASW-তে বাংলাদেশ-উপস্থিতি “Presence Uncertain”/“Controversially Present”; চেকলিস্টে থাকায় রেকর্ড রাখা হলো কিন্তু `description`/`distribution`/`conservationBn`-এ ফ্ল্যাগসহ।
+
+**লাইসেন্স-বণ্টন (১৪):** CC BY 4.0 **৭**, CC BY-SA 4.0 **৪**, CC BY-SA 3.0 **১**, Public domain **২** (দুটিই নেলসন অ্যানান্ডেলের নিজের তোলা আলোকচিত্র — বই-পাতার স্ক্যান নয়)।
+**পরিবার (১৪):** Dicroglossidae ৩, Megophryidae ২, Microhylidae ৩, Ranidae ২, Rhacophoridae ২, Hylidae ১।
+**বৈশ্বিক IUCN:** LC ১১, NE ৩; কোনো জাতীয় IUCN শ্রেণি বানানো হয়নি।
+
+### চেকার যা যাচাই করে
+১৪টি slug/বৈজ্ঞানিক নাম/বাংলা নামের অনন্যতা · ৩১-ফিল্ড টেমপ্লেট · `group='ubhochor'`, `class='Amphibia'`, `order='Anura'`, family+genus GBIF-ম্যাচ · চেকলিস্ট + GBIF-ট্যাক্সন + Commons ফাইল-পাতা সূত্র বাধ্যতামূলক · বিতর্কিত-উপস্থিতি ফ্ল্যাগ · ক্যাটালগে প্রতিটি ট্যাক্সন ঠিক একবার · ছবি Commons-হোস্টেড ও ক্রেডিট-রেজিস্টারে `verified: true` (লেখক + লাইসেন্স + সোর্স) · লাইসেন্স-বণ্টন হুবহু মিল · এবং **উভচর ক্যাটালগ ৬৫ এবং কোনো উভচর ছবিহীন নয়**।
+
+### বাদ/মুলতবি (৩৪)
+Pedostibes kempi (Commons-এর “Philautus kempii” ফাইলটি **ভিন্ন** Rhacophoridae প্রজাতি — ভুল-শনাক্ত এড়াতে বাদ) · Euphlyctis adolfi · Fejervarya frithii · F. orissaensis · F. brama · Fejervarya cancrivora (ক্যাটালগে Minervarya cancrivora হিসেবে আগেই আছে) · Ingerana occidentis · Limnonectes khasianus · Minervarya asmati · M. dhaka · Phrynoderma hexadactylum (ক্যাটালগে Euphlyctis hexadactylus) · Hylarana garoensis · H. humeralis · H. khare · H. lacrima · Chirixalus simus · Chiromantis cherrapunjae · C. hansenae · Polypedates taeniatus · Raorchestes garo · R. boulengeri · R. kempieae · R. mawsynramensis · R. annandalii · R. longchuanensis · Theloderma baibungense · Xenophrys parva · X. robusta · Kalophrynus orangensis · Uperodon assamensis · Amolops yunnaniensis · A. indoburmanensis · Chikila fulleri · Ichthyophis garoensis।
+এর মধ্যে *H. humeralis* ও *C. simus*-এ শুধু ১৮৮৭/১৯১৫ সালের বই-চিত্র পাওয়া গেছে (দুর্বল-মান), *Xenophrys parva* ও *R. barakensis* ছাড়া বাকিগুলোতে প্রজাতি-নির্দিষ্ট আধুনিক ফাইলই নেই।
+
+**পরিসংখ্যান (ব্যাচ-পূর্ব → পরে):** রেকর্ড ১,৯২৫ → **১,৯৩৯**; প্রাণী ১,৬৭৬ → **১,৬৯০**; **উভচর ৫১ → ৬৫**; ছবিসহ ১,৯২২ → **১,৯৩৬**; মিডিয়া-ক্রেডিট ১,৯০৯ → **১,৯২৩** (যাচাইকৃত ১,২৪০ → **১,২৫৪**)। সব সংখ্যা `npm run stats` থেকে।
+
+## ৫০) মাছ ব্যাচ ২৮ — Lethrinidae (৭) + Nemipteridae (৭) = ১৪টি
+
+**তারিখ:** ২০২৬-১১-৩০ · **ফাইল:** `data/seed/more-fish28.ts` · **চেকার:** `scripts/check-marine-fish-batch28.cjs`
+
+### পটভূমি
+Habib & Islam (2021)-এর সামুদ্রিক-মাছ চেকলিস্টের Table-I ভিত্তিতে মাছ-সম্প্রসারণ চলছে (প্রতি ব্যাচে ১৪টি)। ক্যাটালগে **Lethrinidae ও Nemipteridae পরিবার দুটিই শূন্য ছিল**; Marine Biodiversity Portal of Bangladesh-এর `/species/` সার্চে দুটি পরিবারের মোট ২১টি প্রজাতি-পাতা পাওয়া যায়। তার মধ্যে Commons-এ exact-taxon ও মুক্ত-লাইসেন্সের গ্রহণযোগ্য ছবি পাওয়া গেছে ১৪টিতে।
+
+ট্যাক্সন-ক্রম **WoRMS** (FishBase ২০২৬) অনুসারে **Spariformes** — ক্যাটালগে আগের *Siganus sutor*-এর `Acanthuriformes` ভিন্ন সূত্র-সংস্করণ, তাই নতুন রেকর্ডে WoRMS-এর চলতি শ্রেণিবিন্যাসই ব্যবহার করা হয়েছে (দুটি ভিন্ন মান ক্যাটালগে সহাবস্থান করছে; ভবিষ্যতে একক-সূত্রে সমন্বয় প্রয়োজন)।
+
+### যোগ করা ১৪টি রেকর্ড
+
+| # | Taxon (GBIF key / AphiaID) | বাংলা নাম | Family | IUCN | ছবি (Commons) | লেখক; মাপ; লাইসেন্স |
+|---:|---|---|---|---|---|---|
+| 1 | *Lethrinus ornatus* (2374922 / 278636) | রাজা দাতিনা | Lethrinidae | LC | Lethrinus ornatus Landaagiraavaru.JPG | Sébastien Stradal (MDC Seamarc); 1,745×1,305; CC BY-SA 4.0 |
+| 2 | *Lethrinus olivaceus* (2374850 / 212069) | লম্বামুখ দাতিনা | Lethrinidae | LC | Longface emperor (Lethrinus olivaceus).jpg | Rickard Zerpe; 4,767×3,575; CC BY 2.0 |
+| 3 | *Lethrinus microdon* (2374870 / 212071) | রানী দাতিনা | Lethrinidae | LC | Lethrinus microdon.jpg | Dwayne Meadows (NOAA); 2,589×1,789; Public domain |
+| 4 | *Lethrinus nebulosus* (2374885 / 212081) | কারুয়া কোরাল | Lethrinidae | LC | Emperador relámpago… 2024-06-01 DD 129 | Diego Delso; 7,491×4,994; CC BY-SA 4.0 |
+| 5 | *Lethrinus lentjan* (2374823 / 212061) | শুকরমুখী দাতিনা | Lethrinidae | LC | Letrínido… Mahé, Seychelles DD 27 | Diego Delso; 4,774×3,183; CC BY-SA 4.0 |
+| 6 | *Lethrinus erythracanthus* (2374914 / 212066) | কমলা ফোঁটা দাতিনা | Lethrinidae | LC | Lethrinus erythracanthus Maldives.JPG | Ahmed Abdul Rahman; 4,000×3,000; CC BY-SA 4.0 |
+| 7 | *Lethrinus crocineus* (2374867 / 212082) | হলুদলেজা চয়কা | Lethrinidae | LC | Lethrinus crocineus.jpg | Robert Taylor; 1,024×414; CC BY 4.0 |
+| 8 | *Nemipterus randalli* (2379964 / 218518) | রুপবান | Nemipteridae | LC | Nemipterus randalli Pakistan.jpg | Hamid Badar Osmany; 640×280; CC BY 3.0 |
+| 9 | *Nemipterus peronii* (2379994 / 218520) | পাখনা কাটা সোনাবান | Nemipteridae | LC | Nemipterus peronii Philippines.png | Landro M. Guiamel; 600×450; CC BY-SA 3.0 |
+| 10 | *Nemipterus japonicus* (2380041 / 218515) | জাপানি রুপ্পান | Nemipteridae | LC | Nemipterus japonicus 2021.jpg | Vis M; 9,248×6,944; CC BY-SA 4.0 |
+| 11 | *Nemipterus furcosus* (2380012 / 278122) | সাত দাগি রুপ্পান | Nemipteridae | LC | Nemipterus furcosus JNC1121.JPG | Jean-Lou Justine; 1,600×853; CC BY-SA 3.0 |
+| 12 | *Nemipterus bipunctatus* (2380036 / 218517) | গোলাপি রুপ্পান | Nemipteridae | LC | Nemipterus bipunctatus.jpg | Serge Planes; 639×428; Copyrighted free use |
+| 13 | *Scolopsis bimaculata* (5962162 / 712733) | দুই ছোপ কারুয়া কোরাল | Nemipteridae | LC | Scolopsis bimaculata, Habaraduwa… | Egor Dyukarev (iNaturalist); 1,234×996; CC BY 4.0 |
+| 14 | *Scolopsis vosmeri* (2380093 / 209217) | সুন্দরী কমলা মাছ | Nemipteridae | LC | Scolopsis vosmeri 333911116.jpg | portioid (iNaturalist); 2,048×1,404; CC BY-SA 4.0 |
+
+সব ১৪টি রেকর্ডে IUCN শ্রেণি **LC**; দুই উৎসে মিলিয়ে যাচাই — GBIF `species/{key}/iucnRedListCategory` এবং IUCN assessment DOI (Crossref `prefix:10.2305`) থেকে প্রাপ্ত `species/{id}/{assessmentId}` URL।
+
+### চেকার যা যাচাই করে
+১৪টি slug/বৈজ্ঞানিক নাম/বাংলা নাম/ছবির অনন্যতা · ৩১-ফিল্ড টেমপ্লেট · `group='machh'`, `class='Actinopterygii'`, order/family WoRMS-ম্যাচ · AphiaID ও GBIF key উৎস-URL-এ হুবহু · চেকলিস্ট + পোর্টাল + Commons + WoRMS + GBIF + IUCN (assessment-id সহ) সূত্র বাধ্যতামূলক · ক্যাটালগে প্রতিটি ট্যাক্সন ঠিক একবার · আগের ২৭ ব্যাচে ট্যাক্সনটি নতুন কিনা · ছবি Commons-হোস্টেড (MD5 upload path পুনর্গণনা করে) ও ক্রেডিট-রেজিস্টারে `verified: true` · ছবির মাপ রেকর্ডকৃত · লাইসেন্স-বণ্টন হুবহু (CC BY-SA 4.0 ×৬, CC BY-SA 3.0 ×২, CC BY 4.0 ×২, CC BY 3.0 ×১, CC BY 2.0 ×১, Public domain ×১, Copyrighted free use ×১) · বাদ দেওয়া ৩টি প্রজাতি ক্যাটালগে নেই।
+
+### বাদ/মুলতবি
+**`Nemipterus gracilis`, `N. isacanthus`, `N. nematophorus`** — পোর্টালে তিনটিরই প্রজাতি-পাতা আছে, কিন্তু Commons-এ প্রজাতি-নির্দিষ্ট মুক্ত-লাইসেন্স ফাইল নেই (কেবল বই-প্লেট/PDF বা FAO চিত্র) → মিডিয়া-নীতির কারণে বাদ।
+**ভুল-চিহ্নিত ছবি এড়ানো হয়েছে:** `File:Lethrinus olivaceus.jpg`-এর নিজের বিবরণেই লেখা ছবিটি আসলে *L. nebulosus* — তাই ব্যবহার করা হয়নি; বদলে *L. olivaceus*-এর শিরোনাম-নিশ্চিত ফাইল নেওয়া হয়েছে।
+**ভবিষ্যৎ:** Siganidae-তে পোর্টালে ৬ প্রজাতি (canaliculatus, javus, fuscescens, sutor, stellatus, vermiculatus) — এর মধ্যে ৫টি ক্যাটালগে নেই এবং পাঁচটিরই Commons-এ গ্রহণযোগ্য ছবি পাওয়া গেছে (একটি ব্যাচের প্রায় অর্ধেক); Nemipteridae-তে বাকি পোর্টাল-প্রজাতি Parascolopsis aspinosa।
+
+**পরিসংখ্যান (ব্যাচ-পূর্ব → পরে):** রেকর্ড ১,৯৩৯ → **১,৯৫৩**; প্রাণী ১,৬৯০ → **১,৭০৪**; **মাছ ৩৯৬ → ৪১০** (Lethrinidae ০ → ৭, Nemipteridae ০ → ৭); ছবিসহ ১,৯৩৬ → **১,৯৫০**; মিডিয়া-ক্রেডিট ১,৯২৩ → **১,৯৩৭** (যাচাইকৃত ১,২৫৪ → **১,২৬৮**); তথ্যের অবস্থা — যাচাইকৃত ১,৯০৩ → ১,৯১৭, পর্যালোচনাধীন ৩৪ → ২৯। সব সংখ্যা `npm run stats` থেকে।
