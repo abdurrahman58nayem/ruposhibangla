@@ -103,6 +103,23 @@
 **২৫. অডিট লগ**
 - নীল টিক, ভূমিকা পরিবর্তনসহ গুরুত্বপূর্ণ কাজের রেকর্ড `audit_logs`-এ পড়ে।
 
+**২৫ক. ড্যাশবোর্ডে অপেক্ষমান কাজ**
+- `/admin` → “অপেক্ষমান কাজ” তালিকায় **নীল টিকের আবেদন** ও **অ্যাকাউন্ট মোছার অনুরোধ** — সংখ্যা শূন্য না হলে রঙ বদলায়, ক্লিকে `/admin/users`-এ নিয়ে যায়।
+- যাচাই: সাধারণ ইউজার নীল টিকের আবেদন পাঠালে ড্যাশবোর্ডে ১; অনুমোদন/প্রত্যাখ্যানের পরে ০। **ইতিমধ্যে `verified` ব্যবহারকারীর আবেদন কিউয়ে গোনা হয় না** (ঠিক আচরণ)।
+
+**২৫খ. কভারেজ-ফাঁক CSV (উৎস-ভিত্তিক পূরণের জন্য)**
+- `/admin/coverage` → “অন্য নাম নেই — CSV” ও “আকার/উচ্চতা নেই — CSV” বাটন।
+- `GET /api/admin/coverage/gaps?field=otherNames` → **২০৪ সারি**; `?field=sizeOrHeight` → **৩৭ সারি** (slug, nameBn, nameEn, scientificName, type, group, category, খালি মান + উৎস + মন্তব্য কলাম)।
+- অ্যাডমিন ছাড়া → **৪০১**; অজানা `field` → **৪০০** (বৈধ তালিকা বার্তায়)।
+- UTF-8 BOM থাকায় Excel/Sheets-এ বাংলা ঠিক দেখায়; `=`,`+`,`-`,`@` দিয়ে শুরু ঘরে `'` যোগ হয় (সূত্র-ইনজেকশন ঠেকাতে)।
+- **⚠️ রপ্তানি কোনো ঘর নিজে পূরণ করে না** — `sourceUrl` ছাড়া মান লেখা হয় না (§ তথ্য-সততা)।
+
+**২৫গ. অ্যাডমিন প্যানেলের আগেভাগে আটকানো (নিরাপত্তা)**
+- সেশনহীন বা সাধারণ ব্যবহারকারী `/admin` বা `/admin/*` খুললে **৩০৭ → `/login?next=…`**; পেজ কোড আর রেন্ডারই হয় না।
+- কেন দরকার ছিল: কেবল `app/admin/layout.tsx`-এ চেক থাকায় লেআউট “অনুমতি নেই” দেখালেও Next.js পেজটি রেন্ডার করেই দিচ্ছিল — ড্যাশবোর্ডের ডেটা (ব্যবহারকারীর তালিকাসহ) RSC payload-এ চলে যাচ্ছিল।
+- যাচাই: `curl -s -o /dev/null -w '%{http_code}' -b user-cookie $B/admin` → **৩০৭**; অ্যাডমিন কুকি → **২০০**।
+- Edge-এ Web Crypto দিয়ে একই HMAC যাচাই (`lib/session-edge.ts`); `tests/unit/session-edge.test.ts` দুটো বাস্তবায়ন (Node-sign ↔ Edge-verify) একমত কি না দেখে।
+
 ## জ) ব্যবহারকারী অভিজ্ঞতা (§১০, §২০)
 
 **২৬. থিম/ভাষা/ডেটা-সেভার**
@@ -131,7 +148,8 @@
 
 ```bash
 npm run test:unit       # Vitest — কভারেজ, রেট-লিমিট, sitemap-ভাগ, আপলোড-নিরাপত্তা, যাচাই-লক,
-                        # বাংলা-খোঁজা (bn-search + search), নীল টিকের নিয়ম (verification-flow), অভিধান (i18n)
+                        # বাংলা-খোঁজা (bn-search + search), নীল টিকের নিয়ম (verification-flow), অভিধান (i18n),
+                        # কভারেজ-ফাঁক CSV, Edge সেশন-যাচাই (session-edge)
 npm run test:contract   # ছবি, ক্রেডিট-রেজিস্টার, ভিডিও, SmartImage + ১৪টি মাছ-ব্যাচ
 npm test                # দুটোই
 npm run stats:check     # ডকের সংখ্যা সিডের সাথে মিলছে কি না (CI-তে বাধ্যতামূলক)
@@ -148,6 +166,9 @@ npm audit --omit=dev --audit-level=high   # সরবরাহ-শৃঙ্খ�
 | `tests/unit/verification.test.ts` | `statusLockedAt` লক, `ORIGIN_OVERRIDES` ছড়িয়ে না পড়া |
 | `tests/unit/sitemap.test.ts` | প্রতি ভাগে সীমা, কোনো রেকর্ড বাদ/দুইবার নয় |
 | `tests/unit/upload.test.ts` | SVG/HTML ব্লক, ফাইলনেম-এক্সটেনশন উপেক্ষা, path traversal, MIME-সীমা |
+| `tests/unit/i18n.test.ts` | অভিধানের সমতা (bn/en), অব্যবহৃত কী নেই, `pb_lang` কুকি-নিয়ম |
+| `tests/unit/coverage-gaps-csv.test.ts` | ফাঁকা/`—`/`absent` নির্ণয়, অপ্রযোজ্য ক্ষেত্র বাদ, CSV-ইনজেকশন |
+| `tests/unit/session-edge.test.ts` | Node-sign ↔ Edge-verify একমত, বদলানো পেলোড প্রত্যাখ্যান, ভূমিকা-প্রবেশ |
 
 > **নতুন বাগ ধরা পড়লে আগে টেস্ট লিখুন** — উপরের ছয়টি ফাইলের বাইরে নতুন ফাইল যোগ করলে `vitest run` নিজেই সেটি তুলে নেবে।
 
@@ -158,6 +179,9 @@ npm audit --omit=dev --audit-level=high   # সরবরাহ-শৃঙ্খ�
 
 ```bash
 B=http://localhost:3000
+# অ্যাডমিন ছাড়া প্যানেল বন্ধ (৩০৭), CSV বন্ধ (৪০১)
+curl -s -o /dev/null -w '%{http_code}\n' $B/admin
+curl -s -o /dev/null -w '%{http_code}\n' "$B/api/admin/coverage/gaps?field=otherNames"
 
 # জনপ্রিয় / ক্যাটাগরি ফিল্টার
 curl "$B/api/feed?sort=popular&limit=3"

@@ -137,6 +137,25 @@ export default async function Page() {
             যে ক্ষেত্রটি যে ধরনের রেকর্ডে প্রযোজ্য নয় (যেমন স্থান বা সাহিত্যে শ্রেণিবিন্যাস/উৎপত্তি), সেটি ফাঁক হিসেবে
             গোনা হয় না — কেবল প্রযোজ্য রেকর্ডের ভেতরে ফাঁকা ঘরগুলো এখানে দেখানো হচ্ছে।
           </p>
+          <p className="mt-2 text-[11px] leading-relaxed text-black/50">
+            ফাঁকা ঘরগুলো পূরণের জন্য <b>নিচের CSV</b> নামিয়ে নিন — প্রতিটি সারিতে slug, বাংলা ও বৈজ্ঞানিক নাম আছে,
+            যাতে যাচাইযোগ্য উৎস দেখে <code className="rounded bg-black/5 px-1">otherNames</code> বা{' '}
+            <code className="rounded bg-black/5 px-1">sizeOrHeight</code> লেখা যায়। <b>উৎস ছাড়া কোনো ঘর ভরা হবে না।</b>
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <a
+              href="/api/admin/coverage/gaps?field=otherNames"
+              className="rounded-full bg-forest-700 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-forest-800"
+            >
+              অন্য নাম নেই — CSV ({toBn(totals.missingFields.otherNames)})
+            </a>
+            <a
+              href="/api/admin/coverage/gaps?field=sizeOrHeight"
+              className="rounded-full bg-amber-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-amber-700"
+            >
+              আকার/উচ্চতা নেই — CSV ({toBn(totals.missingFields.sizeOrHeight)})
+            </a>
+          </div>
         </div>
         <table className="mt-3 w-full min-w-[720px] text-left text-xs">
           <thead className="bg-forest-50 text-[11px] font-bold text-forest-900">

@@ -6,6 +6,8 @@ import { toBn } from '@/lib/utils'
 import { Database, HardDrive, AlertTriangle, CheckCircle2, Sparkles, ExternalLink } from 'lucide-react'
 import SetupButton from '@/components/admin/SetupButton'
 import SpeciesSyncCard from '@/components/admin/SpeciesSyncCard'
+import { pendingVerifications } from '@/lib/verification'
+import { BadgeCheck, UserMinus } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,6 +25,9 @@ export default async function AdminDashboard() {
   const storage = await storageKindAsync()
   const newJeno = jeno.filter((j) => j.status === 'new').length
   const channel = users.find((u) => u.username === 'ruposhibangla')
+  // নতুন কাজ — ব্যবহারকারীর নীল-টিক আবেদন ও অ্যাকাউন্ট মোছার অনুরোধ
+  const verifyQueue = pendingVerifications(users)
+  const deletionQueue = users.filter((u) => u.deletionRequested)
 
   const cards = [
     { label: 'মোট প্রজাতি', value: stats.species, href: '/admin/species' },
@@ -123,6 +128,28 @@ export default async function AdminDashboard() {
               <span className="text-black/65">অনুমোদনের অপেক্ষায় পোস্ট</span>
               <Link href="/admin/posts" className="font-semibold text-forest-700 hover:underline">
                 {toBn(stats.pending)}
+              </Link>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="flex items-center gap-1.5 text-black/65">
+                <BadgeCheck size={13} className="text-sky-500" /> নীল টিকের আবেদন
+              </span>
+              <Link
+                href="/admin/users"
+                className={`font-semibold hover:underline ${verifyQueue.length ? 'text-sky-700' : 'text-forest-700'}`}
+              >
+                {toBn(verifyQueue.length)}
+              </Link>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="flex items-center gap-1.5 text-black/65">
+                <UserMinus size={13} className="text-amber-600" /> অ্যাকাউন্ট মোছার অনুরোধ
+              </span>
+              <Link
+                href="/admin/users"
+                className={`font-semibold hover:underline ${deletionQueue.length ? 'text-amber-700' : 'text-forest-700'}`}
+              >
+                {toBn(deletionQueue.length)}
               </Link>
             </li>
           </ul>
