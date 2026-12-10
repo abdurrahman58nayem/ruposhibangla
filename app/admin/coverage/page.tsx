@@ -6,6 +6,8 @@ import { UNVERIFIED_REASONS } from '@/data/seed/verification'
 import { DATA_STATUS_LABEL } from '@/lib/i18n'
 import { COVERAGE_FIELDS, COVERAGE_FIELD_LABEL, summarizeCoverage } from '@/lib/coverage'
 import { allMediaLicenses } from '@/data/seed/media-licenses'
+import { SPECIES } from '@/data/seed'
+import { groupLabel, summarizeReelSources } from '@/lib/reel-sources'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,6 +26,7 @@ export default async function Page() {
   const rate = totals.records ? Math.round((totals.verified / totals.records) * 100) : 0
 
   // §12 — মিডিয়া লাইসেন্সের প্রকৃত অবস্থা (কল্পিত ক্রেডিট নয়, অসম্পূর্ণতা দেখানোই নীতি)
+  const reels = summarizeReelSources(SPECIES)
   const credits = allMediaLicenses()
   const creditsVerified = credits.filter((c) => c.verified).length
   const creditsPending = credits.length - creditsVerified
@@ -155,6 +158,12 @@ export default async function Page() {
             >
               আকার/উচ্চতা নেই — CSV ({toBn(totals.missingFields.sizeOrHeight)})
             </a>
+            <a
+              href="/api/admin/coverage/gaps?field=media"
+              className="rounded-full bg-sky-700 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-800"
+            >
+              রিলে না-আসা ভিডিও — CSV ({toBn(reels.blocked.total)})
+            </a>
           </div>
         </div>
         <table className="mt-3 w-full min-w-[720px] text-left text-xs">
@@ -240,6 +249,112 @@ export default async function Page() {
             })}
           </tbody>
         </table>
+      </div>
+
+      {/* রিলের উৎস — “রিলগুলো এলো কোথা থেকে” */}
+      <div className="card mt-5 p-4">
+        <h3 className="text-sm font-bold text-forest-900">রিলের উৎস ও গ্যাপ</h3>
+        <p className="mt-0.5 text-xs text-black/55">
+          প্রতিটি রিল বাইরের মুক্ত-লাইসেন্স উৎস থেকে এম্বেড করা হয় — আমাদের নিজস্ব ফুটেজ নয়। নিচের সংখ্যা রিল-ফিডের
+          প্রকৃত ডেটা থেকে গোনা, হাতে লেখা নয়।
+        </p>
+
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Tile label="মোট রিল" value={reels.total} />
+          <Tile label="নির্বাচিত (এডিটরিয়াল)" value={reels.curated} />
+          <Tile label="প্রজাতি-ভিডিও থেকে" value={reels.speciesReels} />
+          <Tile label="দেখানো যাচ্ছে না এমন ভিডিও" value={reels.blocked.total} />
+        </div>
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div>
+            <h4 className="text-[11px] font-bold uppercase tracking-wide text-black/45">উৎস (হোস্ট)</h4>
+            <ul className="mt-1.5 space-y-1 text-xs">
+              {reels.hosts.map((h) => (
+                <li key={h.host} className="flex items-center justify-between gap-2 rounded-lg bg-black/[0.03] px-2.5 py-1.5">
+                  <span className="truncate font-mono text-[11px] text-black/70">{h.host}</span>
+                  <span className="shrink-0 font-semibold text-forest-900">{toBn(h.count)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-[11px] font-bold uppercase tracking-wide text-black/45">লাইসেন্স</h4>
+            <ul className="mt-1.5 space-y-1 text-xs">
+              {reels.licenses.map((l) => (
+                <li key={l.license} className="flex items-center justify-between gap-2 rounded-lg bg-black/[0.03] px-2.5 py-1.5">
+                  <span className="truncate text-black/70">{l.license}</span>
+                  <span className="shrink-0 font-semibold text-forest-900">{toBn(l.count)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {reels.blocked.reasons.length > 0 && (
+          <div className="mt-4">
+            <h4 className="text-[11px] font-bold uppercase tracking-wide text-black/45">
+              ভিডিও আছে, তবু রিলে আসছে না ({toBn(reels.blocked.total)}টি ভিডিও · {toBn(reels.blocked.species)}টি প্রজাতি)
+            </h4>
+            <div className="mt-1.5 overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left text-xs">
+                <thead className="bg-amber-50 text-[11px] font-bold text-amber-900">
+                  <tr>
+                    <th className="p-2">কারণ</th>
+                    <th className="p-2">ভিডিও</th>
+                    <th className="p-2">ব্যাখ্যা</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-black/5">
+                  {reels.blocked.reasons.map((r) => (
+                    <tr key={r.key}>
+                      <td className="p-2 font-semibold text-amber-800">{r.label}</td>
+                      <td className="whitespace-nowrap p-2 font-bold text-amber-700">{toBn(r.count)}</td>
+                      <td className="p-2 leading-relaxed text-black/70">{r.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-1.5 text-[11px] text-black/50">
+              এদের প্রজাতি-পেজে ভিডিওটি এম্বেড হিসেবে দেখা যায় (<code className="rounded bg-black/5 px-1">SpeciesVideoEmbed</code>
+              ); শুধু রিল-ফিডে আসে না।
+            </p>
+          </div>
+        )}
+
+        <div className="mt-4">
+          <h4 className="text-[11px] font-bold uppercase tracking-wide text-black/45">
+            জীবগোষ্ঠীভিত্তিক রিল-কভারেজ (কোন দলে রিল কম)
+          </h4>
+          <div className="mt-1.5 overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-xs">
+              <thead className="bg-forest-50 text-[11px] font-bold text-forest-900">
+                <tr>
+                  <th className="p-2">জীবগোষ্ঠী</th>
+                  <th className="p-2">প্রজাতি</th>
+                  <th className="p-2">রিল আছে</th>
+                  <th className="p-2">শতাংশ</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/5">
+                {reels.groupGaps.map((g) => {
+                  const pct = g.population ? Math.round((g.withReel / g.population) * 100) : 0
+                  return (
+                    <tr key={g.group}>
+                      <td className="p-2 font-semibold text-forest-900">{groupLabel(g.group)}</td>
+                      <td className="p-2 text-black/60">{toBn(g.population)}</td>
+                      <td className="p-2 font-semibold text-forest-800">{toBn(g.withReel)}</td>
+                      <td className="p-2">
+                        <span className={`font-semibold ${pct < 10 ? 'text-amber-700' : 'text-emerald-700'}`}>{toBn(pct)}%</span>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   )
