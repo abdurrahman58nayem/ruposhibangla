@@ -157,10 +157,19 @@
 
 ---
 
+## ঝ) আমার তথ্য নামানো (§১০, গোপনীয়তা)
+
+- **অননুমোদিত:** `GET /api/me/export` → **৪০১** (লগইন ছাড়া কিছুই পাওয়া যায় না)।
+- **লগইন করে:** `/settings` → “আমার তথ্য নামান (JSON)” → ফাইল নামে `ruposhi-amar-totho-<username>.json`; `content-disposition: attachment`।
+- **ফাইল যাচাই:** `passwordHash`, `scrypt`, সেশন-টোকেন বা সিক্রেট **কোনোভাবেই** থাকবে না (টেস্টে assert করা)।
+- **অবস্থান:** অনুসন্ধানে `locationShared: false` হলে পূর্ণ ঠিকানা যায় না, কেবল `coarseLocation`।
+- **গণনা:** `counts.posts/comments/observations/aiQuestions` — ফাইলের ভেতরের অ্যারের দৈর্ঘ্যের সঙ্গে মেলে।
+- **প্রাইভেসি পেজ:** “আপনার তথ্য আপনার হাতে” অংশে সেটিংসের লিংক ও দুই বাটনের বর্ণনা আছে — “যোগাযোগ করুন” একমাত্র পথ নয়।
+
 ## স্বয়ংক্রিয় পরীক্ষা
 
 ```bash
-npm run test:unit       # Vitest — কভারেজ, রেট-লিমিট, sitemap-ভাগ, আপলোড-নিরাপত্তা, যাচাই-লক, রিল-উৎস,
+npm run test:unit       # Vitest — কভারেজ, রেট-লিমিট, sitemap-ভাগ, আপলোড-নিরাপত্তা, যাচাই-লক, রিল-উৎস, আমার-তথ্য,
                         # বাংলা-খোঁজা (bn-search + search), নীল টিকের নিয়ম (verification-flow), অভিধান (i18n),
                         # কভারেজ-ফাঁক CSV, Edge সেশন-যাচাই (session-edge)
 npm run test:contract   # ছবি, ক্রেডিট-রেজিস্টার, ভিডিও, SmartImage + ১৪টি মাছ-ব্যাচ

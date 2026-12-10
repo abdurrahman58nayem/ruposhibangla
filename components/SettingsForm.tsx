@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import {
   Sun, Moon, MonitorSmartphone, Languages, Bell, Trash2, Save, Loader2, ShieldCheck,
-  Camera, Check, BadgeCheck, Clock, X,
+  Camera, Check, BadgeCheck, Clock, X, Download,
 } from 'lucide-react'
 import { useApp } from '@/components/Providers'
 import UploadField from '@/components/admin/UploadField'
@@ -437,6 +437,19 @@ export default function SettingsForm({ user }: { user: User }) {
                 </button>
               </div>
             )}
+          </div>
+
+          {/* আমার তথ্য নামান — গোপনীয়তা-নীতির প্রতিশ্রুতি কার্যকর করা */}
+          <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50/60 p-3">
+            <p className="text-xs font-semibold text-sky-900">{t('downloadMyData')}</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-sky-800/80">{t('downloadMyDataHint')}</p>
+            <a
+              href="/api/me/export"
+              download
+              className="mt-2 inline-flex items-center gap-2 rounded-full bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800"
+            >
+              <Download size={14} /> {t('downloadMyData')}
+            </a>
           </div>
 
           <div className="mt-4 rounded-xl border border-red-200 bg-red-50/60 p-3">
