@@ -1,0 +1,1033 @@
+#!/usr/bin/env python3
+"""Build the Bangladesh vascular-plant and insect checklist seed files.
+
+Inputs (all produced by the fetch scripts in this directory):
+  out/cvpb-plants/plants.json            CVPB checklist rows
+  out/gbif-families/families.json        family -> class / order (GBIF backbone)
+  out/wiki-plants-*/wikimedia.json        Wikidata labels, IUCN status, Commons images
+  out/gbif-insects/species.json           GBIF occurrence-based species list
+  out/inat-insects/species.json           iNaturalist species counts
+  out/inat-butterflies/species.json       iNaturalist butterflies
+  out/gbif-match-insects/matches.json     GBIF species-match for iNaturalist-only names
+  out/gbif-match-insect-genera/matches.json
+  out/gbif-resolve-insects/matches.json   accepted usage for doubtful names
+  out/wiki-insects-*/wikimedia.json
+  out/seed-index/seed-index.json          slugs / names already in the seed
+
+Outputs (data/seed/):
+  checklist-plants-N.ts, checklist-insects-N.ts   Species[] records
+  checklist-media.ts                               MediaLicense[] for every Commons image
+  checklist-gaps.ts                                SpeciesImageGap[] for records without an image
+  checklist-status.ts                              UNVERIFIED_REASONS entries (dataStatus: 'partial')
+and out/checklist/report.json with counts and decisions.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sys
+import unicodedata
+from urllib.parse import unquote
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+OUT = os.path.join(ROOT, "biodiversity-work", "out")
+SEED_DIR = os.path.join(ROOT, "data", "seed")
+sys.path.insert(0, HERE)
+from translit import translit, translit_en, translit_latin  # noqa: E402
+
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+THUMB_STEPS = {20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840}
+BN_RE = re.compile(r"[\u0980-\u09FF]")
+LATIN_RE = re.compile(r"[A-Za-z]")
+
+
+def load(*parts):
+    with open(os.path.join(OUT, *parts), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def bn_num(n: int) -> str:
+    return str(n).translate(BN_DIGITS)
+
+
+def ts(value: str) -> str:
+    """A TypeScript string literal."""
+    return json.dumps(value, ensure_ascii=False).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def is_bangla(name: str | None) -> bool:
+    return bool(name) and bool(BN_RE.search(name)) and not LATIN_RE.search(name)
+
+
+def nfc(text: str | None) -> str:
+    return unicodedata.normalize("NFC", text or "").strip()
+
+
+def clean_html(text: str | None) -> str:
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    text = text.replace("&amp;", "&").replace("&nbsp;", " ").replace("&quot;", '"').replace("&#039;", "'")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def slugify(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower().replace("×", "")
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def commons_url_ok(url: str) -> bool:
+    """Mirror of scripts/check-commons-urls.cjs."""
+    try:
+        from urllib.parse import urlsplit
+
+        parts = urlsplit(url)
+    except ValueError:
+        return False
+    if parts.query or parts.hostname not in ("upload.wikimedia.org", "thumb.wikimedia.org"):
+        return False
+    seg = [s for s in parts.path.split("/") if s]
+    is_thumb = len(seg) > 2 and seg[2] == "thumb"
+    if seg[0] != "wikipedia" or seg[1] != "commons":
+        return False
+    if len(seg) != (7 if is_thumb else 5):
+        return False
+    name = seg[5] if is_thumb else seg[4]
+    try:
+        decoded = unquote(name)
+    except Exception:  # noqa: BLE001
+        return False
+    md5 = hashlib.md5(decoded.encode("utf-8")).hexdigest()
+    h1, h2 = (seg[3], seg[4]) if is_thumb else (seg[2], seg[3])
+    if h1 != md5[0] or h2 != md5[:2]:
+        return False
+    if is_thumb:
+        last = seg[6]
+        m = re.match(r"^(\d+)px-(.+)$", last)
+        if not m or int(m.group(1)) not in THUMB_STEPS or m.group(2) != name:
+            return False
+    return True
+
+
+# ---------------------------------------------------------------------------------------------
+# List 1 (the user's detailed list) — Bangla names given there win over transliterations
+# ---------------------------------------------------------------------------------------------
+def list1_pairs() -> list[tuple[str, str]]:
+    path = os.path.join(ROOT, "biodiversity-work", "in", "list1.cjs")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    return [(bn, sci.strip()) for bn, sci in re.findall(r"\[\s*'([^']+)'\s*,\s*'([^']*)'\s*\]", text)]
+
+
+# তালিকা-১-এর যে নামগুলোর বৈজ্ঞানিক নাম ভুল বা সমার্থক-সংঘাতপূর্ণ — বাল্ক চেকলিস্টে বসানো হয় না;
+# তালিকা-১ বাস্তবায়নের সময় আলাদা যাচাই করে যোগ করা হবে।
+LIST1_BLOCK = {"কালোবিষ", "বিষকাঁটালি", "তমাল", "চাপালিশ", "মাল্টা"}
+
+LIST1 = list1_pairs()
+LIST1_BY_SCI: dict[str, str] = {}
+LIST1_ALIASES: dict[str, list[str]] = {}
+_seen_bn: dict[str, str] = {}
+for _bn, _sci in LIST1:
+    if not _sci or " " not in _sci:
+        continue
+    if _sci in LIST1_BY_SCI:
+        if _bn not in LIST1_ALIASES.setdefault(_sci, []) and _bn != LIST1_BY_SCI[_sci]:
+            LIST1_ALIASES[_sci].append(_bn)
+        continue
+    if _bn in _seen_bn and _seen_bn[_bn] != _sci:
+        continue
+    LIST1_BY_SCI[_sci] = _bn
+    _seen_bn[_bn] = _sci
+
+# ---------------------------------------------------------------------------------------------
+# Seed index
+# ---------------------------------------------------------------------------------------------
+SEED = load("seed-index", "seed-index.json")
+SEED_SLUGS = {r["slug"] for r in SEED} | {s for r in SEED for s in r["synonyms"]}
+SEED_BY_SCI = {r["scientificName"].strip().lower(): r for r in SEED if r["scientificName"] and " " in r["scientificName"]}
+SEED_NAMES: dict[str, set[str]] = {"udbhid": set(), "prani": set()}
+SEED_PRIMARY: dict[str, set[str]] = {"udbhid": set(), "prani": set()}
+for r in SEED:
+    if r["type"] not in SEED_NAMES:
+        continue
+    for n in [r["nameBn"], *r["otherNames"]]:
+        if n:
+            SEED_NAMES[r["type"]].add(nfc(n))
+    if r["nameBn"]:
+        SEED_PRIMARY[r["type"]].add(nfc(r["nameBn"]))
+
+IUCN_BN = {
+    "LC": "তুলনামূলক কম ঝুঁকিতে", "NT": "নিকট ভবিষ্যতে ঝুঁকিতে পড়তে পারে", "VU": "ঝুঁকিপূর্ণ",
+    "EN": "বিপন্ন", "CR": "অত্যন্ত সংকটাপন্ন", "DD": "ঝুঁকি নির্ধারণের মতো তথ্য অপর্যাপ্ত",
+    "NE": "এখনো মূল্যায়ন করা হয়নি", "EW": "বন্য পরিবেশে বিলুপ্ত", "EX": "বিলুপ্ত",
+}
+
+# ---------------------------------------------------------------------------------------------
+# Plants
+# ---------------------------------------------------------------------------------------------
+HABIT_CANON = [
+    ("Aquatic", "Aquatic herb"), ("Helophyte", "Aquatic herb"), ("Hydro", "Aquatic herb"),
+    ("Bamboo", "Bamboo"), ("Palm", "Palm"), ("Epiphyt", "Epiphyte"), ("Lithophyt", "Lithophyte"),
+    ("Geophyte", "Geophyte"), ("Tree", "Tree"), ("Shrub", "Shrub"), ("Climber", "Climber"),
+    ("Creeper", "Climber"), ("liana", "Climber"), ("Parasite", "Parasite"), ("Herb", "Herb"),
+]
+HABIT_BN = {
+    "Herb": "ভেষজ", "Tree": "বৃক্ষ", "Climber": "লতানো", "Shrub": "গুল্ম", "Shrub+Tree": "গুল্ম বা বৃক্ষ",
+    "Epiphyte": "পরাশ্রয়ী", "Aquatic herb": "জলজ ভেষজ", "Geophyte": "কন্দজ", "Palm": "পামজাতীয়",
+    "Bamboo": "বাঁশজাতীয়", "Lithophyte": "শিলাবাসী", "Parasite": "পরজীবী", "Unknown": "অজানা বৃদ্ধির ধরন",
+}
+HABIT_COLORS = {
+    "Herb": ["#5a8a4a", "#2f2f2a", "#e8d8b8"], "Tree": ["#3f5a34", "#6b4f2a", "#c9d6a8"],
+    "Climber": ["#4f7a3a", "#7a5a2a", "#d8e0b0"], "Shrub": ["#56733f", "#3a3a2a", "#cdb98a"],
+    "Shrub+Tree": ["#3f5a34", "#5a4630", "#c9d6a8"], "Epiphyte": ["#6a8a5a", "#4a3a2a", "#e0d8b8"],
+    "Aquatic herb": ["#3f7a6a", "#2f4a4a", "#cfe6dc"], "Geophyte": ["#7a6a3a", "#3a3020", "#e8d8a8"],
+    "Palm": ["#3f6a3a", "#6a5a3a", "#d8d0a0"], "Bamboo": ["#6a8a3a", "#4a5a2a", "#d8e0a8"],
+    "Lithophyte": ["#6a6a5a", "#3a3a30", "#d8d0c0"], "Parasite": ["#8a5a3a", "#3a2a20", "#e0c8a0"],
+    "Unknown": ["#5a8a4a", "#2f2f2a", "#e8d8b8"],
+}
+
+
+def canon_habit(raw: str) -> str:
+    text = (raw or "").strip()
+    found = []
+    for key, canon in HABIT_CANON:
+        if key.lower() in text.lower():
+            if canon not in found:
+                found.append(canon)
+    if "Tree" in found and "Shrub" in found:
+        return "Shrub+Tree"
+    return found[0] if found else "Unknown"
+
+
+def genus_set(words: str) -> set[str]:
+    return {w.strip() for w in words.split(",") if w.strip()}
+
+
+CROP = genus_set("""Oryza, Triticum, Zea, Sorghum, Pennisetum, Eleusine, Hordeum, Avena, Secale, Panicum, Setaria,
+Echinochloa, Paspalum, Coix, Vigna, Phaseolus, Pisum, Cicer, Lens, Cajanus, Glycine, Arachis, Vicia, Lathyrus,
+Sesamum, Helianthus, Ricinus, Linum, Corchorus, Gossypium, Saccharum, Camellia, Coffea, Hevea, Nicotiana,
+Manihot, Cyamopsis, Guizotia, Carthamus, Crambe, Papaver, Solanum, Ipomoea, Dioscorea, Brassica, Hibiscus,
+Amaranthus, Chenopodium, Fagopyrum, Triticale, Lupinus, Trifolium, Medicago, Melilotus, Crotalaria, Sesbania,
+Tephrosia, Indigofera, Cyamopsis, Ricinus, Simmondsia, Vernicia, Aleurites, Jatropha, Camelina, Sinapis,
+Eruca, Lepidium, Nasturtium, Rorippa, Spinacia, Beta, Lactuca, Cichorium, Foeniculum, Cuminum, Coriandrum,
+Trachyspermum, Nigella, Trigonella, Anethum, Apium, Petroselinum, Asparagus, Cynara, Fragaria, Rubus, Vitis""")
+VEG = genus_set("""Abelmoschus, Cucurbita, Lagenaria, Cucumis, Momordica, Trichosanthes, Luffa, Citrullus, Benincasa, Coccinia,
+Sechium, Cyclanthera, Raphanus, Basella, Moringa, Cnidoscolus, Sauropus, Gnetum, Rumex, Portulaca, Telfairia,
+Colocasia, Alocasia, Xanthosoma, Amorphophallus, Psophocarpus, Lablab, Hygrophila, Enhydra, Marsilea, Trapa,
+Euryale, Zizania, Eleocharis, Sagittaria, Limnocharis, Ottelia, Aponogeton, Nelumbo, Nymphaea, Acmella,
+Spilanthes, Diplazium, Stenochlaena, Helminthostachys, Diplazium, Brassica, Solanum, Ipomoea, Amaranthus,
+Spinacia, Coriandrum, Mentha, Allium, Capsicum, Coccinia, Momordica, Lagenaria, Cucurbita, Cucumis""")
+FRUIT = genus_set("""Mangifera, Musa, Artocarpus, Syzygium, Psidium, Annona, Citrus, Aegle, Limonia, Ziziphus, Grewia, Carissa,
+Punica, Tamarindus, Spondias, Averrhoa, Carica, Ananas, Litchi, Nephelium, Dimocarpus, Garcinia, Diospyros,
+Manilkara, Chrysophyllum, Mimusops, Cordia, Elaeocarpus, Flacourtia, Salacca, Baccaurea, Bouea, Monoon,
+Polyalthia, Miliusa, Feronia, Limonia, Vitis, Rubus, Fragaria, Cocos, Areca, Phoenix, Borassus, Nephelea,
+Lepisanthes, Mimusops, Madhuca, Mimusops, Spondias, Clausena, Triphasia, Fortunella, Poncirus, Cydonia,
+Malus, Prunus, Pyrus, Eriobotrya, Diospyros, Achras, Manilkara, Synsepalum, Chrysophyllum, Pouteria""")
+SPICE = genus_set("""Curcuma, Zingiber, Elettaria, Amomum, Aframomum, Alpinia, Piper, Cinnamomum, Coriandrum, Cuminum, Foeniculum,
+Trachyspermum, Nigella, Trigonella, Mentha, Cymbopogon, Laurus, Myristica, Illicium, Murraya, Allium, Capsicum,
+Vanilla, Syzygium, Kaempferia, Hedychium, Boesenbergia, Curcuma, Zanthoxylum, Garcinia, Pandanus, Ocimum""")
+SPICE_SPECIES = {"Syzygium aromaticum", "Murraya koenigii", "Illicium verum", "Cinnamomum verum",
+                 "Cinnamomum tamala", "Cinnamomum cassia", "Myristica fragrans", "Vanilla planifolia",
+                 "Piper nigrum", "Piper longum", "Piper betle", "Piper cubeba", "Curcuma longa", "Zingiber officinale",
+                 "Elettaria cardamomum", "Amomum aromaticum", "Amomum subulatum", "Coriandrum sativum",
+                 "Cuminum cyminum", "Foeniculum vulgare", "Trachyspermum ammi", "Nigella sativa",
+                 "Trigonella foenum-graecum", "Mentha arvensis", "Mentha spicata", "Cymbopogon citratus",
+                 "Capsicum annuum", "Capsicum frutescens", "Allium cepa", "Allium sativum", "Allium porrum",
+                 "Allium schoenoprasum", "Ocimum basilicum", "Pandanus amaryllifolius"}
+FRUIT_SPECIES = {"Syzygium cumini", "Syzygium samarangense", "Syzygium jambos", "Syzygium aqueum",
+                 "Syzygium malaccense", "Artocarpus heterophyllus", "Artocarpus lacucha", "Artocarpus chama",
+                 "Artocarpus chaplasha", "Artocarpus altilis", "Artocarpus nobilis", "Diospyros peregrina",
+                 "Diospyros discolor", "Diospyros kaki", "Ficus carica", "Ficus racemosa", "Cocos nucifera", "Areca catechu", "Phoenix sylvestris", "Borassus flabellifer", "Mangifera indica",
+                 "Musa acuminata", "Musa balbisiana", "Musa ×paradisiaca", "Psidium guajava", "Annona squamosa",
+                 "Annona reticulata", "Annona muricata", "Citrus aurantifolia", "Citrus reticulata", "Citrus sinensis",
+                 "Citrus maxima", "Citrus medica", "Citrus limon", "Citrus aurantium", "Citrus ×taitensis",
+                 "Aegle marmelos", "Limonia acidissima", "Ziziphus mauritiana", "Ziziphus jujuba", "Ziziphus rugosa",
+                 "Grewia asiatica", "Grewia microcos", "Carissa carandas", "Punica granatum", "Tamarindus indica",
+                 "Spondias dulcis", "Spondias pinnata", "Averrhoa carambola", "Averrhoa bilimbi", "Carica papaya",
+                 "Ananas comosus", "Litchi chinensis", "Nephelium lappaceum", "Dimocarpus longan", "Garcinia mangostana",
+                 "Garcinia dulcis", "Garcinia xanthochymus", "Manilkara zapota", "Chrysophyllum cainito",
+                 "Mimusops elengi", "Cordia dichotoma", "Elaeocarpus serratus", "Flacourtia indica", "Salacca zalacca",
+                 "Baccaurea motleyana", "Baccaurea ramiflora", "Bouea macrophylla", "Monoon longifolium",
+                 "Polyalthia longifolia", "Miliusa velutina", "Feronia limonia", "Vitis vinifera", "Rubus ellipticus",
+                 "Fragaria ×ananassa", "Madhuca longifolia", "Clausena lansium", "Triphasia trifolia", "Malus domestica",
+                 "Prunus persica", "Prunus domestica", "Prunus avium", "Pyrus communis", "Eriobotrya japonica",
+                 "Diospyros lotus", "Achras zapota", "Synsepalum dulcificum", "Pouteria sapota", "Garcinia indica",
+                 "Garcinia cambogia", "Nephelium mutabile", "Artocarpus odoratissimus", "Durio zibethinus",
+                 "Garcinia pedunculata", "Baccaurea polyneura", "Spondias mombin", "Spondias purpurea",
+                 "Aegle marmelos", "Mimusops elengi", "Grewia subinaequalis", "Ziziphus oenoplia", "Ziziphus nummularia"}
+ORNAMENTAL = genus_set("""Rosa, Jasminum, Nyctanthes, Cestrum, Nerium, Plumeria, Ixora, Tagetes, Dahlia, Gladiolus, Polianthes,
+Chrysanthemum, Cosmos, Zinnia, Petunia, Clitoria, Hiptage, Bougainvillea, Celosia, Gomphrena, Catharanthus, Vinca,
+Impatiens, Canna, Zephyranthes, Crinum, Hippeastrum, Lilium, Tulipa, Narcissus, Iris, Freesia, Heliconia,
+Strelitzia, Ravenala, Roystonea, Cycas, Thuja, Juniperus, Araucaria, Pinus, Cupressus, Callistemon, Melaleuca,
+Eucalyptus, Delonix, Peltophorum, Lagerstroemia, Tabebuia, Spathodea, Jacaranda, Kigelia, Millingtonia, Duranta,
+Codiaeum, Cordyline, Dracaena, Yucca, Agave, Sansevieria, Chlorophytum, Tradescantia, Zebrina, Caladium, Calathea,
+Maranta, Dieffenbachia, Anthurium, Spathiphyllum, Monstera, Philodendron, Epipremnum, Syngonium, Hoya, Schefflera,
+Brassaiopsis, Phalaenopsis, Dendrobium, Vanda, Cattleya, Oncidium, Spathoglottis, Phaius, Arundina, Portulaca,
+Hibiscus, Gardenia, Tabernaemontana, Thevetia, Allamanda, Caesalpinia, Bauhinia, Cassia, Senna, Lagerstroemia,
+Terminalia, Polyalthia, Monoon, Murraya, Koelreuteria, Grevillea, Jacaranda, Peltophorum, Spathodea, Tecoma,
+Campsis, Pyrostegia, Wisteria, Lonicera, Hydrangea, Camellia, Rhododendron, Azalea, Bougainvillea, Fuchsia,
+Pelargonium, Begonia, Gloxinia, Sinningia, Saintpaulia, Cyclamen, Primula, Viola, Dianthus, Silene, Gypsophila,
+Lathyrus, sweet, Antirrhinum, Digitalis, Petunia, Nicotiana, Salvia, Coleus, Plectranthus, Alternanthera,
+Iresine, Amaranthus, Celosia, Gomphrena, Portulaca, Talinum, Sedum, Kalanchoe, Echeveria, Crassula, Aeonium,
+Sempervivum, Haworthia, Gasteria, Stapelia, Hoya, Dischidia, Ceropegia, Asclepias, Passiflora, Aristolochia,
+Thunbergia, Allamanda, Mandevilla, Dipladenia, Stephanotis, Trachelospermum, Jasminum, Gardenia, Ixora,
+Mussaenda, Hamelia, Lantana, Verbena, Clerodendrum, Holmskioldia, Congea, Petrea, Tecomanthe, Pyrostegia""")
+MEDICINAL = genus_set("""Andrographis, Rauvolfia, Swertia, Terminalia, Withania, Centella, Bacopa, Convolvulus, Tinospora, Ocimum,
+Calotropis, Datura, Cannabis, Cissus, Gymnema, Moringa, Aloe, Kalanchoe, Bryophyllum, Coleus, Costus, Kaempferia,
+Hedychium, Tribulus, Achyranthes, Boerhavia, Commelina, Cardiospermum, Leucas, Vitex, Adhatoda, Justicia, Mimosa,
+Azadirachta, Phyllanthus, Emblica, Cassia, Senna, Sida, Abutilon, Helicteres, Ailanthus, Brucea, Picrorhiza,
+Gentiana, Canscora, Eclipta, Wedelia, Spilanthes, Vernonia, Elephantopus, Sphaeranthus, Caesalpinia, Pterocarpus,
+Desmodium, Uraria, Alysicarpus, Pongamia, Semecarpus, Crateva, Cleome, Gynandropsis, Polanisia, Argemone,
+Lawsonia, Acacia, Albizia, Adenanthera, Bauhinia, Hemidesmus, Ichnocarpus, Pergularia, Tylophora, Alstonia,
+Holarrhena, Wrightia, Vallaris, Beaumontia, Chonemorpha, Anodendron, Trachelospermum, Gloriosa, Pancratium,
+Curculigo, Hypoxis, Smilax, Myristica, Litsea, Persea, Streblus, Antiaris, Broussonetia, Morus, Debregeasia,
+Laportea, Girardinia, Pilea, Pouzolzia, Cyathula, Aerva, Alternanthera, Mirabilis, Plumbago, Limonium, Plantago,
+Lindernia, Scoparia, Verbascum, Leonurus, Origanum, Thymus, Anisomeles, Ageratum, Chromolaena, Mikania, Tridax,
+Synedrella, Galinsoga, Parthenium, Xanthium, Achillea, Artemisia, Blumea, Gnaphalium, Helichrysum, Acmella,
+Physalis, Hyoscyamus, Atropa, Lycium, Browallia, Schizanthus, Cestrum, Anethum, Apium, Petroselinum, Asparagus,
+Cynara, Silybum, Cnicus, Saussurea, Picrorhiza, Fumaria, Corydalis, Nigella, Delphinium, Aconitum, Berberis,
+Tinospora, Cocculus, Stephania, Cyclea, Cissampelos, Aristolochia, Asarum, Peperomia, Houttuynia, Saururus,
+Gynura, Crassocephalum, Emilia, Sonchus, Lactuca, Taraxacum, Cichorium, Scorzonera, Tragopogon, Urospermum,
+Canscora, Centaurium, Exacum, Hoppea, Schinziophyton, Cotylanthera, Gentiana, Swertia, Halenia, Nymphoides,
+Villarsia, Limnanthemum, Menyanthes, Polemonium, Phlox, Gilia, Collomia, Navarretia, Ipomoea, Merremia, Operculina,
+Argyreia, Porana, Calystegia, Cuscuta, Evolvulus, Cressa, Wilsonia, Dichondra, Hydrolea, Nama, Wigandia, Solanum,
+Capsicum, Withania, Datura, Brugmansia, Nicotiana, Petunia, Nierembergia, Salpiglossis, Schizanthus, Browallia,
+Streptosolen, Cestrum, Vestia, Fabiana, Latua, Phrodus, Acnistus, Athenaea, Aureliana, Brunfelsia, Capsicum,
+Solandra, Jaborosa, Mandragora, Scopolia, Physochlaina, Przewalskia, Atropa, Hyoscyamus, Anisodus, Atropanthe,
+Scopolia, Physalis, Margaranthus, Chamaesaracha, Jaltomata, Leucophysalis, Oryctes, Quincula, Salpichroa,
+Nectouxia, Petunia, Calibrachoa, Fabiana, Nierembergia, Bouchetia, Hunzikeria, Leptoglossis, Reyesia, Salpiglossis,
+Schizanthus, Streptosolen, Browallia, Brunfelsia, Cestrum, Vestia, Solandra, Juanulloa, Markea, Trianaea,
+Athenaea, Aureliana, Acnistus, Witheringia, Brachistus, Capsicum, Lycianthes, Oestrum""")
+MANGROVE = genus_set("""Rhizophora, Bruguiera, Ceriops, Kandelia, Sonneratia, Avicennia, Xylocarpus, Heritiera, Excoecaria,
+Aegiceras, Conocarpus, Laguncularia, Acrostichum, Scyphiphora, Osbornia, Pemphis, Cynometra, Dolichandrone,
+Acanthus, Nypa""")
+AQUATIC_FAMILIES = {"Nymphaeaceae", "Nelumbonaceae", "Hydrocharitaceae", "Potamogetonaceae", "Aponogetonaceae",
+                    "Zosteraceae", "Ceratophyllaceae", "Salviniaceae", "Marsileaceae", "Azollaceae", "Lemnaceae",
+                    "Pontederiaceae", "Trapaceae", "Haloragaceae", "Menyanthaceae", "Najadaceae", "Zannichelliaceae",
+                    "Hydrocharitaceae", "Sphagnaceae", "Isoetaceae", "Cabombaceae", "Polygonaceae"}
+AQUATIC_GENERA = {"Pistia", "Ludwigia", "Trapa", "Euryale", "Nelumbo", "Nymphaea", "Nymphoides", "Ottelia",
+                  "Hydrilla", "Vallisneria", "Elodea", "Egeria", "Myriophyllum", "Ceratophyllum", "Utricularia",
+                  "Aldrovanda", "Drosera", "Sagittaria", "Butomopsis", "Limnocharis", "Eichhornia", "Monochoria",
+                  "Azolla", "Salvinia", "Marsilea", "Pistia", "Colocasia", "Cryptocoryne", "Lagenandra", "Anubias",
+                  "Aponogeton", "Potamogeton", "Najas", "Zannichellia", "Ruppia", "Zostera", "Halophila", "Enhalus",
+                  "Thalassia", "Cymodocea", "Syringodium", "Halodule", "Lemna", "Spirodela", "Wolffia", "Wolffiella",
+                  "Nephrolepis", "Ceratopteris", "Acrostichum", "Pteris", "Cyperus", "Eleocharis", "Schoenoplectus",
+                  "Typha", "Phragmites", "Arundo", "Saccharum", "Imperata", "Phyla", "Enhydra", "Hygrophila",
+                  "Limnophila", "Rotala", "Ammannia", "Ludwigia", "Persicaria", "Polygonum", "Rumex"}
+GRASS_FAMILIES = {"Poaceae", "Cyperaceae", "Juncaceae", "Restionaceae", "Eriocaulaceae", "Xyridaceae",
+                  "Typhaceae", "Sparganiaceae"}
+BAMBOO_GENERA = {"Bambusa", "Dendrocalamus", "Melocanna", "Schizostachyum", "Dinochloa", "Gigantochloa",
+                 "Thyrsostachys", "Oxytenanthera", "Neomicrocalamus", "Pseudostachyum", "Teinostachyum",
+                 "Bonia", "Cephalostachyum", "Kinabaluchloa", "Maclurochloa", "Soejatmia", "Sphaerobambos",
+                 "Yushania", "Arthrostylidium", "Bambusa"}
+FERN_CLASSES = {"Polypodiopsida", "Lycopodiopsida", "Pinopsida", "Cycadopsida", "Gnetopsida"}
+
+FAMILY_INFO = load("gbif-families", "families.json")
+PLANT_ROWS = load("cvpb-plants", "plants.json")
+PLANT_WIKI = {}
+for _i in range(4):
+    PLANT_WIKI.update(load(f"wiki-plants-{_i}", "wikimedia.json"))
+
+
+def plant_category(row: dict, habit: str, cls: str) -> tuple[str, str, str]:
+    """-> (category, group, origin)"""
+    genus, sci, family = row["genus"], row["accepted"], row["family"]
+    if sci in SPICE_SPECIES or (genus in SPICE and sci not in FRUIT_SPECIES):
+        return "মসলা", "udbhidful", "cultivated"
+    if sci in FRUIT_SPECIES or genus in FRUIT:
+        return "ফল গাছ", "gachhbon", "cultivated"
+    if genus in CROP:
+        return "ফসল", "udbhidful", "cultivated"
+    if genus in VEG:
+        return "শাক-সবজি", "udbhidful", "cultivated"
+    if genus in MEDICINAL:
+        return "ঔষধি গাছ", "gachhbon" if habit in ("Tree", "Shrub+Tree", "Shrub") else "udbhidful", ""
+    if genus in ORNAMENTAL:
+        return "ফুল গাছ", "gachhbon" if habit in ("Tree", "Shrub+Tree", "Palm") else "udbhidful", ""
+    if genus in MANGROVE:
+        return "ম্যানগ্রোভ", "gachhbon", ""
+    if habit == "Aquatic herb" or family in AQUATIC_FAMILIES or genus in AQUATIC_GENERA:
+        return "জলজ উদ্ভিদ", "udbhidful", ""
+    if habit == "Palm" or family == "Arecaceae":
+        return "তাল-জাতীয়", "gachhbon", ""
+    if habit == "Bamboo" or genus in BAMBOO_GENERA:
+        return "ঘাস-জাতীয়", "gachhbon", ""
+    if family in GRASS_FAMILIES:
+        return "ঘাস-জাতীয়", "gachhbon", ""
+    if cls in FERN_CLASSES:
+        return "বন গাছ", "gachhbon", ""
+    if genus == "Ficus":
+        return "বট-জাতীয়", "gachhbon", ""
+    if habit in ("Tree", "Shrub+Tree"):
+        return "বন গাছ", "gachhbon", ""
+    return "ফুল গাছ", "udbhidful", ""
+
+
+def unique_name(base: str, sci: str, genus_bn: str, epithet_bn: str, used: dict[str, str], kind: str) -> str:
+    cand = base
+    if used.get(cand, sci) != sci:
+        cand = f"{base} ({genus_bn})"
+        if used.get(cand, sci) != sci:
+            cand = f"{base} ({genus_bn} {epithet_bn})"
+        n = 2
+        while used.get(cand, sci) != sci:
+            cand = f"{base} ({genus_bn} {epithet_bn} {bn_num(n)})"
+            n += 1
+    used[cand] = sci
+    return cand
+
+
+def binom(name: str) -> str:
+    """First two words of a scientific name (authorships and ranks dropped)."""
+    m = re.match(r"^([A-Z][a-z]+)\s+(×?\s?[a-z][A-Za-z-]+)", re.sub(r"\s+", " ", (name or "").strip()))
+    return f"{m.group(1)} {m.group(2).replace(' ', '')}" if m else ""
+
+
+# বানান-ভেদ (একই প্রজাতি, ভিন্ন বানান) এবং CVPB-তে না থাকা সমার্থক নাম
+VARIANTS = {"citrus aurantifolia": "Citrus aurantiifolia"}
+SEED_SYNONYM_OVERRIDES = {"luffa aegyptiaca": "Luffa cylindrica"}
+
+
+def list1_for(mapping: dict[str, str], pairs: list[tuple[str, str]], blocked: set[str]) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """List-1 Bangla names keyed by the accepted name of `mapping` (exact, variant or synonym)."""
+    names: dict[str, str] = {}
+    aliases: dict[str, list[str]] = {}
+    by_bn: dict[str, str] = {}
+    for bn_name, sci_name in pairs:
+        if bn_name in blocked or not sci_name or " " not in sci_name:
+            continue
+        key = mapping.get(nfc(sci_name).lower())
+        if not key:
+            continue
+        if bn_name in by_bn:
+            if by_bn[bn_name] == key and bn_name != names.get(key) and bn_name not in aliases.get(key, []):
+                aliases.setdefault(key, []).append(bn_name)
+            continue
+        by_bn[bn_name] = key
+        if key in names:
+            aliases.setdefault(key, []).append(bn_name)
+        else:
+            names[key] = bn_name
+    return names, aliases
+
+
+def build_plants() -> tuple[list[dict], list[dict], dict]:
+    used = {n: "" for n in SEED_NAMES["udbhid"]}
+    records, media, gaps = [], [], []
+    stats = {"rows": 0, "merged_into_seed": 0, "merged_via_synonym": 0, "new": 0, "name_source": {},
+             "with_image": 0, "image_rejected": 0, "iucn": {}, "renamed": 0, "aliases_added": 0,
+             "alias_targets": []}
+    seen: set[str] = set()
+    rows = [r for r in PLANT_ROWS if not r["rank"] and not r["infra"]]
+    rows.sort(key=lambda r: r["accepted"])
+
+    # সিভিপিবি সমার্থক নাম — যাতে পুরোনো নামে থাকা সিড-রেকর্ডের নকল না তৈরি হয় এবং তালিকা-১-এর
+    # সমার্থক নামের নিচে দেওয়া বাংলা নামও সঠিক রেকর্ডে পৌঁছায়
+    sp_acc = {nfc(r["accepted"]).lower(): r["accepted"] for r in rows}
+    syn2acc: dict[str, str] = {}
+    for r in PLANT_ROWS:
+        for syn in r.get("synonyms") or []:
+            b = binom(syn)
+            if b and b.lower() != r["accepted"].lower():
+                syn2acc.setdefault(b.lower(), r["accepted"])
+    syn2acc.update(SEED_SYNONYM_OVERRIDES)
+    seed_by_syn: dict[str, dict] = {}
+    for r in SEED:
+        if r["type"] != "udbhid" or not r["scientificName"] or " " not in r["scientificName"]:
+            continue
+        n = nfc(r["scientificName"]).lower()
+        if n in sp_acc:
+            continue
+        b = " ".join(n.split()[:2])
+        a = VARIANTS.get(n) or (b if b in sp_acc else syn2acc.get(n) or syn2acc.get(b))
+        if a and a.lower() in sp_acc:
+            seed_by_syn.setdefault(a.lower(), r)
+    l1_map: dict[str, str] = {}
+    for _, sci_name in LIST1:
+        n = nfc(sci_name).lower()
+        if n in sp_acc:
+            l1_map[n] = sp_acc[n]
+        elif n in VARIANTS and VARIANTS[n].lower() in sp_acc:
+            l1_map[n] = VARIANTS[n]
+        elif n in syn2acc and syn2acc[n].lower() in sp_acc:
+            l1_map[n] = syn2acc[n]
+    l1, l1_alias = list1_for(l1_map, LIST1, LIST1_BLOCK)
+
+    for row in rows:
+        sci = row["accepted"].strip()
+        if sci in seen:
+            continue
+        seen.add(sci)
+        stats["rows"] += 1
+        wiki = PLANT_WIKI.get(sci) or {}
+        fam = FAMILY_INFO.get(row["family"]) or {}
+        cls = fam.get("class") or ""
+        order = fam.get("order") or ""
+        habit = canon_habit(row["habit"])
+        category, group, origin = plant_category(row, habit, cls)
+        genus_bn = translit_latin(row["genus"])
+        epithet_bn = translit_latin(row["epithet"])
+        roman = (row["vernacular"] or "").strip()
+        aliases: list[str] = []
+        if sci in l1 and used.get(l1[sci], sci) == sci:
+            base = l1[sci]
+            source = "তালিকা-১"
+            aliases += l1_alias.get(sci, [])
+        elif is_bangla(wiki.get("bn")):
+            base = nfc(wiki["bn"])
+            source = "Wikidata"
+        elif roman:
+            base = translit(roman)
+            source = "সিভিপিবি"
+            aliases.append(roman)
+        else:
+            base = f"{genus_bn} {epithet_bn}"
+            source = "বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ"
+        if roman and roman not in aliases:
+            aliases.append(roman)
+        for a in l1_alias.get(sci, []):
+            if a not in aliases:
+                aliases.append(a)
+        existing = SEED_BY_SCI.get(sci.lower()) or seed_by_syn.get(sci.lower())
+        if existing:
+            # the seed already has this species — only pass on the user's list-1 names (never guessed ones)
+            stats["merged_into_seed"] += 1
+            if sci.lower() not in SEED_BY_SCI:
+                stats["merged_via_synonym"] += 1
+            other = {nfc(x) for x in existing["otherNames"]}
+            wanted = ([base] if source == "তালিকা-১" else []) + l1_alias.get(sci, [])
+            extra = [a for a in dict.fromkeys(wanted)
+                     if a and nfc(a) != nfc(existing["nameBn"]) and nfc(a) not in other
+                     and nfc(a) not in SEED_PRIMARY["udbhid"]]
+            img = ""
+            if not existing.get("image"):
+                cand = (wiki.get("image") or {}).get("url")
+                if cand and commons_url_ok(cand):
+                    img = cand
+                    media.append(media_entry(img, wiki["image"], existing["slug"], existing["nameBn"]))
+            if extra or img:
+                stats["aliases_added"] += len(extra)
+                if extra:
+                    stats["alias_targets"].append({"slug": existing["slug"], "nameBn": existing["nameBn"], "aliases": extra})
+                records.append({"slug": existing["slug"], "merge": True, "scientificName": existing["scientificName"],
+                                "otherNames": extra, "image": img, "nameBn": existing["nameBn"],
+                                "nameEn": existing["nameEn"], "type": "udbhid", "group": existing["group"],
+                                "category": existing["category"], "taxonomy": None, "summary": "", "description": "",
+                                "habitat": "", "distribution": "", "conservation": existing["conservation"],
+                                "colorTags": [], "sources": [], "dataStatus": existing["dataStatus"]})
+            continue
+        name_bn = unique_name(base, sci, genus_bn, epithet_bn, used, "udbhid")
+        if name_bn != base:
+            stats["renamed"] += 1
+        stats["name_source"][source] = stats["name_source"].get(source, 0) + 1
+        slug = "cv-" + slugify(sci)
+        n = 2
+        while slug in SEED_SLUGS:
+            slug = f"cv-{slugify(sci)}-{n}"
+            n += 1
+        SEED_SLUGS.add(slug)
+        image = ""
+        img = wiki.get("image")
+        if img and img.get("url"):
+            if commons_url_ok(img["url"]):
+                image = img["url"]
+                media.append(media_entry(image, img, slug, name_bn))
+                stats["with_image"] += 1
+            else:
+                stats["image_rejected"] += 1
+        iucn = (wiki.get("iucn") or "").strip().upper()
+        if iucn not in IUCN_BN:
+            iucn = "NE"
+        stats["iucn"][iucn] = stats["iucn"].get(iucn, 0) + 1
+        en = (wiki.get("en") or "").strip()
+        if not en or en == sci:
+            en = sci
+        habit_bn = HABIT_BN[habit]
+        name_note = {
+            "তালিকা-১": "বাংলা নামটি ব্যবহারকারীর তালিকা থেকে নেওয়া।",
+            "Wikidata": "বাংলা নামটি Wikidata থেকে নেওয়া।",
+            "সিভিপিবি": f"বাংলা নামটি সিভিপিবি তালিকায় দেওয়া রোমানীকৃত নাম “{roman}”-এর ধ্বনি-অনুবাদ; প্রচলিত বানান যাচাই বাকি।",
+            "বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ": "প্রচলিত বাংলা নাম পাওয়া যায়নি; বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ ব্যবহার করা হয়েছে।",
+        }[source]
+        summary = f"{name_bn} ({row['family']} গোত্র) বাংলাদেশের {habit_bn} উদ্ভিদ।"
+        if iucn != "NE":
+            summary += f" বৈশ্বিক IUCN অবস্থা: {iucn}।"
+        voucher = f" সিভিপিবি তালিকায় উল্লিখিত ভাউচার নমুনা: {row['voucher']}।" if row.get("voucher") else ""
+        description = (
+            f"বৈজ্ঞানিক নাম {sci}। সিভিপিবি (২০২৬) উদ্ভিদ তালিকায় প্রজাতিটি বাংলাদেশের উদ্ভিদ হিসেবে অন্তর্ভুক্ত।"
+            f"{voucher} {name_note} বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো সংযোজিত হয়নি।"
+        )
+        habitat = f"বৃদ্ধির ধরন: {habit_bn} (সিভিপিবি তালিকা অনুযায়ী)। সুনির্দিষ্ট আবাসস্থলের বিবরণ এখনো যাচাই করা হয়নি।"
+        distribution = "বাংলাদেশ (সিভিপিবি উদ্ভিদ তালিকা, ২০২৬)। জেলাভিত্তিক বিস্তৃতির উপাত্ত এখনো সংযোজিত হয়নি।"
+        rec = {
+            "slug": slug, "type": "udbhid", "group": group, "category": category, "nameBn": name_bn, "nameEn": en,
+            "scientificName": sci, "otherNames": aliases,
+            "taxonomy": {"kingdom": "Plantae", "phylum": "Tracheophyta", "class": cls, "order": order,
+                         "family": row["family"], "genus": row["genus"], "species": sci},
+            "summary": summary, "description": description, "habitat": habitat, "distribution": distribution,
+            "origin": origin, "conservation": iucn, "colorTags": HABIT_COLORS[habit], "image": image,
+            "dataStatus": "partial", "sources": "plants",
+        }
+        rec["_fetch"] = {"key": sci, "name": sci, "group": "plants", "slug": slug, "image": bool(image),
+                         "synonyms": [b for b in (binom(x) for x in (row.get("synonyms") or [])) if b and b != sci],
+                         "family": row["family"], "order": order, "class": cls, "genus": row["genus"], "habit": habit,
+                         "qid": wiki.get("qid") or "", "wiki_key": sci}
+        records.append(rec)
+        stats["new"] += 1
+        if not image:
+            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci,
+                         "reason": "Wikimedia Commons-এ এই প্রজাতির মুক্ত-লাইসেন্স (CC0/PD/CC BY/CC BY-SA) ছবি পাওয়া যায়নি (২০২৬-১২-১৬ অনুসন্ধান)।"})
+    fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
+    return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
+
+
+# ---------------------------------------------------------------------------------------------
+# Insects
+# ---------------------------------------------------------------------------------------------
+ORDER_BN = {
+    "Lepidoptera": "প্রজাপতি ও মথ", "Coleoptera": "গুবরে পোকা", "Hemiptera": "ছারপোকা-জাতীয় পোকা",
+    "Diptera": "মাছি ও মশা", "Hymenoptera": "মৌমাছি, পিঁপড়া ও বোলতা", "Odonata": "ফড়িং",
+    "Orthoptera": "ঘাসফড়িং ও ঝিঁঝিঁ", "Thysanoptera": "থ্রিপস", "Blattodea": "তেলাপোকা ও উইপোকা",
+    "Psocodea": "উকুন-জাতীয় পোকা", "Phasmida": "কাঠি পোকা", "Mantodea": "ম্যান্টিস", "Neuroptera": "লেসউইং",
+    "Trichoptera": "ক্যাডিসফ্লাই", "Ephemeroptera": "মেফ্লাই", "Dermaptera": "কানপিঁপড়া", "Isoptera": "উইপোকা",
+    "Siphonaptera": "মাছি-জাতীয় পরজীবী", "Thysanura": "রুপালি মাছি", "Embioptera": "ওয়েবস্পিনার",
+    "Megaloptera": "ডবসনফ্লাই", "Raphidioptera": "স্নেকফ্লাই", "Mecoptera": "স্কর্পিয়নফ্লাই",
+    "Plecoptera": "স্টোনফ্লাই", "Zoraptera": "জোরাপ্টেরা", "Grylloblattodea": "গ্রিলোব্লাটিডিয়া",
+    "Mantophasmatodea": "ম্যান্টোফাসমাটিডিয়া", "Strepsiptera": "স্ট্রেপসিপ্টেরা", "Archaeognatha": "আর্কিওগনাথা",
+    "Zygentoma": "রুপালি মাছি", "Psocoptera": "বই উকুন", "Phthiraptera": "উকুন",
+}
+ORDER_COLORS = {
+    "Lepidoptera": ["#c96a3f", "#2f2f2a", "#e8d8b8"], "Coleoptera": ["#3a3a2a", "#6b4f2a", "#c9b98a"],
+    "Hemiptera": ["#5a7a3a", "#3a2f2a", "#d8c8a0"], "Diptera": ["#6a6a6a", "#2f2f2a", "#d8d8c8"],
+    "Hymenoptera": ["#c9a13f", "#3a2f1f", "#e8dca8"], "Odonata": ["#3f7a8a", "#2f3a3a", "#cfe0e0"],
+    "Orthoptera": ["#6a8a3a", "#3a3a2a", "#dce0a8"], "Thysanoptera": ["#8a6a3a", "#3a2f2a", "#e0d0a8"],
+    "Blattodea": ["#6a4a2a", "#2f251a", "#d0b890"], "Psocodea": ["#8a7a6a", "#3a302a", "#e0d8c8"],
+    "Phasmida": ["#5a7a4a", "#3a3a2a", "#d0dca8"], "Mantodea": ["#5a8a4a", "#3a3a2a", "#d8e0b0"],
+}
+DEFAULT_COLORS = ["#6a7a4a", "#2f2f2a", "#dcd8b8"]
+
+GBIF = {r["canonicalName"]: r for r in load("gbif-insects", "species.json")["species"] if r["rank"] == "SPECIES"}
+INAT = {r["name"]: r for r in load("inat-insects", "species.json")["species"] if r["rank"] == "species"}
+BUTTERFLIES = {r["name"] for r in load("inat-butterflies", "species.json")["species"] if r["rank"] == "species"}
+MATCH = load("gbif-match-insects", "matches.json")
+GENUS_MATCH = load("gbif-match-insect-genera", "matches.json")
+RESOLVE = load("gbif-resolve-insects", "matches.json")
+INSECT_WIKI = {}
+for _i in range(4):
+    INSECT_WIKI.update(load(f"wiki-insects-{_i}", "wikimedia.json"))
+
+
+def evidence(name: str) -> dict:
+    g = GBIF.get(name)
+    i = INAT.get(name)
+    return {
+        "gbif": g["occurrences"] if g and g["taxonomicStatus"] == "ACCEPTED" else 0,
+        "gbif_status": g["taxonomicStatus"] if g else "",
+        "inat": i["count"] if i else 0,
+        "rg": i["count_research"] if i else 0,
+        "butterfly": name in BUTTERFLIES,
+        "en": (i.get("name_en") or "").strip() if i else "",
+    }
+
+
+def included(ev: dict) -> bool:
+    return ev["gbif"] >= 2 or ev["rg"] >= 1 or ev["butterfly"]
+
+
+def resolve_insect(name: str) -> dict:
+    """Accepted scientific name + taxonomy + notes for one union name."""
+    g = GBIF.get(name)
+    if g:
+        if g["taxonomicStatus"] == "DOUBTFUL":
+            r = RESOLVE.get(name) or {}
+            acc = r.get("accepted") or {}
+            if acc.get("rank") == "SPECIES" and acc.get("canonicalName") and acc.get("family") == g.get("family"):
+                return {"sci": acc["canonicalName"], "order": acc.get("order") or g.get("order") or "",
+                        "family": acc.get("family") or "", "genus": acc.get("genus") or acc["canonicalName"].split()[0],
+                        "note": f"GBIF ব্যাকবোনে নামটি সন্দেহজনক (doubtful); গৃহীত নাম {acc['canonicalName']}।", "wiki_key": name}
+            return {"sci": g["canonicalName"], "order": g.get("order") or "", "family": g.get("family") or "",
+                    "genus": g.get("genus") or "", "note": "GBIF ব্যাকবোনে নামটির অবস্থা সন্দেহজনক (doubtful)।", "wiki_key": name}
+        return {"sci": g["canonicalName"], "order": g.get("order") or "", "family": g.get("family") or "",
+                "genus": g.get("genus") or "", "note": "", "wiki_key": name}
+    m = MATCH.get(name) or {}
+    if m.get("rank") == "SPECIES":
+        sci = m.get("species") or m.get("canonicalName") or name
+        if m.get("status") == "SYNONYM" and sci != name:
+            return {"sci": sci, "order": m.get("order") or "", "family": m.get("family") or "",
+                    "genus": m.get("genus") or sci.split()[0], "note": f"iNaturalist-এর নাম “{name}” GBIF ব্যাকবোনে {sci}-এর সমার্থক।",
+                    "wiki_key": name}
+        if m.get("status") == "DOUBTFUL":
+            r = RESOLVE.get(name) or {}
+            acc = r.get("accepted") or {}
+            if acc.get("rank") == "SPECIES" and acc.get("canonicalName") and acc.get("family") == m.get("family"):
+                return {"sci": acc["canonicalName"], "order": acc.get("order") or m.get("order") or "",
+                        "family": acc.get("family") or "", "genus": acc.get("genus") or acc["canonicalName"].split()[0],
+                        "note": f"GBIF ব্যাকবোনে নামটি সন্দেহজনক (doubtful); গৃহীত নাম {acc['canonicalName']}।", "wiki_key": name}
+            return {"sci": name, "order": m.get("order") or "", "family": m.get("family") or "",
+                    "genus": m.get("genus") or name.split()[0], "note": "GBIF ব্যাকবোনে নামটির অবস্থা সন্দেহজনক (doubtful)।", "wiki_key": name}
+        return {"sci": name, "order": m.get("order") or "", "family": m.get("family") or "",
+                "genus": m.get("genus") or name.split()[0], "note": "", "wiki_key": name}
+    # not placed at species level by the match API
+    gm = GENUS_MATCH.get(name.split()[0]) or {}
+    family = gm.get("family") or ""
+    order = gm.get("order") or ""
+    r = RESOLVE.get(name) or {}
+    acc = r.get("accepted") or {}
+    if acc.get("rank") == "SPECIES" and acc.get("canonicalName") and family and acc.get("family") == family:
+        return {"sci": acc["canonicalName"], "order": acc.get("order") or order, "family": family,
+                "genus": acc.get("genus") or acc["canonicalName"].split()[0],
+                "note": f"iNaturalist-এর নাম “{name}” GBIF ব্যাকবোনে {acc['canonicalName']}-এর সমার্থক।", "wiki_key": name}
+    if acc.get("rank") == "SPECIES" and acc.get("canonicalName") and not family:
+        return {"sci": name, "order": "", "family": "", "genus": name.split()[0], "note": "", "wiki_key": name, "skip": True}
+    if family:
+        return {"sci": name, "order": order, "family": family, "genus": name.split()[0],
+                "note": "GBIF ব্যাকবোনে প্রজাতি-স্তরে নামটি পাওয়া যায়নি (গণ-স্তরে মিলেছে); iNaturalist-এর শ্রেণিবিন্যাস অনুসরণ করা হয়েছে।",
+                "wiki_key": name}
+    return {"sci": name, "order": "", "family": "", "genus": name.split()[0], "note": "", "wiki_key": name, "skip": True}
+
+
+def build_insects() -> tuple[list[dict], list[dict], dict]:
+    used = {n: "" for n in SEED_NAMES["prani"]}
+    stats = {"union": len(set(GBIF) | set(INAT)), "included": 0, "excluded": 0, "skipped_unplaced": 0,
+             "merged_into_seed": 0, "merged_via_synonym": 0, "new": 0, "name_source": {}, "with_image": 0,
+             "image_rejected": 0, "iucn": {}, "renamed": 0, "synonym_resolved": 0, "orders": {}, "notes": 0,
+             "rule_counts": {}, "aliases_added": 0, "alias_targets": []}
+    union = set(GBIF) | set(INAT)
+    for label, rule in {
+        "gbif>=2 | inatRG": lambda e: e["gbif"] >= 2 or e["rg"] >= 1,
+        "gbif>=2 | inatRG | butterfly": included,
+        "gbif>=2 | inatRG | butterfly | (gbif=1 & inat>=1)": lambda e: included(e) or (e["gbif"] == 1 and e["inat"] >= 1),
+        "gbif>=1 | inatRG": lambda e: e["gbif"] >= 1 or e["rg"] >= 1,
+        "gbif>=2 | inat>=1": lambda e: e["gbif"] >= 2 or e["inat"] >= 1,
+    }.items():
+        stats["rule_counts"][label] = sum(1 for n in union if rule(evidence(n)))
+
+    # seed records stored under a name that the evidence lists treat as a synonym of the accepted name
+    seed_by_syn: dict[str, dict] = {}
+    for r in SEED:
+        if r["type"] != "prani" or not r["scientificName"] or " " not in r["scientificName"]:
+            continue
+        if r["scientificName"] in union:
+            res = resolve_insect(r["scientificName"])
+            if not res.get("skip") and res["sci"].lower() != r["scientificName"].lower():
+                seed_by_syn.setdefault(res["sci"].lower(), r)
+    l1_map: dict[str, str] = {}
+    for name in union:
+        res = resolve_insect(name)
+        if not res.get("skip"):
+            l1_map[name.lower()] = res["sci"]
+    l1i, l1i_alias = list1_for(l1_map, LIST1, set())
+
+    groups: dict[str, dict] = {}
+    for name in sorted(union):
+        ev = evidence(name)
+        if not included(ev):
+            stats["excluded"] += 1
+            continue
+        res = resolve_insect(name)
+        if res.get("skip"):
+            stats["skipped_unplaced"] += 1
+            continue
+        if res["sci"] != name:
+            stats["synonym_resolved"] += 1
+        g = groups.setdefault(res["sci"], {"res": res, "names": [], "ev": dict(ev)})
+        g["names"].append(name)
+        for k in ("gbif", "inat", "rg"):
+            g["ev"][k] = max(g["ev"][k], ev[k])
+        g["ev"]["butterfly"] = g["ev"]["butterfly"] or ev["butterfly"]
+        if not g["ev"]["en"] and ev["en"]:
+            g["ev"]["en"] = ev["en"]
+        if not g["res"]["family"] and res["family"]:
+            g["res"].update(family=res["family"], order=res["order"] or g["res"]["order"])
+    records, media, gaps = [], [], []
+    for sci in sorted(groups):
+        g = groups[sci]
+        res, ev = g["res"], g["ev"]
+        stats["included"] += 1
+        wiki = {}
+        for n in g["names"]:
+            if INSECT_WIKI.get(n) and (INSECT_WIKI[n].get("image") or INSECT_WIKI[n].get("bn")):
+                wiki = INSECT_WIKI[n]
+                break
+        if not wiki:
+            wiki = INSECT_WIKI.get(g["names"][0]) or {}
+        family, order = res["family"], res["order"]
+        genus, epithet = sci.split(" ")[0], sci.split(" ")[-1]
+        genus_bn, epithet_bn = translit_latin(genus), translit_latin(epithet)
+        aliases: list[str] = []
+        if sci in l1i and used.get(l1i[sci], sci) == sci:
+            base, source = l1i[sci], "তালিকা-১"
+            aliases += l1i_alias.get(sci, [])
+        elif is_bangla(wiki.get("bn")):
+            base, source = nfc(wiki["bn"]), "Wikidata"
+        elif ev["en"]:
+            base, source = translit_en(ev["en"]), "ইংরেজি নামের ধ্বনি-অনুবাদ"
+        else:
+            base, source = f"{genus_bn} {epithet_bn}", "বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ"
+        for n in g["names"]:
+            if n != sci and n not in aliases:
+                aliases.append(n)
+        for a in l1i_alias.get(sci, []):
+            if a not in aliases:
+                aliases.append(a)
+        existing = SEED_BY_SCI.get(sci.lower()) or seed_by_syn.get(sci.lower())
+        if existing:
+            # the seed already has this species — only pass on the user's list-1 names (never guessed ones)
+            stats["merged_into_seed"] += 1
+            if sci.lower() not in SEED_BY_SCI:
+                stats["merged_via_synonym"] += 1
+            other = {nfc(x) for x in existing["otherNames"]}
+            wanted = ([base] if source == "তালিকা-১" else []) + l1i_alias.get(sci, [])
+            extra = [a for a in dict.fromkeys(wanted)
+                     if a and nfc(a) != nfc(existing["nameBn"]) and nfc(a) not in other
+                     and nfc(a) not in SEED_PRIMARY["prani"]]
+            img = ""
+            if not existing.get("image"):
+                cand = (wiki.get("image") or {}).get("url")
+                if cand and commons_url_ok(cand):
+                    img = cand
+                    media.append(media_entry(img, wiki["image"], existing["slug"], existing["nameBn"]))
+            if extra or img:
+                stats["aliases_added"] += len(extra)
+                if extra:
+                    stats["alias_targets"].append({"slug": existing["slug"], "nameBn": existing["nameBn"], "aliases": extra})
+                records.append({"slug": existing["slug"], "merge": True, "scientificName": existing["scientificName"],
+                                "otherNames": extra, "image": img, "nameBn": existing["nameBn"],
+                                "nameEn": existing["nameEn"], "type": "prani", "group": existing["group"],
+                                "category": existing["category"], "taxonomy": None, "summary": "", "description": "",
+                                "habitat": "", "distribution": "", "conservation": existing["conservation"],
+                                "colorTags": [], "sources": [], "dataStatus": existing["dataStatus"]})
+            continue
+        name_bn = unique_name(base, sci, genus_bn, epithet_bn, used, "prani")
+        if name_bn != base:
+            stats["renamed"] += 1
+        stats["name_source"][source] = stats["name_source"].get(source, 0) + 1
+        slug = "ci-" + slugify(sci)
+        n = 2
+        while slug in SEED_SLUGS:
+            slug = f"ci-{slugify(sci)}-{n}"
+            n += 1
+        SEED_SLUGS.add(slug)
+        image = ""
+        img = wiki.get("image")
+        if img and img.get("url"):
+            if commons_url_ok(img["url"]):
+                image = img["url"]
+                media.append(media_entry(image, img, slug, name_bn))
+                stats["with_image"] += 1
+            else:
+                stats["image_rejected"] += 1
+        iucn = (wiki.get("iucn") or "").strip().upper()
+        if iucn not in IUCN_BN:
+            iucn = "NE"
+        stats["iucn"][iucn] = stats["iucn"].get(iucn, 0) + 1
+        stats["orders"][order or "—"] = stats["orders"].get(order or "—", 0) + 1
+        en = ev["en"] or (wiki.get("en") or "").strip() or sci
+        order_bn = ORDER_BN.get(order, "কীটপতঙ্গ")
+        name_note = {
+            "তালিকা-১": "বাংলা নামটি ব্যবহারকারীর তালিকা থেকে নেওয়া।",
+            "Wikidata": "বাংলা নামটি Wikidata থেকে নেওয়া।",
+            "ইংরেজি নামের ধ্বনি-অনুবাদ": f"বাংলা নামটি ইংরেজি নাম “{ev['en']}”-এর ধ্বনি-অনুবাদ; প্রচলিত বাংলা নাম যাচাই বাকি।",
+            "বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ": "প্রচলিত বাংলা বা ইংরেজি নাম পাওয়া যায়নি; বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ ব্যবহার করা হয়েছে।",
+        }[source]
+        bits = []
+        if ev["gbif"]:
+            bits.append(f"GBIF-এ বাংলাদেশ থেকে এ প্রজাতির {bn_num(ev['gbif'])}টি উপস্থিতির রেকর্ড রয়েছে")
+        if ev["inat"]:
+            rg = f" (এর মধ্যে {bn_num(ev['rg'])}টি গবেষণা-মানের)" if ev["rg"] else ""
+            bits.append(f"iNaturalist-এ বাংলাদেশ থেকে {bn_num(ev['inat'])}টি পর্যবেক্ষণ{rg} নথিভুক্ত")
+        evidence_text = "; ".join(bits) + "।" if bits else ""
+        note = f" {res['note']}" if res["note"] else ""
+        if res["note"]:
+            stats["notes"] += 1
+        summary = f"{name_bn} ({family or 'অনির্ধারিত'} গোত্রের {order_bn}) বাংলাদেশে নথিভুক্ত একটি কীটপতঙ্গ প্রজাতি।"
+        description = f"বৈজ্ঞানিক নাম {sci}। {evidence_text}{note} {name_note} বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো সংযোজিত হয়নি।"
+        habitat = "প্রাকৃতিক আবাসস্থল: বাংলাদেশ (উপস্থিতির রেকর্ড অনুযায়ী); সুনির্দিষ্ট বিবরণ এখনো যাচাই করা হয়নি।"
+        distribution = "বাংলাদেশ — GBIF উপস্থিতি রেকর্ড ও iNaturalist পর্যবেক্ষণ অনুযায়ী। জেলাভিত্তিক বিস্তৃতির উপাত্ত এখনো সংযোজিত হয়নি।"
+        rec = {
+            "slug": slug, "type": "prani", "group": "kitpotongo", "category": "কীটপতঙ্গ", "nameBn": name_bn, "nameEn": en,
+            "scientificName": sci, "otherNames": aliases,
+            "taxonomy": {"kingdom": "Animalia", "phylum": "Arthropoda", "class": "Insecta", "order": order,
+                         "family": family, "genus": genus, "species": sci},
+            "summary": summary, "description": description, "habitat": habitat, "distribution": distribution,
+            "origin": "", "conservation": iucn, "colorTags": ORDER_COLORS.get(order, DEFAULT_COLORS), "image": image,
+            "dataStatus": "partial", "sources": "insects",
+        }
+        rec["_fetch"] = {"key": sci, "name": sci, "group": "insects", "slug": slug, "image": bool(image),
+                         "synonyms": [n for n in g["names"] if n != sci],
+                         "family": family, "order": order, "class": "Insecta", "genus": genus,
+                         "qid": wiki.get("qid") or "", "wiki_key": wiki.get("key") or g["names"][0],
+                         "gbif_key": (GBIF.get(sci) or {}).get("key")}
+        records.append(rec)
+        stats["new"] += 1
+        if not image:
+            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci,
+                         "reason": "Wikimedia Commons-এ এই প্রজাতির মুক্ত-লাইসেন্স (CC0/PD/CC BY/CC BY-SA) ছবি পাওয়া যায়নি (২০২৬-১২-১৬ অনুসন্ধান)।"})
+    fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
+    return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
+
+
+# ---------------------------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------------------------
+def media_entry(url: str, img: dict, slug: str, subject: str) -> dict:
+    return {
+        "file": url, "subject": subject, "slug": slug, "kind": "image",
+        "credit": clean_html(img.get("artist")) or "Wikimedia Commons (লেখক উল্লেখ নেই)",
+        "source": img.get("descriptionUrl") or img.get("file") or "",
+        "license": img.get("license") or "", "licenseUrl": img.get("licenseUrl") or "", "verified": True,
+        "note": "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+    }
+
+
+def write_records(path: str, const: str, records: list[dict], source_expr: str, header: str) -> None:
+    lines = ["import type { Species } from '@/lib/types'", f"import {{ {source_expr} }} from './sources'", "", header, "",
+             f"export const {const}: Species[] = ["]
+    for r in records:
+        if r.get("merge"):
+            lines.append("  {")
+            lines.append(f"    slug: {ts(r['slug'])}, type: {ts(r['type'])}, group: {ts(r['group'])}, category: {ts(r['category'])},")
+            lines.append(f"    nameBn: {ts(r['nameBn'])}, nameEn: {ts(r['nameEn'])}, scientificName: {ts(r['scientificName'])},")
+            lines.append(f"    otherNames: [{', '.join(ts(a) for a in r['otherNames'])}],")
+            lines.append(f"    summary: '', description: '', habitat: '', conservation: {ts(r['conservation'])}, colorTags: [], image: {ts(r['image'])},")
+            lines.append(f"    dataStatus: {ts(r['dataStatus'])},")
+            lines.append("  },")
+            continue
+        tax = r["taxonomy"]
+        tax_str = ", ".join(f"{k}: {ts(v)}" for k, v in tax.items() if v)
+        lines.append("  {")
+        lines.append(f"    slug: {ts(r['slug'])}, type: {ts(r['type'])}, group: {ts(r['group'])}, category: {ts(r['category'])},")
+        lines.append(f"    nameBn: {ts(r['nameBn'])}, nameEn: {ts(r['nameEn'])}, scientificName: {ts(r['scientificName'])},")
+        if r["otherNames"]:
+            lines.append(f"    otherNames: [{', '.join(ts(a) for a in r['otherNames'])}],")
+        lines.append(f"    taxonomy: {{ {tax_str} }},")
+        lines.append(f"    summary: {ts(r['summary'])},")
+        lines.append(f"    description: {ts(r['description'])},")
+        lines.append(f"    habitat: {ts(r['habitat'])},")
+        lines.append(f"    distribution: {ts(r['distribution'])},")
+        if r.get("origin"):
+            lines.append(f"    origin: {ts(r['origin'])},")
+        lines.append(f"    conservation: {ts(r['conservation'])}, colorTags: [{', '.join(ts(c) for c in r['colorTags'])}],")
+        lines.append(f"    image: {ts(r['image'])},")
+        lines.append(f"    dataStatus: 'partial', sources: [{source_expr}],")
+        lines.append("  },")
+    lines.append("]")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def write_chunks(prefix: str, const: str, records: list[dict], source_expr: str, header: str, size: int) -> list[str]:
+    names = []
+    chunks = [records[i:i + size] for i in range(0, len(records), size)] or [[]]
+    for idx, chunk in enumerate(chunks, 1):
+        name = f"{prefix}-{idx}"
+        write_records(os.path.join(SEED_DIR, name + ".ts"), f"{const}{idx}", chunk, source_expr, header)
+        names.append(name)
+    return names
+
+
+def main() -> None:
+    plants, plant_media, plant_info = build_plants()
+    insects, insect_media, insect_info = build_insects()
+    header_plants = (
+        "/**\n"
+        " * বাংলাদেশের সংবহনী উদ্ভিদের চেকলিস্ট (CVPB ২০২৬ থেকে স্বয়ংক্রিয়ভাবে তৈরি)।\n"
+        " *\n"
+        " * প্রতিটি রেকর্ড `dataStatus: 'partial'` — নাম, শ্রেণিবিন্যাস ও ছবির উৎস যাচাইকৃত, কিন্তু\n"
+        " * বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো সংযোজিত হয়নি। বাংলা নাম যেখানে অনুমান (ধ্বনি-অনুবাদ),\n"
+        " * সেখানে মূল রোমানীকৃত নাম `otherNames`-এ রাখা হয়েছে।\n"
+        " *\n"
+        " * ফাইলটি `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি — হাতে সম্পাদনা করলে\n"
+        " * পরের পুনর্নির্মাণে তা হারাবে।\n"
+        " */"
+    )
+    header_insects = (
+        "/**\n"
+        " * বাংলাদেশের কীটপতঙ্গের প্রমাণভিত্তিক চেকলিস্ট (GBIF উপস্থিতি রেকর্ড ও iNaturalist পর্যবেক্ষণ)।\n"
+        " *\n"
+        " * অন্তর্ভুক্তির নিয়ম: GBIF-এ বাংলাদেশ থেকে অন্তত ২টি উপস্থিতির রেকর্ড, অথবা iNaturalist-এ\n"
+        " * অন্তত ১টি গবেষণা-মানের পর্যবেক্ষণ, অথবা iNaturalist-এর প্রজাপতি তালিকায় উপস্থিতি।\n"
+        " * প্রতিটি রেকর্ড `dataStatus: 'partial'`।\n"
+        " *\n"
+        " * ফাইলটি `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি — হাতে সম্পাদনা করলে\n"
+        " * পরের পুনর্নির্মাণে তা হারাবে।\n"
+        " */"
+    )
+    plant_files = write_chunks("checklist-plants", "CHECKLIST_PLANTS_", plants, "CVPB, POWO, GBIF", header_plants, 1200)
+    insect_files = write_chunks("checklist-insects", "CHECKLIST_INSECTS_", insects, "GBIF, INAT, IUCN", header_insects, 1200)
+
+    media = plant_media + insect_media
+    lines = ["import type { MediaLicense } from './media-licenses'", "",
+             "/** চেকলিস্ট রেকর্ডের Wikimedia Commons ছবির ক্রেডিট — `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি। */",
+             "export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = ["]
+    for m in media:
+        lines.append("  {")
+        lines.append(f"    file: {ts(m['file'])},")
+        lines.append(f"    subject: {ts(m['subject'])}, slug: {ts(m['slug'])}, kind: 'image',")
+        lines.append(f"    credit: {ts(m['credit'])},")
+        lines.append(f"    source: {ts(m['source'])},")
+        lines.append(f"    license: {ts(m['license'])}, licenseUrl: {ts(m['licenseUrl'])}, verified: true,")
+        lines.append(f"    note: {ts(m['note'])},")
+        lines.append("  },")
+    lines.append("]")
+    with open(os.path.join(SEED_DIR, "checklist-media.ts"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+    gaps = plant_info["gaps"] + insect_info["gaps"]
+    lines = ["import type { SpeciesImageGap } from './image-gaps'", "",
+             "/** চেকলিস্ট রেকর্ড যাদের মুক্ত-লাইসেন্স ছবি পাওয়া যায়নি — `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি। */",
+             "export const CHECKLIST_IMAGE_GAPS: SpeciesImageGap[] = ["]
+    for g in gaps:
+        lines.append(f"  {{ slug: {ts(g['slug'])}, nameBn: {ts(g['nameBn'])}, scientificName: {ts(g['scientificName'])}, reason: {ts(g['reason'])} }},")
+    lines.append("]")
+    with open(os.path.join(SEED_DIR, "checklist-gaps.ts"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+    plant_reason = ("চেকলিস্ট-ভিত্তিক রেকর্ড: সিভিপিবি (২০২৬) উদ্ভিদ তালিকা থেকে নাম ও শ্রেণিবিন্যাস নেওয়া হয়েছে; "
+                    "বিস্তারিত মাঠপর্যায়ের বিবরণ ও বাংলা নামের প্রচলিত বানান এখনো যাচাই করা হয়নি।")
+    insect_reason = ("চেকলিস্ট-ভিত্তিক রেকর্ড: GBIF উপস্থিতি রেকর্ড ও iNaturalist পর্যবেক্ষণ থেকে নাম ও শ্রেণিবিন্যাস নেওয়া হয়েছে; "
+                     "বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো যাচাই করা হয়নি।")
+    slugs = sorted({r["slug"] for r in plants + insects if not r.get("merge")})
+    with open(os.path.join(SEED_DIR, "checklist-status.ts"), "w", encoding="utf-8") as fh:
+        fh.write("import type { DataStatus } from '@/lib/types'\n\n")
+        fh.write("/** চেকলিস্ট রেকর্ডগুলো কেন এখনো `verified` নয় — `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি। */\n")
+        fh.write("type ChecklistReason = { status: Exclude<DataStatus, 'verified'>; category: string; reason: string }\n\n")
+        fh.write(f"const PLANT_REASON: ChecklistReason = {{ status: 'partial', category: 'চেকলিস্ট-ভিত্তিক রেকর্ড', reason: {ts(plant_reason)} }}\n")
+        fh.write(f"const INSECT_REASON: ChecklistReason = {{ status: 'partial', category: 'চেকলিস্ট-ভিত্তিক রেকর্ড', reason: {ts(insect_reason)} }}\n\n")
+        fh.write("const PLANT_SLUGS = [\n")
+        for r in plants:
+            if not r.get("merge"):
+                fh.write(f"  {ts(r['slug'])},\n")
+        fh.write("]\n\nconst INSECT_SLUGS = [\n")
+        for r in insects:
+            if not r.get("merge"):
+                fh.write(f"  {ts(r['slug'])},\n")
+        fh.write("]\n\n")
+        fh.write("export const CHECKLIST_UNVERIFIED: Record<string, ChecklistReason> = {\n")
+        fh.write("  ...Object.fromEntries(PLANT_SLUGS.map((slug) => [slug, PLANT_REASON])),\n")
+        fh.write("  ...Object.fromEntries(INSECT_SLUGS.map((slug) => [slug, INSECT_REASON])),\n")
+        fh.write("}\n")
+        fh.write("\nexport const CHECKLIST_SLUGS = new Set([...PLANT_SLUGS, ...INSECT_SLUGS])\n")
+
+    # ফেচ স্ক্রিপ্টগুলোর (GBIF ছবি, GBIF বিস্তারিত তথ্য, Wikidata তথ্য, উইকিপিডিয়া অংশ) ইনপুট
+    fetch_all = plant_info["fetch"] + insect_info["fetch"]
+    os.makedirs(os.path.join(ROOT, "biodiversity-work", "in"), exist_ok=True)
+    with open(os.path.join(ROOT, "biodiversity-work", "in", "fetch-species.json"), "w", encoding="utf-8") as fh:
+        json.dump(fetch_all, fh, ensure_ascii=False, separators=(",", ":"))
+    print("fetch input:", len(fetch_all), "species;", sum(1 for e in fetch_all if not e["image"]), "without image")
+
+    report = {
+        "plants": plant_info["stats"], "insects": insect_info["stats"],
+        "files": {"plants": plant_files, "insects": insect_files, "media": len(media), "gaps": len(gaps), "status_slugs": len(slugs)},
+    }
+    os.makedirs(os.path.join(OUT, "checklist"), exist_ok=True)
+    with open(os.path.join(OUT, "checklist", "report.json"), "w", encoding="utf-8") as fh:
+        json.dump(report, fh, ensure_ascii=False, indent=2)
+    print(json.dumps(report, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

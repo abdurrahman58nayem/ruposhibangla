@@ -1,3 +1,6 @@
 [
-  { "name": "gbif-resolve-insects", "script": "fetch_gbif_resolve.py", "args": "--input biodiversity-work/out/wiki-input/insects-resolve.json --job gbif-resolve-insects" }
+  { "name": "smoke-gbif-media", "script": "fetch_gbif_media.py", "args": "--job smoke-gbif-media --limit 6" },
+  { "name": "smoke-gbif-details", "script": "fetch_gbif_details.py", "args": "--job smoke-gbif-details --limit 6" },
+  { "name": "smoke-wd-facts", "script": "fetch_wikidata_facts.py", "args": "--job smoke-wd-facts --limit 6" },
+  { "name": "smoke-wp", "script": "fetch_wikipedia.py", "args": "--group insects --job smoke-wp --limit 6" }
 ]

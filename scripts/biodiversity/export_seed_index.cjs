@@ -8,7 +8,7 @@ require(path.join(root, 'scripts', 'register-typescript.cjs'))
 const { SPECIES } = require(path.join(root, 'data', 'seed', 'index.ts'))
 const out = SPECIES.map((s) => ({
   slug: s.slug, type: s.type, group: s.group, category: s.category, nameBn: s.nameBn, nameEn: s.nameEn,
-  scientificName: s.scientificName, otherNames: s.otherNames || [], synonyms: s.synonyms || [],
+  scientificName: s.scientificName, otherNames: s.otherNames || [], synonyms: s.synonyms || [], image: s.image || '', conservation: s.conservation, dataStatus: s.dataStatus,
 }))
 const dir = path.join(root, 'biodiversity-work', 'out', 'seed-index')
 fs.mkdirSync(dir, { recursive: true })
