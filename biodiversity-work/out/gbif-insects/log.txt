@@ -1,20 +1,3 @@
-facet offset 0 buckets 1000 new 1000
-facet offset 1000 buckets 1000 new 986
-facet offset 2000 buckets 1000 new 983
-facet offset 3000 buckets 1000 new 983
-facet offset 4000 buckets 1000 new 974
-facet offset 5000 buckets 1000 new 1000
-facet offset 6000 buckets 1000 new 1000
-facet offset 7000 buckets 1000 new 1000
-facet offset 8000 buckets 1000 new 1000
-facet offset 9000 buckets 1000 new 1000
-facet offset 10000 buckets 1000 new 944
-Traceback (most recent call last):
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif.py", line 114, in <module>
-    main()
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif.py", line 95, in main
-    total, counts = facet_species_keys(query)
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif.py", line 57, in facet_species_keys
-    raise RuntimeError(f"GBIF occurrence search failed ({status}): {str(data)[:300]}")
-RuntimeError: GBIF occurrence search failed (400): None
+split {'classKey': 216} by familyKey parts 433
+insects occurrences 152598 species keys 2700
+saved 2700 records; ranks {'SPECIES': 2700} ; top [('Tanytarsus formosanus', 1952), ('Bactrocera dorsalis', 1666), ('Bactrocera cucurbitae', 1509), ('Musca crassirostris', 1339), ('Bactrocera tau', 1198)]
