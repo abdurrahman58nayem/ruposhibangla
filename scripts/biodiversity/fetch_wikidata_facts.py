@@ -20,12 +20,13 @@ IUCN status (P141).
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import get_json, log, out_dir, read_json, write_json  # noqa: E402
+from common import OUT, get_json, log, out_dir, read_json, write_json  # noqa: E402
 
 WD = "https://www.wikidata.org/w/api.php"
 SPARQL = "https://query.wikidata.org/sparql"
@@ -243,7 +244,15 @@ def main() -> None:
     ap.add_argument("--shard", help="i/n — process every n-th entry starting at i")
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
-    entries = [e for e in read_json(args.input) if e.get("qid")]
+    entries = read_json(args.input)
+    # the Wikidata item of a species that is not in the main input yet comes from the Wikimedia lookup
+    wiki: dict[str, dict] = {}
+    for path in sorted(glob.glob(os.path.join(OUT, f"wiki-{args.group or '*'}-*", "wikimedia.json"))):
+        wiki.update(read_json(path))
+    for e in entries:
+        if not e.get("qid"):
+            e["qid"] = (wiki.get(e.get("wiki_key") or e["key"]) or {}).get("qid") or ""
+    entries = [e for e in entries if e.get("qid")]
     if args.group:
         entries = [e for e in entries if e.get("group") == args.group]
     entries = shard(entries, args.shard, args.limit)

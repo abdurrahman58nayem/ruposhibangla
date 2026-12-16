@@ -1244,7 +1244,8 @@ def plant_fields(src: Sources, *, key: str, sci: str, habit: str, habit_bn: str,
 # ---------------------------------------------------------------------------------------------
 def insect_fields(src: Sources, *, key: str, sci: str, family: str, order: str, order_bn: str,
                   butterfly: bool, iucn: str, base_description: str,
-                  extra_synonyms: list[str], wiki_key: str | None = None) -> dict:
+                  extra_synonyms: list[str], wiki_key: str | None = None,
+                  distribution_base: str | None = None, sources: list[str] | None = None) -> dict:
     ev = src.evidence(key, sci)
     claims = src.claims(key)
     out: dict = {}
@@ -1262,7 +1263,7 @@ def insect_fields(src: Sources, *, key: str, sci: str, family: str, order: str, 
     else:
         out["conflictingInfo"] = family_conflict(bn, en, family)
     out["description"] = describe(bn, en, base_description)
-    out["sources"] = ["GBIF", "INAT", "IUCN"] + (["WIKIPEDIA"] if (bn or en) else []) + \
+    out["sources"] = (sources or ["GBIF", "INAT", "IUCN"]) + (["WIKIPEDIA"] if (bn or en) else []) + \
                      (["WIKIDATA"] if claims else [])
     out["colorTags"] = colours_from(bn, en, plant=False)
 
@@ -1307,7 +1308,8 @@ def insect_fields(src: Sources, *, key: str, sci: str, family: str, order: str, 
     hab_bits.append("প্রজাতিটির সুনির্দিষ্ট আবাসস্থলের বিবরণ এখনো যাচাই করা হয়নি।")
     out["habitat"] = " ".join(hab_bits)
 
-    out["distribution"] = distribution_text(ev, "বাংলাদেশ — GBIF উপস্থিতি রেকর্ড ও iNaturalist পর্যবেক্ষণ অনুযায়ী।", "insects")
+    out["distribution"] = distribution_text(
+        ev, distribution_base or "বাংলাদেশ — GBIF উপস্থিতি রেকর্ড ও iNaturalist পর্যবেক্ষণ অনুযায়ী।", "insects")
     endemic = src.endemic(key)
     if endemic:
         out["distribution"] += f" Wikidata অনুযায়ী আদি (স্থানীয়) অঞ্চল: {join_bn(endemic)}।"

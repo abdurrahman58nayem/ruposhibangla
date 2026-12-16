@@ -627,8 +627,20 @@ try:
 except (OSError, ValueError):
     INAT_TAXA = {}
 INSECT_WIKI = {}
-for _i in range(4):
-    INSECT_WIKI.update(load(f"wiki-insects-{_i}", "wikimedia.json"))
+for _f in sorted(glob.glob(os.path.join(OUT, "wiki-insects-*", "wikimedia.json"))):
+    with open(_f, encoding="utf-8") as _fh:
+        INSECT_WIKI.update(json.load(_fh))
+
+# তালিকা-১-এর যে প্রজাতিগুলো বাল্ক পাসে পাওয়া যায়নি: ইনপুট ও fetch_gbif_evidence.py-র ফল
+try:
+    EXTRA = load("gbif-extra-insects", "evidence.json")
+except (OSError, ValueError):
+    EXTRA = {}
+EXTRA_INPUT: dict[str, dict] = {}
+_extra_path = os.path.join(ROOT, "biodiversity-work", "in", "extras-insects.json")
+if os.path.exists(_extra_path):
+    with open(_extra_path, encoding="utf-8") as _fh:
+        EXTRA_INPUT = {e["key"]: e for e in json.load(_fh)}
 
 # GBIF details, Wikidata facts, Wikipedia leads, Bangladesh occurrence evidence and GBIF images
 SRC = sf.Sources()
@@ -639,6 +651,15 @@ GAP_REASONS = {
                 "যা এই প্রকল্পে ব্যবহারের সিদ্ধান্ত হয়নি (২০২৬-১২-১৬ অনুসন্ধান)।"),
     "broken": ("Wikimedia Commons-এ ছবি নেই; GBIF-এ পাওয়া ছবির ঠিকানাগুলো অকার্যকর (২০২৬-১২-১৬ যাচাই)।"),
 }
+
+
+def gap_reason_for(names: list[str]) -> str:
+    """Why a record has no image — the first name the sources know something about decides."""
+    for n in names:
+        status = sf.gbif_image_status(SRC, n)
+        if status != "none":
+            return GAP_REASONS.get(status, GAP_REASON)
+    return GAP_REASON
 
 
 def gap_reason(key: str) -> str:
@@ -834,6 +855,33 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
             g["ev"]["en"] = ev["en"]
         if not g["res"]["family"] and res["family"]:
             g["res"].update(family=res["family"], order=res["order"] or g["res"]["order"])
+    # তালিকা-১-এর যে প্রজাতিগুলো বাল্ক পাসে পাওয়া যায়নি, সেগুলো GBIF ব্যাকবোনে মিলিয়ে যোগ করা হয়
+    for key, row in EXTRA.items():
+        m = row.get("match") or {}
+        sci = row.get("sci") or key
+        family, order = m.get("family") or "", m.get("order") or ""
+        if not family or not order:
+            stats["skipped_unplaced"] += 1
+            stats.setdefault("skipped_names", []).append(key)
+            continue
+        if sci in groups or sci.lower() in SEED_BY_SCI or sci.lower() in seed_by_syn:
+            continue
+        entry = EXTRA_INPUT.get(key) or {}
+        names = list(dict.fromkeys([key] + list(entry.get("synonyms") or []) + [sci]))
+        groups[sci] = {
+            "res": {"sci": sci, "order": order, "family": family, "genus": m.get("genus") or sci.split()[0],
+                    "note": "", "wiki_key": key, "data_key": key, "extra": True},
+            "names": names,
+            "ev": {"gbif": max(0, int((row.get("bd") or {}).get("count") or 0)), "gbif_status": m.get("status") or "",
+                   "inat": 0, "rg": 0, "butterfly": family in BUTTERFLY_FAMILIES, "en": ""},
+        }
+        if key in LIST1_BY_SCI:
+            l1i.setdefault(sci, LIST1_BY_SCI[key])
+            for a in LIST1_ALIASES.get(key, []):
+                if a not in l1i_alias.setdefault(sci, []):
+                    l1i_alias[sci].append(a)
+        stats["list1_extra"] = stats.get("list1_extra", 0) + 1
+
     records, media, gaps = [], [], []
     for sci in sorted(groups):
         g = groups[sci]
@@ -931,19 +979,32 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         if ev["inat"]:
             rg = f" (এর মধ্যে {bn_num(ev['rg'])}টি গবেষণা-মানের)" if ev["rg"] else ""
             bits.append(f"iNaturalist-এ বাংলাদেশ থেকে {bn_num(ev['inat'])}টি পর্যবেক্ষণ{rg} নথিভুক্ত")
+        if res.get("extra") and not bits:
+            bits.append("GBIF বা iNaturalist-এ বাংলাদেশ থেকে এ প্রজাতির কোনো উপস্থিতির রেকর্ড পাওয়া যায়নি; "
+                        "ব্যবহারকারীর তালিকা-১-এ থাকায় যোগ করা হয়েছে")
         evidence_text = "; ".join(bits) + "।" if bits else ""
         note = f" {res['note']}" if res["note"] else ""
         if res["note"]:
             stats["notes"] += 1
-        summary = f"{name_bn} ({family or 'অনির্ধারিত'} গোত্রের {order_bn}) বাংলাদেশে নথিভুক্ত একটি কীটপতঙ্গ প্রজাতি।"
+        is_extra = bool(res.get("extra"))
+        if is_extra and not ev["gbif"]:
+            summary = (f"{name_bn} ({family or 'অনির্ধারিত'} গোত্রের {order_bn}) তালিকা-১-এ থাকা একটি কীটপতঙ্গ প্রজাতি; "
+                       "বাংলাদেশে এর উপস্থিতির রেকর্ড এখনো পাওয়া যায়নি।")
+        else:
+            summary = f"{name_bn} ({family or 'অনির্ধারিত'} গোত্রের {order_bn}) বাংলাদেশে নথিভুক্ত একটি কীটপতঙ্গ প্রজাতি।"
         base_description = f"বৈজ্ঞানিক নাম {sci}। {evidence_text}{note} {name_note}"
+        dist_base = None
+        if is_extra:
+            dist_base = (f"GBIF-এ বাংলাদেশ থেকে এ প্রজাতির {bn_num(ev['gbif'])}টি উপস্থিতির রেকর্ড আছে।" if ev["gbif"] else
+                         "ব্যবহারকারীর তালিকা-১-এ থাকা প্রজাতি; GBIF বা iNaturalist-এ বাংলাদেশ থেকে কোনো উপস্থিতির রেকর্ড পাওয়া যায়নি।")
         extra = sf.insect_fields(
-            SRC, key=sci, sci=sci, family=family, order=order, order_bn=order_bn, butterfly=bool(ev["butterfly"]),
-            iucn=iucn, base_description=base_description,
+            SRC, key=res.get("data_key") or sci, sci=sci, family=family, order=order, order_bn=order_bn,
+            butterfly=bool(ev["butterfly"]), iucn=iucn, base_description=base_description,
             extra_synonyms=[n for n in g["names"] if n != sci] + l1_syn.get(sci, []),
-            wiki_key=wiki.get("key") or g["names"][0])
+            wiki_key=wiki.get("key") or g["names"][0],
+            distribution_base=dist_base, sources=["GBIF", "IUCN"] if is_extra else None)
         if not image:
-            found = sf.gbif_image(SRC, sci)
+            found = next((f for f in (sf.gbif_image(SRC, n) for n in [sci] + g["names"]) if f), None)
             if found:
                 # the GBIF photo becomes the main image; its credit goes to the licence register
                 image = found["image"]
@@ -957,15 +1018,16 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
             "summary": summary, "origin": "", "conservation": iucn, "image": image,
             "dataStatus": "partial", **extra,
         }
-        rec["_fetch"] = {"key": sci, "name": sci, "group": "insects", "slug": slug, "image": bool(image),
-                         "synonyms": [n for n in g["names"] if n != sci],
+        fetch_key = res.get("data_key") or sci
+        rec["_fetch"] = {"key": fetch_key, "name": fetch_key, "group": "insects", "slug": slug, "image": bool(image),
+                         "synonyms": [n for n in g["names"] if n != fetch_key],
                          "family": family, "order": order, "class": "Insecta", "genus": genus,
                          "qid": wiki.get("qid") or "", "wiki_key": wiki.get("key") or g["names"][0],
                          "gbif_key": (GBIF.get(sci) or {}).get("key")}
         records.append(rec)
         stats["new"] += 1
         if not image:
-            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": gap_reason(sci)})
+            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": gap_reason_for([sci] + g["names"])})
     fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
     return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
 

@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: biodiversity-fetch-3
+  group: biodiversity-fetch-4
   cancel-in-progress: false
 
 jobs:
@@ -65,7 +65,7 @@ jobs:
       # pass). They wait here until those files exist on the branch, then fast-forward to them.
       - name: Wait for input
         if: ${{ matrix.waitFor }}
-        timeout-minutes: 240
+        timeout-minutes: 40
         run: |
           set -e
           for attempt in $(seq 1 480); do
