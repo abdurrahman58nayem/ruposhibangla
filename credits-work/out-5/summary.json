@@ -1,7 +1,7 @@
 {
   "total": 111,
   "finished": 111,
-  "resumed": 97,
+  "resumed": 110,
   "verified": 85,
   "replace": 24,
   "pending": 2,
@@ -21,9 +21,9 @@
     "other+search": 1
   },
   "downloads": {
-    "api": 69,
+    "api": 6,
     "api429": 0,
-    "dlOk": 238,
+    "dlOk": 4,
     "dl429": 0,
     "dlOther": 0,
     "dlError": 0,
