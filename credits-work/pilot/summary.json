@@ -1,0 +1,25 @@
+{
+  "total": 20,
+  "finished": 20,
+  "resumed": 0,
+  "verified": 0,
+  "replace": 0,
+  "pending": 20,
+  "byMethod": {
+    "file-page": 10,
+    "category": 5,
+    "gallery-page": 2,
+    "wikipedia-page+search": 1,
+    "other+search": 1,
+    "empty+search": 1
+  },
+  "downloads": {
+    "api": 48,
+    "dlOk": 154,
+    "dl429": 0,
+    "dlOther": 0,
+    "dlError": 0,
+    "cooldowns": 0
+  },
+  "failures": []
+}
