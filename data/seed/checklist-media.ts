@@ -27331,6 +27331,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://data.nhm.ac.uk/media/74ef7985-7d8e-42f5-b771-1d16d659262e",
+    subject: "লাক্ষা পোকা", slug: "ci-kerria-lacca", kind: 'image',
+    credit: "The Trustees of the Natural History Museum, London",
+    source: "https://www.gbif.org/occurrence/2863132110",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (সংরক্ষিত নমুনা, India) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Close_wing_posture_Moister_sucking_of_Koruthaialos_butleri_%28de_Nic%C3%A9ville%2C_%281884%29%29_%E2%80%93_Dark_Velvet_Bob_MG_9755_.jpg/960px-Close_wing_posture_Moister_sucking_of_Koruthaialos_butleri_%28de_Nic%C3%A9ville%2C_%281884%29%29_%E2%80%93_Dark_Velvet_Bob_MG_9755_.jpg",
     subject: "কোরুথাইলোস বাটলেরি", slug: "ci-koruthaialos-butleri", kind: 'image',
     credit: "Sourabh.biswas003",
@@ -27627,6 +27635,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/LibytheaSanguinalis_392.png/960px-LibytheaSanguinalis_392.png",
+    subject: "ক্লাব বিক", slug: "ci-libythea-myrrha", kind: 'image',
+    credit: "J N Fitch (art); Frederic Moore (text)",
+    source: "https://commons.wikimedia.org/wiki/File:LibytheaSanguinalis_392.png",
+    license: "Public domain", licenseUrl: "", verified: true,
+    note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Lichtwardtia_nodulata_%2810.3897-zookeys.798.28107%29_Figure_6.jpg/960px-Lichtwardtia_nodulata_%2810.3897-zookeys.798.28107%29_Figure_6.jpg",
     subject: "লিক্ট্ওয়ার্ড্টিয়া নোডুলাটা", slug: "ci-lichtwardtia-nodulata", kind: 'image',
     credit: "Tang C, Yang D, Grootaert P (2018) Revision of the genus Lichtwardtia Enderlein in Southeast Asia, a tale of highly diverse male terminalia (Diptera, Dolichopodidae). ZooKeys 798: 63-107. https://doi.org/10.3897/zookeys.798.28107",
@@ -27680,6 +27696,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     credit: "yakovlev.alexey from Moscow, Russia",
     source: "https://commons.wikimedia.org/wiki/File:Lobobasis_niveimaculata_(Erebidae-_Arctiinae-_Lithosiini)_(22591940778).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
+    note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://upload.wikimedia.org/wikipedia/commons/a/a7/1_Migratory_locust_Locusta_migratoria.jpg",
+    subject: "পঙ্গপাল", slug: "ci-locusta-migratoria", kind: 'image',
+    credit: "Michel Lecoq",
+    source: "https://commons.wikimedia.org/wiki/File:1_Migratory_locust_Locusta_migratoria.jpg",
+    license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
@@ -29467,6 +29491,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Close_wing_basking_position_of_Papilio_crino_%28Fabricius%2C_1793%29_-_Common_Banded_Peacock_WLB.jpg/960px-Close_wing_basking_position_of_Papilio_crino_%28Fabricius%2C_1793%29_-_Common_Banded_Peacock_WLB.jpg",
+    subject: "কমন ব্যান্ডেড পিকক", slug: "ci-papilio-crino", kind: 'image',
+    credit: "Anitava Roy",
+    source: "https://commons.wikimedia.org/wiki/File:Close_wing_basking_position_of_Papilio_crino_(Fabricius,_1793)_-_Common_Banded_Peacock_WLB.jpg",
+    license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
+    note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Papilio_daksha%2C_Kerala.jpg/960px-Papilio_daksha%2C_Kerala.jpg",
     subject: "রেড হেলেন", slug: "ci-papilio-helenus", kind: 'image',
     credit: "Rison Thumboor from Thrissur, India",
@@ -31235,6 +31267,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Samia_Ricini_caterpillar.jpg/960px-Samia_Ricini_caterpillar.jpg",
+    subject: "এরি রেশম পোকা", slug: "ci-samia-ricini", kind: 'image',
+    credit: "Herman Rhoids",
+    source: "https://commons.wikimedia.org/wiki/File:Samia_Ricini_caterpillar.jpg",
+    license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
+    note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
     file: "https://upload.wikimedia.org/wikipedia/commons/4/4c/SannaImperialis.jpg",
     subject: "ইম্পেরিয়াল ক্যাটিডিড", slug: "ci-sanaa-imperialis", kind: 'image',
     credit: "Maxwell Lefroy",
@@ -32811,6 +32851,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Validiblatta_australasiae_-_iNaturalist_624913117.jpg/960px-Validiblatta_australasiae_-_iNaturalist_624913117.jpg",
+    subject: "অস্ট্রেলিয়ান ককরোচ", slug: "ci-validiblatta-australasiae", kind: 'image',
+    credit: "Lee Young",
+    source: "https://commons.wikimedia.org/wiki/File:Validiblatta_australasiae_-_iNaturalist_624913117.jpg",
+    license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
+    note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Close_wing_position_of_Vanessa_cardui%2C_Linnaeus%2C_1758_%E2%80%93_Painted_Lady_WLB.jpg/960px-Close_wing_position_of_Vanessa_cardui%2C_Linnaeus%2C_1758_%E2%80%93_Painted_Lady_WLB.jpg",
     subject: "বিন্তি", slug: "ci-vanessa-cardui", kind: 'image',
     credit: "Sayan Sanyal",
@@ -32824,6 +32872,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     credit: "Claas Damken",
     source: "https://commons.wikimedia.org/wiki/File:Vesbius_purpureus_3864083.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
+    note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Vespa_orientalis_%28KPFC%29_01.jpg/960px-Vespa_orientalis_%28KPFC%29_01.jpg",
+    subject: "ভিমরুল", slug: "ci-vespa-orientalis", kind: 'image',
+    credit: "KPFC",
+    source: "https://commons.wikimedia.org/wiki/File:Vespa_orientalis_(KPFC)_01.jpg",
+    license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
