@@ -818,6 +818,7 @@ function scoreCandidate(entry, page, index) {
 
 async function findReplacement(entry) {
   if (!entry.query) return { candidates: [], searched: true }
+  // তিনটি কুয়েরি: শিরোনামে নাম, সব শব্দ, এবং হুবহু বাক্যাংশ (নাম প্রায়ই শুধু বিবরণে থাকে)
   const queries = [`intitle:"${entry.query}"`, `${entry.query} filetype:bitmap`, `"${entry.query}" filetype:bitmap`]
   const found = new Map()
   let searched = 0
