@@ -5,8 +5,10 @@
  * কীভাবে কাজ করে:
  *   1. `scripts/credits-pending.cjs` একটি কাজের তালিকা (pending.json) বানায় — প্রতিটি ছবির
  *      ৩২×৩২ গ্রেস্কেল থাম্বনেইল, মাপ, উৎস-পাতার লিংক ও প্রজাতির বৈজ্ঞানিক নামসহ।
- *   2. এই স্ক্রিপ্ট উইকিমিডিয়া কমন্স API দিয়ে উৎস-পাতার প্রার্থী ফাইলগুলোর ১২০px থাম্বনেইল
- *      এনে স্থানীয় ছবির সঙ্গে পিক্সেল-ম্যাচ (normalized cross-correlation) করে। মিললে
+ *   2. এই স্ক্রিপ্ট উইকিমিডিয়া কমন্স API দিয়ে উৎস-পাতার প্রার্থী ফাইলগুলোর মাপ দেখে স্থানীয়
+ *      ছবির মাপের সঙ্গে মিলিয়ে সংক্ষিপ্ত তালিকা করে (স্থানীয় ছবিগুলো মূল ফাইলের নির্দিষ্ট
+ *      প্রস্থের রেন্ডার — যেমন ৫০০px/৯৬০px — তাই মাপ মিললে সেটিই সম্ভাব্য উৎস), তারপর
+ *      ১২০px থাম্বনেইল এনে পিক্সেল-ম্যাচ (normalized cross-correlation) করে। মিললে
  *      extmetadata থেকে লেখক/লাইসেন্স নেয়; না মিললে বা লাইসেন্স মুক্ত না হলে কমন্স সার্চ
  *      দিয়ে যাচাইযোগ্য বিকল্প ছবি খুঁজে নামায়।
  *   3. ফলাফল `out/result.json`-এ এবং বিকল্প ছবি `out/repl/`-এ থাকে; সেগুলো
@@ -18,6 +20,9 @@
  * চালানো:  node scripts/verify-media-credits.cjs credits-work/pending.json credits-work/out
  * প্রয়োজন: Node ≥ 20, ImageMagick (`convert`), commons.wikimedia.org ও upload/thumb.wikimedia.org-এ নেটওয়ার্ক।
  * পরিবেশ:  CREDITS_UA, CREDITS_DEADLINE_MIN, CREDITS_API_BASE, CREDITS_UPLOAD_BASE (টেস্টের জন্য)
+ *
+ * কমন্সের ছবি-সার্ভার রেট-লিমিট (HTTP 429) এড়াতে থাম্বনেইল ডাউনলোড কম ও ধীর রাখা হয়েছে;
+ * 429 এলে বিরতি নেওয়া হয় এবং প্রয়োজনে স্থানীয় মাপের রেন্ডার (ক্যাশে থাকার সম্ভাবনা বেশি) ব্যবহার করা হয়।
  */
 const { spawn } = require('node:child_process')
 const { createHash } = require('node:crypto')
@@ -30,7 +35,7 @@ const UA =
   `RuposhiBanglaCreditAudit/1.0 (+https://github.com/abdurrahman58nayem/ruposhibangla) Node.js/${process.version}`
 const API_BASE = process.env.CREDITS_API_BASE || ''
 const UPLOAD_BASE = process.env.CREDITS_UPLOAD_BASE || ''
-const DEADLINE_MS = Number(process.env.CREDITS_DEADLINE_MIN || 75) * 60_000
+const DEADLINE_MS = Number(process.env.CREDITS_DEADLINE_MIN || 60) * 60_000
 const startedAt = Date.now()
 
 const RASTER = 96
@@ -40,14 +45,18 @@ const CROP_THRESHOLD = 0.96
 const FULL_MARGIN = 0.04
 const CROP_MARGIN = 0.06
 const CROP_SCALES = [1, 0.85, 0.7]
-const THUMB_CONCURRENCY = 6
-const ENTRY_CONCURRENCY = 2
+const API_LIMIT = 2
+const API_GAP_MS = 60
+const DOWNLOAD_LIMIT = 2
+const DOWNLOAD_GAP_MS = 500
+const ENTRY_CONCURRENCY = 3
 const MAX_CATEGORY_FILES = 900
 const MAX_PAGE_IMAGES = 900
 const META_FIELDS = 'Artist|LicenseShortName|LicenseUrl|UsageTerms|AttributionRequired|Copyrighted|Credit|ObjectName|ImageDescription'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const sha1 = (buf) => createHash('sha1').update(buf).digest('hex')
+const stats = { api: 0, dlOk: 0, dl429: 0, dlOther: 0, dlError: 0, cooldowns: 0, failures: [] }
 
 async function pool(items, limit, worker) {
   const queue = [...items]
@@ -66,9 +75,49 @@ async function pool(items, limit, worker) {
   await Promise.all(runners)
 }
 
+/** একসঙ্গে সর্বোচ্চ `limit`টি কাজ এবং দুটি কাজের শুরুর মাঝে কমপক্ষে `gapMs` বিরতি */
+function limiter(limit, gapMs) {
+  let active = 0
+  let lastStart = 0
+  let timer = null
+  const queue = []
+  const pump = () => {
+    if (timer || !queue.length || active >= limit) return
+    const wait = lastStart + gapMs - Date.now()
+    if (wait > 0) {
+      timer = setTimeout(() => {
+        timer = null
+        pump()
+      }, wait)
+      return
+    }
+    const { fn, resolve, reject } = queue.shift()
+    active++
+    lastStart = Date.now()
+    Promise.resolve()
+      .then(fn)
+      .then(resolve, reject)
+      .finally(() => {
+        active--
+        pump()
+      })
+    pump()
+  }
+  return (fn) =>
+    new Promise((resolve, reject) => {
+      queue.push({ fn, resolve, reject })
+      pump()
+    })
+}
+
+const apiLimit = limiter(API_LIMIT, API_GAP_MS)
+const downloadLimit = limiter(DOWNLOAD_LIMIT, DOWNLOAD_GAP_MS)
+let cooldownUntil = 0
+let consecutive429 = 0
+
 /* ───────────────────────── network ───────────────────────── */
 
-async function fetchJson(url, body, tries = 5) {
+async function fetchJson(url, body, tries = 4) {
   let lastError
   for (let i = 0; i < tries; i++) {
     try {
@@ -93,38 +142,75 @@ async function fetchJson(url, body, tries = 5) {
     } catch (error) {
       lastError = error
       if (error.fatal || i === tries - 1) break
-      await sleep(1000 * (i + 1))
+      await sleep(2000 * (i + 1))
     }
   }
   throw lastError
 }
 
-async function api(host, params) {
+function api(host, params) {
   const base = API_BASE || `https://${host}/w/api.php`
   const body = new URLSearchParams({ format: 'json', formatversion: '2', ...params })
-  return fetchJson(base, body)
+  return apiLimit(() => {
+    stats.api++
+    return fetchJson(base, body)
+  })
 }
 
-async function fetchBuf(url, tries = 4) {
-  if (UPLOAD_BASE) url = UPLOAD_BASE + new URL(url).pathname
-  let lastError
-  for (let i = 0; i < tries; i++) {
-    try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'image/*,*/*' }, signal: AbortSignal.timeout(45_000) })
-      if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`)
-      if (!res.ok) {
-        const error = new Error(`HTTP ${res.status}`)
-        error.fatal = res.status === 400 || res.status === 403 || res.status === 404
-        throw error
-      }
-      return Buffer.from(await res.arrayBuffer())
-    } catch (error) {
-      lastError = error
-      if (error.fatal || i === tries - 1) break
-      await sleep(1000 * (i + 1))
-    }
+async function fetchOnce(url) {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'image/*,*/*' }, signal: AbortSignal.timeout(45_000) })
+    if (!res.ok) return { ok: false, status: res.status, retryAfter: res.headers.get('retry-after') }
+    return { ok: true, buf: Buffer.from(await res.arrayBuffer()) }
+  } catch (error) {
+    return { ok: false, status: 0, error: error.message }
   }
-  throw lastError
+}
+
+/**
+ * থাম্বনেইল ডাউনলোড — 429 এলে বিরতি, প্রয়োজনে বিকল্প URL (ক্যাশে থাকা রেন্ডার)।
+ * ফলাফল: { ok: true, buf } অথবা { ok: false, transient } — transient মানে নেটওয়ার্ক/রেট-লিমিটজনিত
+ * ব্যর্থতা (পরের রানে আবার চেষ্টা করা দরকার); ফাইল নেই (400/404/410) হলে transient = false।
+ */
+async function fetchBuf(url, fallbackUrl) {
+  return downloadLimit(async () => {
+    const wait = cooldownUntil - Date.now()
+    if (wait > 0) await sleep(wait)
+    let transient = false
+    for (const candidate of [url, fallbackUrl].filter(Boolean)) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const res = await fetchOnce(UPLOAD_BASE ? UPLOAD_BASE + new URL(candidate).pathname : candidate)
+        if (res.ok) {
+          stats.dlOk++
+          consecutive429 = 0
+          return { ok: true, buf: res.buf }
+        }
+        if (res.status === 429) {
+          stats.dl429++
+          consecutive429++
+          transient = true
+          const retryAfter = Number(res.retryAfter) || 0
+          if (consecutive429 >= 4) {
+            cooldownUntil = Date.now() + 30_000
+            consecutive429 = 0
+            stats.cooldowns++
+          }
+          await sleep(Math.max(retryAfter * 1000, [3000, 8000, 20_000][attempt]))
+          continue
+        }
+        if (res.status >= 500 || res.status === 0) {
+          stats.dlError++
+          transient = true
+          await sleep(2000 * (attempt + 1))
+          continue
+        }
+        stats.dlOther++
+        if (stats.failures.length < 60) stats.failures.push(`${res.status} ${candidate.slice(0, 140)}`)
+        break
+      }
+    }
+    return { ok: false, transient }
+  })
 }
 
 /* ───────────────────────── image helpers ───────────────────────── */
@@ -247,12 +333,12 @@ function fmtOf(mime, url) {
   if (m.includes('gif')) return 'gif'
   if (m.includes('webp')) return 'webp'
   if (m.includes('tiff')) return 'tiff'
-  const lower = String(url || '').toLowerCase()
-  if (/\.png($|\?)/.test(lower)) return 'png'
-  if (/\.gif($|\?)/.test(lower)) return 'gif'
-  if (/\.webp($|\?)/.test(lower)) return 'webp'
-  if (/\.tiff?($|\?)/.test(lower)) return 'tiff'
-  if (/\.jpe?g($|\?)/.test(lower)) return 'jpeg'
+  const lower = String(url || '').toLowerCase().split('?')[0]
+  if (lower.endsWith('.png')) return 'png'
+  if (lower.endsWith('.gif')) return 'gif'
+  if (lower.endsWith('.webp')) return 'webp'
+  if (lower.endsWith('.tif') || lower.endsWith('.tiff')) return 'tiff'
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'jpeg'
   return ''
 }
 
@@ -313,28 +399,39 @@ function parseSource(src) {
   return { type: 'other', host }
 }
 
-async function categoryFiles(title, cap = MAX_CATEGORY_FILES) {
-  const out = []
-  let cont = {}
-  while (out.length < cap) {
-    const json = await api('commons.wikimedia.org', { action: 'query', list: 'categorymembers', cmtitle: title, cmtype: 'file', cmlimit: '500', ...cont })
-    for (const member of json.query?.categorymembers || []) out.push(member.title)
-    if (!json.continue) break
-    cont = json.continue
+const INFO_PROPS = { action: 'query', prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: String(THUMB_WIDTH) }
+
+function collectInfos(json, out) {
+  for (const page of json.query?.pages || []) {
+    if (page.missing || !page.imageinfo?.length) continue
+    out.set(page.title, { title: page.title, ...page.imageinfo[0] })
   }
-  return out.slice(0, cap)
 }
 
-async function pageImages(host, title, cap = MAX_PAGE_IMAGES) {
-  const out = []
+/** ক্যাটাগরির সরাসরি ফাইলগুলো + তাদের ১২০px থাম্বনেইল তথ্য */
+async function categoryInfos(title, cap = MAX_CATEGORY_FILES) {
+  const out = new Map()
   let cont = {}
-  while (out.length < cap) {
-    const json = await api(host, { action: 'query', titles: title, prop: 'images', imlimit: '500', redirects: '1', ...cont })
-    for (const page of json.query?.pages || []) for (const image of page.images || []) out.push(image.title)
+  while (out.size < cap) {
+    const json = await api('commons.wikimedia.org', { ...INFO_PROPS, generator: 'categorymembers', gcmtitle: title, gcmtype: 'file', gcmlimit: '50', ...cont })
+    collectInfos(json, out)
     if (!json.continue) break
     cont = json.continue
   }
-  return [...new Set(out.filter((t) => /^File:/i.test(t)))].slice(0, cap)
+  return [...out.values()].slice(0, cap)
+}
+
+/** পাতায় ব্যবহৃত ফাইলগুলো + তাদের ১২০px থাম্বনেইল তথ্য */
+async function pageInfos(host, title, cap = MAX_PAGE_IMAGES) {
+  const out = new Map()
+  let cont = {}
+  while (out.size < cap) {
+    const json = await api(host, { ...INFO_PROPS, generator: 'images', titles: title, gimlimit: '50', redirects: '1', ...cont })
+    collectInfos(json, out)
+    if (!json.continue) break
+    cont = json.continue
+  }
+  return [...out.values()].filter((ii) => /^File:/i.test(ii.title)).slice(0, cap)
 }
 
 async function imageInfo(host, titles, { width = 0, meta = false } = {}) {
@@ -351,13 +448,14 @@ async function imageInfo(host, titles, { width = 0, meta = false } = {}) {
     if (width) params.iiurlwidth = String(width)
     if (meta) params.iiextmetadatafilter = META_FIELDS
     const json = await api(host, params)
-    for (const page of json.query?.pages || []) {
-      if (page.missing || !page.imageinfo?.length) continue
-      const info = page.imageinfo[0]
-      out.set(page.title, { title: page.title, ...info })
-    }
+    collectInfos(json, out)
   }
   return out
+}
+
+async function searchTitles(query, limit = 50) {
+  const json = await api('commons.wikimedia.org', { action: 'query', generator: 'search', gsrnamespace: '6', gsrsearch: query, gsrlimit: String(limit) })
+  return (json.query?.pages || []).map((page) => page.title).filter((title) => /^File:/i.test(title))
 }
 
 async function searchPages(query, limit = 50) {
@@ -414,26 +512,95 @@ function creditDecision(lic) {
   return { ok: true, credit: lic.artistKnown ? lic.artist : 'অজানা লেখক (পাবলিক ডোমেইন)' }
 }
 
+/* ───────────────────────── candidate selection ───────────────────────── */
+
+/** মূল ফাইলের long side `L`-এ রেন্ডার করলে যে মাপ হবে */
+function expectedAt(ii, L) {
+  const long = Math.max(ii.width, ii.height)
+  if (!(long >= L)) return null
+  const scale = L / long
+  return { w: Math.round(ii.width * scale), h: Math.round(ii.height * scale) }
+}
+
+/**
+ * মাপ দেখে প্রার্থীদের সংক্ষিপ্ত তালিকা:
+ *   t1 — স্থানীয় মাপের রেন্ডার (যেমন ৫০০px/৯৬০px) মূল ফাইল থেকে পাওয়া যায়
+ *   t2 — মূল ফাইলের মাপই স্থানীয় মাপ
+ *   t3 — অ্যাসপেক্ট এক, মূল ফাইল যথেষ্ট বড় (অন্য রেন্ডার/রাউন্ডিং)
+ *   t4 — স্থানীয় ছবি বর্গাকার (ক্রপ): যথেষ্ট বড় মূল ফাইল
+ */
+function tiers(entry, infos) {
+  const L = Math.max(entry.w, entry.h)
+  const S = Math.min(entry.w, entry.h)
+  const a = entry.w / entry.h
+  const square = entry.w === entry.h
+  const t1 = []
+  const t2 = []
+  const t3 = []
+  const t4 = []
+  for (const ii of infos) {
+    if (!ii.width || !ii.height) continue
+    const e = expectedAt(ii, L)
+    if (e && Math.abs(e.w - entry.w) <= 1 && Math.abs(e.h - entry.h) <= 2) {
+      t1.push(ii)
+      continue
+    }
+    if (Math.abs(ii.width - entry.w) <= 1 && Math.abs(ii.height - entry.h) <= 2) {
+      t2.push(ii)
+      continue
+    }
+    const diff = Math.abs(ii.width / ii.height / a - 1)
+    const long = Math.max(ii.width, ii.height)
+    if (square) {
+      if (Math.min(ii.width, ii.height) >= 0.6 * S && long >= S) t4.push({ ii, diff })
+    } else if (diff <= 0.006 && long >= 0.9 * L) {
+      t3.push({ ii, diff })
+    }
+  }
+  t3.sort((x, y) => x.diff - y.diff || Math.max(y.ii.width, y.ii.height) - Math.max(x.ii.width, x.ii.height))
+  t4.sort((x, y) => x.diff - y.diff || Math.max(y.ii.width, y.ii.height) - Math.max(x.ii.width, x.ii.height))
+  return { t1, t2, t3: t3.slice(0, 15).map((x) => x.ii), t4: t4.slice(0, 80).map((x) => x.ii) }
+}
+
+/** ১২০px থাম্বনেইল URL থেকে অন্য প্রস্থের রেন্ডার URL */
+function atWidth(thumbUrl, L) {
+  try {
+    const url = new URL(thumbUrl)
+    const match = url.pathname.match(/^(.*\/)(\d+)px-([^/]+)$/)
+    if (!match) return null
+    url.pathname = `${match[1]}${L}px-${match[3]}`
+    return url.toString()
+  } catch {
+    return null
+  }
+}
+
 /* ───────────────────────── matching ───────────────────────── */
 
-async function matchEntry(entry, titles, host = 'commons.wikimedia.org') {
-  const info = await imageInfo(host, titles, { width: THUMB_WIDTH })
+async function scoreCandidates(entry, infos) {
   const scored = []
-  await pool([...info.values()], THUMB_CONCURRENCY, async (ii) => {
+  let failed = 0
+  await pool(infos, 4, async (ii) => {
     const url = ii.thumburl || ii.url
-    const fmt = fmtOf(ii.thumbmime || ii.mime, url)
+    const fmt = fmtOf(ii.mime, url)
     if (!url || !fmt) return
     try {
-      const buf = await fetchBuf(url)
-      const raster = await grayRaster(buf, fmt)
+      // ১২০px থাম্বনেইল না এলে স্থানীয় প্রস্থের রেন্ডার (ক্যাশে থাকার সম্ভাবনা বেশি) বা মূল ফাইল
+      const fallback = ii.thumburl ? atWidth(ii.thumburl, entry.w) || ii.url : null
+      const res = await fetchBuf(url, fallback)
+      if (!res.ok) {
+        if (res.transient) failed++
+        return
+      }
+      const raster = await grayRaster(res.buf, fmt)
       const match = bestMatch(entry, raster)
       scored.push({ title: ii.title, ncc: Number(match.ncc.toFixed(4)), full: match.full, crop: match.crop, w: ii.width, h: ii.height, mime: ii.mime })
     } catch {
-      /* একটি প্রার্থীর থাম্বনেইল না এলে বাকি প্রার্থীদের ম্যাচিং চলে */
+      failed++
     }
   })
   scored.sort((a, b) => b.ncc - a.ncc || a.title.localeCompare(b.title))
-  return scored
+  return { scored, failed }
 }
 
 function qualifies(entry, candidate) {
@@ -454,6 +621,15 @@ function decide(entry, scored) {
     return { ...top, duplicates: strong.slice(1, 4).map((candidate) => candidate.title) }
   }
   return null
+}
+
+function dedupeScored(scored) {
+  const byTitle = new Map()
+  for (const item of scored) {
+    const previous = byTitle.get(item.title)
+    if (!previous || item.ncc > previous.ncc) byTitle.set(item.title, item)
+  }
+  return [...byTitle.values()].sort((a, b) => b.ncc - a.ncc || a.title.localeCompare(b.title))
 }
 
 /* ───────────────────────── replacement ───────────────────────── */
@@ -483,13 +659,15 @@ function scoreCandidate(entry, page, index) {
 }
 
 async function findReplacement(entry) {
-  if (!entry.query) return []
+  if (!entry.query) return { candidates: [], searched: true }
   const queries = [`intitle:"${entry.query}"`, `${entry.query} filetype:bitmap`]
   const found = new Map()
+  let searched = 0
   for (const query of queries) {
     let pages = []
     try {
       pages = await searchPages(query)
+      searched++
     } catch {
       continue
     }
@@ -501,7 +679,7 @@ async function findReplacement(entry) {
     })
     if (found.size >= 3) break
   }
-  return [...found.values()].sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3)
+  return { candidates: [...found.values()].sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3), searched: searched > 0 }
 }
 
 /* ───────────────────────── per-entry pipeline ───────────────────────── */
@@ -514,13 +692,14 @@ async function verifyMatch(out, top, scored) {
   for (const title of titles) {
     const ii = info.get(title)
     if (!ii) continue
-    const decision = creditDecision(licenseOf(ii.extmetadata))
+    const lic = licenseOf(ii.extmetadata)
+    const decision = creditDecision(lic)
     if (!chosen) {
-      chosen = { title, ii, lic: licenseOf(ii.extmetadata) }
+      chosen = { title, ii, lic }
       chosenDecision = decision
     }
     if (decision.ok) {
-      chosen = { title, ii, lic: licenseOf(ii.extmetadata) }
+      chosen = { title, ii, lic }
       chosenDecision = decision
       break
     }
@@ -559,79 +738,109 @@ async function verifyMatch(out, top, scored) {
   return true
 }
 
-function dedupeScored(scored) {
-  const byTitle = new Map()
-  for (const item of scored) {
-    const previous = byTitle.get(item.title)
-    if (!previous || item.ncc > previous.ncc) byTitle.set(item.title, item)
+/** প্রার্থীদের মাপ-ভিত্তিক সংক্ষিপ্ত তালিকা ধরে ধাপে ধাপে পিক্সেল-ম্যাচ */
+async function matchTiers(entry, out, infos, stage) {
+  const t = tiers(entry, infos)
+  out.shortlist = out.shortlist || {}
+  out.shortlist[stage] = { t1: t.t1.length, t2: t.t2.length, t3: t.t3.length, t4: t.t4.length }
+  const tried = []
+  for (const [name, list] of [['t1', t.t1], ['t2', t.t2], ['t3', t.t3], ['t4', t.t4]]) {
+    if (!list.length) continue
+    const { scored, failed } = await scoreCandidates(entry, list)
+    tried.push(`${name}:${scored.length}${failed ? `(${failed} failed)` : ''}`)
+    const top = decide(entry, scored)
+    if (top && (await verifyMatch(out, top, scored))) return true
+    // সবচেয়ে সম্ভাব্য প্রার্থীর থাম্বনেইল না এলে ছবি বদলানো হয় না — পরের রানে আবার চেষ্টা হয়
+    if (failed && (name === 't1' || name === 't2')) {
+      out.downloadFailed = true
+      break
+    }
   }
-  return [...byTitle.values()].sort((a, b) => b.ncc - a.ncc || a.title.localeCompare(b.title))
+  out.tried = `${out.tried || ''}${stage}[${tried.join(' ')}] `
+  return false
 }
 
 async function processEntry(entry, outDir) {
   const out = { file: entry.file, slug: entry.slug, subject: entry.subject, source: entry.source, status: 'pending', notes: [] }
   const src = parseSource(entry.source)
-  let scored = []
+  let lookupFailed = false
   try {
     if (src.type === 'file') {
       out.method = 'file-page'
-      scored = await matchEntry(entry, [src.title])
+      const info = await imageInfo('commons.wikimedia.org', [src.title], { width: THUMB_WIDTH })
+      if (await matchTiers(entry, out, [...info.values()], 'source')) return out
     } else if (src.type === 'category') {
       out.method = 'category'
-      const titles = await categoryFiles(src.title)
-      out.candidates = titles.length
-      scored = await matchEntry(entry, titles)
+      const infos = await categoryInfos(src.title)
+      out.candidates = infos.length
+      if (await matchTiers(entry, out, infos, 'source')) return out
     } else if (src.type === 'page') {
       out.method = 'gallery-page'
-      const titles = await pageImages('commons.wikimedia.org', src.title)
-      out.candidates = titles.length
-      scored = await matchEntry(entry, titles)
+      const infos = await pageInfos('commons.wikimedia.org', src.title)
+      out.candidates = infos.length
+      if (await matchTiers(entry, out, infos, 'source')) return out
     } else if (src.type === 'wikipedia') {
       out.method = 'wikipedia-page'
-      const titles = await pageImages(src.host, src.title)
-      out.candidates = titles.length
-      scored = await matchEntry(entry, titles, src.host)
+      const infos = await pageInfos(src.host, src.title)
+      out.candidates = infos.length
+      if (await matchTiers(entry, out, infos, 'source')) return out
     } else {
       out.method = src.type
     }
-    let top = decide(entry, scored)
-    if (top && (await verifyMatch(out, top, scored))) return out
-    out.notes = [...new Set(out.notes)]
 
     // উৎস-পাতায় না মিললে প্রজাতির নামে কমন্স সার্চের ফলাফলের সঙ্গে মেলানো
-    if (entry.query) {
+    if (entry.query && !out.downloadFailed) {
       const titles = new Set()
+      let searched = 0
       for (const query of [`intitle:"${entry.query}"`, `${entry.query} filetype:bitmap`]) {
         try {
-          for (const page of await searchPages(query)) titles.add(page.title)
+          for (const title of await searchTitles(query)) titles.add(title)
+          searched++
         } catch {
           /* পরের কুয়েরিতে যায় */
         }
       }
       out.searchCandidates = titles.size
-      if (titles.size) {
-        scored = dedupeScored(scored.concat(await matchEntry(entry, [...titles])))
-        top = decide(entry, scored)
+      if (searched) {
         out.method = `${out.method}+search`
-        if (top && (await verifyMatch(out, top, scored))) return out
+        if (titles.size) {
+          const info = await imageInfo('commons.wikimedia.org', [...titles], { width: THUMB_WIDTH })
+          if (await matchTiers(entry, out, [...info.values()], 'search')) return out
+        }
+      } else {
+        lookupFailed = true
       }
     }
-    out.best = scored.slice(0, 3).map((s) => ({ title: s.title, ncc: s.ncc, full: s.full }))
-    if (!top) out.notes.push(['empty', 'other'].includes(src.type) ? 'no Commons source recorded' : 'no pixel match above threshold')
   } catch (error) {
     out.notes.push(`error: ${error.message}`)
+    lookupFailed = true
   }
 
+  if (out.downloadFailed || lookupFailed) {
+    out.notes.push(out.downloadFailed ? 'thumbnail download failed; will retry' : 'source lookup failed; will retry')
+    return out
+  }
+  out.notes.push(['empty', 'other'].includes(src.type) ? 'no Commons source recorded' : 'no pixel match above threshold')
   out.notes = [...new Set(out.notes)]
+
   try {
-    const candidates = await findReplacement(entry)
+    const { candidates, searched } = await findReplacement(entry)
+    if (!searched) {
+      out.notes.push('replacement search failed; will retry')
+      return out
+    }
     if (!candidates.length) {
       out.notes.push('no replacement candidate found')
       return out
     }
     const pick = candidates[0]
     const url = pick.ii.thumburl || pick.ii.url
-    const buf = await fetchBuf(url)
+    const res = await fetchBuf(url, pick.ii.url)
+    if (!res.ok) {
+      out.notes.push(res.transient ? 'replacement download failed; will retry' : 'replacement file unavailable')
+      return out
+    }
+    const buf = res.buf
     const ext = pick.ii.mime === 'image/png' ? 'png' : 'jpg'
     const name = `${String(entry.index).padStart(4, '0')}.${ext}`
     await fsp.writeFile(path.join(outDir, 'repl', name), buf)
@@ -668,12 +877,28 @@ async function main() {
   const pending = JSON.parse(await fsp.readFile(input, 'utf8'))
   await fsp.mkdir(path.join(outDir, 'repl'), { recursive: true })
 
+  // আগের রানের ফলাফল থাকলে সেখান থেকে শুরু (resume)
+  const results = new Array(pending.length)
+  let resumed = 0
+  try {
+    const previous = JSON.parse(await fsp.readFile(path.join(outDir, 'result.json'), 'utf8'))
+    const byFile = new Map((previous.entries || []).map((entry) => [entry.file, entry]))
+    pending.forEach((entry, index) => {
+      const done = byFile.get(entry.file)
+      if (done) {
+        results[index] = done
+        resumed++
+      }
+    })
+  } catch {
+    /* নতুন রান */
+  }
+
   const order = { file: 0, category: 1, page: 2, wikipedia: 3, other: 4, empty: 5 }
   const entries = pending.map((entry, index) => ({ ...entry, index, thumb: Buffer.from(entry.thumb, 'base64') }))
   entries.sort((a, b) => order[parseSource(a.source).type] - order[parseSource(b.source).type] || a.index - b.index)
 
-  const results = new Array(entries.length)
-  let done = 0
+  let done = resumed
   let stopped = false
   let writeChain = Promise.resolve()
   const writeResults = () => {
@@ -686,35 +911,33 @@ async function main() {
     })
     return writeChain
   }
+  const log = (line) => fsp.appendFile(path.join(outDir, 'log.txt'), `${new Date().toISOString()} ${line}\n`)
+
   await pool(entries, ENTRY_CONCURRENCY, async (entry) => {
+    if (results[entry.index]) return
     if (stopped) return
     if (Date.now() - startedAt > DEADLINE_MS) {
       stopped = true
       return
     }
-    results[entry.index] = await processEntry(entry, outDir)
+    const result = await processEntry(entry, outDir)
+    results[entry.index] = result
     done++
-    if (done % 20 === 0) {
-      await writeResults()
-      console.log(`[${done}/${entries.length}] ${entry.file}`)
-    }
+    await log(`entry ${entry.file} ${result.status} ${result.method} shortlist=${JSON.stringify(result.shortlist || {})} tried=${result.tried || ''} dl=${stats.dlOk}/${stats.dl429}/${stats.dlOther} notes=${JSON.stringify(result.notes)}`)
+    if (done % 15 === 0) await writeResults()
   })
   await writeResults()
 
   const finished = results.filter(Boolean)
-  const summary = { total: entries.length, finished: finished.length, verified: 0, replace: 0, pending: 0, byMethod: {} }
+  const summary = { total: entries.length, finished: finished.length, resumed, verified: 0, replace: 0, pending: 0, byMethod: {}, downloads: { ...stats, failures: undefined }, failures: stats.failures }
   for (const result of finished) {
     summary[result.status] = (summary[result.status] || 0) + 1
     const method = result.status === 'replace' ? `${result.method}→replace` : result.status === 'verified' ? `${result.method}→verified` : result.method
     summary.byMethod[method] = (summary.byMethod[method] || 0) + 1
   }
   await fsp.writeFile(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2))
+  await log(`done ${JSON.stringify(summary)}`)
   console.log(JSON.stringify(summary, null, 2))
-  const unresolved = finished.filter((r) => r.status === 'pending')
-  if (unresolved.length) {
-    console.log('unresolved:')
-    for (const r of unresolved) console.log(`  ${r.file} — ${r.notes.join(' | ')}`)
-  }
 }
 
 if (require.main === module) {
@@ -724,4 +947,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = { areaResample32, grayRaster, localThumb, ncc, parseSource, stripHtml, licenseOf }
+module.exports = { areaResample32, grayRaster, localThumb, ncc, parseSource, stripHtml, licenseOf, tiers, expectedAt }
