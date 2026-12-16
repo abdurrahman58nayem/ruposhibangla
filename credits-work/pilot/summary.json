@@ -1,7 +1,7 @@
 {
   "total": 20,
   "finished": 20,
-  "resumed": 0,
+  "resumed": 20,
   "verified": 0,
   "replace": 0,
   "pending": 20,
@@ -14,12 +14,13 @@
     "empty+search": 1
   },
   "downloads": {
-    "api": 48,
-    "dlOk": 154,
+    "api": 0,
+    "dlOk": 0,
     "dl429": 0,
     "dlOther": 0,
     "dlError": 0,
     "cooldowns": 0
   },
-  "failures": []
+  "failures": [],
+  "errors": []
 }
