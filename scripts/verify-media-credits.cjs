@@ -40,7 +40,7 @@ const startedAt = Date.now()
 
 const RASTER = 96
 const THUMB_WIDTH = 120
-const FULL_THRESHOLD = 0.93
+const FULL_THRESHOLD = 0.95
 const CROP_THRESHOLD = 0.96
 const FULL_MARGIN = 0.04
 const CROP_MARGIN = 0.06
@@ -168,22 +168,22 @@ async function fetchOnce(url) {
 }
 
 /**
- * থাম্বনেইল ডাউনলোড — 429 এলে বিরতি, প্রয়োজনে বিকল্প URL (ক্যাশে থাকা রেন্ডার)।
- * ফলাফল: { ok: true, buf } অথবা { ok: false, transient } — transient মানে নেটওয়ার্ক/রেট-লিমিটজনিত
+ * থাম্বনেইল ডাউনলোড — 429 এলে বিরতি, প্রয়োজনে বিকল্প URL (ক্যাশে থাকা রেন্ডার)। candidates: [{ url, fmt }]
+ * ফলাফল: { ok: true, buf, fmt } অথবা { ok: false, transient } — transient মানে নেটওয়ার্ক/রেট-লিমিটজনিত
  * ব্যর্থতা (পরের রানে আবার চেষ্টা করা দরকার); ফাইল নেই (400/404/410) হলে transient = false।
  */
-async function fetchBuf(url, fallbackUrl) {
+async function fetchBuf(candidates) {
   return downloadLimit(async () => {
     const wait = cooldownUntil - Date.now()
     if (wait > 0) await sleep(wait)
     let transient = false
-    for (const candidate of [url, fallbackUrl].filter(Boolean)) {
+    for (const candidate of candidates) {
       for (let attempt = 0; attempt < 3; attempt++) {
-        const res = await fetchOnce(UPLOAD_BASE ? UPLOAD_BASE + new URL(candidate).pathname : candidate)
+        const res = await fetchOnce(UPLOAD_BASE ? UPLOAD_BASE + new URL(candidate.url).pathname : candidate.url)
         if (res.ok) {
           stats.dlOk++
           consecutive429 = 0
-          return { ok: true, buf: res.buf }
+          return { ok: true, buf: res.buf, fmt: candidate.fmt }
         }
         if (res.status === 429) {
           stats.dl429++
@@ -205,7 +205,7 @@ async function fetchBuf(url, fallbackUrl) {
           continue
         }
         stats.dlOther++
-        if (stats.failures.length < 60) stats.failures.push(`${res.status} ${candidate.slice(0, 140)}`)
+        if (stats.failures.length < 60) stats.failures.push(`${res.status} ${candidate.url.slice(0, 140)}`)
         break
       }
     }
@@ -399,7 +399,7 @@ function parseSource(src) {
   return { type: 'other', host }
 }
 
-const INFO_PROPS = { action: 'query', prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: String(THUMB_WIDTH) }
+const INFO_PROPS = { action: 'query', prop: 'imageinfo', iiprop: 'url|size|mime|thumbmime', iiurlwidth: String(THUMB_WIDTH) }
 
 function collectInfos(json, out) {
   for (const page of json.query?.pages || []) {
@@ -442,7 +442,7 @@ async function imageInfo(host, titles, { width = 0, meta = false } = {}) {
       action: 'query',
       titles: batch.join('|'),
       prop: 'imageinfo',
-      iiprop: `url|size|mime${meta ? '|sha1|extmetadata' : ''}`,
+      iiprop: `url|size|mime${width ? '|thumbmime' : ''}${meta ? '|sha1|extmetadata' : ''}`,
       redirects: '1',
     }
     if (width) params.iiurlwidth = String(width)
@@ -488,13 +488,46 @@ function stripHtml(value) {
     .trim()
 }
 
+const UNKNOWN_ARTIST = /^(unknown|unknown author|anonymous|anon|unbekannt|inconnu|desconocido|own work|self-published|own photo|my own work|অজানা)$/i
+
+/**
+ * extmetadata-এর Artist/Credit ক্ষেত্র → ক্রেডিট-লাইনে দেখানোর উপযোগী লেখকের নাম
+ * (scripts/link-commons-images.py-এর clean_html-এর মতো: প্রথম লাইন, ইমেইল/URL/ক্যামেরার তথ্য বাদ,
+ * “(c)”/“© বছর”/“en:User:” উপসর্গ বাদ, দ্বৈত পুনরাবৃত্তি সাফ)।
+ */
+function cleanArtist(value) {
+  const text = String(value || '')
+    .replace(/<\/?(?:br|p|div|li|tr|td|th|table|ul|ol|h[1-6])\b[^>]*>/gi, '\n')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+  let name = text.split('\n').map((line) => line.replace(/\s+/g, ' ').trim()).find(Boolean) || ''
+  for (const marker of ['[at]', '@', 'http', 'www.', ',']) {
+    if (name.includes(marker)) name = name.split(marker)[0]
+  }
+  name = name
+    .trim()
+    .replace(/^[\s/–—-]+|[\s/–—-]+$/g, '')
+    .replace(/^(?:\(c\)|©|copyright)\s*(?:\d{4}(?!\d)[-–/]?\s*)?/i, '')
+    .replace(/^[a-z]{2,3}:User:/i, '')
+    .replace(/^User:/i, '')
+    .trim()
+  const half = name.length / 2
+  if (name.length > 8 && Number.isInteger(half) && name.slice(0, half) === name.slice(half)) name = name.slice(0, half)
+  return name.slice(0, 90)
+}
+
 function licenseOf(ext) {
   const value = (key) => stripHtml(ext?.[key]?.value)
   const short = value('LicenseShortName')
   const usage = value('UsageTerms')
   const url = value('LicenseUrl')
   const credit = value('Credit')
-  const artist = value('Artist') || (/^(own work|self-published)/i.test(credit) ? '' : credit)
+  const artist = cleanArtist(ext?.Artist?.value) || (/^(own work|self-published)/i.test(credit) ? '' : cleanArtist(credit))
   const name = short || usage
   const lower = name.toLowerCase()
   const nonFree = /\b(nc|nd|non-?commercial|no ?deriv|fair use|all rights reserved)\b/.test(lower) || /by-nc|by-nd/.test(url)
@@ -502,8 +535,8 @@ function licenseOf(ext) {
     !nonFree &&
     /^(cc[ -]?by|cc0|cc-zero|public domain|pd\b|pd-|gfdl|attribution|free art|fal\b|no restrictions|copyrighted free use|cc[ -]?pddl)/.test(lower)
   const publicDomain = /^(cc0|cc-zero|public domain|pd\b|pd-|no restrictions|cc[ -]?pddl)/.test(lower) || /publicdomain\/zero/.test(url)
-  const artistKnown = Boolean(artist) && !/^(unknown|unknown author|anonymous|অজানা)$/i.test(artist)
-  return { name, url, artist: artist.slice(0, 200), artistKnown, free, publicDomain }
+  const artistKnown = Boolean(artist) && !UNKNOWN_ARTIST.test(artist)
+  return { name, url, artist, artistKnown, free, publicDomain }
 }
 
 function creditDecision(lic) {
@@ -581,23 +614,26 @@ async function scoreCandidates(entry, infos) {
   const scored = []
   let failed = 0
   await pool(infos, 4, async (ii) => {
-    const url = ii.thumburl || ii.url
-    const fmt = fmtOf(ii.mime, url)
-    if (!url || !fmt) return
+    const thumbUrl = ii.thumburl || ii.url
+    const thumbFmt = fmtOf(ii.thumburl ? ii.thumbmime || ii.mime : ii.mime, thumbUrl)
+    if (!thumbUrl || !thumbFmt) return
     try {
       // ১২০px থাম্বনেইল না এলে স্থানীয় প্রস্থের রেন্ডার (ক্যাশে থাকার সম্ভাবনা বেশি) বা মূল ফাইল
-      const fallback = ii.thumburl ? atWidth(ii.thumburl, entry.w) || ii.url : null
-      const res = await fetchBuf(url, fallback)
+      const wideUrl = ii.thumburl ? atWidth(ii.thumburl, entry.w) : null
+      const list = [{ url: thumbUrl, fmt: thumbFmt }]
+      if (wideUrl) list.push({ url: wideUrl, fmt: thumbFmt })
+      if (ii.url && ii.url !== thumbUrl && ii.url !== wideUrl) list.push({ url: ii.url, fmt: fmtOf(ii.mime, ii.url) })
+      const res = await fetchBuf(list.filter((candidate) => candidate.fmt))
       if (!res.ok) {
         if (res.transient) failed++
         return
       }
-      const raster = await grayRaster(res.buf, fmt)
+      const raster = await grayRaster(res.buf, res.fmt)
       const match = bestMatch(entry, raster)
       scored.push({ title: ii.title, ncc: Number(match.ncc.toFixed(4)), full: match.full, crop: match.crop, w: ii.width, h: ii.height, mime: ii.mime })
     } catch (error) {
       failed++
-      if (stats.errors.length < 20) stats.errors.push(`${ii.title} [${fmt} ${res.buf.length}b]: ${error.message}`)
+      if (stats.errors.length < 20) stats.errors.push(`${ii.title} [${res?.fmt || thumbFmt}]: ${error.message}`)
     }
   })
   scored.sort((a, b) => b.ncc - a.ncc || a.title.localeCompare(b.title))
@@ -636,7 +672,84 @@ function dedupeScored(scored) {
 /* ───────────────────────── replacement ───────────────────────── */
 
 const EXCLUDE_TITLE =
-  /\b(map|maps|range|distribution|stamp|stamps|diagram|diagrams|drawing|drawings|illustration|illustrations|plate|plates|logo|logos|icon|icons|chart|charts|graph|graphs|flag|flags|coat|seal|signature|poster|posters|label|labels|scan|scans|page|pages|book|books|manuscript|document|text|postcard|banknote|coin|coins|statue|sculpture|painting|engraving|lithograph|sketch|silhouette|locator|blank|template|svg|taxobox|barnstar|award|ribbon|banner)\b/i
+  /\b(map|maps|range|distribution|stamp|stamps|diagram|diagrams|drawing|drawings|illustration|illustrations|plate|plates|logo|logos|icon|icons|chart|charts|graph|graphs|flag|flags|coat|seal|signature|poster|posters|label|labels|scan|scans|page|pages|book|books|manuscript|document|text|postcard|banknote|coin|coins|statue|sculpture|painting|engraving|lithograph|sketch|silhouette|locator|blank|template|svg|taxobox|barnstar|award|ribbon|banner|specimen|specimens|skull|skull|skeleton|fossil|footprint|taxidermy|herbarium|cartoon|comic|meme|screenshot|collage|montage|toy|plush)\b/i
+
+/* ───────────────────────── replacement guards ───────────────────────── */
+
+const BINOMIAL = /^[A-Z][a-z]+\s+[a-z]{3,}(?:-[a-z]+)*$/
+const RANK_MARKER = /^(?:var|subsp|ssp|f|fo|forma|cv|cultivar)$/i
+const UNCERTAIN_ABBR = /\b(?:cf|aff|sp|spp|spec)\.(?=\s|$)/i
+// লাতিন-ধর্মী প্রত্যয় — উপ-প্রজাতি/প্রকরণের নাম সাধারণত এগুলোতে শেষ হয়
+const LATIN_ENDINGS = ['ensis', 'oides', 'opsis', 'folia', 'folium', 'folius', 'phylla', 'phyllum', 'carpa', 'carpum', 'nervia', 'flora', 'florum', 'antha', 'anthum', 'sperma', 'lepis', 'stachya', 'clada', 'rhiza', 'rrhiza', 'loba', 'lobum', 'caulis', 'poda', 'pogon', 'ina', 'inus', 'inum', 'ana', 'anus', 'anum', 'aria', 'arium', 'ata', 'atus', 'atum', 'ica', 'icus', 'icum', 'ii', 'ae', 'ia', 'ium', 'ius', 'ea', 'eum', 'eus', 'ua', 'uum', 'uus', 'oa', 'oon', 'um', 'us', 'is', 'os', 'on', 'en', 'er', 'or', 'ax', 'ex', 'ix', 'ox', 'ux', 'ys', 'a', 'i']
+// শিরোনামে প্রজাতির নামের পরে আসতে পারে এমন সাধারণ ইংরেজি/স্থাননাম/স্থানীয় নাম (লাতিন-ধর্মী প্রত্যয়সহ)
+const TITLE_STOPWORDS = new Set(
+  `area idea data camera flora fauna extra ultra mega sofa cola soda pizza pasta toga zebra panda tuna yucca banana papaya guava cobra mamba llama alpaca vicuna larva pupa stigma samara delta taiga tundra mesa lava magma caldera peninsula panorama diorama drama trauma plasma enigma india china korea java sumatra papua africa america asia australia malaysia indonesia lanka cuba florida georgia virginia carolina california colombia venezuela argentina bolivia panama guinea nigeria somalia tanzania zambia kenya uganda ethiopia algeria tunisia libya syria arabia persia russia siberia burma mongolia anatolia romania bulgaria serbia croatia albania macedonia ukraine lithuania latvia estonia armenia angola botswana namibia orissa kerala goa karnataka maharashtra haryana tripura meghalaya kolkata bangalore patna agartala kohima dhaka khulna cumilla bogura sitakunda lawachara bhawal sea tea areca gewa keora cowpea canola okra carambola kamranga kadamba krishnachura aparajita hasnahena rajanigandha dahlia zinnia shapla padma kochuripana azolla salvinia pistia mula jhinga chichinga bhorta shosha ada jeera dhonepata pudina baka kalka champa surja chandrima ashoka acacia gardenia mahua
+   aquarium stadium forum museum album quantum spectrum bacterium septum sternum cranium cerebrum cerebellum atrium duodenum ileum jejunum rectum ovum vacuum medium podium quorum serum opium herbarium arboretum terrarium vivarium paludarium riparium insectarium mycelium hymenium capitulum sporangium peridium chrysanthemum capsicum cardamom datum stratum erratum
+   campus lotus crocus hibiscus cactus nucleus virus fetus thallus pileus nautilus hippopotamus octopus platypus fungus genus humus detritus eucalyptus mauritius belarus
+   basis axis pelvis testis penis iris cannabis gratis finis tennis paris mantis chrysalis oasis crisis thesis analysis
+   taxi safari sushi deli mini bikini chilli fungi loci graffiti confetti macaroni zucchini bonsai samurai origami tsunami martini spaghetti
+   media criteria trivia bacteria malaria insomnia amnesia dementia
+   moon balloon cartoon lagoon typhoon monsoon cosmos chaos
+   heron falcon pigeon gibbon bison lion python monitor scorpion antlion onion cinnamon cotton monsoon division region nation population collection exhibition cultivation pollination germination irrigation incubation gestation lactation season canyon cavern taxon person surgeon prison poison weapon reason horizon crimson marathon electron proton photon neutron carbon silicon icon wagon dragon common ribbon bacon beacon oignon
+   golden wooden broken hidden fallen frozen chosen open often even seven eleven garden chicken children women oxen lichen pollen stamen raven oven queen green then when
+   under over after other water river flower flowers tiger spider summer winter order member number letter matter father mother sister brother daughter hunter fisher gardener farmer worker teacher driver player singer dancer swimmer runner climber flyer feather weather leather silver copper beaver otter badger hamster deer reindeer adder viper salamander mudskipper flounder snapper grouper croaker puffer shoveler kingfisher woodpecker flowerpecker warbler flycatcher plover sandpiper diver surfer walker hiker biker rider angler rower paddler camper explorer discoverer pioneer settler villager laborer labourer researcher photographer painter writer builder maker seller buyer trader keeper breeder trainer handler officer soldier lecturer professor manager engineer developer designer planner promoter organizer organiser publisher printer baker butcher grocer miller miner landscaper forester ranger warden poacher tuber creeper pepper ginger coriander vetiver sunflower safflower cauliflower cucumber madhupur kanpur harbor harbour sector castor camphor gulmohar gajor tier wasser garten meer samen blätter blüten wurzeln käfer adler reiher sperber pieper kaninchen knospen früchten
+   minor major alligator predator pollinator vector indicator creator curator director author editor translator index simplex matrix fox
+   strata sonata cantata regatta status apparatus hiatus aria aquaria herbaria terraria vivaria
+   flor fruta fruto hoja hojas semilla semillas planta plantas arbol árbol`
+    .split(/\s+/)
+    .filter(Boolean),
+)
+
+function isBinomial(query) {
+  return BINOMIAL.test(String(query || '').trim())
+}
+
+/**
+ * শিরোনামে প্রশ্নের দ্বিপদ নামের পরে উপ-প্রজাতি/প্রকরণ/কাল্টিভারের নাম থাকলে { kind, name }; না থাকলে null।
+ * kind: 'rank' (var./subsp./f.), 'cultivar' (উদ্ধৃত নাম), 'epithet' (লাতিন-ধর্মী তৃতীয় নাম)
+ */
+function infraspecificReason(query, title) {
+  const words = query.toLowerCase().split(/\s+/)
+  const ql = words.join(' ')
+  const lower = title.toLowerCase()
+  const idx = lower.indexOf(ql)
+  if (idx < 0) return null
+  if (/[a-z0-9]/.test(lower[idx - 1] || '') || /[a-z0-9]/.test(lower[idx + ql.length] || '')) return null
+  const rest = title.slice(idx + ql.length)
+  // নামের ঠিক পরে ড্যাশ/কোলন থাকলে পরের শব্দটি সাধারণত স্থানীয় নাম (“Saraca asoca- ashoka tree”)
+  const direct = /^[\-–—:;,]/.test(rest)
+  let m = rest.match(/^[\s,;:()[\]\-–—]*(['"‘“])([^'"’”]{1,40})['"’”]/)
+  if (m) return { kind: 'cultivar', name: m[2].trim() }
+  m = rest.match(/^[\s,;:()[\]\-–—]*(?:(var|subsp|ssp|fo|forma|cv|cultivar)\.?|f\.)(?=\s|$)(?:\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ.'’-]*))?/i)
+  if (m) return { kind: 'rank', name: (m[1] ? `${m[1]}. ${m[2] || ''}` : `f. ${m[2] || ''}`).trim().replace(/\.(jpe?g|png|gif|tiff?)$/i, '') }
+  m = rest.match(/^[\s,;:()[\]\-–—]*([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*)/)
+  if (!m) return null
+  const tok = m[1].replace(/[.'’-]+$/, '')
+  if (!direct && tok.length >= 3 && tok === tok.toLowerCase() && LATIN_ENDINGS.some((end) => tok.endsWith(end)) && !TITLE_STOPWORDS.has(tok) && tok !== words[1]) {
+    return { kind: 'epithet', name: tok }
+  }
+  return null
+}
+
+/** যাচাইকৃত ছবির শিরোনামে প্রশ্নের গণের সঙ্গে ভিন্ন প্রজাতি/উপ-প্রজাতির নাম থাকলে তা চিহ্নিত করে (ক্রেডিট ঠিক, কিন্তু প্রজাতি যাচাই করা দরকার) */
+function identityNotes(query, title) {
+  const q = String(query || '').trim()
+  if (!isBinomial(q)) return []
+  const [genus, epithet] = q.toLowerCase().split(/\s+/)
+  const notes = []
+  const re = new RegExp(`\\b${genus}\\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*)`, 'gi')
+  let m
+  while ((m = re.exec(title))) {
+    const raw = m[1].replace(/[.'’-]+$/, '').replace(/\d+$/, '')
+    const tok = raw.toLowerCase()
+    if (tok.length >= 3 && tok !== epithet && raw === tok && LATIN_ENDINGS.some((end) => tok.endsWith(end)) && !TITLE_STOPWORDS.has(tok)) {
+      notes.push({ kind: 'species', name: `${genus[0].toUpperCase()}${genus.slice(1)} ${tok}` })
+    }
+  }
+  const below = infraspecificReason(q, title)
+  if (below) notes.push({ kind: 'infraspecific', name: below.name, via: below.kind })
+  return notes
+}
 
 function scoreCandidate(entry, page, index) {
   const ii = page.imageinfo[0]
@@ -646,14 +759,31 @@ function scoreCandidate(entry, page, index) {
   if (!(ii.width >= 600 && ii.height >= 400)) return null
   const title = page.title.replace(/^File:/i, '')
   if (EXCLUDE_TITLE.test(title)) return null
-  const query = (entry.query || '').toLowerCase()
+  if (/[?¿]/.test(title)) return null // অনিশ্চিত শনাক্তকরণ
+  const query = String(entry.query || '').trim()
   const lower = title.toLowerCase()
-  if (/\bsp\.|\bspp\.|\bcf\.|\baff\./.test(lower) && query && !lower.includes(query)) return null
   const description = `${stripHtml(ii.extmetadata?.ObjectName?.value)} ${stripHtml(ii.extmetadata?.ImageDescription?.value)}`.toLowerCase()
   let score = Math.max(0, 3 - index / 10)
-  if (query && lower.includes(query)) score += 4
-  else if (query && lower.includes(query.split(' ')[0])) score += 1.5
-  if (query && description.includes(query)) score += 1
+  if (query) {
+    const ql = query.toLowerCase()
+    const words = ql.split(/\s+/).filter(Boolean)
+    const binomial = isBinomial(query)
+    const hay = `${lower} ${description}`
+    if (binomial) {
+      // দ্বিপদ নামটি শিরোনাম বা বিবরণে হুবহু থাকতে হবে; “sp./cf.” বা উপ-প্রজাতি/প্রকরণের নাম থাকলে বাতিল
+      if (!hay.includes(ql)) return null
+      if (UNCERTAIN_ABBR.test(title)) return null
+      if (infraspecificReason(query, title)) return null
+    } else {
+      const hits = words.filter((word) => hay.includes(word)).length
+      const need = words.length >= 3 ? Math.ceil(words.length / 2) : 1
+      if (hits < need) return null
+      if (words.length <= 2 && !hay.includes(words[0])) return null
+    }
+    if (lower.includes(ql)) score += 4
+    else if (description.includes(ql)) score += 2
+    else if (lower.includes(words[0])) score += 1
+  }
   if (ii.mime === 'image/jpeg') score += 0.5
   if (lic.publicDomain) score += 0.2
   return { title: page.title, score: Number(score.toFixed(2)), index, lic, ii }
@@ -685,7 +815,7 @@ async function findReplacement(entry) {
 
 /* ───────────────────────── per-entry pipeline ───────────────────────── */
 
-async function verifyMatch(out, top, scored) {
+async function verifyMatch(entry, out, top, scored) {
   const titles = [top.title, ...(top.duplicates || [])]
   const info = await imageInfo('commons.wikimedia.org', titles, { meta: true })
   let chosen = null
@@ -732,6 +862,8 @@ async function verifyMatch(out, top, scored) {
     return false
   }
   out.status = 'verified'
+  const identity = identityNotes(entry.query, chosen.title)
+  if (identity.length) out.identity = identity
   const runnerUp = scored.find((candidate) => candidate.title !== chosen.title)
   if (runnerUp && runnerUp.ncc >= FULL_THRESHOLD && top.ncc - runnerUp.ncc < FULL_MARGIN) {
     out.notes.push(`near-duplicate candidates: ${scored.filter((c) => c.title !== chosen.title).slice(0, 2).map((s) => `${s.title} (${s.ncc})`).join('; ')}`)
@@ -740,19 +872,21 @@ async function verifyMatch(out, top, scored) {
 }
 
 /** প্রার্থীদের মাপ-ভিত্তিক সংক্ষিপ্ত তালিকা ধরে ধাপে ধাপে পিক্সেল-ম্যাচ */
-async function matchTiers(entry, out, infos, stage) {
+async function matchTiers(entry, out, infos, stage, always = []) {
   const t = tiers(entry, infos)
+  const seen = new Set([...t.t1, ...t.t2, ...t.t3, ...t.t4])
+  const src = always.filter((ii) => !seen.has(ii))
   out.shortlist = out.shortlist || {}
-  out.shortlist[stage] = { t1: t.t1.length, t2: t.t2.length, t3: t.t3.length, t4: t.t4.length }
+  out.shortlist[stage] = { t1: t.t1.length, t2: t.t2.length, t3: t.t3.length, t4: t.t4.length, src: src.length }
   const tried = []
-  for (const [name, list] of [['t1', t.t1], ['t2', t.t2], ['t3', t.t3], ['t4', t.t4]]) {
+  for (const [name, list] of [['t1', t.t1], ['t2', t.t2], ['t3', t.t3], ['t4', t.t4], ['src', src]]) {
     if (!list.length) continue
     const { scored, failed } = await scoreCandidates(entry, list)
     tried.push(`${name}:${scored.length}${failed ? `(${failed} failed)` : ''}`)
     const top = decide(entry, scored)
-    if (top && (await verifyMatch(out, top, scored))) return true
+    if (top && (await verifyMatch(entry, out, top, scored))) return true
     // সবচেয়ে সম্ভাব্য প্রার্থীর থাম্বনেইল না এলে ছবি বদলানো হয় না — পরের রানে আবার চেষ্টা হয়
-    if (failed && (name === 't1' || name === 't2')) {
+    if (failed && (name === 't1' || name === 't2' || name === 'src')) {
       out.downloadFailed = true
       break
     }
@@ -768,8 +902,9 @@ async function processEntry(entry, outDir) {
   try {
     if (src.type === 'file') {
       out.method = 'file-page'
-      const info = await imageInfo('commons.wikimedia.org', [src.title], { width: THUMB_WIDTH })
-      if (await matchTiers(entry, out, [...info.values()], 'source')) return out
+      const infos = [...(await imageInfo('commons.wikimedia.org', [src.title], { width: THUMB_WIDTH })).values()]
+      // উৎস-ফাইলটি মাপের সংক্ষিপ্ত তালিকায় না পড়লেও (যেমন ক্রপ করা ছবি) শেষ ধাপে সেটি ক্রপ-ম্যাচ করা হয়
+      if (await matchTiers(entry, out, infos, 'source', infos)) return out
     } else if (src.type === 'category') {
       out.method = 'category'
       const infos = await categoryInfos(src.title)
@@ -835,8 +970,12 @@ async function processEntry(entry, outDir) {
       return out
     }
     const pick = candidates[0]
-    const url = pick.ii.thumburl || pick.ii.url
-    const res = await fetchBuf(url, pick.ii.url)
+    const res = await fetchBuf(
+      [pick.ii.thumburl || pick.ii.url, pick.ii.url]
+        .filter((url, index, all) => url && all.indexOf(url) === index)
+        .map((url) => ({ url, fmt: fmtOf(pick.ii.mime, url) }))
+        .filter((candidate) => candidate.fmt),
+    )
     if (!res.ok) {
       out.notes.push(res.transient ? 'replacement download failed; will retry' : 'replacement file unavailable')
       return out
@@ -960,4 +1099,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = { areaResample32, grayRaster, localThumb, ncc, parseSource, stripHtml, licenseOf, tiers, expectedAt }
+module.exports = { areaResample32, grayRaster, localThumb, ncc, parseSource, stripHtml, licenseOf, cleanArtist, tiers, expectedAt, isBinomial, infraspecificReason, identityNotes, scoreCandidate }
