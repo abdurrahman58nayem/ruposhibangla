@@ -1,7 +1,7 @@
 {
   "total": 112,
   "finished": 112,
-  "resumed": 95,
+  "resumed": 112,
   "verified": 90,
   "replace": 20,
   "pending": 2,
@@ -21,9 +21,9 @@
     "wikipedia-page+search→replace": 1
   },
   "downloads": {
-    "api": 61,
+    "api": 0,
     "api429": 0,
-    "dlOk": 129,
+    "dlOk": 0,
     "dl429": 0,
     "dlOther": 0,
     "dlError": 0,
