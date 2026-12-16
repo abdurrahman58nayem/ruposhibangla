@@ -17,6 +17,10 @@ export type SeedImage = {
   /** মূল ছবিটি ছোট (৪০০px-এর কম) — বড় ছবি দিয়ে বদলানো দরকার */
   lowRes: boolean
   license: string
+  /** মূল লেখক/ফটোগ্রাফার — শুধু যাচাইকৃত রেকর্ডে থাকে */
+  credit?: string
+  /** লাইসেন্সের নির্দিষ্ট লিংক — শুধু যাচাইকৃত রেকর্ডে থাকে */
+  licenseUrl?: string
   verified: boolean
   note: string
 }

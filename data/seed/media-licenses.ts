@@ -13285,7 +13285,7 @@ export const MEDIA_LICENSES: MediaLicense[] = [
     note: 'Commons extmetadata যাচাইকৃত; IMS Museum, University of Chittagong; Artist JIBON; বাংলাদেশি নমুনা; 3785×5108; CC BY-SA 4.0।',
   },
   {
-    file: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Kurtus_indicus_-_Indian_humphead_%28%E0%A6%9B%E0%A7%8B%E0%A6%9F_%E0%A6%AA%E0%A7%9F%E0%A6%B8%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg',
+    file: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Kurtus_indicus_-_Indian_humphead_%28%E0%A6%9B%E0%A7%8B%E0%A6%9F_%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A6%B8%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg',
     subject: 'ছোট পয়সা মাছ (Indian Humphead)',
     slug: 'indian-humphead',
     kind: 'image',
@@ -13349,9 +13349,10 @@ export function licenseFor(file: string): MediaLicense | undefined {
     subject: seedImage.subject,
     slug: seedImage.slug,
     kind: 'image',
-    credit: '',
+    credit: seedImage.credit || '',
     source: seedImage.source,
     license: seedImage.license,
+    licenseUrl: seedImage.licenseUrl,
     verified: seedImage.verified,
     note: seedImage.note,
   }

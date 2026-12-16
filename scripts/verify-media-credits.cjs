@@ -721,7 +721,11 @@ function infraspecificReason(query, title) {
   let m = rest.match(/^[\s,;:()[\]\-–—]*(['"‘“])([^'"’”]{1,40})['"’”]/)
   if (m) return { kind: 'cultivar', name: m[2].trim() }
   m = rest.match(/^[\s,;:()[\]\-–—]*(?:(var|subsp|ssp|fo|forma|cv|cultivar)\.?|f\.)(?=\s|$)(?:\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ.'’-]*))?/i)
-  if (m) return { kind: 'rank', name: (m[1] ? `${m[1]}. ${m[2] || ''}` : `f. ${m[2] || ''}`).trim().replace(/\.(jpe?g|png|gif|tiff?)$/i, '') }
+  if (m) {
+    // “f. 12” (চিত্র নম্বর) বা “var. 2” — পরের শব্দটি সংখ্যা হলে এটি র‍্যাঙ্ক চিহ্ন নয়
+    if (!m[2] && /^\s*\d/.test(rest.slice(m[0].length))) return null
+    return { kind: 'rank', name: (m[1] ? `${m[1]}. ${m[2] || ''}` : `f. ${m[2] || ''}`).trim().replace(/\.(jpe?g|png|gif|tiff?)$/i, '') }
+  }
   m = rest.match(/^[\s,;:()[\]\-–—]*([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*)/)
   if (!m) return null
   const tok = m[1].replace(/[.'’-]+$/, '')
@@ -748,6 +752,9 @@ function identityNotes(query, title) {
   }
   const below = infraspecificReason(q, title)
   if (below) notes.push({ kind: 'infraspecific', name: below.name, via: below.kind })
+  else if (new RegExp(`\\b${genus}\\s+${epithet}\\s+${epithet}\\b`, 'i').test(title)) {
+    notes.push({ kind: 'infraspecific', name: `${genus[0].toUpperCase()}${genus.slice(1)} ${epithet} ${epithet}`, via: 'trinomen' })
+  }
   return notes
 }
 
