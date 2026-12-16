@@ -1,0 +1,38 @@
+entries 1153
+429 from https://query.wikidata.org/sparql — waiting 124s (attempt 1/4)
+distinct wikidata items 1128
+wikidata items 1124 with bn label 171 with bnwiki 134 with P18 699
+lead images usable 832 of 846
+categories to search 647
+429 from https://commons.wikimedia.org/w/api.php — waiting 60s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 60s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 62s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 61s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 65s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 64s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 65s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 62s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 62s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 60s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 60s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 64s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 65s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 60s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 61s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 60s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 65s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 64s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 63s (attempt 1/3)
+429 from https://commons.wikimedia.org/w/api.php — waiting 60s (attempt 1/3)
+category images usable 3143 of 3188
+saved 1153 records; with image 652 ; bn label 171 ; bnwiki only 0 ; iucn 305
