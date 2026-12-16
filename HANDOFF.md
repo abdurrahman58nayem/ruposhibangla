@@ -9,7 +9,7 @@
 
 জ্ঞানভান্ডারে **<!-- stats:records -->১৯১০<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->১৬৬১<!-- /stats --> — মাছ <!-- stats:fish -->৩৮১<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->১৯৩<!-- /stats -->, স্থান <!-- stats:places -->৫০<!-- /stats -->, সাহিত্য <!-- stats:literature -->৬<!-- /stats -->) · **ছবি <!-- stats:withImage -->১৯০৭<!-- /stats -->/<!-- stats:records -->১৯১০<!-- /stats -->** (<!-- stats:imageGaps -->৩<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
 **ভিডিও-এন্ট্রি <!-- stats:videos -->১৯৩<!-- /stats -->** (১৫৬ কমন্স সিড + ৩৭ ওয়েব) · তথ্যের অবস্থা: **<!-- stats:verified -->১৮৭৪<!-- /stats --> verified**, <!-- stats:review -->২৯<!-- /stats --> review, <!-- stats:identityUncertain -->৬<!-- /stats --> identity_uncertain, <!-- stats:needsCorrection -->১<!-- /stats --> needs_correction ·
-মিডিয়া-ক্রেডিট **<!-- stats:credits -->১৮৯৪<!-- /stats -->** (<!-- stats:creditsVerified -->১২২৬<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৮<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
+মিডিয়া-ক্রেডিট **<!-- stats:credits -->১৮৯৪<!-- /stats -->** (<!-- stats:creditsVerified -->১৮৮৬<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৮<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
 
 > **সংখ্যা হাতে লিখবেন না।** ডকে `<!-- stats:key -->মান<!-- /stats -->` ব্লক থাকে; `npm run stats -- --write` সেগুলো
 > কোড থেকে হালনাগাদ করে, `npm run stats -- --check` (CI-তে) পুরোনো পেলে ব্যর্থ হয়। মোট সংখ্যার পূর্ণ টেবিল: `npm run stats`.
