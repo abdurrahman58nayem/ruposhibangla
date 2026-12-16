@@ -44,7 +44,7 @@ export async function GET(request: Request) {
   if (mode === 'queue') {
     const statusValue = params.get('status') || 'needs_review'
     if (!STATUSES.has(statusValue as SpeciesMediaVerification)) return json({ error: 'invalid status' }, 400)
-    const species = await repo.listSpecies({ limit: 5000 })
+    const species = await repo.listSpecies({ limit: 10000, fields: 'lite' })
     const items = species.flatMap((s) => (s.media || [])
       .filter((m) => m.verificationStatus === statusValue)
       .map((media) => ({ species: { slug: s.slug, nameBn: s.nameBn, nameEn: s.nameEn, scientificName: s.scientificName }, media })))

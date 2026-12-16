@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: biodiversity-fetch-2
+  group: biodiversity-fetch-3
   cancel-in-progress: false
 
 jobs:
@@ -39,7 +39,7 @@ jobs:
   run:
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
@@ -65,10 +65,10 @@ jobs:
       # pass). They wait here until those files exist on the branch, then fast-forward to them.
       - name: Wait for input
         if: ${{ matrix.waitFor }}
-        timeout-minutes: 80
+        timeout-minutes: 240
         run: |
           set -e
-          for attempt in $(seq 1 160); do
+          for attempt in $(seq 1 480); do
             git fetch -q origin "$BRANCH"
             missing=0
             for path in ${{ join(matrix.waitFor, ' ') }}; do

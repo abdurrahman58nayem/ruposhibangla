@@ -29,6 +29,7 @@ and out/checklist/report.json with counts and decisions.
 from __future__ import annotations
 
 import hashlib
+import glob
 import json
 import os
 import re
@@ -572,12 +573,11 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
             SRC, key=sci, sci=sci, habit=habit, habit_bn=habit_bn, family=row["family"], genus=row["genus"],
             flags=flags, iucn=iucn, base_description=base_description,
             cvpb_synonyms=[b for b in (binom(x) for x in (row.get("synonyms") or [])) if b and b != sci])
-        gbif_media = None
         if not image:
             found = sf.gbif_image(SRC, sci)
             if found:
+                # the GBIF photo becomes the main image; its credit goes to the licence register
                 image = found["image"]
-                gbif_media = [found["media"]]
                 media.append({**found["license"], "subject": name_bn, "slug": slug, "kind": "image", "verified": True})
                 stats["gbif_image"] += 1
         rec = {
@@ -588,8 +588,6 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
             "summary": summary, "origin": origin, "conservation": iucn, "image": image,
             "dataStatus": "partial", **extra,
         }
-        if gbif_media:
-            rec["media"] = gbif_media
         rec["_fetch"] = {"key": sci, "name": sci, "group": "plants", "slug": slug, "image": bool(image),
                          "synonyms": [b for b in (binom(x) for x in (row.get("synonyms") or [])) if b and b != sci],
                          "family": row["family"], "order": order, "class": cls, "genus": row["genus"], "habit": habit,
@@ -597,7 +595,7 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
         records.append(rec)
         stats["new"] += 1
         if not image:
-            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": GAP_REASON})
+            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": gap_reason(sci)})
     fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
     return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
 
@@ -624,6 +622,10 @@ BUTTERFLIES = {r["name"] for r in load("inat-butterflies", "species.json")["spec
 MATCH = load("gbif-match-insects", "matches.json")
 GENUS_MATCH = load("gbif-match-insect-genera", "matches.json")
 RESOLVE = load("gbif-resolve-insects", "matches.json")
+try:
+    INAT_TAXA = load("inat-taxa", "taxa.json")      # fetch_inat_taxa.py — only when that job has run
+except (OSError, ValueError):
+    INAT_TAXA = {}
 INSECT_WIKI = {}
 for _i in range(4):
     INSECT_WIKI.update(load(f"wiki-insects-{_i}", "wikimedia.json"))
@@ -631,7 +633,17 @@ for _i in range(4):
 # GBIF details, Wikidata facts, Wikipedia leads, Bangladesh occurrence evidence and GBIF images
 SRC = sf.Sources()
 GAP_REASON = ("Wikimedia Commons এবং GBIF-এ (বাংলাদেশের উপস্থিতি রেকর্ড, iNaturalist ও অন্যান্য উৎস) এই প্রজাতির "
-              "মুক্ত-লাইসেন্স (CC0/PD/CC BY/CC BY-SA) ছবি পাওয়া যায়নি (২০২৬-১২-১৬ অনুসন্ধান)।")
+              "মুক্ত-লাইসেন্স (CC0/PD/CC BY) ছবি পাওয়া যায়নি (২০২৬-১২-১৬ অনুসন্ধান)।")
+GAP_REASONS = {
+    "sa_only": ("Wikimedia Commons-এ ছবি নেই; GBIF-এ শুধু CC BY-SA (share-alike) লাইসেন্সের ছবি পাওয়া গেছে, "
+                "যা এই প্রকল্পে ব্যবহারের সিদ্ধান্ত হয়নি (২০২৬-১২-১৬ অনুসন্ধান)।"),
+    "broken": ("Wikimedia Commons-এ ছবি নেই; GBIF-এ পাওয়া ছবির ঠিকানাগুলো অকার্যকর (২০২৬-১২-১৬ যাচাই)।"),
+}
+
+
+def gap_reason(key: str) -> str:
+    """Why a record has no image — specific to what the sources offered."""
+    return GAP_REASONS.get(sf.gbif_image_status(SRC, key), GAP_REASON)
 
 
 def evidence(name: str) -> dict:
@@ -651,6 +663,38 @@ def included(ev: dict) -> bool:
     return ev["gbif"] >= 2 or ev["rg"] >= 1 or ev["butterfly"]
 
 
+# তালিকা-১-এর বৈজ্ঞানিক নাম -> GBIF/iNaturalist-এর বাংলাদেশ তালিকায় থাকা সমার্থক নাম
+LIST1_SYNONYMS = {
+    "Antheraea assamensis": "Antheraea assama",   # মুগা রেশম পোকা
+    "Spindasis vulcanus": "Cigaritis vulcanus",   # কমন সিলভারলাইন
+}
+
+BUTTERFLY_FAMILIES = {"Papilionidae", "Pieridae", "Nymphalidae", "Lycaenidae", "Riodinidae", "Hesperiidae",
+                      "Hedylidae", "Libytheidae"}
+
+
+def doubtful_family(name: str, family: str, order: str) -> tuple[str, str, str]:
+    """GBIF নিজেই নামটিকে সন্দেহজনক বলছে এবং প্রজাপতিকে প্রজাপতির গোত্রে রাখেনি — উইকিপিডিয়ার
+    প্রথম বাক্যে প্রজাপতির গোত্র থাকলে সেটিই নেওয়া হয় (যেমন Abisara bifasciata: Lycaenidae নয়, Riodinidae)।"""
+    if not family:
+        return family, order, ""
+    wf = sf.other_family(*SRC.extract(name))
+    if wf in BUTTERFLY_FAMILIES and wf != family:
+        return wf, "Lepidoptera", (" সেখানকার গোত্রটি উইকিপিডিয়ার বিবরণের সঙ্গে মেলে না; "
+                                   "উইকিপিডিয়ার বিবরণ অনুযায়ী গোত্র দেওয়া হয়েছে।")
+    return family, order, ""
+
+
+def inat_family(name: str) -> dict | None:
+    """Taxonomy from iNaturalist for a name GBIF cannot place (homonym or synonym genus)."""
+    row = INAT_TAXA.get(name) or {}
+    if not row.get("family"):
+        return None
+    return {"sci": name, "order": row.get("order") or "", "family": row["family"],
+            "genus": row.get("genus") or name.split()[0], "wiki_key": name, "inat_taxa": True,
+            "note": "GBIF ব্যাকবোনে প্রজাতি-স্তরে নামটি পাওয়া যায়নি; iNaturalist-এর শ্রেণিবিন্যাস অনুযায়ী গোত্র দেওয়া হয়েছে।"}
+
+
 def resolve_insect(name: str) -> dict:
     """Accepted scientific name + taxonomy + notes for one union name."""
     g = GBIF.get(name)
@@ -662,11 +706,17 @@ def resolve_insect(name: str) -> dict:
                 return {"sci": acc["canonicalName"], "order": acc.get("order") or g.get("order") or "",
                         "family": acc.get("family") or "", "genus": acc.get("genus") or acc["canonicalName"].split()[0],
                         "note": f"GBIF ব্যাকবোনে নামটি সন্দেহজনক (doubtful); গৃহীত নাম {acc['canonicalName']}।", "wiki_key": name}
-            return {"sci": g["canonicalName"], "order": g.get("order") or "", "family": g.get("family") or "",
-                    "genus": g.get("genus") or "", "note": "GBIF ব্যাকবোনে নামটির অবস্থা সন্দেহজনক (doubtful)।", "wiki_key": name}
+            family, order, extra = doubtful_family(name, g.get("family") or "", g.get("order") or "")
+            return {"sci": g["canonicalName"], "order": order, "family": family,
+                    "genus": g.get("genus") or "", "note": "GBIF ব্যাকবোনে নামটির অবস্থা সন্দেহজনক (doubtful)।" + extra,
+                    "wiki_key": name}
         return {"sci": g["canonicalName"], "order": g.get("order") or "", "family": g.get("family") or "",
                 "genus": g.get("genus") or "", "note": "", "wiki_key": name}
     m = MATCH.get(name) or {}
+    if m.get("rank") == "SPECIES" and m.get("class") != "Insecta":
+        # the match API found a species outside the insects (a fish, a snail) or could not place
+        # the name in a class at all — without an insect family the record cannot be built
+        m = {}
     if m.get("rank") == "SPECIES":
         sci = m.get("species") or m.get("canonicalName") or name
         if m.get("status") == "SYNONYM" and sci != name:
@@ -680,14 +730,26 @@ def resolve_insect(name: str) -> dict:
                 return {"sci": acc["canonicalName"], "order": acc.get("order") or m.get("order") or "",
                         "family": acc.get("family") or "", "genus": acc.get("genus") or acc["canonicalName"].split()[0],
                         "note": f"GBIF ব্যাকবোনে নামটি সন্দেহজনক (doubtful); গৃহীত নাম {acc['canonicalName']}।", "wiki_key": name}
-            return {"sci": name, "order": m.get("order") or "", "family": m.get("family") or "",
-                    "genus": m.get("genus") or name.split()[0], "note": "GBIF ব্যাকবোনে নামটির অবস্থা সন্দেহজনক (doubtful)।", "wiki_key": name}
+            family, order, extra = doubtful_family(name, m.get("family") or "", m.get("order") or "")
+            return {"sci": name, "order": order, "family": family,
+                    "genus": m.get("genus") or name.split()[0],
+                    "note": "GBIF ব্যাকবোনে নামটির অবস্থা সন্দেহজনক (doubtful)।" + extra, "wiki_key": name}
         return {"sci": name, "order": m.get("order") or "", "family": m.get("family") or "",
                 "genus": m.get("genus") or name.split()[0], "note": "", "wiki_key": name}
     # not placed at species level by the match API
     gm = GENUS_MATCH.get(name.split()[0]) or {}
+    if gm.get("class") not in (None, "", "Insecta"):
+        gm = {}          # the genus match landed in another class (a snail, a fish) — a homonym, not this insect
     family = gm.get("family") or ""
     order = gm.get("order") or ""
+    genus_note = ("GBIF ব্যাকবোনে প্রজাতি-স্তরে নামটি পাওয়া যায়নি; গণ-স্তরের মিল অনুযায়ী গোত্র দেওয়া হয়েছে।")
+    if family and name in BUTTERFLIES and family not in BUTTERFLY_FAMILIES:
+        # a butterfly whose genus name GBIF matches to a moth genus (homonym) — take the family from the Wikipedia lead
+        wf = sf.other_family(*SRC.extract(name))
+        if wf in BUTTERFLY_FAMILIES:
+            family, order = wf, "Lepidoptera"
+            genus_note = ("GBIF ব্যাকবোনে প্রজাতি-স্তরে নামটি পাওয়া যায়নি এবং গণ-স্তরের মিলটি মথের গণে গেছে (সমনাম); "
+                          "উইকিপিডিয়ার বিবরণ অনুযায়ী গোত্র দেওয়া হয়েছে।")
     r = RESOLVE.get(name) or {}
     acc = r.get("accepted") or {}
     if acc.get("rank") == "SPECIES" and acc.get("canonicalName") and family and acc.get("family") == family:
@@ -695,12 +757,13 @@ def resolve_insect(name: str) -> dict:
                 "genus": acc.get("genus") or acc["canonicalName"].split()[0],
                 "note": f"iNaturalist-এর নাম “{name}” GBIF ব্যাকবোনে {acc['canonicalName']}-এর সমার্থক।", "wiki_key": name}
     if acc.get("rank") == "SPECIES" and acc.get("canonicalName") and not family:
-        return {"sci": name, "order": "", "family": "", "genus": name.split()[0], "note": "", "wiki_key": name, "skip": True}
+        return inat_family(name) or {"sci": name, "order": "", "family": "", "genus": name.split()[0], "note": "",
+                                     "wiki_key": name, "skip": True}
     if family:
         return {"sci": name, "order": order, "family": family, "genus": name.split()[0],
-                "note": "GBIF ব্যাকবোনে প্রজাতি-স্তরে নামটি পাওয়া যায়নি (গণ-স্তরে মিলেছে); iNaturalist-এর শ্রেণিবিন্যাস অনুসরণ করা হয়েছে।",
-                "wiki_key": name}
-    return {"sci": name, "order": "", "family": "", "genus": name.split()[0], "note": "", "wiki_key": name, "skip": True}
+                "note": genus_note, "wiki_key": name}
+    return inat_family(name) or {"sci": name, "order": "", "family": "", "genus": name.split()[0], "note": "",
+                                 "wiki_key": name, "skip": True}
 
 
 def build_insects() -> tuple[list[dict], list[dict], dict]:
@@ -733,18 +796,33 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         res = resolve_insect(name)
         if not res.get("skip"):
             l1_map[name.lower()] = res["sci"]
+    # তালিকা-১-এর কয়েকটি বৈজ্ঞানিক নাম GBIF/iNaturalist-এ অন্য নামে (সমার্থক) নথিভুক্ত — মিলিয়ে দেওয়া হলো
+    l1_syn: dict[str, list[str]] = {}
+    for l1_sci, union_name in LIST1_SYNONYMS.items():
+        res = resolve_insect(union_name) if union_name in union else {}
+        if res and not res.get("skip") and l1_sci.lower() not in l1_map:
+            l1_map[l1_sci.lower()] = res["sci"]
+            l1_syn.setdefault(res["sci"], []).append(l1_sci)
     l1i, l1i_alias = list1_for(l1_map, LIST1, set())
+    l1_targets = set(l1i) | set(l1i_alias)      # প্রজাতি যেগুলো তালিকা-১-এ নাম দিয়ে আছে
 
     groups: dict[str, dict] = {}
     for name in sorted(union):
         ev = evidence(name)
-        if not included(ev):
-            stats["excluded"] += 1
-            continue
         res = resolve_insect(name)
         if res.get("skip"):
             stats["skipped_unplaced"] += 1
+            stats.setdefault("skipped_names", []).append(name)
             continue
+        if res.get("inat_taxa"):
+            stats["inat_taxa"] = stats.get("inat_taxa", 0) + 1
+        if not included(ev):
+            # ব্যবহারকারীর তালিকা-১-এ নাম দিয়ে থাকা প্রজাতি বাংলাদেশে অন্তত একটি রেকর্ড থাকলেই অন্তর্ভুক্ত
+            if res["sci"] in l1_targets and (ev["gbif"] or ev["inat"]):
+                stats.setdefault("list1_override", []).append(name)
+            else:
+                stats["excluded"] += 1
+                continue
         if res["sci"] != name:
             stats["synonym_resolved"] += 1
         g = groups.setdefault(res["sci"], {"res": res, "names": [], "ev": dict(ev)})
@@ -861,14 +939,14 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         base_description = f"বৈজ্ঞানিক নাম {sci}। {evidence_text}{note} {name_note}"
         extra = sf.insect_fields(
             SRC, key=sci, sci=sci, family=family, order=order, order_bn=order_bn, butterfly=bool(ev["butterfly"]),
-            iucn=iucn, base_description=base_description, extra_synonyms=[n for n in g["names"] if n != sci],
+            iucn=iucn, base_description=base_description,
+            extra_synonyms=[n for n in g["names"] if n != sci] + l1_syn.get(sci, []),
             wiki_key=wiki.get("key") or g["names"][0])
-        gbif_media = None
         if not image:
             found = sf.gbif_image(SRC, sci)
             if found:
+                # the GBIF photo becomes the main image; its credit goes to the licence register
                 image = found["image"]
-                gbif_media = [found["media"]]
                 media.append({**found["license"], "subject": name_bn, "slug": slug, "kind": "image", "verified": True})
                 stats["gbif_image"] += 1
         rec = {
@@ -879,8 +957,6 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
             "summary": summary, "origin": "", "conservation": iucn, "image": image,
             "dataStatus": "partial", **extra,
         }
-        if gbif_media:
-            rec["media"] = gbif_media
         rec["_fetch"] = {"key": sci, "name": sci, "group": "insects", "slug": slug, "image": bool(image),
                          "synonyms": [n for n in g["names"] if n != sci],
                          "family": family, "order": order, "class": "Insecta", "genus": genus,
@@ -889,7 +965,7 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         records.append(rec)
         stats["new"] += 1
         if not image:
-            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": GAP_REASON})
+            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": gap_reason(sci)})
     fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
     return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
 
@@ -928,14 +1004,6 @@ def write_records(path: str, const: str, records: list[dict], source_names: list
     lines += ["", header, "", f"export const {const}: Species[] = ["]
     for r in records:
         lines.append("  {")
-        if r.get("merge"):
-            lines.append(f"    slug: {ts(r['slug'])}, type: {ts(r['type'])}, group: {ts(r['group'])}, category: {ts(r['category'])},")
-            lines.append(f"    nameBn: {ts(r['nameBn'])}, nameEn: {ts(r['nameEn'])}, scientificName: {ts(r['scientificName'])},")
-            lines.append(f"    otherNames: [{', '.join(ts(a) for a in r['otherNames'])}],")
-            lines.append(f"    summary: '', description: '', habitat: '', conservation: {ts(r['conservation'])}, colorTags: [], image: {ts(r['image'])},")
-            lines.append(f"    dataStatus: {ts(r['dataStatus'])},")
-            lines.append("  },")
-            continue
         tax_str = ", ".join(f"{k}: {ts(v)}" for k, v in r["taxonomy"].items() if v)
         lines.append(f"    slug: {ts(r['slug'])}, type: {ts(r['type'])}, group: {ts(r['group'])}, category: {ts(r['category'])},")
         lines.append(f"    nameBn: {ts(r['nameBn'])}, nameEn: {ts(r['nameEn'])}, scientificName: {ts(r['scientificName'])},")
@@ -961,8 +1029,29 @@ def write_records(path: str, const: str, records: list[dict], source_names: list
         fh.write("\n".join(lines) + "\n")
 
 
+def write_merges(path: str, records: list[dict]) -> int:
+    """Patches for species the seed already has: only the user's list-1 names and, where the
+    seed record has no picture, a Commons image. They are never spread into the species list —
+    `data/seed/index.ts` applies them to the existing record by slug."""
+    merges = [r for r in records if r.get("merge")]
+    lines = ["import type { Species } from '@/lib/types'", "",
+             "/**", " * সিডে আগে থেকেই থাকা প্রজাতির সংযোজন — কেবল তালিকা-১-এর নাম ও (সিডে ছবি না থাকলে) একটি",
+             " * Wikimedia Commons ছবি। `data/seed/index.ts` স্লাগ দেখে বিদ্যমান রেকর্ডে যোগ করে; রেকর্ডের",
+             " * যাচাই-অবস্থা বা অন্য কোনো তথ্য বদলায় না।",
+             " *", " * ফাইলটি `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি — হাতে সম্পাদনা করলে",
+             " * পরের পুনর্নির্মাণে তা হারাবে।", " */",
+             "export const CHECKLIST_MERGES: Pick<Species, 'slug' | 'otherNames' | 'image'>[] = ["]
+    for r in merges:
+        lines.append(f"  {{ slug: {ts(r['slug'])}, otherNames: [{', '.join(ts(a) for a in r['otherNames'])}], image: {ts(r['image'])} }},")
+    lines.append("]")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return len(merges)
+
+
 def write_chunks(prefix: str, const: str, records: list[dict], source_names: list[str], header: str, size: int) -> list[str]:
     names = []
+    records = [r for r in records if not r.get("merge")]
     chunks = [records[i:i + size] for i in range(0, len(records), size)] or [[]]
     for idx, chunk in enumerate(chunks, 1):
         name = f"{prefix}-{idx}"
@@ -988,6 +1077,9 @@ def main() -> None:
     args = ap.parse_args()
     SEED_DIR = args.out_dir
     os.makedirs(SEED_DIR, exist_ok=True)
+    # পুরোনো চাংক ফাইল (আগের পুনর্নির্মাণে বেশি ফাইল লেখা হয়ে থাকলে) মুছে ফেলা হয়, নইলে index.ts-এ না থাকা ফাইলও থেকে যায়
+    for stale in glob.glob(os.path.join(SEED_DIR, "checklist-*.ts")):
+        os.remove(stale)
     plants, plant_media, plant_info = build_plants()
     insects, insect_media, insect_info = build_insects()
     header_plants = (
@@ -1019,6 +1111,8 @@ def main() -> None:
                                ["CVPB", "POWO", "GBIF", "WIKIPEDIA", "WIKIDATA"], header_plants, 1200)
     insect_files = write_chunks("checklist-insects", "CHECKLIST_INSECTS_", insects,
                                 ["GBIF", "INAT", "IUCN", "WIKIPEDIA", "WIKIDATA"], header_insects, 1200)
+
+    merges = write_merges(os.path.join(SEED_DIR, "checklist-merges.ts"), plants + insects)
 
     media = plant_media + insect_media
     lines = ["import type { MediaLicense } from './media-licenses'", "",
@@ -1081,11 +1175,18 @@ def main() -> None:
         os.makedirs(os.path.join(ROOT, "biodiversity-work", "in"), exist_ok=True)
         with open(os.path.join(ROOT, "biodiversity-work", "in", "fetch-species.json"), "w", encoding="utf-8") as fh:
             json.dump(fetch_all, fh, ensure_ascii=False, separators=(",", ":"))
+        # GBIF যে নামগুলো গোত্রে স্থাপন করতে পারেনি — fetch_inat_taxa.py সেগুলোর শ্রেণিবিন্যাস iNaturalist থেকে আনে
+        unplaced = [{"name": n, "id": INAT[n]["id"], "ancestry": INAT[n].get("ancestry") or ""}
+                    for n in insect_info["stats"].get("skipped_names", []) if n in INAT and n not in INAT_TAXA]
+        with open(os.path.join(ROOT, "biodiversity-work", "in", "unplaced-insects.json"), "w", encoding="utf-8") as fh:
+            json.dump(unplaced, fh, ensure_ascii=False, indent=1)
+        print("unplaced names for iNaturalist:", len(unplaced))
     print("fetch input:", len(fetch_all), "species;", sum(1 for e in fetch_all if not e["image"]), "without image")
 
     report = {
         "plants": plant_info["stats"], "insects": insect_info["stats"],
-        "files": {"plants": plant_files, "insects": insect_files, "media": len(media), "gaps": len(gaps), "status_slugs": len(slugs)},
+        "files": {"plants": plant_files, "insects": insect_files, "media": len(media), "gaps": len(gaps), "status_slugs": len(slugs),
+                  "merges": merges},
         "coverage": {"plants": coverage(plants), "insects": coverage(insects)},
     }
     os.makedirs(os.path.join(OUT, "checklist"), exist_ok=True)

@@ -38,7 +38,7 @@ export default async function SpeciesBrowser({
   const normCat = cat ? normalizeCategoryName(cat) : undefined
   const isMammalCat = normCat === 'স্তন্যপায়ী'
 
-  const allForCounts = await repo.listSpecies({ type, category: normCat, q, limit: 5000, fields: 'lite' })
+  const allForCounts = await repo.listSpecies({ type, category: normCat, q, limit: 10000, fields: 'lite' })
 
   // স্তন্যপায়ীর ভেতরের উপ-বিভাগ (তিমি-শুশুক, বাঘ ও শিকারি, হরিণ, বাদুড় ইত্যাদি) ফিল্টার
   const subFiltered =

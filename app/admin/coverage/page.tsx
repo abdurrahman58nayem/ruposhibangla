@@ -3,7 +3,7 @@ import { requireAdminSession } from '@/lib/admin-guard'
 import { getRepo } from '@/lib/repo'
 import { toBn } from '@/lib/utils'
 import { speciesPath } from '@/lib/categories'
-import { UNVERIFIED_REASONS } from '@/data/seed/verification'
+import { UNVERIFIED_REASONS, isChecklistRecord } from '@/data/seed/verification'
 import { DATA_STATUS_LABEL } from '@/lib/i18n'
 import { COVERAGE_FIELDS, COVERAGE_FIELD_LABEL, summarizeCoverage } from '@/lib/coverage'
 import { allMediaLicenses } from '@/data/seed/media-licenses'
@@ -15,13 +15,21 @@ export default async function Page() {
   const repo = getRepo()
   const [rows, unverifiedList] = await Promise.all([
     repo.coverage(),
-    repo.listSpecies({ dataStatus: 'unverified', limit: 500 }),
+    repo.listSpecies({ dataStatus: 'unverified', limit: 10000, fields: 'lite' }),
   ])
 
   // ছাতা (প্রাণীজগৎ) ও কনটেন্ট রো বাদ দিয়ে প্রকৃত মোট — নইলে পাখি/মাছ/স্তন্যপায়ী
   // রেকর্ডগুলো দুইবার গোনা হতো (আগের বাগ)।
   const totals = summarizeCoverage(rows)
   const speciesRows = rows.filter((r) => r.kind === 'species')
+  // সব অ-যাচাইকৃত রেকর্ড না দেখিয়ে প্রথম ২০০টি দেখানো হয় (পরিচয়-সংক্রান্তগুলো আগে);
+  // বাকিগুলোর কারণ একই — জ্ঞানভান্ডারে সব দেখা যায়।
+  const orderedUnverified = [
+    ...unverifiedList.filter((s) => !isChecklistRecord(s.slug)),
+    ...unverifiedList.filter((s) => isChecklistRecord(s.slug)),
+  ]
+  const shownUnverified = orderedUnverified.slice(0, 200)
+  const hiddenUnverified = unverifiedList.length - shownUnverified.length
   const contentRows = rows.filter((r) => r.kind === 'content')
   const rate = totals.records ? Math.round((totals.verified / totals.records) * 100) : 0
 
@@ -187,10 +195,10 @@ export default async function Page() {
       {/* যেগুলো যাচাই করা যায়নি এবং কেন */}
       <div className="card mt-5 overflow-x-auto p-4">
         <h3 className="text-sm font-bold text-forest-900">
-          যেসব রেকর্ড একক প্রজাতি হিসেবে যাচাই করা যায়নি ({toBn(unverifiedList.length)}টি) — এবং সুনির্দিষ্ট কারণ
+          যেসব রেকর্ড এখনো পূর্ণাঙ্গ যাচাইকৃত নয় ({toBn(unverifiedList.length)}টি) — এবং সুনির্দিষ্ট কারণ
         </h3>
         <p className="mt-0.5 text-xs text-black/55">
-          গণ-স্তরের (spp.) বা প্রজাতি-পরিচয় অনিশ্চিত হওয়ার কারণে নিচের রেকর্ডগুলোকে একক প্রজাতি হিসেবে “যাচাইকৃত” দেখানো হয়নি:
+          প্রজাতি-পরিচয় অনিশ্চিত হওয়ায় কিংবা চেকলিস্ট-ভিত্তিক রেকর্ডে বিস্তারিত বিবরণ মাঠপর্যায়ে যাচাই বাকি থাকায় নিচের রেকর্ডগুলোকে “যাচাইকৃত” দেখানো হয়নি (প্রথম {toBn(shownUnverified.length)}টি দেখানো হচ্ছে):
         </p>
         <table className="mt-3 w-full min-w-[720px] text-left text-xs">
           <thead className="bg-amber-50 text-[11px] font-bold text-amber-950">
@@ -202,7 +210,7 @@ export default async function Page() {
             </tr>
           </thead>
           <tbody className="divide-y divide-black/5">
-            {unverifiedList.map((s) => {
+            {shownUnverified.map((s) => {
               const meta = UNVERIFIED_REASONS[s.slug]
               return (
                 <tr key={s.slug} className="align-top">
@@ -217,12 +225,24 @@ export default async function Page() {
                       {meta?.category || DATA_STATUS_LABEL[s.dataStatus || 'partial']?.bn}
                     </span>
                   </td>
-                  <td className="p-2.5 leading-relaxed text-black/80">{s.conflictingInfo || meta?.reason}</td>
+                  <td className="p-2.5 leading-relaxed text-black/80">{meta?.reason || s.conflictingInfo}
+                  {meta?.reason && s.conflictingInfo && s.conflictingInfo !== meta.reason && (
+                    <span className="mt-1 block text-amber-900">উল্লেখ্য: {s.conflictingInfo}</span>
+                  )}</td>
                 </tr>
               )
             })}
           </tbody>
         </table>
+        {hiddenUnverified > 0 && (
+          <p className="mt-3 text-xs leading-relaxed text-black/60">
+            আরও <b>{toBn(hiddenUnverified)}টি</b> রেকর্ড একই কারণে এখনো পূর্ণাঙ্গ যাচাইকৃত নয় —{' '}
+            <Link href="/gyan?status=unverified" className="font-semibold text-forest-800 underline">
+              জ্ঞানভান্ডারে সব দেখুন
+            </Link>
+            ।
+          </p>
+        )}
       </div>
     </div>
   )

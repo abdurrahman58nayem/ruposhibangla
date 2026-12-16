@@ -364,9 +364,11 @@ export const neonRepo: Repo = {
     const grpFilter = umbrella ? null : grp
     const typeFilter = umbrella ? 'prani' : type
     const cons = q.conservation && q.conservation !== 'all' ? q.conservation : null
-    const st = q.dataStatus && q.dataStatus !== 'all' ? q.dataStatus : null
+    // 'unverified' কোনো সংরক্ষিত মান নয় — যাচাইকৃত নয় এমন সব রেকর্ড (json রেপোর মতো)
+    const unverifiedOnly = q.dataStatus === 'unverified'
+    const st = !unverifiedOnly && q.dataStatus && q.dataStatus !== 'all' ? q.dataStatus : null
     const term = q.q ? `%${q.q.trim().toLowerCase()}%` : null
-    const limit = q.limit ?? 5000
+    const limit = q.limit ?? 10000
     const offset = q.offset ?? 0
     /**
      * `fields: 'lite'` — ভারী লেখার কলামগুলো ডেটাবেজ থেকেই আনা হয় না (TOAST
@@ -385,6 +387,7 @@ export const neonRepo: Repo = {
         and (${cat}::text is null or category = ${cat})
         and (${grpFilter}::text is null or "group" = ${grpFilter})
         and (${cons}::text is null or conservation = ${cons})
+        and (${unverifiedOnly}::boolean = false or data_status is distinct from 'verified')
         and (${st}::text is null or data_status = ${st})
         and (${term}::text is null or lower(
               name_bn || ' ' || coalesce(name_en,'') || ' ' || coalesce(scientific_name,'') || ' ' ||
@@ -401,6 +404,7 @@ export const neonRepo: Repo = {
         and (${cat}::text is null or category = ${cat})
         and (${grpFilter}::text is null or "group" = ${grpFilter})
         and (${cons}::text is null or conservation = ${cons})
+        and (${unverifiedOnly}::boolean = false or data_status is distinct from 'verified')
         and (${st}::text is null or data_status = ${st})
         and (${term}::text is null or lower(
               name_bn || ' ' || coalesce(name_en,'') || ' ' || coalesce(scientific_name,'') || ' ' ||

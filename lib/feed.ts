@@ -26,7 +26,7 @@ export type FeedParams = {
 const POP = 'pop:'
 /** কমিউনিটি পোস্ট না থাকলে প্রজাতির শাফল করা তালিকার কার্সার */
 const SPECIES = 'sp:'
-const SPECIES_FETCH_LIMIT = 5000
+const SPECIES_FETCH_LIMIT = 10000
 
 /** প্রথম পৃষ্ঠার এলোমেলো ক্রম পরের পৃষ্ঠাগুলোতেও একই রাখতে seed-ভিত্তিক shuffle */
 function shuffleWithSeed<T>(items: T[], seed: number): T[] {

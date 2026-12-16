@@ -545,6 +545,11 @@ INSECT_FAMILY = {
 }
 
 # order → (diet, behaviour, habitat, ecological role, typical size, metamorphosis)
+# আরও গোত্রের সাধারণ তথ্য (আলাদা ফাইলে, একই বিন্যাসে)
+from insect_families import INSECT_FAMILY_MORE  # noqa: E402
+
+INSECT_FAMILY.update(INSECT_FAMILY_MORE)
+
 INSECT_ORDER = {
     "Lepidoptera": ("শূককীট সাধারণত গাছপালার পাতা, কুঁড়ি বা ফল খায়; প্রাপ্তবয়স্ক মথ বা প্রজাপতি ফুলের মধু খায় (কিছু প্রজাতি প্রাপ্তবয়স্ক অবস্থায় খায় না)।",
                     "প্রজাপতি দিনের বেলা সক্রিয়; অধিকাংশ মথ রাতে সক্রিয় এবং আলোর প্রতি আকৃষ্ট হয়।",
@@ -760,10 +765,50 @@ _EN_FAMILY_RE = re.compile(r"\bfamily ([A-Z][a-z]+idae)\b")
 _BN_FAMILY_RE = re.compile(r"([A-Z][a-z]+idae)\s*(?:পরিবার|গোত্র)|([A-Z][a-z]+idae)\s+গোত্রের")
 
 
+def _first_sentence(text: str, bn: bool = False) -> str:
+    return re.split(r"(?<=[.!?।])\s", (text or "").strip(), 1)[0]
+
+
 def other_family(bn: str, en: str) -> str:
-    """The family a Wikipedia lead names for its subject (first mention only)."""
-    m = _BN_FAMILY_RE.search(bn) or _EN_FAMILY_RE.search(en)
+    """The family a Wikipedia lead names for its subject.
+
+    Only the first sentence counts: later sentences may name a pollinator's or a
+    fig-wasp's family, which says nothing about the subject's own family."""
+    m = _BN_FAMILY_RE.search(_first_sentence(bn, True)) or _EN_FAMILY_RE.search(_first_sentence(en))
     return (m.group(1) or m.group(2)) if m else ""
+
+
+# --- a lead about a homonym (an animal page for a plant name, or the reverse) must not be used ----
+_LEAD_ANIMAL_RE = re.compile(
+    r"\b(?:is|are|was|were)\s+(?:a|an|the)\s+(?:species of\s+|genus of\s+|member of\s+)?"
+    r"(?:[a-z]+[- ]){0,3}"
+    r"(?:insect|beetle|moth|butterfly|fly|mosquito|wasp|bee|ant|bug|grasshopper|cricket|mantis|dragonfly|"
+    r"damselfly|spider|mite|scorpion|snail|slug|mollus[ck]|crab|shrimp|prawn|fish|frog|toad|lizard|snake|"
+    r"turtle|tortoise|bird|mammal|bacteri(?:um|a)|gastropod|amphibian|reptile|animal|worm|centipede|"
+    r"millipede|harvestman|termite|aphid|hopper|cicada|weevil|lacewing|earwig|cockroach|mayfly|stonefly|"
+    r"caddisfly|hoverfly|gnat|midge)\b", re.I)
+_LEAD_PLANT_RE = re.compile(
+    r"\b(?:is|are|was|were)\s+(?:a|an|the)\s+(?:species of\s+|genus of\s+|member of\s+)?"
+    r"(?:flowering plant|plant|grass|shrub|tree|vine|herb|fern|orchid|palm|sedge|moss|alga[e]?|fungus|"
+    r"lichen|climber|creeper|weed)\b(?!\s*[- ]?(?:bug|skipper|hopper|growing|feeding|insect))", re.I)
+_BN_ANIMAL_RE = re.compile(r"(পোকা|মথ|প্রজাপতি|মাছি|মশা|বোলতা|মৌমাছি|পিঁপড়া|ফড়িং|ব্যাঙচি|ঘাসফড়িং|"
+                           r"ঝিঁঝিঁ|মাকড়সা|শামুক|কাঁকড়া|চিংড়ি|মাছ|ব্যাঙ|পাখি|স্তন্যপায়ী|সরীসৃপ|কীট|গুবরে|"
+                           r"টিড্ডা|তেলাপোকা|কানখোকরা|ম্যান্টিস)")
+_BN_PLANT_RE = re.compile(r"(উদ্ভিদ|গাছ|ঘাস|ফার্ন|শৈবাল|লতা|বৃক্ষ|গুল্ম|বিরুৎ|কচুরিপানা|সপুষ্পক|অর্কিড|বাঁশ)")
+
+WRONG_ORGANISM_NOTE = ("উইকিপিডিয়ার ভূমিকাংশটি একই নামের ভিন্ন জীব (সমনাম প্রজাতি) নিয়ে লেখা, "
+                       "তাই তা এই রেকর্ডের বিবরণে যুক্ত করা হয়নি।")
+
+
+def wrong_organism(bn: str, en: str, plant: bool) -> bool:
+    """True when the Wikipedia lead is about a different kind of organism than the record."""
+    s = _first_sentence(en)
+    en_animal, en_plant = bool(_LEAD_ANIMAL_RE.search(s)), bool(_LEAD_PLANT_RE.search(s))
+    b = _first_sentence(bn, True)
+    bn_animal, bn_plant = bool(_BN_ANIMAL_RE.search(b)), bool(_BN_PLANT_RE.search(b))
+    if plant:
+        return (en_animal and not en_plant) or (bn_animal and not bn_plant)
+    return (en_plant and not en_animal) or (bn_plant and not bn_animal)
 
 
 def describe(bn: str, en: str, base: str) -> str:
@@ -1093,8 +1138,12 @@ def plant_fields(src: Sources, *, key: str, sci: str, habit: str, habit_bn: str,
 
     # description — the Wikipedia lead paragraph when there is one
     bn, en = src.extract(key)
+    if wrong_organism(bn, en, plant=True):
+        bn, en = "", ""
+        out["conflictingInfo"] = WRONG_ORGANISM_NOTE
+    else:
+        out["conflictingInfo"] = family_conflict(bn, en, family)
     out["description"] = describe(bn, en, base_description)
-    out["conflictingInfo"] = family_conflict(bn, en, family)
     out["sources"] = ["CVPB", "POWO", "GBIF"] + (["WIKIPEDIA"] if (bn or en) else []) + \
                      (["WIKIDATA"] if claims else [])
     colors = colours_from(bn, en, plant=True)
@@ -1207,8 +1256,12 @@ def insect_fields(src: Sources, *, key: str, sci: str, family: str, order: str, 
     level = f"{family} গোত্র" if fam else f"{order_bn or 'কীটপতঙ্গ'} বর্গ"
 
     bn, en = src.extract(key, wiki_key)
+    if wrong_organism(bn, en, plant=False):
+        bn, en = "", ""
+        out["conflictingInfo"] = WRONG_ORGANISM_NOTE
+    else:
+        out["conflictingInfo"] = family_conflict(bn, en, family)
     out["description"] = describe(bn, en, base_description)
-    out["conflictingInfo"] = family_conflict(bn, en, family)
     out["sources"] = ["GBIF", "INAT", "IUCN"] + (["WIKIPEDIA"] if (bn or en) else []) + \
                      (["WIKIDATA"] if claims else [])
     out["colorTags"] = colours_from(bn, en, plant=False)
@@ -1280,41 +1333,48 @@ def insect_fields(src: Sources, *, key: str, sci: str, family: str, order: str, 
 # ---------------------------------------------------------------------------------------------
 # images from GBIF / iNaturalist
 # ---------------------------------------------------------------------------------------------
+def _free_licence(c: dict) -> bool:
+    """CC0 or CC BY (any version) — the licences the project decided to use."""
+    lic = (c.get("license") or "").upper()
+    return lic == "CC0" or (lic.startswith("CC BY") and not any(x in lic for x in ("SA", "NC", "ND")))
+
+
+_BASIS_RANK = {"HUMAN_OBSERVATION": 0, "LIVING_SPECIMEN": 1, "PRESERVED_SPECIMEN": 2}
+
+
+def gbif_image_status(src: Sources, key: str) -> str:
+    """Why a species has no GBIF image: ok | sa_only | broken | none."""
+    cands = (src.media.get(key) or {}).get("candidates") or []
+    if any(c.get("ok") and _free_licence(c) for c in cands):
+        return "ok"
+    if any(c.get("ok") for c in cands):
+        return "sa_only"
+    return "broken" if cands else "none"
+
+
 def gbif_image(src: Sources, key: str) -> dict | None:
-    """Best freely licensed image found for a species that has no Commons photo."""
+    """Best freely licensed image found for a species that has no Commons photo.
+
+    A Bangladesh record comes first, then a living organism over a preserved specimen.
+    """
     row = src.media.get(key) or {}
-    good = [c for c in row.get("candidates") or [] if c.get("ok")]
+    good = [c for c in row.get("candidates") or [] if c.get("ok") and _free_licence(c)]
     if not good:
         return None
-    bd = [c for c in good if c.get("scope") == "BD"]
-    pick = bd[0] if bd else good[0]
-    inat = "inaturalist" in (pick.get("host") or "")
+    good.sort(key=lambda c: (0 if c.get("scope") == "BD" else 1,
+                             _BASIS_RANK.get(c.get("basisOfRecord") or "", 3)))
+    pick = good[0]
     where = "বাংলাদেশ" if pick.get("scope") == "BD" else (pick.get("country") or "বাংলাদেশের বাইরে")
     place = ", ".join(x for x in (pick.get("stateProvince"), pick.get("locality")) if x)
     basis = {"HUMAN_OBSERVATION": "পর্যবেক্ষণ", "PRESERVED_SPECIMEN": "সংরক্ষিত নমুনা",
              "LIVING_SPECIMEN": "জীবিত নমুনা", "MATERIAL_SAMPLE": "নমুনা"}.get(pick.get("basisOfRecord") or "", "উপস্থিতির রেকর্ড")
     credit = pick.get("creator") or pick.get("rightsHolder") or "উল্লেখ নেই"
+    source = pick.get("references") or (f"https://www.gbif.org/occurrence/{pick.get('occurrenceKey')}"
+                                        if pick.get("occurrenceKey") else "")
     note = (f"GBIF উপস্থিতি রেকর্ড ({basis}, {where}{', ' + place if place else ''}) — "
-            f"লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে যাচাইকৃত")
-    media = {
-        "url": pick["url"], "kind": "image",
-        "caption": f"{row.get('name') or key} — {where} থেকে নথিভুক্ত ছবি ({basis})",
-        "title": pick.get("title") or "",
-        "credit": credit, "creator": credit,
-        "license": pick.get("license") or "", "licenseUrl": pick.get("licenseUrl") or "",
-        "sourceUrl": pick.get("references") or (f"https://www.gbif.org/occurrence/{pick.get('occurrenceKey')}"
-                                                if pick.get("occurrenceKey") else ""),
-        "sourcePlatform": "inaturalist" if inat else "manual",
-        "verificationStatus": "verified",
-        "verificationNote": note,
-        "scientificName": pick.get("scientificName") or "",
-        "identificationBasis": "research_grade" if inat else "exact_taxon",
-        "commercialUse": True, "modificationPermission": True,
-        "attributionText": f"{credit} / {pick.get('license') or ''} (GBIF: {pick.get('references') or ''})",
-    }
-    media = {k: v for k, v in media.items() if v not in ("", None)}
-    return {"image": pick["url"], "media": media, "license": {
-        "file": pick["url"], "credit": credit, "source": media["sourceUrl"],
+            f"লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া")
+    # only the fields of the site's MediaLicense record (the register is typed)
+    return {"image": pick["url"], "license": {
+        "file": pick["url"], "credit": credit, "source": source,
         "license": pick.get("license") or "", "licenseUrl": pick.get("licenseUrl") or "", "note": note,
-        "scope": pick.get("scope") or "", "host": pick.get("host") or "",
     }}

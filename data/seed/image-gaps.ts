@@ -5,7 +5,7 @@
  * বিস্তার-মানচিত্র (range/distribution map), ডায়াগ্রাম বা অন্য প্রজাতির ছবি কখনোই
  * “প্রজাতির ছবি” হিসেবে দেখানো যাবে না।
  *
- * **বর্তমানে এই তালিকা খালি।** আগে এখানে তিনটি বাদুড় ছিল (লোমশমুখী বাদুড়, মরু হলুদ বাদুড়,
+ * হাতে রাখা রেকর্ডগুলোর ক্ষেত্রে এই তালিকা আগে খালি ছিল। আগে এখানে তিনটি বাদুড় ছিল (লোমশমুখী বাদুড়, মরু হলুদ বাদুড়,
  * ডরমার্স পিপিস্ট্রেল) — উইকিমিডিয়া কমন্সে তাদের শুধু মানচিত্র/অন্য প্রজাতির নমুনা-ছবি পাওয়া গিয়েছিল।
  * ২০২৬-১২-১০-এ তাদের জন্য প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ বসানো হয়েছে
  * (`public/illustrations/species/`, ক্রেডিট `data/seed/media-illustrations.ts`); সেগুলো প্রকৃত ছবি নয়,
@@ -18,6 +18,8 @@
  * `npm test`-এ এই তালিকার বাইরের যেকোনো “ছবিহীন” প্রজাতি ব্যর্থতা হিসেবে ধরা পড়বে,
  * অর্থাৎ নতুন কোনো প্রজাতি ছবি ছাড়া ঢুকলে সেটি ধরা পড়বে।
  */
+import { CHECKLIST_IMAGE_GAPS } from './checklist-gaps'
+
 export type SpeciesImageGap = {
   /** প্রজাতির স্লাগ */
   slug: string
@@ -29,7 +31,11 @@ export type SpeciesImageGap = {
   reason: string
 }
 
-export const SPECIES_IMAGE_GAPS: SpeciesImageGap[] = []
+/**
+ * চেকলিস্ট-ভিত্তিক নতুন রেকর্ডগুলোর নথিভুক্ত ফাঁক (স্বয়ংক্রিয়ভাবে তৈরি)।
+ * কারণগুলো প্রজাতিভেদে সুনির্দিষ্ট — কোন উৎসে কী পাওয়া যায়নি।
+ */
+export const SPECIES_IMAGE_GAPS: SpeciesImageGap[] = [...CHECKLIST_IMAGE_GAPS]
 
 export const SPECIES_IMAGE_GAP_SLUGS: string[] = SPECIES_IMAGE_GAPS.map((g) => g.slug)
 

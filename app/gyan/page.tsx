@@ -50,7 +50,7 @@ export default async function Page({
   }
   const [total, allInGroup] = await Promise.all([
     repo.countSpecies(filters),
-    repo.listSpecies({ group, type, q: q || undefined, limit: 5000, fields: 'lite' }),
+    repo.listSpecies({ group, type, q: q || undefined, limit: 10000, fields: 'lite' }),
   ])
 
   const countsByIucn: Partial<Record<Conservation, number>> = {}

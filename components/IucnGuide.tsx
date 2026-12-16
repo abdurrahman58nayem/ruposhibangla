@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ShieldAlert, HelpCircle, CheckCircle2, AlertCircle } from 'lucide-react'
 import { IUCN, IUCN_ORDER, iucnInfo, extraConservationNote, toBn } from '@/lib/utils'
-import { iucnUnassessedReason, UNVERIFIED_REASONS } from '@/data/seed/verification'
+import { iucnUnassessedReason, UNVERIFIED_REASONS, isChecklistRecord } from '@/data/seed/verification'
 import type { Conservation, Species } from '@/lib/types'
 
 /**
@@ -97,8 +97,16 @@ export function IucnSpeciesCard({
 
         {!isVerifiedRecord && unverifiedMeta && (
           <div className="mt-2 rounded-lg border border-rose-200 bg-rose-50/80 px-2.5 py-2 text-[12px] leading-relaxed text-rose-950">
-            <b>কেন একক প্রজাতি হিসেবে যাচাই করা যায়নি ({unverifiedMeta.category}):</b>{' '}
+            <b>
+              {isChecklistRecord(s?.slug || '')
+                ? 'কেন এখনো পূর্ণাঙ্গ যাচাইকৃত নয়'
+                : 'কেন একক প্রজাতি হিসেবে যাচাই করা যায়নি'}{' '}
+              ({unverifiedMeta.category}):
+            </b>{' '}
             {unverifiedMeta.reason}
+            {s?.conflictingInfo && s.conflictingInfo !== unverifiedMeta.reason && (
+              <span className="mt-1 block">উল্লেখ্য: {s.conflictingInfo}</span>
+            )}
           </div>
         )}
       </div>

@@ -13,7 +13,7 @@ import { speciesPath, typeLabel, isCetaceanOrMarine, isBatSpecies } from '@/lib/
 import SpeciesActions from '@/components/SpeciesActions'
 import SpeciesSections from '@/components/SpeciesSections'
 import { IucnSpeciesCard } from '@/components/IucnGuide'
-import { UNVERIFIED_REASONS } from '@/data/seed/verification'
+import { UNVERIFIED_REASONS, isChecklistRecord } from '@/data/seed/verification'
 import SpeciesVideoEmbed, { type VideoEmbed } from '@/components/SpeciesVideoEmbed'
 import SpeciesGallery, { type GalleryItem } from '@/components/SpeciesGallery'
 import CommonsPlaceMedia from '@/components/CommonsPlaceMedia'
@@ -269,12 +269,17 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
           ) : (
             <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-[11.5px] leading-relaxed text-amber-950">
               <b>
-                কেন এই রেকর্ডটি একক প্রজাতি হিসেবে যাচাই করা যায়নি
+                {isChecklistRecord(s.slug) ? 'কেন এই রেকর্ডটি এখনো পূর্ণাঙ্গ যাচাইকৃত নয়' : 'কেন এই রেকর্ডটি একক প্রজাতি হিসেবে যাচাই করা যায়নি'}
                 {UNVERIFIED_REASONS[s.slug]?.category ? ` (${UNVERIFIED_REASONS[s.slug].category})` : ''}:
               </b>{' '}
-              {s.conflictingInfo ||
-                UNVERIFIED_REASONS[s.slug]?.reason ||
-                'নির্দিষ্ট দ্বিপদ বৈজ্ঞানিক নাম বা মাঠপর্যায়ের নিশ্চিত উপাত্তের অভাবে চূড়ান্ত যাচাই সম্পন্ন করা যায়নি।'}{' '}
+              {UNVERIFIED_REASONS[s.slug]?.reason ||
+                s.conflictingInfo ||
+                'নির্দিষ্ট দ্বিপদ বৈজ্ঞানিক নাম বা মাঠপর্যায়ের নিশ্চিত উপাত্তের অভাবে চূড়ান্ত যাচাই সম্পন্ন করা যায়নি।'}
+              {UNVERIFIED_REASONS[s.slug]?.reason &&
+                s.conflictingInfo &&
+                s.conflictingInfo !== UNVERIFIED_REASONS[s.slug].reason && (
+                  <span className="mt-1 block">উল্লেখ্য: {s.conflictingInfo}</span>
+                )}{' '}
               আপনার কাছে প্রামাণ্য তথ্য থাকলে <b>জেনো</b>-তে পাঠিয়ে দিন।
             </div>
           )}

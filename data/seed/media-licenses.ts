@@ -11,6 +11,7 @@ import { MORE_FISH23_MEDIA } from './more-fish23'
 import { MORE_FISH24_MEDIA } from './more-fish24'
 import { MORE_FISH25_MEDIA } from './more-fish25'
 import { MORE_FISH26_MEDIA } from './more-fish26'
+import { CHECKLIST_MEDIA_LICENSES } from './checklist-media'
 
 /**
  * মিডিয়া লাইসেন্স রেকর্ড (§12) — প্রকাশের আগে প্রতিটি ছবি/ভিডিওর উৎস, লেখক ও লাইসেন্স যাচাই করা বাধ্যতামূলক।
@@ -13374,13 +13375,28 @@ export const MEDIA_LICENSES: MediaLicense[] = [
   ...MORE_FISH24_MEDIA,
   ...MORE_FISH25_MEDIA,
   ...MORE_FISH26_MEDIA,
+
+  // চেকলিস্ট রেকর্ডের Commons ও GBIF ছবির ক্রেডিট (স্বয়ংক্রিয়ভাবে তৈরি)
+  ...CHECKLIST_MEDIA_LICENSES,
 ]
+
+/** নিবন্ধিত ছবির দ্রুত খোঁজ — একই ফাইলের প্রথম রেকর্ডটিই ফলাফল (আগের `.find`-এর মতো) */
+let registeredByFile: Map<string, MediaLicense> | null = null
+
+function registeredLicense(file: string): MediaLicense | undefined {
+  if (!registeredByFile) {
+    registeredByFile = new Map()
+    for (const m of MEDIA_LICENSES) if (!registeredByFile.has(m.file)) registeredByFile.set(m.file, m)
+  }
+  return registeredByFile.get(file)
+}
 
 export function licenseFor(file: string): MediaLicense | undefined {
   if (!file) return undefined
-  const clean = file.split('?')[0]
-  const registered = MEDIA_LICENSES.find((m) => m.file === clean)
+  // GBIF-এর কিছু ছবির ঠিকানায় query string থাকে — পুরো ঠিকানা আগে, তারপর query ছাড়া অংশ
+  const registered = registeredLicense(file) || registeredLicense(file.split('?')[0])
   if (registered) return registered
+  const clean = file.split('?')[0]
   // প্রকল্পের নিজস্ব সাধারণ চিত্রণ (public/illustrations) — হাতে রাখা রেকর্ড
   const illustration = ILLUSTRATION_LICENSES.find((m) => m.file === clean)
   if (illustration) return illustration

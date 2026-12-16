@@ -27,7 +27,7 @@ export async function POST(req: Request) {
    * সেরা মিলগুলোর পূর্ণ রেকর্ড আনা হয়।
    */
   const [species, news, posts, settings] = await Promise.all([
-    repo.listSpecies({ limit: 5000, fields: 'lite' }),
+    repo.listSpecies({ limit: 10000, fields: 'lite' }),
     repo.listNews({ publishedOnly: true, limit: 50 }),
     repo.listPosts({ status: 'approved', limit: 60 }),
     repo.getSettings(),

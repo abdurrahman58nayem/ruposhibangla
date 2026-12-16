@@ -21,3 +21,9 @@ export const BIRDS_BD: Source = { title: 'Birds of Bangladesh — সিদ্�
 export const MARINE_FISH_BD: Source = { title: 'Habib & Islam (2021) An updated checklist of Marine Fishes of Bangladesh — Bangladesh J. Fish. 32(2): 357–367 (৭৪০ সামুদ্রিক প্রজাতির চেকলিস্ট)', url: 'https://doi.org/10.52168/bjf.2020.32.40', license: 'প্রকাশিত সূত্র' }
 export const BDFISH_HARVEST: Source = { title: 'BdFISH Feature (2012) Commonly harvested fishes in the coastal and marine environments of Bangladesh', url: 'https://en.bdfish.org/2012/05/commonly-harvested-fishes-coastal-marine-environments-bangladesh/', license: 'প্রকাশিত সূত্র' }
 export const NEEDS_CHECK: Source = { title: 'সংরক্ষণ অবস্থা ও তথ্যসূত্র যাচাই করা বাকি', license: '—' }
+
+// চেকলিস্ট-ভিত্তিক নতুন রেকর্ডের (data/seed/checklist-*.ts) তথ্যসূত্র
+export const CVPB: Source = { title: 'Checklist of Vascular Plants of Bangladesh (CVPB)', url: 'https://eflorabd.natureinfo.com.bd/', license: 'NatureInfo — উৎস-সাইটের শর্ত প্রযোজ্য', accessedAt: '2026-12-16' }
+export const INAT: Source = { title: 'iNaturalist', url: 'https://www.inaturalist.org', license: 'iNaturalist Terms of Use', accessedAt: '2026-12-16' }
+export const WIKIPEDIA: Source = { title: 'Wikipedia (বাংলা ও ইংরেজি)', url: 'https://www.wikipedia.org', license: 'CC BY-SA 4.0', accessedAt: '2026-12-16' }
+export const WIKIDATA: Source = { title: 'Wikidata', url: 'https://www.wikidata.org', license: 'CC0 1.0', accessedAt: '2026-12-16' }

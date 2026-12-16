@@ -171,7 +171,7 @@ export async function POST(req: Request) {
 
   const updateExisting = new URL(req.url).searchParams.get('update') === '1'
   const repo = getRepo()
-  const existingAll = await repo.listSpecies({ limit: 5000 })
+  const existingAll = await repo.listSpecies({ limit: 10000, fields: 'lite' })
   const bySlug = new Map(existingAll.map((s) => [s.slug, s]))
   const byName = new Map(existingAll.map((s) => [norm(s.nameBn), s]))
   const bySci = new Map(existingAll.filter((s) => s.scientificName).map((s) => [norm(s.scientificName), s]))
