@@ -721,7 +721,7 @@ const TITLE_STOPWORDS = new Set(
    under over after other water river flower flowers tiger spider summer winter order member number letter matter father mother sister brother daughter hunter fisher gardener farmer worker teacher driver player singer dancer swimmer runner climber flyer feather weather leather silver copper beaver otter badger hamster deer reindeer adder viper salamander mudskipper flounder snapper grouper croaker puffer shoveler kingfisher woodpecker flowerpecker warbler flycatcher plover sandpiper diver surfer walker hiker biker rider angler rower paddler camper explorer discoverer pioneer settler villager laborer labourer researcher photographer painter writer builder maker seller buyer trader keeper breeder trainer handler officer soldier lecturer professor manager engineer developer designer planner promoter organizer organiser publisher printer baker butcher grocer miller miner landscaper forester ranger warden poacher tuber creeper pepper ginger coriander vetiver sunflower safflower cauliflower cucumber madhupur kanpur harbor harbour sector castor camphor gulmohar gajor tier wasser garten meer samen blätter blüten wurzeln käfer adler reiher sperber pieper kaninchen knospen früchten
    minor major alligator predator pollinator vector indicator creator curator director author editor translator index simplex matrix fox
    strata sonata cantata regatta status apparatus hiatus aria aquaria herbaria terraria vivaria
-   flor fruta fruto hoja hojas semilla semillas planta plantas arbol árbol`
+   flor fruta fruto hoja hojas semilla semillas planta plantas arbol árbol aka henna`
     .split(/\s+/)
     .filter(Boolean),
 )

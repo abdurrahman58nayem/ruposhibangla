@@ -10,6 +10,7 @@
  *
  * চালানো:  node scripts/credits-apply.cjs [--result credits-work/out/result.json] [--repl credits-work/out]
  *                                         [--data data/seed] [--public public] [--report credits-work/apply-report.json] [--dry-run]
+ * পূর্বশর্ত: `node scripts/credits-pending.cjs` দিয়ে `credits-work/pending.json` (যাচাই বাকি থাকা ছবির তালিকা) তৈরি করতে হবে
  * প্রয়োজন: ImageMagick (`convert`)
  */
 const { execFileSync } = require('node:child_process')
