@@ -1,0 +1,314 @@
+{
+  "ua": "RuposhiBanglaCreditAudit/1.0 (+https://github.com/abdurrahman58nayem/ruposhibangla) Node.js/v22.23.5",
+  "startedAt": "2026-12-16T09:21:45.513Z",
+  "tests": [
+    {
+      "name": "api-120",
+      "result": {
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb": "120x181"
+      }
+    },
+    {
+      "name": "api-960",
+      "result": {
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/960px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb": "960x1449"
+      }
+    },
+    {
+      "name": "api-500",
+      "result": {
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/500px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb": "500x755"
+      }
+    },
+    {
+      "name": "get-120-first",
+      "result": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "status": 200,
+        "ms": 166,
+        "bytes": 9049,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4039 miss, cp4039 miss",
+        "server": "envoy",
+        "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    },
+    {
+      "name": "get-120-after-1.5s",
+      "result": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "status": 200,
+        "ms": 22,
+        "bytes": 9049,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4039 miss, cp4039 hit/1",
+        "server": "envoy",
+        "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    },
+    {
+      "name": "get-120-after-3s",
+      "result": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "status": 200,
+        "ms": 22,
+        "bytes": 9049,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4039 miss, cp4039 hit/2",
+        "server": "envoy",
+        "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    },
+    {
+      "name": "get-960",
+      "result": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/960px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "status": 200,
+        "ms": 328,
+        "bytes": 404362,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4039 miss, cp4039 miss",
+        "server": "envoy",
+        "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/960px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    },
+    {
+      "name": "get-original",
+      "result": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "status": 200,
+        "ms": 440,
+        "bytes": 4151327,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4051 miss, cp4051 miss",
+        "server": "envoy",
+        "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+      }
+    },
+    {
+      "name": "get-120-upload-host",
+      "result": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "status": 200,
+        "ms": 116,
+        "bytes": 9049,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4051 miss, cp4051 miss",
+        "server": "envoy",
+        "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    },
+    {
+      "name": "get-120-browser-ua",
+      "result": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "status": 200,
+        "ms": 23,
+        "bytes": 9049,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4039 miss, cp4039 hit/3",
+        "server": "envoy",
+        "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    },
+    {
+      "name": "burst-8x-120",
+      "result": [
+        "200:9049",
+        "200:9049",
+        "200:9049",
+        "200:9049",
+        "200:9049",
+        "200:9049",
+        "200:9049",
+        "200:9049"
+      ]
+    },
+    {
+      "name": "get-120-after-burst-5s",
+      "result": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "status": 200,
+        "ms": 58,
+        "bytes": 9049,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4039 miss, cp4039 hit/12",
+        "server": "envoy",
+        "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    },
+    {
+      "name": "get-120-after-15s",
+      "result": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "status": 200,
+        "ms": 61,
+        "bytes": 9049,
+        "type": "image/jpeg",
+        "retryAfter": null,
+        "xcache": "cp4039 miss, cp4039 hit/13",
+        "server": "envoy",
+        "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/120px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "file": "/seed/udbhid/khejur.jpg",
+      "local": "500x755",
+      "title": "File:Toddy collection in Phoenix sylvestris from Andhra Phoenix sylvestris from Andhra JEG9133.JPG",
+      "missing": false,
+      "original": "3264x4928",
+      "thumb": "500x755",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG/500px-Toddy_collection_in_Phoenix_sylvestris_from_Andhra_Phoenix_sylvestris_from_Andhra_JEG9133.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/udbhid/gewa.jpg",
+      "local": "500x332",
+      "title": "File:Excoecaria agallocha 05938.JPG",
+      "missing": false,
+      "original": "3008x2000",
+      "thumb": "500x332",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Excoecaria_agallocha_05938.JPG/500px-Excoecaria_agallocha_05938.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/udbhid/cha.jpg",
+      "local": "500x375",
+      "title": "File:Camellia sinensis flower tea.JPG",
+      "missing": false,
+      "original": "2560x1920",
+      "thumb": "500x375",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Camellia_sinensis_flower_tea.JPG/500px-Camellia_sinensis_flower_tea.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/udbhid/jam.jpg",
+      "local": "960x720",
+      "title": "File:Syzygium cumini Tree 3.jpg",
+      "missing": false,
+      "original": "3456x2592",
+      "thumb": "960x720",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Syzygium_cumini_Tree_3.jpg/960px-Syzygium_cumini_Tree_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/udbhid/hijol.jpg",
+      "local": "500x667",
+      "title": "File:Barringtonia acutangula Lộc vừng.JPG",
+      "missing": false,
+      "original": "2304x3072",
+      "thumb": "500x667",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Barringtonia_acutangula_L%E1%BB%99c_v%E1%BB%ABng.JPG/500px-Barringtonia_acutangula_L%E1%BB%99c_v%E1%BB%ABng.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/prani/air.jpg",
+      "local": "594x180",
+      "title": "File:Sperata aor (Long-whiskered catfish).jpg",
+      "missing": false,
+      "original": "3702x1123",
+      "thumb": "594x180",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Sperata_aor_%28Long-whiskered_catfish%29.jpg/960px-Sperata_aor_%28Long-whiskered_catfish%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/sahitto/robindranath-pakhi.jpg",
+      "local": "500x333",
+      "title": "File:Bird in flight wings spread.jpg",
+      "missing": false,
+      "original": "5616x3744",
+      "thumb": "500x333",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bird_in_flight_wings_spread.jpg/500px-Bird_in_flight_wings_spread.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/prani/koi.jpg",
+      "local": "960x540",
+      "title": "File:Anabas testudineus climbing perch.jpg",
+      "missing": false,
+      "original": "2296x1292",
+      "thumb": "960x540",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Anabas_testudineus_climbing_perch.jpg/960px-Anabas_testudineus_climbing_perch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/prani/kholisa.jpg",
+      "local": "960x595",
+      "title": "File:Trichogaster fasciata 179813241.jpg",
+      "missing": false,
+      "original": "2048x1269",
+      "thumb": "960x595",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Trichogaster_fasciata_179813241.jpg/960px-Trichogaster_fasciata_179813241.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/prani/gazar.jpg",
+      "local": "500x333",
+      "title": "File:Channa marulius (Mekong) 2347.jpg",
+      "missing": false,
+      "original": "540x360",
+      "thumb": "500x333",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Channa_marulius_%28Mekong%29_2347.jpg/500px-Channa_marulius_%28Mekong%29_2347.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/prani/tengra.jpg",
+      "local": "1400x567",
+      "title": "File:Mystus tengara.JPG",
+      "missing": false,
+      "original": "4158x1683",
+      "thumb": "1400x567",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Mystus_tengara.JPG/1920px-Mystus_tengara.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "/seed/prani/telapia.jpg",
+      "local": "500x375",
+      "title": "File:Oreochromis niloticus (44653802502).jpg",
+      "missing": false,
+      "original": "3646x2735",
+      "thumb": "500x375",
+      "exact": true,
+      "near": true,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Oreochromis_niloticus_%2844653802502%29.jpg/500px-Oreochromis_niloticus_%2844653802502%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "mime": "image/jpeg"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-16T09:22:11.067Z"
+}
