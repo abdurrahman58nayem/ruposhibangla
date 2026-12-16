@@ -1,0 +1,7 @@
+entries 6
+distinct wikidata items 5
+wikidata items 5 with bn label 2 with bnwiki 1 with P18 5
+lead images usable 7 of 8
+categories to search 1
+category images usable 6 of 6
+saved 6 records; with image 5 ; bn label 2 ; bnwiki only 0 ; iucn 0
