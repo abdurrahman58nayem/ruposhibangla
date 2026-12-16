@@ -1,12 +1,3 @@
-Traceback (most recent call last):
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 323, in <module>
-    main()
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 256, in main
-    total = count(query)
-            ^^^^^^^^^^^^
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 87, in count
-    return int(search(query, limit=0).get("count", 0))
-               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 82, in search
-    raise RuntimeError(f"occurrence search failed ({status}) for {query} {extra}")
-RuntimeError: occurrence search failed (400) for {'country': 'BD', 'classKey': 216, 'basisOfRecord': ['HUMAN_OBSERVATION'], 'year': '2023-2024'} {'limit': 0}
+group total 152598 = observations by people 7686 + other 144912 (the other list covers 144912 ; unlisted 0 )
+insects human 2023-2024 records 2069 parts 1 species needing images 3035 not covered 0
+saved 577 species; 2069 records in 7 pages; 0 species with free Bangladesh images; failed parts 0 ; requests 22 throttled 0 retry-after []
