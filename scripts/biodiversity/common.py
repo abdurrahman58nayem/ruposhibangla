@@ -29,8 +29,12 @@ def out_dir(job: str) -> str:
 
 def http_get(url: str, params: dict | None = None, *, headers: dict | None = None,
              retries: int = 5, timeout: int = 90, delay: float = 0.0,
-             accept: str = "application/json") -> tuple[int, dict, bytes]:
-    """GET with polite pacing and exponential backoff. Returns (status, headers, body)."""
+             accept: str = "application/json", wait_429: float = 60.0) -> tuple[int, dict, bytes]:
+    """GET with polite pacing and exponential backoff. Returns (status, headers, body).
+
+    A 429 is retried with a long wait (the source's own `Retry-After` when given),
+    because the checklist site throttles hard.
+    """
     if params:
         url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params, doseq=True)
     hdrs = {"User-Agent": UA, "Accept": accept}
@@ -44,9 +48,19 @@ def http_get(url: str, params: dict | None = None, *, headers: dict | None = Non
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.status, dict(resp.headers.items()), resp.read()
-        except urllib.error.HTTPError as exc:  # noqa: PERF203
+        except urllib.error.HTTPError as exc:
             if exc.code in (400, 404, 410, 422):
                 return exc.code, dict(exc.headers.items()) if exc.headers else {}, b""
+            if exc.code == 429 and attempt < retries - 1:
+                retry_after = 0.0
+                try:
+                    retry_after = float((exc.headers or {}).get("Retry-After", "0"))
+                except ValueError:
+                    retry_after = 0.0
+                pause = max(retry_after, wait_429 * (attempt + 1)) + random.random() * 5
+                log(f"429 from {url.split('?')[0]} — waiting {pause:.0f}s (attempt {attempt + 1}/{retries})")
+                time.sleep(pause)
+                continue
             last = exc
         except Exception as exc:  # network errors, timeouts, truncated reads
             last = exc

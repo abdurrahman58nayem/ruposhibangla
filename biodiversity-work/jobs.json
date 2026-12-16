@@ -1,3 +1,12 @@
 [
-  { "name": "probe", "script": "probe.py", "args": "" }
+  { "name": "cvpb", "script": "fetch_cvpb.py", "args": "" },
+  { "name": "gbif-insects", "script": "fetch_gbif.py", "args": "--group insects" },
+  { "name": "gbif-plants", "script": "fetch_gbif.py", "args": "--group plants" },
+  { "name": "gbif-crustaceans", "script": "fetch_gbif.py", "args": "--group crustaceans" },
+  { "name": "gbif-fish", "script": "fetch_gbif.py", "args": "--group fish" },
+  { "name": "inat-insects", "script": "fetch_inat.py", "args": "--group insects" },
+  { "name": "inat-butterflies", "script": "fetch_inat.py", "args": "--group butterflies" },
+  { "name": "inat-fish", "script": "fetch_inat.py", "args": "--group fish" },
+  { "name": "inat-crustaceans", "script": "fetch_inat.py", "args": "--group crustaceans" },
+  { "name": "inat-plants", "script": "fetch_inat.py", "args": "--group plants" }
 ]
