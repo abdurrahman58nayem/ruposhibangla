@@ -21,7 +21,7 @@
     "other+search": 1
   },
   "downloads": {
-    "api": 6,
+    "api": 7,
     "api429": 0,
     "dlOk": 4,
     "dl429": 0,
@@ -30,5 +30,7 @@
     "cooldowns": 0
   },
   "failures": [],
-  "errors": []
+  "errors": [
+    "File:Merops orientalis 04488-Enhanced-NR-2.tif [png]: convert exited 1: convert: improper image header `/tmp/magick-zJUjNTtQP1ALkaBGwYJCiBWymaQAKebI' @ error/png.c/ReadPNGImage/3953.\nconvert: no images defined `pgm:-' @ error/deprec"
+  ]
 }
