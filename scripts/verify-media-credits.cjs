@@ -56,7 +56,7 @@ const META_FIELDS = 'Artist|LicenseShortName|LicenseUrl|UsageTerms|AttributionRe
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const sha1 = (buf) => createHash('sha1').update(buf).digest('hex')
-const stats = { api: 0, dlOk: 0, dl429: 0, dlOther: 0, dlError: 0, cooldowns: 0, failures: [] }
+const stats = { api: 0, dlOk: 0, dl429: 0, dlOther: 0, dlError: 0, cooldowns: 0, failures: [], errors: [] }
 
 async function pool(items, limit, worker) {
   const queue = [...items]
@@ -595,8 +595,9 @@ async function scoreCandidates(entry, infos) {
       const raster = await grayRaster(res.buf, fmt)
       const match = bestMatch(entry, raster)
       scored.push({ title: ii.title, ncc: Number(match.ncc.toFixed(4)), full: match.full, crop: match.crop, w: ii.width, h: ii.height, mime: ii.mime })
-    } catch {
+    } catch (error) {
       failed++
+      if (stats.errors.length < 20) stats.errors.push(`${ii.title} [${fmt} ${res.buf.length}b]: ${error.message}`)
     }
   })
   scored.sort((a, b) => b.ncc - a.ncc || a.title.localeCompare(b.title))
@@ -923,13 +924,13 @@ async function main() {
     const result = await processEntry(entry, outDir)
     results[entry.index] = result
     done++
-    await log(`entry ${entry.file} ${result.status} ${result.method} shortlist=${JSON.stringify(result.shortlist || {})} tried=${result.tried || ''} dl=${stats.dlOk}/${stats.dl429}/${stats.dlOther} notes=${JSON.stringify(result.notes)}`)
+    await log(`entry ${entry.file} ${result.status} ${result.method} shortlist=${JSON.stringify(result.shortlist || {})} tried=${result.tried || ''} dl=${stats.dlOk}/${stats.dl429}/${stats.dlOther} notes=${JSON.stringify(result.notes)} err=${JSON.stringify(stats.errors[stats.errors.length - 1] || '')}`)
     if (done % 15 === 0) await writeResults()
   })
   await writeResults()
 
   const finished = results.filter(Boolean)
-  const summary = { total: entries.length, finished: finished.length, resumed, verified: 0, replace: 0, pending: 0, byMethod: {}, downloads: { ...stats, failures: undefined }, failures: stats.failures }
+  const summary = { total: entries.length, finished: finished.length, resumed, verified: 0, replace: 0, pending: 0, byMethod: {}, downloads: { ...stats, failures: undefined, errors: undefined }, failures: stats.failures, errors: stats.errors }
   for (const result of finished) {
     summary[result.status] = (summary[result.status] || 0) + 1
     const method = result.status === 'replace' ? `${result.method}→replace` : result.status === 'verified' ? `${result.method}→verified` : result.method

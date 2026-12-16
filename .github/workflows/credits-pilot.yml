@@ -33,7 +33,13 @@ jobs:
           node-version: '22'
 
       - name: ImageMagick
-        run: convert -version | head -1
+        run: |
+          set -e
+          {
+            echo "which convert: $(command -v convert || echo MISSING)"
+            convert -version 2>&1 | head -3
+            convert -size 32x24 gradient:red-blue /tmp/self-test.jpg 2>&1 && echo "self-test jpeg written: $(stat -c %s /tmp/self-test.jpg) bytes"
+          } | tee credits-work/pilot-env.txt
 
       - name: Verify pilot credits
         run: node scripts/verify-media-credits.cjs credits-work/pilot-pending.json credits-work/pilot
@@ -44,6 +50,6 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f credits-work/pilot
+          git add -f credits-work/pilot credits-work/pilot-env.txt
           git commit -q -m "chore(credits): pilot verification output (temporary)"
           git push origin HEAD:arena/169d9cbb-ruposhibangla
