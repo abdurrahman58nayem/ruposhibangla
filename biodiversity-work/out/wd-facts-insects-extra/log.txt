@@ -1,0 +1,3 @@
+species with a Wikidata item: 5
+chain nodes: 63 ; species with genus 5 family 5 order 5 class 5
+saved 5 species; with habitat 0 leaf 0 flower colour 0 fruit colour 0 height 0 wingspan 0 length 0 use 0 pollinator 0 host 3 eaten by 1 source of 1 endemic 0 author 0 year 0 synonyms 3 ; taxa names 0 with bn label 0
