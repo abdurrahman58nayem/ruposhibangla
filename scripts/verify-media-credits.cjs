@@ -56,7 +56,7 @@ const META_FIELDS = 'Artist|LicenseShortName|LicenseUrl|UsageTerms|AttributionRe
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const sha1 = (buf) => createHash('sha1').update(buf).digest('hex')
-const stats = { api: 0, dlOk: 0, dl429: 0, dlOther: 0, dlError: 0, cooldowns: 0, failures: [], errors: [] }
+const stats = { api: 0, api429: 0, dlOk: 0, dl429: 0, dlOther: 0, dlError: 0, cooldowns: 0, failures: [], errors: [] }
 
 async function pool(items, limit, worker) {
   const queue = [...items]
@@ -132,7 +132,16 @@ async function fetchJson(url, body, tries = 4) {
         body: body.toString(),
         signal: AbortSignal.timeout(45_000),
       })
-      if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`)
+      if (res.status === 429 || res.status >= 500) {
+        const error = new Error(`HTTP ${res.status}`)
+        error.status = res.status
+        error.retryAfter = Number(res.headers.get('retry-after')) || 0
+        if (res.status === 429) {
+          stats.api429++
+          if (tries < 6) tries = 6
+        }
+        throw error
+      }
       if (!res.ok) {
         const error = new Error(`HTTP ${res.status}`)
         error.fatal = true
@@ -142,7 +151,12 @@ async function fetchJson(url, body, tries = 4) {
     } catch (error) {
       lastError = error
       if (error.fatal || i === tries - 1) break
-      await sleep(2000 * (i + 1))
+      // ৪২৯ এলে সার্ভারের নির্দেশ মেনে দীর্ঘ বিরতি (৫, ১৫, ৩০, ৬০, ৬০ সেকেন্ড); ৫xx/নেটওয়ার্কে ছোট বিরতি
+      const wait =
+        error.status === 429
+          ? Math.min(Math.max(error.retryAfter * 1000, [5000, 15000, 30000, 60000, 60000][i] || 60000), 120_000)
+          : 2000 * (i + 1)
+      await sleep(wait)
     }
   }
   throw lastError
@@ -489,6 +503,8 @@ function stripHtml(value) {
 }
 
 const UNKNOWN_ARTIST = /^(unknown|unknown author|anonymous|anon|unbekannt|inconnu|desconocido|own work|self-published|own photo|my own work|অজানা)$/i
+/** “Unknown author Unknown author”, “Anonymous Unknown author” — এগুলোও অজানা লেখক */
+const isUnknownArtist = (name) => !name || UNKNOWN_ARTIST.test(name) || /\bunknown author\b/i.test(name) || /^anonymous\b/i.test(name)
 
 /**
  * extmetadata-এর Artist/Credit ক্ষেত্র → ক্রেডিট-লাইনে দেখানোর উপযোগী লেখকের নাম
@@ -506,9 +522,13 @@ function cleanArtist(value) {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
   let name = text.split('\n').map((line) => line.replace(/\s+/g, ' ').trim()).find(Boolean) || ''
-  for (const marker of ['[at]', '@', 'http', 'www.', ',']) {
+  for (const marker of ['[at]', '@', 'http', 'www.', ',', ';']) {
     if (name.includes(marker)) name = name.split(marker)[0]
   }
+  name = name
+    .replace(/^No machine-readable author provided\.?\s*(.+?)\s+assumed\b.*$/i, '$1')
+    .replace(/^This (?:photo|picture|image) was taken by\s+(.+?)\s*\.\s*Feel free.*$/i, '$1')
+    .replace(/^(?:File:)?\S+\.(?:jpe?g|png|gif|tiff?|svg|webp)\s*:\s*(.+)$/i, '$1')
   name = name
     .trim()
     .replace(/^[\s/–—-]+|[\s/–—-]+$/g, '')
@@ -535,7 +555,7 @@ function licenseOf(ext) {
     !nonFree &&
     /^(cc[ -]?by|cc0|cc-zero|public domain|pd\b|pd-|gfdl|attribution|free art|fal\b|no restrictions|copyrighted free use|cc[ -]?pddl)/.test(lower)
   const publicDomain = /^(cc0|cc-zero|public domain|pd\b|pd-|no restrictions|cc[ -]?pddl)/.test(lower) || /publicdomain\/zero/.test(url)
-  const artistKnown = Boolean(artist) && !UNKNOWN_ARTIST.test(artist)
+  const artistKnown = !isUnknownArtist(artist)
   return { name, url, artist, artistKnown, free, publicDomain }
 }
 
@@ -798,7 +818,7 @@ function scoreCandidate(entry, page, index) {
 
 async function findReplacement(entry) {
   if (!entry.query) return { candidates: [], searched: true }
-  const queries = [`intitle:"${entry.query}"`, `${entry.query} filetype:bitmap`]
+  const queries = [`intitle:"${entry.query}"`, `${entry.query} filetype:bitmap`, `"${entry.query}" filetype:bitmap`]
   const found = new Map()
   let searched = 0
   for (const query of queries) {
@@ -935,7 +955,7 @@ async function processEntry(entry, outDir) {
     if (entry.query && !out.downloadFailed) {
       const titles = new Set()
       let searched = 0
-      for (const query of [`intitle:"${entry.query}"`, `${entry.query} filetype:bitmap`]) {
+      for (const query of [`intitle:"${entry.query}"`, `${entry.query} filetype:bitmap`, `"${entry.query}" filetype:bitmap`]) {
         try {
           for (const title of await searchTitles(query)) titles.add(title)
           searched++

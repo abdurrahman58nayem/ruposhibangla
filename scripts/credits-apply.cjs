@@ -35,6 +35,23 @@ const licensesFile = path.join(dataDir, 'media-licenses.ts')
 const ts = (value) => `'${String(value ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r?\n/g, ' ')}'`
 const sha1 = (buf) => createHash('sha1').update(buf).digest('hex')
 
+/** লাইসেন্স-লিংকের রূপ একরকম করা (রেজিস্টারের বাকি সারির মতো) */
+function licenseUrlFor(license, url) {
+  const name = String(license || '')
+  let value = String(url || '').trim()
+  if (/^https?:\/\/(www\.)?(creativecommons\.org|gnu\.org)\//i.test(value)) {
+    value = value
+      .replace(/^http:\/\//i, 'https://')
+      .replace(/^https:\/\/www\./i, 'https://')
+      .replace(/\/deed\.[a-z-]+$/i, '')
+    if (value === 'https://creativecommons.org/publicdomain/zero/1.0') value += '/'
+  }
+  if (value) return value
+  if (/^public domain/i.test(name)) return 'https://en.wikipedia.org/wiki/Public_domain'
+  if (/^copyrighted free use/i.test(name)) return 'https://commons.wikimedia.org/wiki/Template:Copyrighted_free_use'
+  return ''
+}
+
 /** ফাইল-পথ ও “এখনো যাচাই বাকি” শর্ত দিয়ে একটি সারির ব্লক খুঁজে বের করে */
 function findBlock(text, file, requireVerifiedFalse) {
   const needle = `    file: ${ts(file)},\n`
@@ -101,8 +118,9 @@ function main() {
       report.errors.push({ file: entry.file, reason: 'incomplete credit data' })
       continue
     }
+    const licenseUrl = licenseUrlFor(info.license, info.licenseUrl)
     const licenseLines = [`    license: ${ts(info.license)},`]
-    if (info.licenseUrl) licenseLines.push(`    licenseUrl: ${ts(info.licenseUrl)},`)
+    if (licenseUrl) licenseLines.push(`    licenseUrl: ${ts(licenseUrl)},`)
     const note = entry.status === 'replace' ? NOTE_REPLACED : info.full === false ? NOTE_CROP : NOTE_VERIFIED
     const extra = entry.notes.filter((n) => /same picture|near-duplicate/.test(n))
     const identity = entry.status === 'verified' ? (entry.identity || []).map((item) => IDENTITY_NOTE[item.kind](item.name)) : []
@@ -126,7 +144,7 @@ function main() {
         newSource: info.source,
         artist: info.artist,
         license: info.license,
-        licenseUrl: info.licenseUrl || '',
+        licenseUrl,
         notes: entry.notes,
         alternates: entry.repl.alternates || [],
       })
