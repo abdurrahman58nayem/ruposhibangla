@@ -1,0 +1,42 @@
+name: Credits diagnostic (temporary)
+
+# One-off: runs credits-work/diag.cjs (thumbnail throttling + dimension hypothesis) and commits
+# credits-work/diag.json so the sandbox can read it. Removed after use.
+on:
+  push:
+    branches: [arena/169d9cbb-ruposhibangla]
+    paths:
+      - 'credits-work/diag.cjs'
+      - '.github/workflows/credits-diag.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: credits-diag
+  cancel-in-progress: false
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run diagnostic
+        run: node credits-work/diag.cjs
+
+      - name: Commit report
+        if: always()
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f credits-work/diag.json
+          git commit -q -m "chore(credits): diagnostic report (temporary)"
+          git push origin HEAD:arena/169d9cbb-ruposhibangla
