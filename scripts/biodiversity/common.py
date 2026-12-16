@@ -10,6 +10,7 @@ import gzip
 import json
 import os
 import random
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -31,9 +32,19 @@ def out_dir(job: str) -> str:
     return path
 
 
+def header(headers: dict, name: str, default: str = "") -> str:
+    """Header lookup that ignores the case of the name."""
+    name = name.lower()
+    for k, v in headers.items():
+        if k.lower() == name:
+            return v
+    return default
+
+
 def http_get(url: str, params: dict | None = None, *, headers: dict | None = None,
              retries: int = 5, timeout: int = 90, delay: float = 0.0,
-             accept: str = "application/json", wait_429: float = 60.0) -> tuple[int, dict, bytes]:
+             accept: str = "application/json", wait_429: float = 60.0,
+             retry_429: bool = True) -> tuple[int, dict, bytes]:
     """GET with polite pacing and exponential backoff. Returns (status, headers, body).
 
     A 429 is retried with a long wait (the source's own `Retry-After` when given),
@@ -54,16 +65,18 @@ def http_get(url: str, params: dict | None = None, *, headers: dict | None = Non
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = resp.read()
                 headers_out = dict(resp.headers.items())
-                if headers_out.get("Content-Encoding", "").lower() == "gzip":
+                if body[:2] == b"\x1f\x8b":      # gzip (some servers send a lower-case header)
                     body = gzip.decompress(body)
                 return resp.status, headers_out, body
         except urllib.error.HTTPError as exc:
             if exc.code in (400, 404, 410, 422):
                 return exc.code, dict(exc.headers.items()) if exc.headers else {}, b""
+            if exc.code == 429 and not retry_429:
+                return 429, dict(exc.headers.items()) if exc.headers else {}, b""
             if exc.code == 429 and attempt < retries - 1:
                 retry_after = 0.0
                 try:
-                    retry_after = float((exc.headers or {}).get("Retry-After", "0"))
+                    retry_after = float(header(dict(exc.headers.items()) if exc.headers else {}, "Retry-After", "0"))
                 except ValueError:
                     retry_after = 0.0
                 STATS["throttled"] += 1
@@ -81,10 +94,21 @@ def http_get(url: str, params: dict | None = None, *, headers: dict | None = Non
 
 
 def get_json(url: str, params: dict | None = None, **kw):
-    status, headers, body = http_get(url, params, **kw)
-    if status != 200:
-        return status, headers, None
-    return status, headers, json.loads(body.decode("utf-8", "replace"))
+    """GET + JSON. A 200 response that is not JSON (an error page from a proxy) is retried."""
+    tries = kw.pop("json_retries", 2)
+    for attempt in range(tries + 1):
+        status, headers, body = http_get(url, params, **kw)
+        if status != 200:
+            return status, headers, None
+        try:
+            return status, headers, json.loads(body.decode("utf-8", "replace"))
+        except ValueError:
+            if attempt == tries:
+                raise
+            log(f"non-JSON response from {url.split('?')[0]} ({len(body)} bytes, "
+                f"{header(headers, 'Content-Type')}): {body[:60]!r} — retrying")
+            time.sleep(5 + 5 * attempt)
+    raise RuntimeError("unreachable")
 
 
 def write_json(path: str, data) -> None:
@@ -100,3 +124,82 @@ def read_json(path: str):
 
 def log(*args) -> None:
     print(*args, flush=True)
+
+
+class Pacer:
+    """Keeps the request rate inside whatever the API currently allows.
+
+    A 429 means the limit was hit: the gap between requests grows (up to 30 s) and the
+    pause given by the server is respected; a long run of successes shrinks it again.
+    """
+
+    def __init__(self, base: float = 2.0, max_gap: float = 30.0) -> None:
+        self.base, self.gap, self.max_gap = base, base, max_gap
+        self.lock = threading.Lock()
+        self.next_ok = 0.0
+
+    def wait(self) -> None:
+        with self.lock:
+            now = time.monotonic()
+            start = max(now, self.next_ok)
+            self.next_ok = start + self.gap
+        time.sleep(max(0.0, start - time.monotonic()))
+
+    def throttled(self) -> None:
+        with self.lock:
+            self.gap = min(self.max_gap, self.gap * 1.5)
+
+    def fine(self) -> None:
+        with self.lock:
+            self.gap = max(self.base, self.gap * 0.95)
+
+
+pacer = Pacer()
+
+
+def paced_get(url: str, params: dict | None = None, attempts: int = 40):
+    """GET + JSON for heavily throttled endpoints (GBIF occurrence search).
+
+    429s are handled here, so that the pacing can adapt to the limit the server enforces.
+    Returns (status, data).
+    """
+    server_errors = 0
+    for _ in range(attempts):
+        pacer.wait()
+        STATS["requests"] += 1
+        try:
+            status, headers, body = http_get(url, params, retries=1, retry_429=False, timeout=180)
+        except Exception as exc:  # noqa: BLE001
+            log("request error", repr(exc)[:160])
+            time.sleep(15)
+            continue
+        if status == 429:
+            STATS["throttled"] += 1
+            try:
+                retry_after = float(header(headers, "Retry-After", "0"))
+            except ValueError:
+                retry_after = 0.0
+            STATS["retry_after"].append(retry_after)
+            pause = max(retry_after, 30.0)
+            pacer.throttled()
+            log(f"429 (retry-after {retry_after:.0f}s) — pausing {pause:.0f}s, gap now {pacer.gap:.1f}s")
+            time.sleep(pause)
+            continue
+        if status >= 500:
+            server_errors += 1
+            if server_errors > 6:
+                return status, None
+            log(f"{status} from {url.split('?')[0]} — retrying in 20s")
+            time.sleep(20)
+            continue
+        if status != 200:
+            return status, None
+        try:
+            data = json.loads(body.decode("utf-8", "replace"))
+        except ValueError:
+            log("non-JSON response", body[:80])
+            time.sleep(15)
+            continue
+        pacer.fine()
+        return status, data
+    raise RuntimeError(f"gave up after {attempts} throttled attempts: {url}")

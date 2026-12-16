@@ -15,11 +15,15 @@ import re
 
 # --- irregular / conventional spellings -------------------------------------------------
 WORDS = {
+    "bashanti": "বাসন্তি", "chinaswarrnalata": "চীনা স্বর্ণলতা", "chundu": "চুন্দু", "dadmardan": "দাদমর্দন", "deora": "দেউরা", "deura": "দেউরা", "dolon": "দোলন", "dolonchapa": "দোলনচাঁপা", "eucalptus": "ইউক্যালিপ্টাস", "eucalyptus-": "ইউক্যালিপ্টাস", "ganga": "গঙ্গা", "gangabena": "গাঙ্গাবেনা", "gonga": "গঙ্গা", "gulma": "গুল্ম", "khetpapra": "খেতপাপড়া", "kinjal": "কিঞ্জল", "kukurjhibba": "কুকুরঝিবা", "kulma": "কুল্ম", "latim": "লতিম", "mallika": "মল্লিকা", "mollika": "মল্লিকা", "oak": "ওক", "singribish": "সিংরিবিষ", "sola": "শোলা", "tute": "তুঁতে", "vuiokra": "ভুঁইওকড়া",
+    "bhuiamla": "ভূঁই আমলা", "durbaghas": "দূর্বা ঘাস", "kolmishak": "কলমি শাক", "lalrangan": "লালরঙ্গন", "lalshak": "লাল শাক", "nishinda": "নিশিন্দা", "palong": "পালং", "palongshak": "পালং শাক", "sadashapla": "সাদা শাপলা",
+    # প্রচলিত বানান (সিডের বিদ্যমান রেকর্ড ও বাংলা উদ্ভিদ-নামের রীতি অনুযায়ী)
+    "akashmoni": "আকাশমণি", "akondo": "আকন্দ", "anarash": "আনারস", "anguli": "অঙ্গুলি", "anjan": "অঞ্জন", "aparajita": "অপরাজিতা", "arhar": "অড়হর", "arjun": "অর্জুন", "ashwagandha": "অশ্বগন্ধা", "ashwath": "অশ্বত্থ", "assawath": "অশ্বত্থ", "asswath": "অশ্বত্থ", "aswagandha": "অশ্বগন্ধা", "aswath": "অশ্বত্থ", "babla": "বাবলা", "baen": "বাইন", "barbati": "বরবটি", "barun": "বরুণ", "bashak": "বাসক", "bata": "বাতা", "be": "বেত", "bhando": "ভাণ্ড", "bherenda": "ভেরেন্ডা", "bhutta": "ভুট্টা", "bindo": "বিন্দ", "bindu": "বিন্দু", "bohera": "বহেড়া", "bondha": "বন্ধা", "bondho": "বন্ধ", "bondhu": "বন্ধু", "bondi": "বন্দী", "bongo": "বঙ্গ", "boroi": "বরই", "brinda": "বৃন্দা", "brindo": "বৃন্দ", "bura": "বুড়া", "chalkumra": "চালকুমড়া", "champa": "চাঁপা", "chandan": "চন্দন", "chandi": "চণ্ডী", "chandra": "চন্দ্র", "chandramallika": "চন্দ্রমল্লিকা", "chandro": "চন্দ্র", "chichinga": "চিচিঙ্গা", "chola": "ছোলা", "chondo": "চণ্ড", "chondro": "চন্দ্র", "croton": "ক্রোটন", "darchini": "দারুচিনি", "daruchini": "দারুচিনি", "debdaru": "দেবদারু", "dhalia": "ডালিয়া", "dheros": "ঢেঁড়স", "dherosh": "ঢেঁড়স", "dhone": "ধনে", "dhonia": "ধনে", "dhutra": "ধুতুরা", "durba": "দূর্বা", "fita": "ফিতা", "gandha": "গন্ধা", "gandho": "গন্ধ", "genda": "গাঁদা", "gendaphul": "গাঁদা ফুল", "gewa": "গেওয়া", "golmorich": "গোলমরিচ", "golpata": "গোলপাতা", "gondho": "গন্ধ", "gondo": "গণ্ড", "gontha": "গন্থা", "guicha": "গুইচা", "gulancha": "গুলঞ্চ", "hijal": "হিজল", "hindo": "হিন্দ", "hogla": "হোগলা", "indra": "ইন্দ্র", "indro": "ইন্দ্র", "jaba": "জবা", "jagya": "জগ", "jali": "জালি", "jalpai": "জলপাই", "jarul": "জারুল", "jhindo": "ঝিন্দ", "jhumka": "ঝুমকা", "jhuribot": "ঝুরিবট", "jonta": "জন্তা", "kachuripana": "কচুরিপানা", "kakrol": "কাকরোল", "kali": "কালি", "kalojam": "কালোজাম", "kalojira": "কালোজিরা", "kalokoroi": "কালোকড়ই", "kamini": "কামিনী", "kamola": "কমলা", "kanchan": "কাঞ্চন", "kanchon": "কাঞ্চন", "kanshira": "কাঁশিরা", "kantagolap": "কাঁটাগোলাপ", "kantha": "কণ্ঠা", "kanthal": "কাঁঠাল", "kathbadam": "কাঠবাদাম", "kawn": "কাউন", "kheshari": "খেসারি", "khondo": "খণ্ড", "khudipana": "খুদিপানা", "khudipapana": "খুদিপাপনা", "kondo": "কন্দ", "kondro": "কন্দ্র", "kontho": "কণ্ঠ", "konti": "কন্তি", "krishnachura": "কৃষ্ণচূড়া", "kumbra": "কুমড়া", "kumra": "কুমড়া", "kundu": "কুন্দু", "kurchi": "কুড়চি", "labongo": "লবঙ্গ", "lantana": "ল্যান্টানা", "lao": "লাউ", "lobongo": "লবঙ্গ", "londo": "লণ্ড", "lontho": "লণ্ঠ", "madhu": "মধু", "mahagoni": "মেহগনি", "mahogani": "মেহগনি", "mantha": "মন্থা", "masur": "মসুর", "mindo": "মিন্দ", "mishti": "মিষ্টি", "misti": "মিষ্টি", "misty": "মিষ্টি", "mondi": "মণ্ডী", "mondo": "মণ্ড", "mondra": "মন্দ্র", "mondro": "মন্দ্র", "mongol": "মঙ্গল", "muchganda": "মুচগন্দা", "mundu": "মুন্ডু", "mung": "মুগ", "nondo": "নন্দ", "nondon": "নন্দন", "nontha": "নন্থা", "noyantara": "নয়নতারা", "olkachu": "ওলকচু", "ondho": "অন্ধ", "ongko": "অঙ্ক", "pakoor": "পাকুড়", "pakur": "পাকুড়", "papana": "পাপনা", "papra": "পাপড়া", "pashmi": "পশমি", "pepe": "পেঁপে", "peyaj": "পেঁয়াজ", "phal": "ফল", "phan": "ফণ", "phondo": "ফণ্ড", "pindo": "পিণ্ড", "piyaj": "পেঁয়াজ", "poly": "পলি", "pondo": "পণ্ড", "pontha": "পন্থা", "potol": "পটল", "pui": "পুঁই", "puishak": "পুঁই শাক", "raisarisha": "রায়সরিষা", "rashun": "রসুন", "rondho": "রন্ধ", "rondo": "রণ্ড", "roshun": "রসুন", "sajina": "সজনে", "sarisha": "সরিষা", "sazina": "সজনে", "segun": "সেগুন", "set": "শ্বেত", "shankha": "শঙ্খ", "shankho": "শঙ্খ", "shatamuli": "শতমূলী", "shegun": "সেগুন", "shet": "শ্বেত", "sheuly": "শিউলি", "shindo": "শিন্দ", "shiuli": "শিউলি", "shola": "শোলা", "shona": "সোনা", "shonalu": "সোনালু", "shondo": "শণ্ড", "shongkho": "শঙ্খ", "shongo": "সঙ্গ", "shontha": "শন্থা", "shorshe": "সরিষা", "shpondo": "স্পন্দ", "shuti": "সুতি", "shwet": "শ্বেত", "sindhu": "সিন্ধু", "sondha": "সন্ধ্যা", "sondho": "সন্ধ", "sundar": "সুন্দর", "sundarban": "সুন্দরবন", "sundaree": "সুন্দরী", "sundari": "সুন্দরী", "sundary": "সুন্দরী", "sundor": "সুন্দর", "sundori": "সুন্দরী", "sundory": "সুন্দরী", "surjomukhi": "সূর্যমুখী", "susni": "শুশনি", "swet": "শ্বেত", "swetkanchan": "শ্বেতকাঞ্চন", "tagar": "টগর", "tamal": "তমাল", "tandra": "তন্দ্রা", "tara": "তারা", "thankuni": "থানকুনি", "tindo": "তিন্দ", "tomato": "টমেটো", "tondi": "তণ্ডী", "tondo": "তণ্ড", "tondro": "তন্দ্র", "topapana": "টোপাপানা", "tormuj": "তরমুজ", "toshapat": "তোষা পাট",
     # adjectives and common qualifiers
     "bara": "বড়", "baro": "বড়", "bora": "বড়", "boro": "বড়", "bada": "বড়", "bodo": "বড়",
     "chhoto": "ছোট", "chhota": "ছোট", "choto": "ছোট", "soto": "ছোট", "suta": "ছোট",
     "kalo": "কালো", "kala": "কালো", "kalo-": "কালো",
-    "lal": "লাল", "shada": "সাদা", "sada": "সাদা", "shet": "সাদা", "set": "সাদা", "shworgo": "স্বর্গ",
+    "lal": "লাল", "shada": "সাদা", "sada": "সাদা", "shworgo": "স্বর্গ",
     "nil": "নীল", "neel": "নীল", "holud": "হলুদ", "halud": "হলুদ", "holde": "হলুদ", "holdey": "হলুদ",
     "shobuj": "সবুজ", "sabuj": "সবুজ", "shabuj": "সবুজ",
     "deshi": "দেশি", "desi": "দেশি", "bilati": "বিলাতি", "bilat": "বিলাতি", "bideshi": "বিদেশি",
@@ -46,7 +50,7 @@ WORDS = {
     "khejur": "খেজুর", "khejurer": "খেজুরের", "supari": "সুপারি", "guya": "গুয়া", "gua": "গুয়া",
     "am": "আম", "jam": "জাম", "jamrul": "জামরুল", "lebu": "লেবু", "kola": "কলা", "amra": "আমড়া",
     "tetul": "তেঁতুল", "dalim": "ডালিম", "kamranga": "কামরাঙা", "golap": "গোলাপ", "golapi": "গোলাপি",
-    "jui": "যুঁই", "jui-": "যুঁই", "joba": "জবা", "jarul": "জড়ুল", "krishnochura": "কৃষ্ণচূড়া",
+    "jui": "যুঁই", "jui-": "যুঁই", "joba": "জবা", "krishnochura": "কৃষ্ণচূড়া",
     "shapla": "শাপলা", "padma": "পদ্ম", "kolmi": "কলমি", "kalmi": "কলমি", "helencha": "হেলেঞ্চা",
     "dheki": "ঢেকি", "dhekia": "ঢেকিয়া", "pakha": "পাখা", "pankha": "পাখা", "talpakha": "তালপাতা",
     "jhunjhuni": "ঝুঁঝুনি", "jhunjhuni-": "ঝুঁঝুনি", "kunch": "কুঁচ", "kunch-": "কুঁচ",
@@ -59,7 +63,7 @@ WORDS = {
     "lombu": "লম্বু", "chikna": "চিকনা", "chikon": "চিকন", "ranga": "রাঙা", "rangan": "রাঙান",
     "rakta": "রক্ত", "sonali": "সোনালি", "sony": "সোনা", "suna": "সোনা", "swarna": "স্বর্ণ",
     "swarrna": "স্বর্ণ", "swarrnalata": "স্বর্ণলতা", "karpur": "কর্পূর", "karpur-": "কর্পূর",
-    "chandan": "চন্দন", "elachi": "এলাচি", "ada": "আদা", "ada-": "আদা", "basak": "বাসক",
+    "elachi": "এলাচি", "ada": "আদা", "ada-": "আদা", "basak": "বাসক",
     "pudina": "পুদিনা", "tulsi": "তুলসি", "kalotulsi": "কালো তুলসি", "nima": "নিম", "nim": "নিম",
     "ashok": "অশোক", "chalta": "চালতা", "amla": "আমলা", "amloki": "আমলকী", "haritoki": "হরীতকী",
     "beler": "বেলের", "bel": "বেল", "kafur": "কাফুর", "mula": "মূলা", "muli": "মুলি",
@@ -85,12 +89,11 @@ WORDS = {
     "basanta": "বসন্ত", "jharna": "ঝরনা", "chapa": "চাঁপা", "chapra": "চাপড়া", "charkatateris": "চারকাঁটাতেরি",
     "kalabati": "কালাবতী", "lalana": "লালনা", "lal-": "লাল", "nilpata": "নীলপাতা", "satpata": "সাতপাতা",
     "kanta-": "কাঁটা", "kanta-mandar": "কাঁটা মান্দার", "mandar": "মান্দার", "mander": "মান্দার",
-    "modi": "মদি", "madar": "মাদার", "akanda": "আকন্দ", "akand": "আকন্দ", "kurchi": "কুর্চি",
-    "sarpagandha": "সর্পগন্ধা", "ghritokumari": "ঘৃতকুমারী", "patharkuchi": "পাথরকুচি",
+    "modi": "মদি", "madar": "মাদার", "akanda": "আকন্দ", "akand": "আকন্দ", "sarpagandha": "সর্পগন্ধা", "ghritokumari": "ঘৃতকুমারী", "patharkuchi": "পাথরকুচি",
     "shialbuka": "শিয়ালবুকা", "shial-buka": "শিয়ালবুকা", "shialbuka-": "শিয়ালবুকা",
     "ghurni": "ঘূর্ণি", "jihbba": "জিহ্বা", "biskatali": "বিষকাটালি", "bishkatali-": "বিষকাটালি",
     "ceylon": "সিলন", "swarnajhara": "স্বর্ণঝরা", "swarnalata": "স্বর্ণলতা", "kumarilata": "কুমারীলতা",
-    "gynura": "গাইনুরা", "gabgachh": "গাবগাছ", "sotopata": "সতপাতা", "dherosh": "ঢেরস", "dondokalosh": "দন্দকলশ",
+    "gynura": "গাইনুরা", "gabgachh": "গাবগাছ", "sotopata": "সতপাতা", "dondokalosh": "দন্দকলশ",
     "chiknabizi": "চিকনাবিজি", "ganga": "গঙ্গা", "gangasag": "গঙ্গাসাগ", "singara": "সিংড়া", "tengra": "টেংরা",
     "jom": "জম", "jhora-": "ঝরা", "khalisha": "খলিশা", "khalish": "খলিশ", "bhui": "ভূঁই", "bhui-": "ভূঁই",
     "dholi": "ধলি", "dhol": "ধল", "sheti": "সেতি", "shet-": "সাদা", "gachh-": "গাছ", "pata-": "পাতা",
@@ -160,6 +163,19 @@ def _explicit_o(w: str, i: int) -> bool:
     return False
 
 
+# বাংলা যুক্তবর্ণ যেগুলো রোমানীকৃত নামে সাধারণত লেখা হয়। এর বাইরের ব্যঞ্জনবর্ণ-জোড়া আলাদা
+# অক্ষরে লেখা হয় (মাখনা, ফেরুগিনেয়া) — অভ্যস্ত নয় এমন যুক্তবর্ণ বানানকে কঠিন করে তোলে।
+CONJ = set("""
+ক্ত ক্ন ক্ম ক্র ক্ল ক্ষ ক্স গ্ন গ্ম গ্ল গ্র ঙ্ক
+চ্চ চ্ছ জ্জ জ্ঞ জ্ব ত্ত ত্ব ত্র দ্ধ দ্র ধ্ব ন্ত
+ন্থ ন্দ ন্ধ ন্ন ন্ম প্ত প্প প্ল ফ্র ব্ধ ব্ভ ব্ল
+ব্র ভ্ব ভ্র ম্প ম্ফ ম্ব ম্ভ র্ক র্গ র্চ র্জ র্ট
+র্ত শ্ব শ্র ষ্ট ষ্ঠ স্ত স্থ স্প স্ব
+""".split())
+CONJ_EXTRA = {"nch": "ঞ্চ", "nj": "ঞ্জ", "sht": "ষ্ট", "shth": "ষ্ঠ", "ksh": "ক্ষ", "kkh": "ক্ষ", "jn": "জ্ঞ"}
+DOUBLED = re.compile(r"([bcdfgjklmnpqrstvwxz])\1")
+
+
 def _word(w: str) -> str:
     w = w.lower()
     if w in WORDS:
@@ -168,88 +184,167 @@ def _word(w: str) -> str:
         return "-".join(_word(part) for part in w.split("-") if part)
     if w.endswith("lata") and len(w) > 5:
         return _word(w[:-4]) + "লতা"
+    w = DOUBLED.sub(r"\1", w)          # কাঁটালি, ফেরুগিনেয়া — দ্বিত্ব ব্যঞ্জনবর্ণ একবার লেখা হয়
     out: list[str] = []
     i, n = 0, len(w)
-    prev_cons = False   # previous unit was a consonant letter (kar may attach)
-    prev_vowel = False  # previous unit was a vowel (a glide য় is needed before the next vowel)
+    prev_cons = False   # a vowel sign may attach to the last letter
+    prev_full = False   # the last letter is a full consonant that may take a hasanta
+    prev_vowel = False  # the last unit was a vowel (a glide য় is needed before the next vowel)
+    prev_kar = False    # that vowel was a sign (not an independent letter)
+    last = ""           # the last full consonant letter
+
+    def vowel(kar: str, indep: str, written: bool = True) -> None:
+        nonlocal prev_cons, prev_full, prev_vowel, prev_kar
+        if prev_cons:
+            if written:
+                out.append(kar)
+        elif prev_vowel:
+            out.append("য়" + (kar if prev_kar else indep))
+        else:
+            out.append(indep)
+        prev_cons, prev_full, prev_vowel, prev_kar = False, False, True, bool(prev_cons)
+
+    def letter(bangla: str, full: bool = True) -> None:
+        nonlocal prev_cons, prev_full, prev_vowel, prev_kar, last
+        if full:
+            if prev_full and (last + "্" + bangla) in CONJ:
+                out.append("্")
+            out.append(bangla)
+            last = bangla
+            prev_full = True
+        else:               # already a conjunct (ক্স, ঙ্ক) or a phala (্য, ্ব)
+            out.append(bangla)
+            prev_full = False
+        prev_cons, prev_vowel, prev_kar = True, False, False
+
     while i < n:
         ch = w[i]
-        # diphthongs
         two = w[i:i + 2]
-        if two == "ai":
-            if i + 2 == n:
-                out.append("াই" if prev_cons else "আই")
-            else:
-                out.append("ৈ" if prev_cons else "ঐ")
-            prev_cons, prev_vowel = False, True
+        three = w[i:i + 3]
+        # --- diphthongs: রোমানীকৃত বাংলায় ai = আই, au/aw = আউ, ao = আও, oi = ৈ/ওই, ou = ৌ
+        if two in ("ai", "au", "ao", "aw"):
+            if two == "aw" and i + 2 < n and w[i + 2] in "aeiou":
+                vowel("া", "আ")
+                out.append("ও")
+                prev_cons, prev_full, prev_vowel, prev_kar = False, False, True, True
+                i += 2
+                continue
+            vowel({"ai": "াই", "au": "াউ", "ao": "াও", "aw": "াউ"}[two],
+                  {"ai": "আই", "au": "আউ", "ao": "আও", "aw": "আউ"}[two])
             i += 2
             continue
         if two == "oi":
             if i + 2 == n:
-                out.append("ই" if prev_cons else "ওই")
+                vowel("োই", "ওই")
             else:
-                out.append("োয়" if prev_cons else "ওয়")
-            prev_cons, prev_vowel = False, True
-            i += 2
-            continue
-        if two == "au":
-            out.append(("াউ" if i + 2 == n else "ৌ") if prev_cons else ("আউ" if i + 2 == n else "ঔ"))
-            prev_cons, prev_vowel = False, True
+                vowel("ৈ", "ঐ")
             i += 2
             continue
         if two == "ou":
-            out.append("ৌ" if prev_cons else "ঔ")
-            prev_cons, prev_vowel = False, True
+            vowel("ৌ", "ঔ")
             i += 2
             continue
-        # nasalisation: an + consonant -> াঁ, un + consonant -> ুঁ; ang/ung/ing/ong -> ং
-        if ch in "auio" and w[i + 1:i + 2] == "n" and i + 2 < n and w[i + 2] not in "aeiouy":
-            if w[i + 2] == "g" and i + 3 < n:
-                out.append({"a": "াং", "u": "ুং", "i": "িং", "o": "োং"}[ch])
-                prev_cons, prev_vowel = False, True
+        if two == "eu" and not prev_cons:
+            out.append("ইউ")
+            prev_cons, prev_full, prev_vowel, prev_kar = False, False, True, False
+            i += 2
+            continue
+        if two == "hy":
+            letter("হ")
+            vowel("া", "আ")
+            out.append("ই")
+            prev_cons, prev_full, prev_vowel, prev_kar = False, False, True, False
+            i += 2
+            continue
+        if two == "ow":
+            vowel("ো", "ও", _explicit_o(w, i))
+            if i + 2 < n and w[i + 2] in "aeiou":
+                out.append("য়")
+                prev_cons, prev_full, prev_kar = True, False, False
+            i += 2
+            continue
+        # --- nasalisation: an / in / un + consonant -> াঁ / িঁ / ুঁ; ang / ing / ung / ong -> ং
+        if ch in "aiu" and w[i + 1:i + 2] == "n" and i + 2 < n and w[i + 2] not in "aeiouy":
+            nxt = w[i + 2]
+            if nxt == "g" and i + 3 < n and w[i + 3] not in "aeiouy":
+                vowel({"a": "াং", "i": "িং", "u": "ুং"}[ch], {"a": "অং", "i": "ইং", "u": "উং"}[ch])
                 i += 3
                 continue
-            if ch in "au":
-                out.append("াঁ" if ch == "a" else "ুঁ")
-                prev_cons, prev_vowel = False, True
-                i += 2
+            if nxt == "g" and i + 3 < n:      # ranga -> রাঙা
+                vowel({"a": "া", "i": "ি", "u": "ু"}[ch], {"a": "অ", "i": "ই", "u": "উ"}[ch])
+                letter("ঙ")
+                i += 3
                 continue
+            if nxt == "g":                    # ang, ing, ung at the end of a word
+                vowel({"a": "াং", "i": "িং", "u": "ুং"}[ch], {"a": "অং", "i": "ইং", "u": "উং"}[ch])
+                i += 3
+                continue
+            vowel({"a": "াঁ", "i": "িঁ", "u": "ুঁ"}[ch], {"a": "আঁ", "i": "ইঁ", "u": "উঁ"}[ch])
+            i += 2
+            continue
+        if ch == "o" and w[i + 1:i + 2] == "n" and w[i + 2:i + 3] == "g" and i + 3 < n and w[i + 3] not in "aeiouy":
+            vowel("োং", "ওং", _explicit_o(w, i))
+            i += 3
+            continue
+        # --- y: য-ফলা after a consonant (ক্যা), য় after a vowel (মায়া), ই at the end (পলি)
+        if ch == "y":
+            if prev_cons:
+                if i + 1 == n:
+                    vowel("ি", "ই")
+                else:
+                    out.append("্য")
+                    prev_full = False
+            elif prev_vowel:
+                letter("য়")
+            else:
+                letter("য")
+            i += 1
+            continue
+        # --- w: ব-ফলা after a consonant (স্বর্ণ), ও after a vowel (গেওয়া)
         if ch == "w":
             if prev_cons:
                 out.append("্ব")
-                prev_cons = True
-            elif prev_vowel or not out:
-                out.append("য়")
-                prev_cons = True
+                prev_full = False
             else:
                 out.append("ও")
-                prev_cons, prev_vowel = False, True
+                prev_cons, prev_full, prev_vowel, prev_kar = False, False, True, True
             i += 1
+            continue
+        if ch == "o" and w[i + 1:i + 2] == "n" and w[i + 2:i + 3] == "g" and i + 3 == n:
+            vowel("োং", "ওং", _explicit_o(w, i))
+            i += 3
             continue
         matched = False
         for roman, kar, indep in VOWS:
             if w.startswith(roman, i):
-                if prev_cons:
-                    if roman == "o" and not _explicit_o(w, i):
-                        pass  # inherent vowel, not written
-                    else:
-                        out.append(kar)
-                elif prev_vowel:
-                    out.append("য়" + kar)
-                else:
-                    out.append(indep)
-                prev_cons, prev_vowel = False, True
+                written = True
+                if roman == "o" and not _explicit_o(w, i):
+                    written = False          # inherent vowel, not written
+                vowel(kar, indep, written)
                 i += len(roman)
                 matched = True
                 break
         if matched:
             continue
+        if three in CONJ_EXTRA:
+            letter(CONJ_EXTRA[three], full=False)
+            i += 3
+            continue
+        if two in CONJ_EXTRA:
+            letter(CONJ_EXTRA[two], full=False)
+            i += 2
+            continue
+        if two == "ng":
+            if i + 2 < n and w[i + 2] in "aeiou":
+                letter("ঙ")                  # গঙা, রাঙা
+            else:
+                out.append("ং")              # বাংলা
+                prev_cons, prev_full, prev_vowel, prev_kar = False, False, False, False
+            i += 2
+            continue
         for roman, bangla in CONS:
             if w.startswith(roman, i):
-                if prev_cons:
-                    out.append("্")
-                out.append(bangla)
-                prev_cons, prev_vowel = True, False
+                letter(bangla)
                 i += len(roman)
                 matched = True
                 break

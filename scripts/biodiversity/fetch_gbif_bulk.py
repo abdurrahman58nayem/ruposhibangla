@@ -20,6 +20,7 @@ every split, so a job that is cut short can be resumed with the same arguments.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -29,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import STATS, get_json, log, out_dir, read_json, write_json  # noqa: E402
+from common import STATS, log, out_dir, paced_get, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 COUNTRY = "BD"
@@ -59,21 +60,7 @@ KEEP_MEDIA = 6
 TRIM = {"localities": 8, "recordedBy": 5, "identifiedBy": 5, "institutions": 6, "datasets": 6}
 COUNTED = ("months", "years", "states", "basis", "localities", "institutions", "datasets", "recordedBy", "identifiedBy")
 
-_lock = threading.Lock()
-_last = 0.0
-PACE = 1.0                   # seconds between requests (all threads)
-
-
-def get(url: str, params: dict | None = None, retries: int = 4):
-    """One request, never faster than PACE across threads."""
-    global _last
-    with _lock:
-        wait = _last + PACE - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        _last = time.monotonic()
-    status, _, data = get_json(url, params, retries=retries, timeout=180)
-    return status, data
+get = paced_get
 
 
 def search(query: dict, **extra):
@@ -96,27 +83,53 @@ def facet(query: dict, field: str) -> dict[str, int]:
     return out
 
 
-def plan(query: dict, total: int, depth: int = 0) -> list[tuple[dict, int]]:
-    """Split a query until every part fits into the offset window."""
-    if total <= MAX_RECORDS:
-        return [(query, total)]
+def plan(query: dict, total: int, depth: int = 0, skip: dict | None = None,
+         dropped: list[int] | None = None, span: int | None = None) -> list[tuple[dict, int, dict]]:
+    """Split a query until every part fits into the offset window.
+
+    A part is (query, count, skip); `skip` lists the records the part must ignore because
+    another part already covers them. `total` is the number of records the part keeps and
+    `span` the number it has to page through (larger when records are skipped). Records
+    that cannot be reached are counted in `dropped` and logged instead of failing the job.
+    """
+    skip = skip or {}
+    dropped = dropped if dropped is not None else []
+    span = total if span is None else span
+    if span <= MAX_RECORDS:
+        return [(query, total, skip)]
     if depth == 0:
         parts = facet(query, "datasetKey")
         if len(parts) > 1:
-            leaves: list[tuple[dict, int]] = []
+            leaves: list[tuple[dict, int, dict]] = []
             seen = 0
             for ds, n in sorted(parts.items(), key=lambda kv: -kv[1]):
                 seen += n
-                leaves += plan({**query, "datasetKey": ds}, n, depth + 1)
-            if total - seen > 0:
-                leaves.append((query, total - seen))  # records the facet does not list
+                leaves += plan({**query, "datasetKey": ds}, n, depth + 1, skip, dropped)
+            rest = total - seen
+            if rest > 0:
+                # datasets beyond the facet limit: page the same query and skip the listed ones
+                log(f"  {rest} records in datasets beyond the facet limit — fetched with a skip list")
+                leaves += plan(query, rest, depth + 1, {**skip, "datasetKey": set(parts)}, dropped, span=total)
             return leaves
     if depth <= 2:
-        years = facet(query, "year")
+        years = {y: n for y, n in facet(query, "year").items() if y.isdigit()}
         if years:
-            log("  split by year:", len(years), "years,", total - sum(years.values()), "records without a year")
-            return [({**query, "year": y}, n) for y, n in sorted(years.items())]
-    raise RuntimeError(f"cannot split query with {total} records: {query}")
+            without = span - sum(years.values())
+            log("  split by year:", len(years), "years,", without, "records without a year")
+            leaves = [({**query, "year": y}, n, skip) for y, n in sorted(years.items())]
+            if without > 0:
+                log(f"  {without} records without a year are not covered")
+                dropped.append(without)
+            return leaves
+    log(f"  cannot split {total} records: {query} — not covered")
+    dropped.append(total)
+    return []
+
+
+def skip_record(occ: dict, skip: dict) -> bool:
+    if "datasetKey" in skip and occ.get("datasetKey") in skip["datasetKey"]:
+        return True
+    return bool(skip.get("year")) and occ.get("year") is not None
 
 
 def preferred_url(url: str) -> tuple[str, str]:
@@ -218,8 +231,11 @@ def tidy(species: dict) -> None:
             a.pop("lastYear", None)
 
 
-def leaf_key(query: dict) -> str:
-    return " ".join(f"{k}={v}" for k, v in sorted(query.items()) if k not in ("limit", "offset"))
+def leaf_key(query: dict, skip: dict | None = None) -> str:
+    key = " ".join(f"{k}={v}" for k, v in sorted(query.items()) if k not in ("limit", "offset"))
+    if skip:
+        key += " skip=" + json.dumps({k: (sorted(v) if isinstance(v, set) else v) for k, v in sorted(skip.items())})
+    return key
 
 
 def main() -> None:
@@ -229,7 +245,7 @@ def main() -> None:
     ap.add_argument("--basis", choices=sorted(BASIS), help="only observations by people / everything else")
     ap.add_argument("--years", help="A-B — only records from this year range")
     ap.add_argument("--limit-pages", type=int, help="stop after this many pages (trial run)")
-    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--workers", type=int, default=1, help="parallel parts; the aggregation is not thread-safe")
     ap.add_argument("--input", default="biodiversity-work/in/fetch-species.json")
     args = ap.parse_args()
 
@@ -240,39 +256,55 @@ def main() -> None:
                 need_media.add(e["name"])
                 need_media.update(e.get("synonyms") or [])
 
-    query: dict = {"country": COUNTRY, **GROUPS[args.group]}
+    base: dict = {"country": COUNTRY, **GROUPS[args.group]}
     if args.basis:
-        query["basisOfRecord"] = BASIS[args.basis]
-    if args.years:
-        query["year"] = args.years
+        base["basisOfRecord"] = BASIS[args.basis]
     out_path = os.path.join(out_dir(args.job), "bulk.json")
-    state = {"group": args.group, "query": {k: v for k, v in query.items()}, "records": 0, "pages": 0,
+    state = {"group": args.group, "query": {"base": base, "years": args.years or ""}, "records": 0, "pages": 0,
              "species": {}, "done": []}
     if os.path.exists(out_path):
         old = read_json(out_path)
         if old.get("query") == state["query"]:
             state.update({k: old.get(k) for k in ("records", "pages", "species", "done")})
             log("resuming:", len(state["done"]), "parts done,", state["records"], "records")
-    total = count(query)
+
+    dropped: list[int] = []
+    leaves: list[tuple[dict, int, dict]] | None = None
+    query = dict(base)
+    if args.years:
+        query["year"] = args.years.replace("-", ",")      # GBIF range syntax: 1800,2019
+    try:
+        total = count(query)
+    except RuntimeError as exc:
+        if not args.years:
+            raise
+        log("year range rejected:", str(exc)[:160], "— using single years")
+        first, last = (int(x) for x in args.years.split("-"))
+        years = facet(base, "year")
+        leaves = [({**base, "year": y}, n, {}) for y, n in sorted(years.items())
+                  if y.isdigit() and first <= int(y) <= last]
+        total = sum(n for _, n, _ in leaves)
     if args.basis:
         # make sure the two basis passes together cover every record of the group
-        everything = count({k: v for k, v in query.items() if k not in ("basisOfRecord", "year")})
-        human = count({**{k: v for k, v in query.items() if k != "year"}, "basisOfRecord": BASIS["human"]})
-        other = everything - human
+        everything = count({"country": COUNTRY, **GROUPS[args.group]})
+        human = count({**base, "basisOfRecord": BASIS["human"]})
+        other = count({**base, "basisOfRecord": BASIS["other"]})
         log("group total", everything, "= observations by people", human, "+ other", other,
-            "; this job covers", total)
-    leaves = plan(query, total)
+            "(the other list covers", other, "; unlisted", everything - human - other, ")")
+    if leaves is None:
+        leaves = plan(query, total, dropped=dropped)
     log(args.group, args.basis or "all", args.years or "", "records", total, "parts", len(leaves),
-        "species needing images", len(need_media))
+        "species needing images", len(need_media), "not covered", sum(dropped))
 
-    todo = [(q, n) for q, n in leaves if leaf_key(q) not in set(state["done"])]
+    done = set(state["done"])
+    todo = [leaf for leaf in leaves if leaf_key(leaf[0], leaf[2]) not in done]
     pages_left = [args.limit_pages]
     plock = threading.Lock()
 
-    def run(leaf: tuple[dict, int]) -> tuple[str, int, int, bool]:
-        q, n = leaf
+    def run(leaf: tuple[dict, int, dict]) -> tuple[str, int, int, bool]:
+        q, n, skip = leaf
         offset, got, pages, complete = 0, 0, 0, True
-        while offset < n and offset < MAX_RECORDS:
+        while offset < MAX_RECORDS:
             with plock:
                 if pages_left[0] is not None:
                     if pages_left[0] <= 0:
@@ -282,13 +314,20 @@ def main() -> None:
             data = search(q, limit=PAGE, offset=offset)
             results = data.get("results") or []
             for occ in results:
+                if skip_record(occ, skip):
+                    continue
                 add_record(state["species"], occ, need_media)
-            got += len(results)
+                got += 1
             pages += 1
             offset += len(results) or PAGE
+            if pages % 20 == 0:
+                log(f"  {leaf_key(q, skip)}: {offset}/{n}")
             if data.get("endOfRecords") or not results:
                 break
-        return leaf_key(q), got, pages, complete
+        else:
+            complete = False
+            log("  part hit the offset limit:", leaf_key(q, skip))
+        return leaf_key(q, skip), got, pages, complete
 
     def save() -> None:
         tidy(state["species"])

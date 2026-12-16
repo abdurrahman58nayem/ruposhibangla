@@ -23,15 +23,13 @@ import glob
 import os
 import re
 import sys
-import threading
-import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import OUT, STATS, UA, get_json, log, out_dir, read_json, write_json  # noqa: E402
+from common import OUT, STATS, UA, log, out_dir, paced_get, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 INAT_DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
@@ -48,20 +46,8 @@ BASIS_RANK = {"HUMAN_OBSERVATION": 0, "LIVING_SPECIMEN": 1, "OCCURRENCE": 2, "OB
               "MACHINE_OBSERVATION": 2, "MATERIAL_SAMPLE": 3, "PRESERVED_SPECIMEN": 4}
 GOOD_HOSTS = ("inaturalist-open-data.s3.amazonaws.com", "static.inaturalist.org", "api.gbif.org")
 INAT_ORIGINAL = re.compile(r"^(https://inaturalist-open-data\.s3\.amazonaws\.com/photos/\d+/)original\.(jpe?g|png)$", re.I)
-PACE = 1.0                   # seconds between GBIF requests (all threads)
 
-_lock = threading.Lock()
-_last = 0.0
-
-
-def get(url: str, params: dict | None = None, retries: int = 4):
-    global _last
-    with _lock:
-        wait = _last + PACE - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        _last = time.monotonic()
-    return get_json(url, params, retries=retries)
+get = paced_get
 
 
 def shard(entries: list[dict], spec: str | None, limit: int | None) -> list[dict]:
@@ -74,16 +60,13 @@ def shard(entries: list[dict], spec: str | None, limit: int | None) -> list[dict
 
 
 def match(entry: dict) -> dict | None:
-    params = {"name": entry["name"], "country": "BD"}
+    # no country filter: the taxon is a global concept and the occurrence search below is global
+    params = {"name": entry["name"]}
     if entry.get("group") == "insects":
         params["class"] = "Insecta"
     else:
         params["kingdom"] = "Plantae"
-    try:
-        status, _, data = get(f"{API}/species/match", params)
-    except Exception as exc:  # noqa: BLE001
-        log("match failed", entry["name"], repr(exc))
-        return None
+    status, data = get(f"{API}/species/match", params)
     if status != 200 or not data:
         return None
     return data
@@ -92,7 +75,7 @@ def match(entry: dict) -> dict | None:
 def usable_match(data: dict | None, group: str) -> dict | None:
     if not data or data.get("matchType") not in ("EXACT", "FUZZY"):
         return None
-    if data.get("rank") != "SPECIES" or data.get("status") not in ("ACCEPTED", "SYNONYM"):
+    if data.get("rank") != "SPECIES":
         return None
     if group == "insects" and data.get("class") != "Insecta":
         return None
@@ -101,13 +84,26 @@ def usable_match(data: dict | None, group: str) -> dict | None:
     key = data.get("acceptedUsageKey") or data.get("usageKey")
     if not key:
         return None
+    if group == "insects" and data.get("class") != "Insecta":
+        return None
+    if group != "insects" and (data.get("kingdom") != "Plantae" or data.get("class") not in PLANT_CLASSES):
+        return None
     return {"taxonKey": key, "usageKey": data.get("usageKey"), "status": data.get("status"),
             "matchType": data.get("matchType"), "canonicalName": data.get("canonicalName") or data.get("species") or "",
             "class": data.get("class") or "", "family": data.get("family") or ""}
 
 
+def image_host(url: str) -> str:
+    """Host that serves the image. api.gbif.org links redirect to the actual image host."""
+    m = re.match(r"https://api\.gbif\.org/v1/image/cache/occurrence/(\d+)/media/([0-9a-f-]+)", url, re.I)
+    if m:
+        return f"https://api.gbif.org/v1/image/cache/occurrence/{m.group(1)}/media/{m.group(2)}"
+    return url
+
+
 def preferred_url(url: str) -> tuple[str, str]:
     """iNaturalist originals can be many megabytes; the 1024 px rendition is the sensible default."""
+    url = image_host(url)
     m = INAT_ORIGINAL.match(url)
     if m:
         return m.group(1) + "large." + m.group(2), url
@@ -119,18 +115,14 @@ def candidates(taxon_key: int, dataset: str | None = None) -> list[dict]:
     params = {"taxonKey": taxon_key, "mediaType": "StillImage", "limit": 40}
     if dataset:
         params["datasetKey"] = dataset
-    try:
-        status, _, data = get(f"{API}/occurrence/search", params)
-    except Exception as exc:  # noqa: BLE001
-        log("occurrence search failed", taxon_key, dataset, repr(exc))
-        return []
+    status, data = get(f"{API}/occurrence/search", params)
     if status != 200 or not data:
-        return []
+        log(f"occurrence search {taxon_key} {dataset or 'any'}: status {status}")
+        return [], {"status": status, "records": 0, "images": 0, "free": 0}
     out: list[dict] = []
     seen: set[str] = set()
+    raw = {"records": len(data.get("results") or []), "images": 0, "free": 0}
     for occ in data.get("results") or []:
-        if occ.get("taxonKey") != taxon_key and occ.get("speciesKey") != taxon_key:
-            continue
         if "TAXON_MATCH_HIGHERRANK" in (occ.get("issues") or []):
             continue
         if occ.get("occurrenceStatus") not in (None, "PRESENT"):
@@ -139,9 +131,13 @@ def candidates(taxon_key: int, dataset: str | None = None) -> list[dict]:
         for m in occ.get("media") or []:
             if (m.get("type") or "").lower() != "stillimage":
                 continue
+            raw["images"] += 1
             url = (m.get("identifier") or "").strip()
             lic = (m.get("license") or "").strip().upper() or rec_license
             if not url.startswith("https://") or lic not in LICENSES or url in seen:
+                if lic not in LICENSES:
+                    rejected = raw.setdefault("rejected", {})
+                    rejected[lic or "(none)"] = rejected.get(lic or "(none)", 0) + 1
                 continue
             fmt = (m.get("format") or "").lower()
             path = urlsplit(url).path.lower()
@@ -149,6 +145,7 @@ def candidates(taxon_key: int, dataset: str | None = None) -> list[dict]:
                 continue
             use, orig = preferred_url(url)
             seen.add(url)
+            raw["free"] += 1
             out.append({
                 "url": use, "orig": orig, "host": urlsplit(use).hostname or "",
                 "license": LICENSES[lic][0], "licenseUrl": LICENSES[lic][1], "licenseCode": lic,
@@ -165,7 +162,7 @@ def candidates(taxon_key: int, dataset: str | None = None) -> list[dict]:
                 "scientificName": occ.get("scientificName") or "", "species": occ.get("species") or "",
                 "scope": "global",
             })
-    return out
+    return out, raw
 
 
 def rank(c: dict) -> tuple:
@@ -224,11 +221,15 @@ def process(entry: dict, bulk: dict, by_name: dict) -> tuple[str, dict]:
     if summary:
         bd = sorted(summary.get("media") or [], key=rank)
     glob: list[dict] = []
+    raw = {}
     if not bd:
-        glob = sorted(candidates(m["taxonKey"], INAT_DATASET), key=rank)
+        glob, raw["inat"] = candidates(m["taxonKey"], INAT_DATASET)
         if not glob:
-            glob = sorted(candidates(m["taxonKey"]), key=rank)
+            glob, raw["any"] = candidates(m["taxonKey"])
+        glob = sorted(glob, key=rank)
     row["candidates"] = bd[:3] + glob[:3]
+    if raw:
+        row["search"] = raw
     return entry["key"], row
 
 
@@ -238,9 +239,13 @@ def main() -> None:
     ap.add_argument("--job", required=True)
     ap.add_argument("--shard", help="i/n — process every n-th entry starting at i")
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--sample", type=int, help="evenly spaced sample of this size (trial runs)")
+    ap.add_argument("--workers", type=int, default=1)
     args = ap.parse_args()
     entries = [e for e in read_json(args.input) if not e.get("image")]
+    if args.sample:
+        step = max(1, len(entries) // args.sample)
+        entries = entries[::step][:args.sample]
     entries = shard(entries, args.shard, args.limit)
     bulk, by_name = load_bulk()
     log("species without image:", len(entries), "; Bangladesh records loaded for", len(bulk), "species")

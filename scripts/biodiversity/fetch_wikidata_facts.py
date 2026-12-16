@@ -105,14 +105,60 @@ def claims_of(entity: dict, props: list[str]) -> dict[str, list[dict]]:
     return out
 
 
-def first_parent(entity: dict) -> str:
+def parents(entity: dict) -> list[str]:
+    out: list[str] = []
     for st in (entity.get("claims") or {}).get("P171", []):
+        if st.get("rank") == "deprecated":
+            continue
+        dv = (st.get("mainsnak") or {}).get("datavalue") or {}
+        if dv.get("type") == "wikibase-entityid":
+            qid = dv["value"].get("id") or ""
+            if qid and qid not in out:
+                out.append(qid)
+    return out
+
+
+def rank_of(entity: dict) -> str:
+    """QID of the taxon rank (P105) of an item, e.g. Q35409 for family."""
+    for st in (entity.get("claims") or {}).get("P105", []):
         if st.get("rank") == "deprecated":
             continue
         dv = (st.get("mainsnak") or {}).get("datavalue") or {}
         if dv.get("type") == "wikibase-entityid":
             return dv["value"].get("id") or ""
     return ""
+
+
+RANK_QID = {"genus": "Q34740", "family": "Q35409", "order": "Q36610", "class": "Q37517"}
+
+
+def build_chains(sp: dict, qids: list[str]) -> tuple[dict[str, dict], dict[str, dict]]:
+    """Walk the parent-taxon (P171) chain of every species until genus, family, order and class are found.
+
+    The chain is not a fixed number of steps (subfamilies, tribes, suborders and unranked
+    clades sit in between), so every ancestor is looked at and ranked by its own P105.
+    Returns ({species qid: {rank: qid}}, {qid: entity} for every node visited).
+    """
+    want = {v: k for k, v in RANK_QID.items()}
+    nodes: dict[str, dict] = dict(sp)
+    chains = {q: {"genus": "", "family": "", "order": "", "class": ""} for q in qids}
+    front: dict[str, set[str]] = {q: {q} for q in qids}
+    for _ in range(16):
+        todo = {p for q in front for p in parents(nodes.get(q) or {}) if p not in nodes}
+        if todo:
+            nodes.update(entities(sorted(todo), "claims"))
+        nxt: dict[str, set[str]] = {}
+        for q, below in front.items():
+            for p in parents(nodes.get(q) or {}):
+                rank = want.get(rank_of(nodes.get(p) or {}))
+                for s in below:
+                    if rank and not chains[s][rank]:
+                        chains[s][rank] = p
+                nxt.setdefault(p, set()).update(below)
+        front = {p: b for p, b in nxt.items() if any(not all(chains[s].values()) for s in b)}
+        if not front:
+            break
+    return chains, nodes
 
 
 def values(names: list[str]) -> str:
@@ -165,14 +211,14 @@ def main() -> None:
 
     qids = sorted({e["qid"] for e in entries})
     sp = entities(qids, "claims")
-    genus = entities([q for q in (first_parent(sp.get(x, {})) for x in qids) if q], "claims")
-    family = entities([q for q in (first_parent(genus.get(x, {})) for x in genus) if q], "claims")
-    order = entities([q for q in (first_parent(family.get(x, {})) for x in family) if q], "claims")
-    klass = entities([q for q in (first_parent(order.get(x, {})) for x in order) if q], "claims")
-    log("chain sizes: genus", len(genus), "family", len(family), "order", len(order), "class", len(klass))
+    chains, nodes = build_chains(sp, qids)
+    log("chain nodes:", len(nodes), "; species with genus", sum(1 for c in chains.values() if c["genus"]),
+        "family", sum(1 for c in chains.values() if c["family"]),
+        "order", sum(1 for c in chains.values() if c["order"]),
+        "class", sum(1 for c in chains.values() if c["class"]))
 
     species: dict[str, dict] = {}
-    refs: set[str] = set(genus) | set(family) | set(order) | set(klass)
+    refs: set[str] = set(nodes)
     for e in entries:
         ent = sp.get(e["qid"])
         if not ent:
@@ -184,20 +230,14 @@ def main() -> None:
                     refs.add(v["qid"])
                 if v.get("unit") and v["unit"] != "1":
                     refs.add(v["unit"])
-        g = first_parent(ent)
-        f = first_parent(genus.get(g, {})) if g else ""
-        o = first_parent(family.get(f, {})) if f else ""
-        c = first_parent(order.get(o, {})) if o else ""
-        chain = {"genus": g, "family": f, "order": o, "class": c}
-        refs.update(q for q in chain.values() if q)
-        species[e["key"]] = {"qid": e["qid"], "claims": claims, "chain": chain}
+        species[e["key"]] = {"qid": e["qid"], "claims": claims, "chain": chains.get(e["qid"], {})}
 
     labels = entities(sorted(refs), "labels", "bn|en")
     ents_out: dict[str, dict] = {}
     for qid, lab in labels.items():
         l = lab.get("labels") or {}
         rec = {"bn": (l.get("bn") or {}).get("value", ""), "en": (l.get("en") or {}).get("value", "")}
-        src = genus.get(qid) or family.get(qid) or order.get(qid) or klass.get(qid)
+        src = nodes.get(qid)
         if src:
             name = claims_of(src, ["P225"]).get("P225")
             if name:

@@ -1,102 +1,67 @@
 [
- {
-  "name": "bulk-smoke-plants",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group plants --job bulk-smoke-plants --basis human --years 2024-2024 --limit-pages 2"
- },
- {
-  "name": "media-smoke",
-  "script": "fetch_gbif_media.py",
-  "args": "--job media-smoke --limit 6"
- },
- {
-  "name": "gbif-bulk-plants-human-a",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group plants --job gbif-bulk-plants-human-a --basis human --years 1800-2021"
- },
- {
-  "name": "gbif-bulk-plants-human-b",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group plants --job gbif-bulk-plants-human-b --basis human --years 2022-2023"
- },
- {
-  "name": "gbif-bulk-plants-human-c",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group plants --job gbif-bulk-plants-human-c --basis human --years 2024-2026"
- },
- {
-  "name": "gbif-bulk-plants-other",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group plants --job gbif-bulk-plants-other --basis other"
- },
- {
-  "name": "gbif-bulk-insects-human-a",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group insects --job gbif-bulk-insects-human-a --basis human --years 1800-2019"
- },
- {
-  "name": "gbif-bulk-insects-human-b",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group insects --job gbif-bulk-insects-human-b --basis human --years 2020-2022"
- },
- {
-  "name": "gbif-bulk-insects-human-c",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group insects --job gbif-bulk-insects-human-c --basis human --years 2023-2024"
- },
- {
-  "name": "gbif-bulk-insects-human-d",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group insects --job gbif-bulk-insects-human-d --basis human --years 2025-2026"
- },
- {
-  "name": "gbif-bulk-insects-other",
-  "script": "fetch_gbif_bulk.py",
-  "args": "--group insects --job gbif-bulk-insects-other --basis other"
- },
- {
-  "name": "gbif-details-plants-0",
-  "script": "fetch_gbif_details.py",
-  "args": "--job gbif-details-plants-0 --group plants --shard 0/3"
- },
- {
-  "name": "gbif-details-plants-1",
-  "script": "fetch_gbif_details.py",
-  "args": "--job gbif-details-plants-1 --group plants --shard 1/3"
- },
- {
-  "name": "gbif-details-plants-2",
-  "script": "fetch_gbif_details.py",
-  "args": "--job gbif-details-plants-2 --group plants --shard 2/3"
- },
- {
-  "name": "gbif-details-insects-0",
-  "script": "fetch_gbif_details.py",
-  "args": "--job gbif-details-insects-0 --group insects --shard 0/2"
- },
- {
-  "name": "gbif-details-insects-1",
-  "script": "fetch_gbif_details.py",
-  "args": "--job gbif-details-insects-1 --group insects --shard 1/2"
- },
- {
-  "name": "wd-facts-plants",
-  "script": "fetch_wikidata_facts.py",
-  "args": "--job wd-facts-plants --group plants"
- },
- {
-  "name": "wp-plants",
-  "script": "fetch_wikipedia.py",
-  "args": "--job wp-plants --group plants"
- },
- {
-  "name": "wd-facts-insects",
-  "script": "fetch_wikidata_facts.py",
-  "args": "--job wd-facts-insects --group insects"
- },
- {
-  "name": "wp-insects",
-  "script": "fetch_wikipedia.py",
-  "args": "--job wp-insects --group insects"
- }
+  {
+    "name": "probe-rate",
+    "script": "probe_rate.py",
+    "args": "--job probe-rate"
+  },
+  {
+    "name": "gbif-bulk-plants-human-a",
+    "script": "fetch_gbif_bulk.py",
+    "args": "--group plants --job gbif-bulk-plants-human-a --basis human --years 1800-2021"
+  },
+  {
+    "name": "gbif-bulk-plants-human-b",
+    "script": "fetch_gbif_bulk.py",
+    "args": "--group plants --job gbif-bulk-plants-human-b --basis human --years 2022-2023"
+  },
+  {
+    "name": "gbif-bulk-plants-human-c",
+    "script": "fetch_gbif_bulk.py",
+    "args": "--group plants --job gbif-bulk-plants-human-c --basis human --years 2024-2026"
+  },
+  {
+    "name": "gbif-bulk-insects-human-a",
+    "script": "fetch_gbif_bulk.py",
+    "args": "--group insects --job gbif-bulk-insects-human-a --basis human --years 1800-2019"
+  },
+  {
+    "name": "gbif-bulk-insects-human-b",
+    "script": "fetch_gbif_bulk.py",
+    "args": "--group insects --job gbif-bulk-insects-human-b --basis human --years 2020-2022"
+  },
+  {
+    "name": "gbif-bulk-insects-human-c",
+    "script": "fetch_gbif_bulk.py",
+    "args": "--group insects --job gbif-bulk-insects-human-c --basis human --years 2023-2024"
+  },
+  {
+    "name": "gbif-bulk-insects-human-d",
+    "script": "fetch_gbif_bulk.py",
+    "args": "--group insects --job gbif-bulk-insects-human-d --basis human --years 2025-2026"
+  },
+  {
+    "name": "media-sample",
+    "script": "fetch_gbif_media.py",
+    "args": "--job media-sample --sample 40"
+  },
+  {
+    "name": "wd-facts-plants",
+    "script": "fetch_wikidata_facts.py",
+    "args": "--job wd-facts-plants --group plants"
+  },
+  {
+    "name": "wd-facts-insects",
+    "script": "fetch_wikidata_facts.py",
+    "args": "--job wd-facts-insects --group insects"
+  },
+  {
+    "name": "wp-plants",
+    "script": "fetch_wikipedia.py",
+    "args": "--job wp-plants --group plants"
+  },
+  {
+    "name": "wp-insects",
+    "script": "fetch_wikipedia.py",
+    "args": "--job wp-insects --group insects"
+  }
 ]
