@@ -1,0 +1,5 @@
+group total 52347 = observations by people 4258 + other 48089 (the other list covers 48089 ; unlisted 0 )
+  split by year: 209 years, 33621 records without a year
+  33621 records without a year are not covered
+plants other  records 48089 parts 209 species needing images 3034 not covered 33621
+saved 2253 species; 14468 records in 230 pages; 425 species with free Bangladesh images; failed parts 0 ; requests 470 throttled 0 retry-after []
