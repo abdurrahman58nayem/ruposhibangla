@@ -27,6 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "biodiversity-work", "out")
 
+from common import bulk_paths  # noqa: E402  (same directory)
+
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 BN_RE = re.compile(r"[\u0980-\u09FF]")
 LATIN_RE = re.compile(r"[A-Za-z]")
@@ -904,7 +906,7 @@ class Sources:
         for f in sorted(glob.glob(os.path.join(OUT, "wp-*", "extracts.json"))):
             self.extracts.update(load(f))
         self.bulk: dict[str, dict] = {}
-        for f in sorted(glob.glob(os.path.join(OUT, "gbif-bulk-*", "bulk.json"))):
+        for f in bulk_paths():
             d = load(f)
             if d.get("version") != 2:      # written before media licences were read correctly
                 continue
@@ -1233,8 +1235,9 @@ def plant_fields(src: Sources, *, key: str, sci: str, habit: str, habit_bn: str,
     out["threats"] = threats_text(iucn, "plants")
     out["conservationActions"] = actions_text("plants")
 
-    syns = list(dict.fromkeys([s for s in cvpb_synonyms if s and s != sci] + src.detail_synonyms(key)
-                              + src.fact_synonyms(key)))
+    # a name GBIF lists among the synonyms of a synonym match can be the record's own name — never list that
+    syns = list(dict.fromkeys(s for s in (cvpb_synonyms + src.detail_synonyms(key) + src.fact_synonyms(key))
+                              if s and s != sci))
     out["synonyms"] = syns[:12]
     return out
 
@@ -1326,8 +1329,8 @@ def insect_fields(src: Sources, *, key: str, sci: str, family: str, order: str, 
     out["threats"] = threats_text(iucn, "insects")
     out["conservationActions"] = actions_text("insects")
 
-    syns = list(dict.fromkeys([s for s in extra_synonyms if s and s != sci] + src.detail_synonyms(key)
-                              + src.fact_synonyms(key)))
+    syns = list(dict.fromkeys(s for s in (extra_synonyms + src.detail_synonyms(key) + src.fact_synonyms(key))
+                              if s and s != sci))
     out["synonyms"] = syns[:12]
     return out
 

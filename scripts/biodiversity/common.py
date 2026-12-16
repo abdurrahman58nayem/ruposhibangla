@@ -6,6 +6,7 @@ on a GitHub-hosted runner and commit their normalised JSON output to
 """
 from __future__ import annotations
 
+import glob
 import gzip
 import json
 import os
@@ -121,6 +122,22 @@ def write_json(path: str, data) -> None:
 def read_json(path: str):
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
+
+def bulk_paths() -> list[str]:
+    """The GBIF bulk outputs to load.
+
+    A group has one set of records that are not observations by people. The full pass
+    (`…-other2`) pages through every record in one go, which is slow; the year-split pass
+    (`…-other3`) is the one that is used whenever it exists.
+    """
+    paths = sorted(glob.glob(os.path.join(OUT, "gbif-bulk-*", "bulk.json")))
+    out = []
+    for path in paths:
+        m = re.search(r"gbif-bulk-(\w+?)-other2", path)
+        if m and any(f"gbif-bulk-{m.group(1)}-other3" in other for other in paths):
+            continue
+        out.append(path)
+    return out
 
 
 def log(*args) -> None:

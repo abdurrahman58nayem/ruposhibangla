@@ -29,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import OUT, STATS, UA, license_code, license_info, log, out_dir, paced_get, read_json, write_json  # noqa: E402
+from common import STATS, UA, bulk_paths, license_code, license_info, log, out_dir, paced_get, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 INAT_DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
@@ -193,7 +193,7 @@ def probe(url: str) -> dict:
 def load_bulk() -> tuple[dict, dict]:
     """species key -> Bangladesh record summary, and name -> key, from the bulk passes."""
     by_key: dict[str, dict] = {}
-    for path in sorted(glob.glob(os.path.join(OUT, "gbif-bulk-*", "bulk.json"))):
+    for path in bulk_paths():
         data = read_json(path)
         if data.get("version") != 2:        # written before media licences were read correctly
             continue

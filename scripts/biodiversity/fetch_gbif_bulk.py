@@ -49,6 +49,7 @@ GOOD_HOSTS = ("inaturalist-open-data.s3.amazonaws.com", "static.inaturalist.org"
 INAT_ORIGINAL = re.compile(r"^(https://inaturalist-open-data\.s3\.amazonaws\.com/photos/\d+/)original\.(jpe?g|png)$", re.I)
 
 PAGE = 300
+SOFT = 12000                # with --by-year a part larger than this is split by year
 MAX_RECORDS = 99000          # GBIF refuses offset + limit beyond 100,000
 FACET_LIMIT = 300
 KEEP_MEDIA = 6
@@ -79,17 +80,32 @@ def facet(query: dict, field: str) -> dict[str, int]:
 
 
 def plan(query: dict, total: int, depth: int = 0, skip: dict | None = None,
-         dropped: list[int] | None = None, span: int | None = None) -> list[tuple[dict, int, dict]]:
+         dropped: list[int] | None = None, span: int | None = None,
+         soft: int | None = None) -> list[tuple[dict, int, dict]]:
     """Split a query until every part fits into the offset window.
 
     A part is (query, count, skip); `skip` lists the records the part must ignore because
     another part already covers them. `total` is the number of records the part keeps and
     `span` the number it has to page through (larger when records are skipped). Records
     that cannot be reached are counted in `dropped` and logged instead of failing the job.
+
+    `soft` asks for one part per year as soon as a part has more records than that: deep
+    offsets are slow, so a pass that would otherwise page through tens of thousands of
+    records in one go is split by year first (records without a year are then not covered).
     """
     skip = skip or {}
     dropped = dropped if dropped is not None else []
     span = total if span is None else span
+    if soft is not None and span > soft and depth <= 2:
+        years = {y: n for y, n in facet(query, "year").items() if y.isdigit()}
+        if len(years) > 1:
+            without = span - sum(years.values())
+            log("  split by year:", len(years), "years,", without, "records without a year")
+            leaves = [({**query, "year": y}, n, skip) for y, n in sorted(years.items())]
+            if without > 0:
+                log(f"  {without} records without a year are not covered")
+                dropped.append(without)
+            return leaves
     if span <= MAX_RECORDS:
         return [(query, total, skip)]
     if depth == 0:
@@ -240,6 +256,8 @@ def main() -> None:
     ap.add_argument("--job", required=True)
     ap.add_argument("--basis", choices=sorted(BASIS), help="only observations by people / everything else")
     ap.add_argument("--years", help="A-B — only records from this year range")
+    ap.add_argument("--by-year", action="store_true",
+                    help="one part per year (shallow offsets); records without a year are not covered")
     ap.add_argument("--limit-pages", type=int, help="stop after this many pages (trial run)")
     ap.add_argument("--workers", type=int, default=1, help="parallel parts; the aggregation is not thread-safe")
     ap.add_argument("--input", default="biodiversity-work/in/fetch-species.json")
@@ -256,7 +274,8 @@ def main() -> None:
     if args.basis:
         base["basisOfRecord"] = BASIS[args.basis]
     out_path = os.path.join(out_dir(args.job), "bulk.json")
-    state = {"group": args.group, "version": 2, "query": {"base": base, "years": args.years or ""},
+    state = {"group": args.group, "version": 2,
+             "query": {"base": base, "years": args.years or "", "byYear": bool(args.by_year)},
              "records": 0, "pages": 0, "species": {}, "done": []}
     if os.path.exists(out_path):
         old = read_json(out_path)
@@ -288,7 +307,7 @@ def main() -> None:
         log("group total", everything, "= observations by people", human, "+ other", other,
             "(the other list covers", other, "; unlisted", everything - human - other, ")")
     if leaves is None:
-        leaves = plan(query, total, dropped=dropped)
+        leaves = plan(query, total, dropped=dropped, soft=SOFT if args.by_year else None)
     log(args.group, args.basis or "all", args.years or "", "records", total, "parts", len(leaves),
         "species needing images", len(need_media), "not covered", sum(dropped))
 
