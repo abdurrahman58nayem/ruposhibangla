@@ -45,6 +45,8 @@ const CROP_THRESHOLD = 0.96
 const FULL_MARGIN = 0.04
 const CROP_MARGIN = 0.06
 const CROP_SCALES = [1, 0.85, 0.7]
+// সূক্ষ্ম অনুসন্ধান — মোটা অনুসন্ধানে প্রায়-মিল (≥ 0.97) না পেলে চালানো হয়
+const CROP_SCALES_FINE = Array.from({ length: 21 }, (_, i) => 1 - i * 0.025)
 const API_LIMIT = 2
 const API_GAP_MS = 60
 const DOWNLOAD_LIMIT = 2
@@ -369,25 +371,29 @@ function bestMatch(entry, raster) {
   }
   consider(0, 0, raster.w, raster.h)
   if (best.ncc >= 0.985) return best
-  for (const scale of CROP_SCALES) {
-    let ch = Math.min(raster.h, Math.round(raster.h * scale))
-    let cw = Math.min(raster.w, Math.round(ch * a))
-    if (cw > raster.w) {
-      cw = raster.w
-      ch = Math.min(raster.h, Math.round(cw / a))
-    }
-    if (cw < 8 || ch < 8) continue
-    if (Math.abs(cw / ch / a - 1) > 0.03) continue
-    const steps = scale === 1 ? 12 : 4
-    for (let iy = 0; iy <= steps; iy++) {
-      for (let ix = 0; ix <= steps; ix++) {
-        const x0 = Math.round(((raster.w - cw) * ix) / steps)
-        const y0 = Math.round(((raster.h - ch) * iy) / steps)
-        if (x0 === 0 && y0 === 0 && cw === raster.w && ch === raster.h) continue
-        consider(x0, y0, cw, ch)
+  const search = (scales, coarse) => {
+    for (const scale of scales) {
+      let ch = Math.min(raster.h, Math.round(raster.h * scale))
+      let cw = Math.min(raster.w, Math.round(ch * a))
+      if (cw > raster.w) {
+        cw = raster.w
+        ch = Math.min(raster.h, Math.round(cw / a))
+      }
+      if (cw < 8 || ch < 8) continue
+      if (Math.abs(cw / ch / a - 1) > 0.03) continue
+      const steps = coarse ? (scale === 1 ? 12 : 4) : 16
+      for (let iy = 0; iy <= steps; iy++) {
+        for (let ix = 0; ix <= steps; ix++) {
+          const x0 = Math.round(((raster.w - cw) * ix) / steps)
+          const y0 = Math.round(((raster.h - ch) * iy) / steps)
+          if (x0 === 0 && y0 === 0 && cw === raster.w && ch === raster.h) continue
+          consider(x0, y0, cw, ch)
+        }
       }
     }
   }
+  search(CROP_SCALES, true)
+  if (best.ncc < 0.97) search(CROP_SCALES_FINE, false)
   return best
 }
 
@@ -653,7 +659,7 @@ async function scoreCandidates(entry, infos) {
       scored.push({ title: ii.title, ncc: Number(match.ncc.toFixed(4)), full: match.full, crop: match.crop, w: ii.width, h: ii.height, mime: ii.mime })
     } catch (error) {
       failed++
-      if (stats.errors.length < 20) stats.errors.push(`${ii.title} [${res?.fmt || thumbFmt}]: ${error.message}`)
+      if (stats.errors.length < 20) stats.errors.push(`${ii.title} [${thumbFmt}]: ${error.message}`)
     }
   })
   scored.sort((a, b) => b.ncc - a.ncc || a.title.localeCompare(b.title))
@@ -1127,4 +1133,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = { areaResample32, grayRaster, localThumb, ncc, parseSource, stripHtml, licenseOf, cleanArtist, tiers, expectedAt, isBinomial, infraspecificReason, identityNotes, scoreCandidate }
+module.exports = { areaResample32, grayRaster, localThumb, ncc, bestMatch, parseSource, stripHtml, licenseOf, cleanArtist, tiers, expectedAt, isBinomial, infraspecificReason, identityNotes, scoreCandidate }
