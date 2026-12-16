@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 323, in <module>
+    main()
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 256, in main
+    total = count(query)
+            ^^^^^^^^^^^^
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 87, in count
+    return int(search(query, limit=0).get("count", 0))
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 82, in search
+    raise RuntimeError(f"occurrence search failed ({status}) for {query} {extra}")
+RuntimeError: occurrence search failed (400) for {'country': 'BD', 'kingdomKey': 6, 'basisOfRecord': ['HUMAN_OBSERVATION'], 'year': '1800-2021'} {'limit': 0}
