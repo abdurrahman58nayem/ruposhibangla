@@ -1,7 +1,7 @@
 [
   { "name": "gbif-insects", "script": "fetch_gbif.py", "args": "--group insects" },
-  { "name": "gbif-plants", "script": "fetch_gbif.py", "args": "--group plants" },
   { "name": "gbif-crustaceans", "script": "fetch_gbif.py", "args": "--group crustaceans" },
   { "name": "gbif-fish", "script": "fetch_gbif.py", "args": "--group fish" },
-  { "name": "gbif-families", "script": "fetch_gbif_families.py", "args": "" }
+  { "name": "gbif-arachnids", "script": "fetch_gbif.py", "args": "--group arachnids" },
+  { "name": "gbif-molluscs", "script": "fetch_gbif.py", "args": "--group molluscs" }
 ]
