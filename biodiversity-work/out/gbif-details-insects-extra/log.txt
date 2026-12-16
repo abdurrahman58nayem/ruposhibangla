@@ -1,0 +1,3 @@
+species: 6
+requests 24 throttled 0
+saved 6 records {'species': 6, 'matched': 6, 'with_bengali_name': 0, 'with_bengali_description': 0, 'with_vernacular': 6}
