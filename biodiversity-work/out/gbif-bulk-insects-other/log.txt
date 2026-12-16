@@ -1,0 +1,3 @@
+group total 152598 = observations by people 7686 + other 144912 ; this job covers 144912
+  split by year: 27 years, 521 records without a year
+insects other  records 144912 parts 136 species needing images 3035
