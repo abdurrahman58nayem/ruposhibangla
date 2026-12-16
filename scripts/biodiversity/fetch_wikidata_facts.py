@@ -9,10 +9,13 @@ Output: biodiversity-work/out/<job>/facts.json
   taxa     {name: {"qid", "bn", "en"}}        labels for the GBIF / CVPB family, order and class names
 
 The claims kept are the ones the seed can turn into Bengali sentences: habitat (P2974),
-leaf morphology (P2764), flower colour (P2820), fruit colour (P4103), height (P2048),
-wingspan (P2050), length (P2043), use (P366), pollinator (P2259), host taxon (P2975),
-eaten by (P1034), source of (P1672), endemic to (P183), type locality (P522),
-taxon author (P405), year (P574), synonyms (P1420) and the taxon-name string (P225).
+flower colour (P2764), fruit colour (P2820), leaf morphology (P4103), height (P2048),
+wingspan (P2050), length (P2043), width (P2049), use (P366), pollinator (P2259),
+host taxon (P2975), main food source (P1034), taxon synonyms (P1420, P1672),
+endemic to (P183), country of origin (P495), type locality (P522), taxon author (P405),
+year of publication (P574) and the taxon-name string (P225); plus the identifiers
+GBIF (P846), iNaturalist (P3151), IUCN (P627), Commons category (P373) and the
+IUCN status (P141).
 """
 from __future__ import annotations
 
@@ -119,17 +122,27 @@ def parents(entity: dict) -> list[str]:
 
 
 def rank_of(entity: dict) -> str:
-    """QID of the taxon rank (P105) of an item, e.g. Q35409 for family."""
+    """QID of the taxon rank (P105) of an item, e.g. Q35409 for family.
+
+    Some items carry two ranks, a preferred one and a normal one (Hexapoda is both
+    "subphylum" and, in older statements, "class"); the preferred statement wins.
+    """
+    best = ""
     for st in (entity.get("claims") or {}).get("P105", []):
         if st.get("rank") == "deprecated":
             continue
         dv = (st.get("mainsnak") or {}).get("datavalue") or {}
-        if dv.get("type") == "wikibase-entityid":
-            return dv["value"].get("id") or ""
-    return ""
+        if dv.get("type") != "wikibase-entityid":
+            continue
+        qid = dv["value"].get("id") or ""
+        if st.get("rank") == "preferred":
+            return qid
+        best = best or qid
+    return best
 
 
-RANK_QID = {"genus": "Q34740", "family": "Q35409", "order": "Q36610", "class": "Q37517"}
+# Q36602 is the taxon rank "order" (Q36610 is a Vietnamese province — it never matched).
+RANK_QID = {"genus": "Q34740", "family": "Q35409", "order": "Q36602", "class": "Q37517"}
 
 
 def build_chains(sp: dict, qids: list[str]) -> tuple[dict[str, dict], dict[str, dict]]:
@@ -137,13 +150,14 @@ def build_chains(sp: dict, qids: list[str]) -> tuple[dict[str, dict], dict[str, 
 
     The chain is not a fixed number of steps (subfamilies, tribes, suborders and unranked
     clades sit in between), so every ancestor is looked at and ranked by its own P105.
+    Butterflies sit more than sixteen steps below their class, hence the generous depth.
     Returns ({species qid: {rank: qid}}, {qid: entity} for every node visited).
     """
     want = {v: k for k, v in RANK_QID.items()}
     nodes: dict[str, dict] = dict(sp)
     chains = {q: {"genus": "", "family": "", "order": "", "class": ""} for q in qids}
     front: dict[str, set[str]] = {q: {q} for q in qids}
-    for _ in range(16):
+    for _ in range(40):
         todo = {p for q in front for p in parents(nodes.get(q) or {}) if p not in nodes}
         if todo:
             nodes.update(entities(sorted(todo), "claims"))
@@ -195,6 +209,32 @@ def taxa_labels(names: list[str]) -> dict[str, dict]:
     return out
 
 
+def taxon_names(qids: list[str]) -> dict[str, str]:
+    """Scientific name (P225) of every referenced item — the English label is often a common
+    name (“longhorn beetle”, “rice”), so a taxon must be named by its taxon name."""
+    out: dict[str, str] = {}
+    qids = sorted(set(q for q in qids if q))
+    for i in range(0, len(qids), 200):
+        chunk = qids[i:i + 200]
+        values = " ".join("wd:" + q for q in chunk)
+        query = "SELECT ?item ?name WHERE { VALUES ?item { %s } ?item wdt:P225 ?name . }" % values
+        try:
+            status, _, data = get_json(SPARQL, {"query": query, "format": "json"},
+                                       accept="application/sparql-results+json", retries=4, timeout=120)
+        except Exception as exc:  # noqa: BLE001
+            log("taxon-name sparql failed", chunk[:3], repr(exc))
+            continue
+        if status != 200 or not data:
+            log("taxon-name sparql status", status, chunk[:3])
+            continue
+        for row in data["results"]["bindings"]:
+            qid = row["item"]["value"].rsplit("/", 1)[-1]
+            name = row["name"]["value"]
+            if qid not in out or name < out[qid]:
+                out[qid] = name
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default="biodiversity-work/in/fetch-species.json")
@@ -243,6 +283,12 @@ def main() -> None:
             if name:
                 rec["taxonName"] = name[0].get("text", "")
         ents_out[qid] = rec
+
+    # হোস্ট/সমার্থকসহ প্রতিটি উল্লিখিত ট্যাক্সনের বৈজ্ঞানিক নাম (P225)
+    scientific = taxon_names(list(ents_out))
+    for qid, name in scientific.items():
+        if name:
+            ents_out[qid]["taxonName"] = name
 
     names = [e.get(k, "") for e in entries for k in ("family", "order", "class")]
     taxa = taxa_labels(names)

@@ -13,10 +13,15 @@ Inputs (all produced by the fetch scripts in this directory):
   out/gbif-resolve-insects/matches.json   accepted usage for doubtful names
   out/wiki-insects-*/wikimedia.json
   out/seed-index/seed-index.json          slugs / names already in the seed
+  out/gbif-details-*/details.json         GBIF backbone match, vernacular names, synonyms
+  out/wd-facts-*/facts.json               Wikidata statements (use, habitat, host, wingspan, synonyms …)
+  out/wp-*/extracts.json                  Bengali / English Wikipedia lead paragraphs
+  out/gbif-bulk-*/bulk.json               Bangladesh occurrence evidence (version 2)
+  out/media-*/media.json                  freely licensed GBIF / iNaturalist images
 
 Outputs (data/seed/):
   checklist-plants-N.ts, checklist-insects-N.ts   Species[] records
-  checklist-media.ts                               MediaLicense[] for every Commons image
+  checklist-media.ts                               MediaLicense[] for every Commons / GBIF image
   checklist-gaps.ts                                SpeciesImageGap[] for records without an image
   checklist-status.ts                              UNVERIFIED_REASONS entries (dataStatus: 'partial')
 and out/checklist/report.json with counts and decisions.
@@ -36,6 +41,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "biodiversity-work", "out")
 SEED_DIR = os.path.join(ROOT, "data", "seed")
 sys.path.insert(0, HERE)
+import species_fields as sf  # noqa: E402
 from translit import translit, translit_en, translit_latin  # noqa: E402
 
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -178,15 +184,6 @@ HABIT_BN = {
     "Herb": "ভেষজ", "Tree": "বৃক্ষ", "Climber": "লতানো", "Shrub": "গুল্ম", "Shrub+Tree": "গুল্ম বা বৃক্ষ",
     "Epiphyte": "পরাশ্রয়ী", "Aquatic herb": "জলজ ভেষজ", "Geophyte": "কন্দজ", "Palm": "পামজাতীয়",
     "Bamboo": "বাঁশজাতীয়", "Lithophyte": "শিলাবাসী", "Parasite": "পরজীবী", "Unknown": "অজানা বৃদ্ধির ধরন",
-}
-HABIT_COLORS = {
-    "Herb": ["#5a8a4a", "#2f2f2a", "#e8d8b8"], "Tree": ["#3f5a34", "#6b4f2a", "#c9d6a8"],
-    "Climber": ["#4f7a3a", "#7a5a2a", "#d8e0b0"], "Shrub": ["#56733f", "#3a3a2a", "#cdb98a"],
-    "Shrub+Tree": ["#3f5a34", "#5a4630", "#c9d6a8"], "Epiphyte": ["#6a8a5a", "#4a3a2a", "#e0d8b8"],
-    "Aquatic herb": ["#3f7a6a", "#2f4a4a", "#cfe6dc"], "Geophyte": ["#7a6a3a", "#3a3020", "#e8d8a8"],
-    "Palm": ["#3f6a3a", "#6a5a3a", "#d8d0a0"], "Bamboo": ["#6a8a3a", "#4a5a2a", "#d8e0a8"],
-    "Lithophyte": ["#6a6a5a", "#3a3a30", "#d8d0c0"], "Parasite": ["#8a5a3a", "#3a2a20", "#e0c8a0"],
-    "Unknown": ["#5a8a4a", "#2f2f2a", "#e8d8b8"],
 }
 
 
@@ -418,7 +415,7 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
     used = {n: "" for n in SEED_NAMES["udbhid"]}
     records, media, gaps = [], [], []
     stats = {"rows": 0, "merged_into_seed": 0, "merged_via_synonym": 0, "new": 0, "name_source": {},
-             "with_image": 0, "image_rejected": 0, "iucn": {}, "renamed": 0, "aliases_added": 0,
+             "with_image": 0, "gbif_image": 0, "image_rejected": 0, "iucn": {}, "renamed": 0, "aliases_added": 0,
              "alias_targets": []}
     seen: set[str] = set()
     rows = [r for r in PLANT_ROWS if not r["rank"] and not r["infra"]]
@@ -556,21 +553,43 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
         if iucn != "NE":
             summary += f" বৈশ্বিক IUCN অবস্থা: {iucn}।"
         voucher = f" সিভিপিবি তালিকায় উল্লিখিত ভাউচার নমুনা: {row['voucher']}।" if row.get("voucher") else ""
-        description = (
+        base_description = (
             f"বৈজ্ঞানিক নাম {sci}। সিভিপিবি (২০২৬) উদ্ভিদ তালিকায় প্রজাতিটি বাংলাদেশের উদ্ভিদ হিসেবে অন্তর্ভুক্ত।"
-            f"{voucher} {name_note} বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো সংযোজিত হয়নি।"
+            f"{voucher} {name_note}"
         )
-        habitat = f"বৃদ্ধির ধরন: {habit_bn} (সিভিপিবি তালিকা অনুযায়ী)। সুনির্দিষ্ট আবাসস্থলের বিবরণ এখনো যাচাই করা হয়নি।"
-        distribution = "বাংলাদেশ (সিভিপিবি উদ্ভিদ তালিকা, ২০২৬)। জেলাভিত্তিক বিস্তৃতির উপাত্ত এখনো সংযোজিত হয়নি।"
+        flags = set()
+        if cls in ("Polypodiopsida", "Lycopodiopsida"):
+            flags.add("fern")
+        elif cls in ("Pinopsida", "Cycadopsida", "Gnetopsida"):
+            flags.add("gymnosperm")
+        if habit == "Bamboo" or row["genus"] in BAMBOO_GENERA:
+            flags.add("bamboo")
+        if row["genus"] in MANGROVE:
+            flags.add("mangrove")
+        if habit == "Aquatic herb" or category == "জলজ উদ্ভিদ":
+            flags.add("aquatic")
+        extra = sf.plant_fields(
+            SRC, key=sci, sci=sci, habit=habit, habit_bn=habit_bn, family=row["family"], genus=row["genus"],
+            flags=flags, iucn=iucn, base_description=base_description,
+            cvpb_synonyms=[b for b in (binom(x) for x in (row.get("synonyms") or [])) if b and b != sci])
+        gbif_media = None
+        if not image:
+            found = sf.gbif_image(SRC, sci)
+            if found:
+                image = found["image"]
+                gbif_media = [found["media"]]
+                media.append({**found["license"], "subject": name_bn, "slug": slug, "kind": "image", "verified": True})
+                stats["gbif_image"] += 1
         rec = {
             "slug": slug, "type": "udbhid", "group": group, "category": category, "nameBn": name_bn, "nameEn": en,
             "scientificName": sci, "otherNames": aliases,
             "taxonomy": {"kingdom": "Plantae", "phylum": "Tracheophyta", "class": cls, "order": order,
                          "family": row["family"], "genus": row["genus"], "species": sci},
-            "summary": summary, "description": description, "habitat": habitat, "distribution": distribution,
-            "origin": origin, "conservation": iucn, "colorTags": HABIT_COLORS[habit], "image": image,
-            "dataStatus": "partial", "sources": "plants",
+            "summary": summary, "origin": origin, "conservation": iucn, "image": image,
+            "dataStatus": "partial", **extra,
         }
+        if gbif_media:
+            rec["media"] = gbif_media
         rec["_fetch"] = {"key": sci, "name": sci, "group": "plants", "slug": slug, "image": bool(image),
                          "synonyms": [b for b in (binom(x) for x in (row.get("synonyms") or [])) if b and b != sci],
                          "family": row["family"], "order": order, "class": cls, "genus": row["genus"], "habit": habit,
@@ -578,8 +597,7 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
         records.append(rec)
         stats["new"] += 1
         if not image:
-            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci,
-                         "reason": "Wikimedia Commons-এ এই প্রজাতির মুক্ত-লাইসেন্স (CC0/PD/CC BY/CC BY-SA) ছবি পাওয়া যায়নি (২০২৬-১২-১৬ অনুসন্ধান)।"})
+            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": GAP_REASON})
     fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
     return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
 
@@ -599,15 +617,6 @@ ORDER_BN = {
     "Mantophasmatodea": "ম্যান্টোফাসমাটিডিয়া", "Strepsiptera": "স্ট্রেপসিপ্টেরা", "Archaeognatha": "আর্কিওগনাথা",
     "Zygentoma": "রুপালি মাছি", "Psocoptera": "বই উকুন", "Phthiraptera": "উকুন",
 }
-ORDER_COLORS = {
-    "Lepidoptera": ["#c96a3f", "#2f2f2a", "#e8d8b8"], "Coleoptera": ["#3a3a2a", "#6b4f2a", "#c9b98a"],
-    "Hemiptera": ["#5a7a3a", "#3a2f2a", "#d8c8a0"], "Diptera": ["#6a6a6a", "#2f2f2a", "#d8d8c8"],
-    "Hymenoptera": ["#c9a13f", "#3a2f1f", "#e8dca8"], "Odonata": ["#3f7a8a", "#2f3a3a", "#cfe0e0"],
-    "Orthoptera": ["#6a8a3a", "#3a3a2a", "#dce0a8"], "Thysanoptera": ["#8a6a3a", "#3a2f2a", "#e0d0a8"],
-    "Blattodea": ["#6a4a2a", "#2f251a", "#d0b890"], "Psocodea": ["#8a7a6a", "#3a302a", "#e0d8c8"],
-    "Phasmida": ["#5a7a4a", "#3a3a2a", "#d0dca8"], "Mantodea": ["#5a8a4a", "#3a3a2a", "#d8e0b0"],
-}
-DEFAULT_COLORS = ["#6a7a4a", "#2f2f2a", "#dcd8b8"]
 
 GBIF = {r["canonicalName"]: r for r in load("gbif-insects", "species.json")["species"] if r["rank"] == "SPECIES"}
 INAT = {r["name"]: r for r in load("inat-insects", "species.json")["species"] if r["rank"] == "species"}
@@ -618,6 +627,11 @@ RESOLVE = load("gbif-resolve-insects", "matches.json")
 INSECT_WIKI = {}
 for _i in range(4):
     INSECT_WIKI.update(load(f"wiki-insects-{_i}", "wikimedia.json"))
+
+# GBIF details, Wikidata facts, Wikipedia leads, Bangladesh occurrence evidence and GBIF images
+SRC = sf.Sources()
+GAP_REASON = ("Wikimedia Commons এবং GBIF-এ (বাংলাদেশের উপস্থিতি রেকর্ড, iNaturalist ও অন্যান্য উৎস) এই প্রজাতির "
+              "মুক্ত-লাইসেন্স (CC0/PD/CC BY/CC BY-SA) ছবি পাওয়া যায়নি (২০২৬-১২-১৬ অনুসন্ধান)।")
 
 
 def evidence(name: str) -> dict:
@@ -693,8 +707,8 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
     used = {n: "" for n in SEED_NAMES["prani"]}
     stats = {"union": len(set(GBIF) | set(INAT)), "included": 0, "excluded": 0, "skipped_unplaced": 0,
              "merged_into_seed": 0, "merged_via_synonym": 0, "new": 0, "name_source": {}, "with_image": 0,
-             "image_rejected": 0, "iucn": {}, "renamed": 0, "synonym_resolved": 0, "orders": {}, "notes": 0,
-             "rule_counts": {}, "aliases_added": 0, "alias_targets": []}
+             "image_rejected": 0, "gbif_image": 0, "iucn": {}, "renamed": 0, "synonym_resolved": 0, "orders": {},
+             "notes": 0, "rule_counts": {}, "aliases_added": 0, "alias_targets": []}
     union = set(GBIF) | set(INAT)
     for label, rule in {
         "gbif>=2 | inatRG": lambda e: e["gbif"] >= 2 or e["rg"] >= 1,
@@ -844,18 +858,29 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         if res["note"]:
             stats["notes"] += 1
         summary = f"{name_bn} ({family or 'অনির্ধারিত'} গোত্রের {order_bn}) বাংলাদেশে নথিভুক্ত একটি কীটপতঙ্গ প্রজাতি।"
-        description = f"বৈজ্ঞানিক নাম {sci}। {evidence_text}{note} {name_note} বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো সংযোজিত হয়নি।"
-        habitat = "প্রাকৃতিক আবাসস্থল: বাংলাদেশ (উপস্থিতির রেকর্ড অনুযায়ী); সুনির্দিষ্ট বিবরণ এখনো যাচাই করা হয়নি।"
-        distribution = "বাংলাদেশ — GBIF উপস্থিতি রেকর্ড ও iNaturalist পর্যবেক্ষণ অনুযায়ী। জেলাভিত্তিক বিস্তৃতির উপাত্ত এখনো সংযোজিত হয়নি।"
+        base_description = f"বৈজ্ঞানিক নাম {sci}। {evidence_text}{note} {name_note}"
+        extra = sf.insect_fields(
+            SRC, key=sci, sci=sci, family=family, order=order, order_bn=order_bn, butterfly=bool(ev["butterfly"]),
+            iucn=iucn, base_description=base_description, extra_synonyms=[n for n in g["names"] if n != sci],
+            wiki_key=wiki.get("key") or g["names"][0])
+        gbif_media = None
+        if not image:
+            found = sf.gbif_image(SRC, sci)
+            if found:
+                image = found["image"]
+                gbif_media = [found["media"]]
+                media.append({**found["license"], "subject": name_bn, "slug": slug, "kind": "image", "verified": True})
+                stats["gbif_image"] += 1
         rec = {
             "slug": slug, "type": "prani", "group": "kitpotongo", "category": "কীটপতঙ্গ", "nameBn": name_bn, "nameEn": en,
             "scientificName": sci, "otherNames": aliases,
             "taxonomy": {"kingdom": "Animalia", "phylum": "Arthropoda", "class": "Insecta", "order": order,
                          "family": family, "genus": genus, "species": sci},
-            "summary": summary, "description": description, "habitat": habitat, "distribution": distribution,
-            "origin": "", "conservation": iucn, "colorTags": ORDER_COLORS.get(order, DEFAULT_COLORS), "image": image,
-            "dataStatus": "partial", "sources": "insects",
+            "summary": summary, "origin": "", "conservation": iucn, "image": image,
+            "dataStatus": "partial", **extra,
         }
+        if gbif_media:
+            rec["media"] = gbif_media
         rec["_fetch"] = {"key": sci, "name": sci, "group": "insects", "slug": slug, "image": bool(image),
                          "synonyms": [n for n in g["names"] if n != sci],
                          "family": family, "order": order, "class": "Insecta", "genus": genus,
@@ -864,8 +889,7 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         records.append(rec)
         stats["new"] += 1
         if not image:
-            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci,
-                         "reason": "Wikimedia Commons-এ এই প্রজাতির মুক্ত-লাইসেন্স (CC0/PD/CC BY/CC BY-SA) ছবি পাওয়া যায়নি (২০২৬-১২-১৬ অনুসন্ধান)।"})
+            gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": GAP_REASON})
     fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
     return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
 
@@ -883,12 +907,28 @@ def media_entry(url: str, img: dict, slug: str, subject: str) -> dict:
     }
 
 
-def write_records(path: str, const: str, records: list[dict], source_expr: str, header: str) -> None:
-    lines = ["import type { Species } from '@/lib/types'", f"import {{ {source_expr} }} from './sources'", "", header, "",
-             f"export const {const}: Species[] = ["]
+TEXT_FIELDS = [
+    "summary", "description", "physical", "identification", "diet", "behavior", "reproduction", "habitat",
+    "distribution", "whereToSee", "season", "sizeOrHeight", "ecologicalRole", "conservationBn", "threats",
+    "conservationActions",
+]
+LIST_FIELDS = ["otherNames", "synonyms"]
+
+
+def tj(value) -> str:
+    """A TypeScript literal for a JSON value."""
+    return json.dumps(value, ensure_ascii=False).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def write_records(path: str, const: str, records: list[dict], source_names: list[str], header: str) -> None:
+    used = [n for n in source_names if any(n in (r.get("sources") or []) for r in records)]
+    lines = ["import type { Species } from '@/lib/types'"]
+    if used:
+        lines.append(f"import {{ {', '.join(used)} }} from './sources'")
+    lines += ["", header, "", f"export const {const}: Species[] = ["]
     for r in records:
+        lines.append("  {")
         if r.get("merge"):
-            lines.append("  {")
             lines.append(f"    slug: {ts(r['slug'])}, type: {ts(r['type'])}, group: {ts(r['group'])}, category: {ts(r['category'])},")
             lines.append(f"    nameBn: {ts(r['nameBn'])}, nameEn: {ts(r['nameEn'])}, scientificName: {ts(r['scientificName'])},")
             lines.append(f"    otherNames: [{', '.join(ts(a) for a in r['otherNames'])}],")
@@ -896,49 +936,68 @@ def write_records(path: str, const: str, records: list[dict], source_expr: str, 
             lines.append(f"    dataStatus: {ts(r['dataStatus'])},")
             lines.append("  },")
             continue
-        tax = r["taxonomy"]
-        tax_str = ", ".join(f"{k}: {ts(v)}" for k, v in tax.items() if v)
-        lines.append("  {")
+        tax_str = ", ".join(f"{k}: {ts(v)}" for k, v in r["taxonomy"].items() if v)
         lines.append(f"    slug: {ts(r['slug'])}, type: {ts(r['type'])}, group: {ts(r['group'])}, category: {ts(r['category'])},")
         lines.append(f"    nameBn: {ts(r['nameBn'])}, nameEn: {ts(r['nameEn'])}, scientificName: {ts(r['scientificName'])},")
-        if r["otherNames"]:
-            lines.append(f"    otherNames: [{', '.join(ts(a) for a in r['otherNames'])}],")
+        for key in LIST_FIELDS:
+            if r.get(key):
+                lines.append(f"    {key}: [{', '.join(ts(a) for a in r[key])}],")
         lines.append(f"    taxonomy: {{ {tax_str} }},")
-        lines.append(f"    summary: {ts(r['summary'])},")
-        lines.append(f"    description: {ts(r['description'])},")
-        lines.append(f"    habitat: {ts(r['habitat'])},")
-        lines.append(f"    distribution: {ts(r['distribution'])},")
+        for key in TEXT_FIELDS:
+            if r.get(key):
+                lines.append(f"    {key}: {ts(r[key])},")
         if r.get("origin"):
             lines.append(f"    origin: {ts(r['origin'])},")
         lines.append(f"    conservation: {ts(r['conservation'])}, colorTags: [{', '.join(ts(c) for c in r['colorTags'])}],")
         lines.append(f"    image: {ts(r['image'])},")
-        lines.append(f"    dataStatus: 'partial', sources: [{source_expr}],")
+        if r.get("media"):
+            lines.append(f"    media: {tj(r['media'])},")
+        if r.get("conflictingInfo"):
+            lines.append(f"    conflictingInfo: {ts(r['conflictingInfo'])},")
+        lines.append(f"    dataStatus: 'partial', sources: [{', '.join(r['sources'])}],")
         lines.append("  },")
     lines.append("]")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
 
-def write_chunks(prefix: str, const: str, records: list[dict], source_expr: str, header: str, size: int) -> list[str]:
+def write_chunks(prefix: str, const: str, records: list[dict], source_names: list[str], header: str, size: int) -> list[str]:
     names = []
     chunks = [records[i:i + size] for i in range(0, len(records), size)] or [[]]
     for idx, chunk in enumerate(chunks, 1):
         name = f"{prefix}-{idx}"
-        write_records(os.path.join(SEED_DIR, name + ".ts"), f"{const}{idx}", chunk, source_expr, header)
+        write_records(os.path.join(SEED_DIR, name + ".ts"), f"{const}{idx}", chunk, source_names, header)
         names.append(name)
     return names
 
 
+def coverage(records: list[dict]) -> dict:
+    """How many new records carry a value for each field."""
+    new = [r for r in records if not r.get("merge")]
+    keys = TEXT_FIELDS + LIST_FIELDS + ["colorTags", "image", "media", "sources", "conflictingInfo"]
+    return {k: sum(1 for r in new if r.get(k)) for k in keys}
+
+
 def main() -> None:
+    global SEED_DIR
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", default=SEED_DIR, help="where the checklist-*.ts files go")
+    ap.add_argument("--no-fetch", action="store_true", help="do not rewrite biodiversity-work/in/fetch-species.json")
+    args = ap.parse_args()
+    SEED_DIR = args.out_dir
+    os.makedirs(SEED_DIR, exist_ok=True)
     plants, plant_media, plant_info = build_plants()
     insects, insect_media, insect_info = build_insects()
     header_plants = (
         "/**\n"
         " * বাংলাদেশের সংবহনী উদ্ভিদের চেকলিস্ট (CVPB ২০২৬ থেকে স্বয়ংক্রিয়ভাবে তৈরি)।\n"
         " *\n"
-        " * প্রতিটি রেকর্ড `dataStatus: 'partial'` — নাম, শ্রেণিবিন্যাস ও ছবির উৎস যাচাইকৃত, কিন্তু\n"
-        " * বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো সংযোজিত হয়নি। বাংলা নাম যেখানে অনুমান (ধ্বনি-অনুবাদ),\n"
-        " * সেখানে মূল রোমানীকৃত নাম `otherNames`-এ রাখা হয়েছে।\n"
+        " * প্রতিটি রেকর্ড `dataStatus: 'partial'` — নাম, শ্রেণিবিন্যাস, ছবির উৎস ও উপস্থিতির রেকর্ড যাচাইকৃত;\n"
+        " * বিস্তারিত বিবরণ সিভিপিবি, Wikidata, উইকিপিডিয়া ও GBIF রেকর্ড থেকে নেওয়া, কিন্তু মাঠপর্যায়ে যাচাই করা হয়নি।\n"
+        " * যে তথ্য কোনো উৎসে পাওয়া যায়নি, সেখানে তা স্পষ্টভাবে লেখা আছে। বাংলা নাম যেখানে অনুমান\n"
+        " * (ধ্বনি-অনুবাদ), সেখানে মূল রোমানীকৃত নাম `otherNames`-এ রাখা হয়েছে।\n"
         " *\n"
         " * ফাইলটি `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি — হাতে সম্পাদনা করলে\n"
         " * পরের পুনর্নির্মাণে তা হারাবে।\n"
@@ -956,12 +1015,14 @@ def main() -> None:
         " * পরের পুনর্নির্মাণে তা হারাবে।\n"
         " */"
     )
-    plant_files = write_chunks("checklist-plants", "CHECKLIST_PLANTS_", plants, "CVPB, POWO, GBIF", header_plants, 1200)
-    insect_files = write_chunks("checklist-insects", "CHECKLIST_INSECTS_", insects, "GBIF, INAT, IUCN", header_insects, 1200)
+    plant_files = write_chunks("checklist-plants", "CHECKLIST_PLANTS_", plants,
+                               ["CVPB", "POWO", "GBIF", "WIKIPEDIA", "WIKIDATA"], header_plants, 1200)
+    insect_files = write_chunks("checklist-insects", "CHECKLIST_INSECTS_", insects,
+                                ["GBIF", "INAT", "IUCN", "WIKIPEDIA", "WIKIDATA"], header_insects, 1200)
 
     media = plant_media + insect_media
     lines = ["import type { MediaLicense } from './media-licenses'", "",
-             "/** চেকলিস্ট রেকর্ডের Wikimedia Commons ছবির ক্রেডিট — `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি। */",
+             "/** চেকলিস্ট রেকর্ডের Wikimedia Commons ও GBIF ছবির ক্রেডিট — `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি। */",
              "export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = ["]
     for m in media:
         lines.append("  {")
@@ -987,9 +1048,11 @@ def main() -> None:
         fh.write("\n".join(lines) + "\n")
 
     plant_reason = ("চেকলিস্ট-ভিত্তিক রেকর্ড: সিভিপিবি (২০২৬) উদ্ভিদ তালিকা থেকে নাম ও শ্রেণিবিন্যাস নেওয়া হয়েছে; "
-                    "বিস্তারিত মাঠপর্যায়ের বিবরণ ও বাংলা নামের প্রচলিত বানান এখনো যাচাই করা হয়নি।")
+                    "বিস্তারিত বিবরণ সিভিপিবি, Wikidata, উইকিপিডিয়া ও GBIF রেকর্ড থেকে সংকলিত, কিন্তু মাঠপর্যায়ে যাচাই করা হয়নি; "
+                    "বাংলা নামের প্রচলিত বানানও যাচাই বাকি।")
     insect_reason = ("চেকলিস্ট-ভিত্তিক রেকর্ড: GBIF উপস্থিতি রেকর্ড ও iNaturalist পর্যবেক্ষণ থেকে নাম ও শ্রেণিবিন্যাস নেওয়া হয়েছে; "
-                     "বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো যাচাই করা হয়নি।")
+                     "বিস্তারিত বিবরণ GBIF, Wikidata ও উইকিপিডিয়া থেকে সংকলিত, কিন্তু মাঠপর্যায়ে যাচাই করা হয়নি; "
+                     "অনেক ক্ষেত্রে গোত্র-স্তরের সাধারণ তথ্য দেওয়া হয়েছে।")
     slugs = sorted({r["slug"] for r in plants + insects if not r.get("merge")})
     with open(os.path.join(SEED_DIR, "checklist-status.ts"), "w", encoding="utf-8") as fh:
         fh.write("import type { DataStatus } from '@/lib/types'\n\n")
@@ -1014,14 +1077,16 @@ def main() -> None:
 
     # ফেচ স্ক্রিপ্টগুলোর (GBIF ছবি, GBIF বিস্তারিত তথ্য, Wikidata তথ্য, উইকিপিডিয়া অংশ) ইনপুট
     fetch_all = plant_info["fetch"] + insect_info["fetch"]
-    os.makedirs(os.path.join(ROOT, "biodiversity-work", "in"), exist_ok=True)
-    with open(os.path.join(ROOT, "biodiversity-work", "in", "fetch-species.json"), "w", encoding="utf-8") as fh:
-        json.dump(fetch_all, fh, ensure_ascii=False, separators=(",", ":"))
+    if not args.no_fetch:
+        os.makedirs(os.path.join(ROOT, "biodiversity-work", "in"), exist_ok=True)
+        with open(os.path.join(ROOT, "biodiversity-work", "in", "fetch-species.json"), "w", encoding="utf-8") as fh:
+            json.dump(fetch_all, fh, ensure_ascii=False, separators=(",", ":"))
     print("fetch input:", len(fetch_all), "species;", sum(1 for e in fetch_all if not e["image"]), "without image")
 
     report = {
         "plants": plant_info["stats"], "insects": insect_info["stats"],
         "files": {"plants": plant_files, "insects": insect_files, "media": len(media), "gaps": len(gaps), "status_slugs": len(slugs)},
+        "coverage": {"plants": coverage(plants), "insects": coverage(insects)},
     }
     os.makedirs(os.path.join(OUT, "checklist"), exist_ok=True)
     with open(os.path.join(OUT, "checklist", "report.json"), "w", encoding="utf-8") as fh:
