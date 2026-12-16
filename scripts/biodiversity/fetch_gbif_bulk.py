@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import STATS, log, out_dir, paced_get, read_json, write_json  # noqa: E402
+from common import STATS, license_code, license_info, log, out_dir, paced_get, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 COUNTRY = "BD"
@@ -41,11 +41,6 @@ BASIS = {
               "FOSSIL_SPECIMEN", "LIVING_SPECIMEN", "MATERIAL_CITATION", "OCCURRENCE"],
 }
 INAT_DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
-LICENSES = {
-    "CC0_1_0": ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
-    "CC_BY_4_0": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
-    "CC_BY_SA_4_0": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-}
 RASTER_EXT = (".jpg", ".jpeg", ".png", ".webp")
 RASTER_FMT = ("image/jpeg", "image/png", "image/webp")
 BASIS_RANK = {"HUMAN_OBSERVATION": 0, "LIVING_SPECIMEN": 1, "OCCURRENCE": 2, "OBSERVATION": 2,
@@ -183,13 +178,14 @@ def add_record(species: dict, occ: dict, need_media: set[str]) -> None:
     if name not in need_media:
         return
     seen = {c["orig"] for c in a["media"]}
-    rec_license = (occ.get("license") or "").strip().upper()
+    rec_license = license_code(occ.get("license") or "")
     for m in occ.get("media") or []:
         if (m.get("type") or "").lower() != "stillimage":
             continue
         url = (m.get("identifier") or "").strip()
-        lic = (m.get("license") or "").strip().upper() or rec_license
-        if not url.startswith("https://") or lic not in LICENSES or url in seen:
+        lic = license_code(m.get("license") or "") or rec_license
+        info = license_info(lic)
+        if not url.startswith("https://") or not info or url in seen:
             continue
         fmt = (m.get("format") or "").lower()
         if fmt not in RASTER_FMT and not urlsplit(url).path.lower().endswith(RASTER_EXT):
@@ -198,7 +194,7 @@ def add_record(species: dict, occ: dict, need_media: set[str]) -> None:
         seen.add(url)
         a["media"].append({
             "url": use, "orig": orig, "host": urlsplit(use).hostname or "",
-            "license": LICENSES[lic][0], "licenseUrl": LICENSES[lic][1], "licenseCode": lic,
+            "license": info[0], "licenseUrl": info[1], "licenseCode": lic,
             "creator": (m.get("creator") or "").strip(), "rightsHolder": (m.get("rightsHolder") or "").strip(),
             "publisher": (m.get("publisher") or "").strip(), "mediaSource": (m.get("source") or "").strip(),
             "title": (m.get("title") or "").strip(),
@@ -260,11 +256,11 @@ def main() -> None:
     if args.basis:
         base["basisOfRecord"] = BASIS[args.basis]
     out_path = os.path.join(out_dir(args.job), "bulk.json")
-    state = {"group": args.group, "query": {"base": base, "years": args.years or ""}, "records": 0, "pages": 0,
-             "species": {}, "done": []}
+    state = {"group": args.group, "version": 2, "query": {"base": base, "years": args.years or ""},
+             "records": 0, "pages": 0, "species": {}, "done": []}
     if os.path.exists(out_path):
         old = read_json(out_path)
-        if old.get("query") == state["query"]:
+        if old.get("query") == state["query"] and old.get("version") == state["version"]:
             state.update({k: old.get(k) for k in ("records", "pages", "species", "done")})
             log("resuming:", len(state["done"]), "parts done,", state["records"], "records")
 

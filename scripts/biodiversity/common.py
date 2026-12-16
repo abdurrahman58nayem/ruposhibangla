@@ -10,6 +10,7 @@ import gzip
 import json
 import os
 import random
+import re
 import threading
 import time
 import urllib.error
@@ -133,7 +134,7 @@ class Pacer:
     pause given by the server is respected; a long run of successes shrinks it again.
     """
 
-    def __init__(self, base: float = 2.0, max_gap: float = 30.0) -> None:
+    def __init__(self, base: float = 1.0, max_gap: float = 30.0) -> None:
         self.base, self.gap, self.max_gap = base, base, max_gap
         self.lock = threading.Lock()
         self.next_ok = 0.0
@@ -203,3 +204,34 @@ def paced_get(url: str, params: dict | None = None, attempts: int = 40):
         pacer.fine()
         return status, data
     raise RuntimeError(f"gave up after {attempts} throttled attempts: {url}")
+
+
+def license_code(value: str) -> str:
+    """Normalise a GBIF licence to its code.
+
+    GBIF reports a media licence as a URL ("http://creativecommons.org/licenses/by/4.0/",
+    "https://creativecommons.org/publicdomain/zero/1.0/legalcode"); older records use the
+    code itself ("CC_BY_4_0"). Returns "" when there is no licence (all rights reserved).
+    """
+    v = (value or "").strip()
+    if not v:
+        return ""
+    u = v.lower().replace("https://", "").replace("http://", "").rstrip("/")
+    if u.startswith("creativecommons.org/publicdomain/zero/1.0"):
+        return "CC0_1_0"
+    m = re.match(r"creativecommons\.org/licenses/(by(?:-[a-z]+)*)/(\d)\.(\d)", u)
+    if m:
+        return "CC_{}_{}_{}".format(m.group(1).upper().replace("-", "_"), m.group(2), m.group(3))
+    return v.upper()
+
+
+def license_info(code: str) -> tuple[str, str] | None:
+    """(name, url) for a licence that is free to reuse; None for NC / ND / unknown licences."""
+    if code == "CC0_1_0":
+        return "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"
+    m = re.match(r"^CC_BY(_SA)?_(\d)_(\d)$", code or "")
+    if m:
+        kind = "by-sa" if m.group(1) else "by"
+        name = "CC BY-SA" if m.group(1) else "CC BY"
+        return f"{name} {m.group(2)}.{m.group(3)}", f"https://creativecommons.org/licenses/{kind}/{m.group(2)}.{m.group(3)}/"
+    return None

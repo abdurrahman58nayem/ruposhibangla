@@ -10,7 +10,6 @@ on:
     branches: [arena/169d9cbb-ruposhibangla]
     paths:
       - 'biodiversity-work/jobs.json'
-      - 'scripts/biodiversity/**'
       - '.github/workflows/biodiversity-fetch.yml'
   workflow_dispatch:
 
@@ -61,6 +60,31 @@ jobs:
           set -e
           python -m pip install --quiet --upgrade pip
           python -m pip install --quiet requests beautifulsoup4 lxml
+
+      # Some jobs need the output of others (images of Bangladesh records come from the bulk
+      # pass). They wait here until those files exist on the branch, then fast-forward to them.
+      - name: Wait for input
+        if: ${{ matrix.waitFor }}
+        timeout-minutes: 80
+        run: |
+          set -e
+          for attempt in $(seq 1 160); do
+            git fetch -q origin "$BRANCH"
+            missing=0
+            for path in ${{ join(matrix.waitFor, ' ') }}; do
+              if ! git cat-file -e "FETCH_HEAD:$path" 2>/dev/null; then
+                missing=1
+              fi
+            done
+            if [ "$missing" = 0 ]; then
+              git merge --ff-only FETCH_HEAD
+              echo "inputs ready after $attempt attempts"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "timed out waiting for ${{ join(matrix.waitFor, ' ') }}"
+          exit 1
 
       - name: Run job
         run: |

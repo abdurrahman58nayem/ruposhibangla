@@ -29,15 +29,10 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import OUT, STATS, UA, log, out_dir, paced_get, read_json, write_json  # noqa: E402
+from common import OUT, STATS, UA, license_code, license_info, log, out_dir, paced_get, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 INAT_DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
-LICENSES = {
-    "CC0_1_0": ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
-    "CC_BY_4_0": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
-    "CC_BY_SA_4_0": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-}
 RASTER_EXT = (".jpg", ".jpeg", ".png", ".webp")
 RASTER_FMT = ("image/jpeg", "image/png", "image/webp")
 PLANT_CLASSES = {"Magnoliopsida", "Liliopsida", "Polypodiopsida", "Lycopodiopsida", "Pinopsida",
@@ -125,17 +120,18 @@ def candidates(taxon_key: int, dataset: str | None = None) -> list[dict]:
     for occ in data.get("results") or []:
         if "TAXON_MATCH_HIGHERRANK" in (occ.get("issues") or []):
             continue
-        if occ.get("occurrenceStatus") not in (None, "PRESENT"):
+        if occ.get("occurrenceStatus") not in (None, "PRESENT", "DETECTED"):
             continue
-        rec_license = (occ.get("license") or "").strip().upper()
+        rec_license = license_code(occ.get("license") or "")
         for m in occ.get("media") or []:
             if (m.get("type") or "").lower() != "stillimage":
                 continue
             raw["images"] += 1
             url = (m.get("identifier") or "").strip()
-            lic = (m.get("license") or "").strip().upper() or rec_license
-            if not url.startswith("https://") or lic not in LICENSES or url in seen:
-                if lic not in LICENSES:
+            lic = license_code(m.get("license") or "") or rec_license
+            info = license_info(lic)
+            if not url.startswith("https://") or not info or url in seen:
+                if not info:
                     rejected = raw.setdefault("rejected", {})
                     rejected[lic or "(none)"] = rejected.get(lic or "(none)", 0) + 1
                 continue
@@ -148,7 +144,7 @@ def candidates(taxon_key: int, dataset: str | None = None) -> list[dict]:
             raw["free"] += 1
             out.append({
                 "url": use, "orig": orig, "host": urlsplit(use).hostname or "",
-                "license": LICENSES[lic][0], "licenseUrl": LICENSES[lic][1], "licenseCode": lic,
+                "license": info[0], "licenseUrl": info[1], "licenseCode": lic,
                 "creator": (m.get("creator") or "").strip(), "rightsHolder": (m.get("rightsHolder") or "").strip(),
                 "publisher": (m.get("publisher") or "").strip(), "mediaSource": (m.get("source") or "").strip(),
                 "title": (m.get("title") or "").strip(),
@@ -198,7 +194,10 @@ def load_bulk() -> tuple[dict, dict]:
     """species key -> Bangladesh record summary, and name -> key, from the bulk passes."""
     by_key: dict[str, dict] = {}
     for path in sorted(glob.glob(os.path.join(OUT, "gbif-bulk-*", "bulk.json"))):
-        for key, a in (read_json(path).get("species") or {}).items():
+        data = read_json(path)
+        if data.get("version") != 2:        # written before media licences were read correctly
+            continue
+        for key, a in (data.get("species") or {}).items():
             row = by_key.setdefault(key, {"name": a.get("name") or "", "media": []})
             row["media"] += a.get("media") or []
     by_name = {a["name"]: k for k, a in by_key.items() if a.get("name")}
@@ -248,13 +247,19 @@ def main() -> None:
         entries = entries[::step][:args.sample]
     entries = shard(entries, args.shard, args.limit)
     bulk, by_name = load_bulk()
-    log("species without image:", len(entries), "; Bangladesh records loaded for", len(bulk), "species")
-    out: dict[str, dict] = {}
+    out_path = os.path.join(out_dir(args.job), "media.json")
+    out: dict[str, dict] = read_json(out_path) if os.path.exists(out_path) else {}
+    todo_entries = [e for e in entries if e["key"] not in out]
+    log("species without image:", len(entries), "; already done:", len(out), "; to do:", len(todo_entries),
+        "; Bangladesh records loaded for", len(bulk), "species")
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for key, row in pool.map(lambda e: process(e, bulk, by_name), entries):
+        for i, (key, row) in enumerate(pool.map(lambda e: process(e, bulk, by_name), todo_entries), 1):
             out[key] = row
+            if i % 25 == 0:
+                write_json(out_path, out)
+                log("checkpoint", i, "of", len(todo_entries))
     # probe the image URLs (at most three per species)
-    todo = sorted({c["url"] for row in out.values() for c in row["candidates"][:3]})
+    todo = sorted({c["url"] for row in out.values() for c in row["candidates"][:3] if "ok" not in c})
     log("probing", len(todo), "image URLs")
     with ThreadPoolExecutor(max_workers=10) as pool:
         for url, res in zip(todo, pool.map(probe, todo)):
@@ -282,7 +287,7 @@ def main() -> None:
         for c in cands:
             stats["licenses"][c["license"]] = stats["licenses"].get(c["license"], 0) + 1
             stats["hosts"][c["host"]] = stats["hosts"].get(c["host"], 0) + 1
-    write_json(os.path.join(out_dir(args.job), "media.json"), out)
+    write_json(out_path, out)
     log("saved", len(out), "records", stats, "; requests", STATS["requests"], "throttled", STATS["throttled"])
 
 

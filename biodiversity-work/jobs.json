@@ -1,67 +1,88 @@
 [
   {
-    "name": "probe-rate",
-    "script": "probe_rate.py",
-    "args": "--job probe-rate"
-  },
-  {
-    "name": "gbif-bulk-plants-human-a",
+    "name": "gbif-bulk-plants-human2",
     "script": "fetch_gbif_bulk.py",
-    "args": "--group plants --job gbif-bulk-plants-human-a --basis human --years 1800-2021"
+    "args": "--group plants --job gbif-bulk-plants-human2 --basis human"
   },
   {
-    "name": "gbif-bulk-plants-human-b",
+    "name": "gbif-bulk-insects-human2",
     "script": "fetch_gbif_bulk.py",
-    "args": "--group plants --job gbif-bulk-plants-human-b --basis human --years 2022-2023"
+    "args": "--group insects --job gbif-bulk-insects-human2 --basis human"
   },
   {
-    "name": "gbif-bulk-plants-human-c",
+    "name": "gbif-bulk-plants-other2",
     "script": "fetch_gbif_bulk.py",
-    "args": "--group plants --job gbif-bulk-plants-human-c --basis human --years 2024-2026"
+    "args": "--group plants --job gbif-bulk-plants-other2 --basis other"
   },
   {
-    "name": "gbif-bulk-insects-human-a",
+    "name": "gbif-bulk-insects-other2",
     "script": "fetch_gbif_bulk.py",
-    "args": "--group insects --job gbif-bulk-insects-human-a --basis human --years 1800-2019"
+    "args": "--group insects --job gbif-bulk-insects-other2 --basis other"
   },
   {
-    "name": "gbif-bulk-insects-human-b",
-    "script": "fetch_gbif_bulk.py",
-    "args": "--group insects --job gbif-bulk-insects-human-b --basis human --years 2020-2022"
-  },
-  {
-    "name": "gbif-bulk-insects-human-c",
-    "script": "fetch_gbif_bulk.py",
-    "args": "--group insects --job gbif-bulk-insects-human-c --basis human --years 2023-2024"
-  },
-  {
-    "name": "gbif-bulk-insects-human-d",
-    "script": "fetch_gbif_bulk.py",
-    "args": "--group insects --job gbif-bulk-insects-human-d --basis human --years 2025-2026"
-  },
-  {
-    "name": "media-sample",
+    "name": "media-0",
     "script": "fetch_gbif_media.py",
-    "args": "--job media-sample --sample 40"
+    "args": "--job media-0 --shard 0/6",
+    "waitFor": [
+      "biodiversity-work/out/gbif-bulk-plants-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-plants-other2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-other2/bulk.json"
+    ]
   },
   {
-    "name": "wd-facts-plants",
-    "script": "fetch_wikidata_facts.py",
-    "args": "--job wd-facts-plants --group plants"
+    "name": "media-1",
+    "script": "fetch_gbif_media.py",
+    "args": "--job media-1 --shard 1/6",
+    "waitFor": [
+      "biodiversity-work/out/gbif-bulk-plants-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-plants-other2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-other2/bulk.json"
+    ]
   },
   {
-    "name": "wd-facts-insects",
-    "script": "fetch_wikidata_facts.py",
-    "args": "--job wd-facts-insects --group insects"
+    "name": "media-2",
+    "script": "fetch_gbif_media.py",
+    "args": "--job media-2 --shard 2/6",
+    "waitFor": [
+      "biodiversity-work/out/gbif-bulk-plants-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-plants-other2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-other2/bulk.json"
+    ]
   },
   {
-    "name": "wp-plants",
-    "script": "fetch_wikipedia.py",
-    "args": "--job wp-plants --group plants"
+    "name": "media-3",
+    "script": "fetch_gbif_media.py",
+    "args": "--job media-3 --shard 3/6",
+    "waitFor": [
+      "biodiversity-work/out/gbif-bulk-plants-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-plants-other2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-other2/bulk.json"
+    ]
   },
   {
-    "name": "wp-insects",
-    "script": "fetch_wikipedia.py",
-    "args": "--job wp-insects --group insects"
+    "name": "media-4",
+    "script": "fetch_gbif_media.py",
+    "args": "--job media-4 --shard 4/6",
+    "waitFor": [
+      "biodiversity-work/out/gbif-bulk-plants-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-plants-other2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-other2/bulk.json"
+    ]
+  },
+  {
+    "name": "media-5",
+    "script": "fetch_gbif_media.py",
+    "args": "--job media-5 --shard 5/6",
+    "waitFor": [
+      "biodiversity-work/out/gbif-bulk-plants-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-human2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-plants-other2/bulk.json",
+      "biodiversity-work/out/gbif-bulk-insects-other2/bulk.json"
+    ]
   }
 ]
