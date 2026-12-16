@@ -43,9 +43,10 @@ ALLOWED_LICENSE = re.compile(
     r"^(cc0|cc-by(?:-sa)?-\d(?:\.\d)?|cc-pd|pd(?:-[a-z0-9-]+)?|no-restrictions|public domain)$", re.I)
 ALLOWED_SHORT = re.compile(r"^(cc0|cc by(?:-sa)? \d(?:\.\d)?|public domain|cc pd|pd\b|no restrictions)", re.I)
 BAD_FILE = re.compile(
-    r"(map|distribution|range|diagram|chart|graph|icon|logo|flag|coat[ _]of[ _]arms|stamp|signature|seal|banner|locator|"
-    r"drawing|illustration|plate|figure|sketch|engraving|lithograph|painting|svg|specimen|herbarium|holotype|isotype|"
-    r"lectotype|syntype|paratype|line[ _]art|anatomy|flower[ _]diagram)", re.I)
+    r"(distribution|diagram|\bmap\b|\brange\b|\bchart\b|\bgraph\b|\bicon\b|\blogo\b|\bflag\b|coat[ _]of[ _]arms|\bstamp\b|"
+    r"\bsignature\b|\bseal\b|\bbanner\b|\blocator\b|\bdrawing\b|\billustration\b|\bplate\b|\bfigure\b|\bsketch\b|\bengraving\b|"
+    r"\blithograph\b|\bpainting\b|\.svg\b|\bspecimen\b|\bherbarium\b|\bholotype\b|\bisotype\b|\blectotype\b|\bsyntype\b|"
+    r"\bparatype\b|line[ _]art|\banatomy\b|flower[ _]diagram)", re.I)
 
 
 def sparql(query: str) -> list[dict]:
@@ -206,8 +207,9 @@ def image_info(titles: list[str]) -> dict[str, dict]:
                 w = thumb_width(thumb)
                 if w in STEPS:
                     use = thumb
-            out[page["title"]] = {
-                "file": page["title"],
+            title = page["title"].replace(" ", "_")
+            out[title] = {
+                "file": title,
                 "url": use,
                 "orig": url,
                 "width": width,
@@ -226,10 +228,10 @@ def category_files(category: str) -> list[str]:
     status, _, data = get_json(COMMONS, {
         "action": "query", "format": "json", "list": "categorymembers",
         "cmtitle": "Category:" + category.replace("_", " "), "cmtype": "file", "cmlimit": 60,
-    }, delay=0.15, retries=3)
+    }, delay=0.3, retries=3)
     if status != 200 or not data:
         return []
-    return [m["title"] for m in (data.get("query") or {}).get("categorymembers", [])]
+    return [m["title"].replace(" ", "_") for m in (data.get("query") or {}).get("categorymembers", [])]
 
 
 def rank_files(name: str, files: list[str]) -> list[str]:
@@ -270,7 +272,7 @@ def main() -> None:
     want_cat = [e for e in entries if e["key"] in found and not any(file_title(u) in images for u in found[e["key"]]["images"])
                 and found[e["key"]]["cat"] and not args.no_category]
     log("categories to search", len(want_cat))
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         cat_lists = list(pool.map(lambda e: category_files(found[e["key"]]["cat"]), want_cat))
     picks: dict[str, list[str]] = {}
     for e, files in zip(want_cat, cat_lists):
