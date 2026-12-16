@@ -1,0 +1,2 @@
+group total 52347 = observations by people 4258 + other 48089 ; this job covers 48089
+plants other  records 48089 parts 1 species needing images 3035
