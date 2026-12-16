@@ -44,6 +44,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             fallbackLabel="প্রকৃতির খবর"
             width={1000}
             height={560}
+            sizes="(max-width: 1024px) 100vw, 1000px"
+            priority
             className="mt-4 aspect-[16/9] w-full rounded-2xl"
           />
         )}
@@ -85,7 +87,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="grid gap-3 sm:grid-cols-3">
             {more.map((n) => (
               <Link key={n.id} href={`/khobor/${n.slug}`} className="card overflow-hidden">
-                <SmartImage src={n.cover} alt={n.title} fallbackKind="gram" fallbackLabel="খবর" width={400} height={240} className="aspect-[16/9] w-full" />
+                <SmartImage src={n.cover} alt={n.title} fallbackKind="gram" fallbackLabel="খবর" width={400} height={240} sizes="(max-width: 640px) 100vw, 33vw" className="aspect-[16/9] w-full" />
                 <p className="p-3 text-[13px] font-semibold leading-snug text-forest-900 line-clamp-3">{n.title}</p>
               </Link>
             ))}

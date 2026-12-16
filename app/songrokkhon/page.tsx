@@ -19,7 +19,7 @@ const FOCUS_ORDER = ['CR', 'EN', 'VU', 'NT'] as const
 export default async function Page() {
   const repo = await getReadyRepo()
   const [all, news, coverage] = await Promise.all([
-    repo.listSpecies({ limit: 5000 }),
+    repo.listSpecies({ limit: 5000, fields: 'lite' }),
     repo.listNews({ publishedOnly: true, limit: 5 }),
     repo.coverage(),
   ])

@@ -3,11 +3,18 @@ import { getRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
 import { slugify } from '@/lib/utils'
 import type { Species } from '@/lib/types'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.search, 'species-list')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const url = new URL(req.url)
+  // ডিফল্টভাবে হালকা রেকর্ড (ভারী বিস্তারিত লেখা ছাড়া): আগে ৬০টি পূর্ণ রেকর্ড ≈ ৬৫০ KB
+  // পাঠানো হতো। পূর্ণ রেকর্ড শুধু অ্যাডমিনের `?full=1` অনুরোধে আসে।
+  const session = await getSession()
+  const full = url.searchParams.get('full') === '1' && session?.role === 'admin'
   const rows = await getRepo().listSpecies({
     type: (url.searchParams.get('type') as any) || undefined,
     group: (url.searchParams.get('group') as any) || undefined,
@@ -16,11 +23,14 @@ export async function GET(req: Request) {
     category: url.searchParams.get('category') || undefined,
     q: url.searchParams.get('q') || undefined,
     limit: Math.min(Number(url.searchParams.get('limit') || 60), 300),
+    fields: full ? undefined : 'lite',
   })
   return NextResponse.json(rows)
 }
 
 export async function POST(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'species')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || session.role !== 'admin') return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   const body = (await req.json().catch(() => null)) as Partial<Species> | null

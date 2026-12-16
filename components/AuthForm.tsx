@@ -5,7 +5,18 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Leaf, Loader2 } from 'lucide-react'
 
-export default function AuthForm({ mode, next }: { mode: 'login' | 'register'; next?: string }) {
+/**
+ * লগইনের পর কোথায় ফিরবেন — শুধু একই সাইটের পথ গ্রহণ করা হয়।
+ * `?next=//evil.example` বা `?next=https://…` দিলে বাইরের সাইটে পাঠানো হবে না
+ * (ওপেন রিডাইরেক্ট রোধ)।
+ */
+function safeNext(next?: string): string {
+  if (!next || !next.startsWith('/')) return '/'
+  if (next.startsWith('//') || next.startsWith('/\\')) return '/'
+  return next
+}
+
+export default function AuthForm({ mode, next, setupOpen, notice }: { mode: 'login' | 'register'; next?: string; setupOpen?: boolean; notice?: string }) {
   const router = useRouter()
   const isLogin = mode === 'login'
   const [name, setName] = useState('')
@@ -29,7 +40,7 @@ export default function AuthForm({ mode, next }: { mode: 'login' | 'register'; n
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'সমস্যা হয়েছে')
-      router.push(next || '/')
+      router.push(safeNext(next))
       router.refresh()
     } catch (e: any) {
       setError(e.message)
@@ -51,6 +62,18 @@ export default function AuthForm({ mode, next }: { mode: 'login' | 'register'; n
       </div>
 
       <form onSubmit={submit} className="card space-y-4 p-5">
+        {notice && (
+          <p className="rounded-xl bg-forest-50 px-3 py-2.5 text-sm leading-relaxed text-forest-900">{notice}</p>
+        )}
+        {setupOpen && (
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-900">
+            এখনো কোনো অ্যাডমিন অ্যাকাউন্ট নেই। প্রথম অ্যাকাউন্টটি অ্যাডমিন হিসেবে খুলতে{' '}
+            <Link href="/setup" className="font-semibold underline">
+              /setup
+            </Link>
+            -এ যান।
+          </div>
+        )}
         {!isLogin && (
           <div>
             <label className="label">আপনার নাম</label>
@@ -99,7 +122,15 @@ export default function AuthForm({ mode, next }: { mode: 'login' | 'register'; n
             required
             minLength={6}
             maxLength={80}
+            autoComplete={isLogin ? 'current-password' : 'new-password'}
           />
+          {isLogin && (
+            <p className="mt-1 text-right text-[11px]">
+              <Link href="/forgot-password" className="text-black/45 hover:text-forest-700 hover:underline">
+                পাসওয়ার্ড ভুলে গেছেন?
+              </Link>
+            </p>
+          )}
         </div>
 
         {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}

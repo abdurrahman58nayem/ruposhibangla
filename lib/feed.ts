@@ -113,7 +113,7 @@ export async function buildFeedPage(params: FeedParams = {}): Promise<{ items: F
   // কমিউনিটি ফিড পুরোপুরি ফাঁকা হলে তথ্যভাণ্ডারই হবে scroll-এর ধারাবাহিক
   // fallback; shuffled order-এর seed cursor-এ থাকে, তাই পৃষ্ঠা বদলালে পুনরাবৃত্তি হয় না।
   if (mixSpecies && posts.length === 0) {
-    const all = await repo.listSpecies({ limit: SPECIES_FETCH_LIMIT })
+    const all = await repo.listSpecies({ limit: SPECIES_FETCH_LIMIT, fields: 'lite' })
     const withImages = all.filter((s) => !!s.image)
     const pool = withImages.length ? withImages : all
     const seed = speciesCursor?.seed ?? randomSeed()
@@ -134,7 +134,7 @@ export async function buildFeedPage(params: FeedParams = {}): Promise<{ items: F
   let speciesPool: Species[] = []
 
   if (mixSpecies) {
-    const all = await repo.listSpecies({ limit: SPECIES_FETCH_LIMIT })
+    const all = await repo.listSpecies({ limit: SPECIES_FETCH_LIMIT, fields: 'lite' })
     speciesPool = all.filter((s) => !!s.image)
     if (!speciesPool.length) speciesPool = all.slice(0, 40)
     const start = Number((cursor || '0').replace(/\D/g, '').slice(0, 6) || posts.length)

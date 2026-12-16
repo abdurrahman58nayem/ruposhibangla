@@ -48,6 +48,7 @@ export default function SettingsForm({ user }: { user: User }) {
     cover: user?.cover || '',
     location: user?.location || '',
     password: '',
+    currentPassword: '',
   })
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
@@ -65,6 +66,7 @@ export default function SettingsForm({ user }: { user: User }) {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'সংরক্ষণ করা যায়নি')
+      setProfile((p) => ({ ...p, password: '', currentPassword: '' }))
       setMsg('✔ সংরক্ষিত হয়েছে')
       router.refresh()
     } catch (e: any) {
@@ -247,8 +249,29 @@ export default function SettingsForm({ user }: { user: User }) {
                 onChange={(e) => setProfile({ ...profile, password: e.target.value })}
                 className="field"
                 placeholder="••••••"
+                autoComplete="new-password"
               />
             </div>
+            {profile.password ? (
+              <div>
+                <label className="label">বর্তমান পাসওয়ার্ড (নিরাপত্তার জন্য আবশ্যক)</label>
+                <input
+                  type="password"
+                  value={profile.currentPassword}
+                  onChange={(e) => setProfile({ ...profile, currentPassword: e.target.value })}
+                  className="field"
+                  placeholder="••••••"
+                  autoComplete="current-password"
+                />
+                <p className="mt-1 text-[11px] text-black/45">
+                  পাসওয়ার্ড বদলাতে হলে বর্তমান পাসওয়ার্ড দিন। মনে না থাকলে{' '}
+                  <Link href="/forgot-password" className="text-forest-700 hover:underline">
+                    রিসেট লিংক নিন
+                  </Link>
+                  ।
+                </p>
+              </div>
+            ) : null}
             <div className="flex flex-wrap items-center gap-3">
               <button onClick={saveProfile} className="btn-primary" disabled={busy}>
                 {busy ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} সংরক্ষণ করুন

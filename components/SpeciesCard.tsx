@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { Images } from 'lucide-react'
 import SmartImage from './SmartImage'
+import IllustrationBadge from './IllustrationBadge'
 import { iucnInfo, toBn } from '@/lib/utils'
 import { speciesPath, categoryLabel } from '@/lib/categories'
 import type { Species } from '@/lib/types'
 import CategoryIcon, { toneOf } from '@/components/icons/CategoryIcon'
 
-export default function SpeciesCard({ s, compact = false }: { s: Species; compact?: boolean }) {
+export default function SpeciesCard({ s, compact = false, priority = false }: { s: Species; compact?: boolean; priority?: boolean }) {
   const status = iucnInfo(s.conservation)
   const href = speciesPath(s)
   const tone = toneOf(s.group)
@@ -42,6 +43,7 @@ export default function SpeciesCard({ s, compact = false }: { s: Species; compac
           width={600}
           height={400}
           sizes="(max-width: 640px) 50vw, 300px"
+          priority={priority}
           className={compact ? 'aspect-[4/3] w-full' : 'aspect-[4/3] w-full'}
           imgClassName="transition duration-500 group-hover:scale-105"
         />
@@ -52,11 +54,7 @@ export default function SpeciesCard({ s, compact = false }: { s: Species; compac
           <CategoryIcon id={s.group} size={12} variant="mono" strokeWidth={2.1} />
           {s.category || categoryLabel(s.group)}
         </span>
-        {s.type === 'sthan' && s.image?.startsWith('/illustrations/landscapes/') && (
-          <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[9px] font-medium text-white backdrop-blur">
-            প্রতিনিধিত্বমূলক ইলাস্ট্রেশন
-          </span>
-        )}
+        <IllustrationBadge image={s.image} />
         {photoCount > 1 && (
           <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">
             <Images size={11} /> {toBn(photoCount)}টি ছবি

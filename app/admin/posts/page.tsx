@@ -1,9 +1,11 @@
 import ModerationList from '@/components/admin/ModerationList'
+import { requireAdminSession } from '@/lib/admin-guard'
 import { getRepo } from '@/lib/repo'
 
 export const dynamic = 'force-dynamic'
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  await requireAdminSession()
   const sp = await searchParams
   const status = (sp.status as any) || 'pending'
   const repo = getRepo()

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ species?: string; topic?: string }> }) {
   const sp = await searchParams
-  const all = await getRepo().listSpecies({ limit: 500 })
+  const all = await getRepo().listSpecies({ limit: 500, fields: 'lite' })
   return (
     <div className="container-pb py-6">
       <header className="mb-5">

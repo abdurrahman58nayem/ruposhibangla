@@ -1,3 +1,5 @@
+import { imageRemoteHosts } from './lib/image-hosts.mjs'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -5,8 +7,14 @@ const nextConfig = {
   // Preview / dev on proxied hosts (e2b.app, vercel preview etc.)
   allowedDevOrigins: ['*.e2b.app', '*.vercel.app', '*.localhost'],
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: '**' }],
+    // অপ্টিমাইজার (/_next/image) শুধু অনুমোদিত হোস্টের ছবি প্রসেস করে — খোলা প্রক্সি নয়।
+    // অতিরিক্ত হোস্ট: NEXT_PUBLIC_IMAGE_REMOTE_HOSTS (দেখুন lib/image-hosts.mjs)
+    remotePatterns: imageRemoteHosts().map((hostname) => ({ protocol: 'https', hostname })),
     formats: ['image/avif', 'image/webp'],
+    // অপ্টিমাইজ করা ছবি ১ দিন ক্যাশ থাকে (ডিফল্ট ৬০ সেকেন্ড) — পুনরায় এনকোডিং কমে
+    minimumCacheTTL: 86400,
+    // কোটা-সীমিত হোস্টিংয়ে (যেমন Vercel Hobby) অপ্টিমাইজার বন্ধ করতে: NEXT_IMAGE_UNOPTIMIZED=1
+    unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === '1',
   },
   async headers() {
     return [
@@ -14,7 +22,15 @@ const nextConfig = {
         source: '/uploads/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
-      // §20 — নিরাপত্তা হেডার
+      // সাইটের সাথে বান্ডেল করা ছবি — আগে `max-age=0` ছিল, তাই প্রতিবার দেখার সময়
+      // ব্রাউজার প্রতিটি ছবির জন্য আবার শর্তসাপেক্ষ রিকোয়েস্ট (৩০৪) পাঠাত।
+      // ১ দিন ফ্রেশ + ৭ দিন stale-while-revalidate: পুরোনো ছবি এক দিন পর বদলালেও
+      // পরের ভিজিটেই নতুনটি দেখায়।
+      ...['/seed/:path*', '/illustrations/:path*', '/brand/:path*'].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      })),
+      // §20 — নিরাপত্তা হেডার (CSP মিডলওয়্যারে, প্রতি রিকোয়েস্টে ননসসহ)
       {
         source: '/:path*',
         headers: [

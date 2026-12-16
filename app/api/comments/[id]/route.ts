@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
 import { uid } from '@/lib/utils'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,6 +11,8 @@ export const dynamic = 'force-dynamic'
  * সম্প্রদায়ের কোনো প্রস্তাব স্বয়ংক্রিয়ভাবে যাচাইকৃত হয় না (§16)।
  */
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const _rl = await rateGuard(req, RULES.write, 'comments')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || !['admin', 'super_admin', 'editor'].includes(session.role)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
@@ -70,6 +73,8 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
 /** মুছে ফেলা — অ্যাডমিন/এডিটর */
 export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const _rl = await rateGuard(_req, RULES.write, 'comments')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || !['admin', 'super_admin', 'editor'].includes(session.role)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })

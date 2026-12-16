@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
 import { summarizeCoverage } from '@/lib/coverage'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,7 +12,9 @@ export const dynamic = 'force-dynamic'
  * `totals` হলো প্রকৃত যোগফল — ছাতা ও কনটেন্ট রো বাদ দিয়ে, যাতে কোনো রেকর্ড
  * দুইবার না গোনা হয়।
  */
-export async function GET() {
+export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'coverage')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const rows = await getRepo().coverage()
   return NextResponse.json({ rows, totals: summarizeCoverage(rows) })
 }

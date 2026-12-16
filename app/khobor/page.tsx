@@ -43,6 +43,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ k
             fallbackLabel="প্রকৃতির খবর"
             width={900}
             height={520}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            priority
             className="aspect-[16/9] w-full lg:w-1/2"
             imgClassName="transition duration-500 group-hover:scale-105"
           />
@@ -69,6 +71,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ k
               fallbackLabel="প্রকৃতির খবর"
               width={500}
               height={300}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="aspect-[16/9] w-full"
               imgClassName="transition duration-500 group-hover:scale-105"
             />

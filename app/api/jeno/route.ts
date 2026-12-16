@@ -1,15 +1,22 @@
 import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
 import { uid } from '@/lib/utils'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 import type { Jeno } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
+export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'jeno-list')
+  if (!_rl.ok) return tooManyRequests(_rl)
   return NextResponse.json(await getRepo().listJeno())
 }
 
 export async function POST(req: Request) {
+  // বেনামি ব্যবহারকারীও পাঠাতে পারেন, তাই স্প্যাম ঠেকাতে রেট-লিমিট (আগে ছিল না)
+  const _rl = await rateGuard(req, RULES.write, 'jeno')
+  if (!_rl.ok) return tooManyRequests(_rl)
+
   const body = (await req.json().catch(() => null)) as Partial<Jeno> | null
   const message = String(body?.message || '').trim()
   const name = String(body?.name || '').trim()

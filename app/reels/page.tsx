@@ -13,7 +13,7 @@ export default async function Page() {
     repo.listPosts({ status: 'approved', kind: 'reel', limit: 30 }),
     repo.listPosts({ status: 'approved', kind: 'video', limit: 30 }),
     // অ্যাডমিন এডিট ফর্ম থেকে যোগ করা প্রজাতি-ভিডিও (সিডের ভিডিওর সঙ্গে মিলিয়ে URL-ডিডুপ করা হয়)
-    repo.listSpecies({ hasVideo: true, limit: 200 }),
+    repo.listSpecies({ hasVideo: true, limit: 200, fields: 'lite' }),
   ])
   const seen = new Set<string>()
   const communityVideos: ReelPost[] = [...reelPage.items, ...videoPage.items].filter((post) => {

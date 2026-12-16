@@ -46,7 +46,7 @@ export const CURATED_REELS: ReelPost[] = [
     mediaUrl:
       'https://upload.wikimedia.org/wikipedia/commons/5/57/004_Pied_kingfisher_at_Queen_Elizabeth_National_Park_Video_by_Giles_Laurent.webm',
     thumbUrl:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/004_Pied_kingfisher_at_Queen_Elizabeth_National_Park_Video_by_Giles_Laurent.webm/960px--004_Pied_kingfisher_at_Queen_Elizabeth_National_Park_Video_by_Giles_Laurent.webm.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/004_Pied_kingfisher_at_Queen_Elizabeth_National_Park_Video_by_Giles_Laurent.webm/960px-004_Pied_kingfisher_at_Queen_Elizabeth_National_Park_Video_by_Giles_Laurent.webm.jpg',
     mediaType: 'video',
     location: 'Queen Elizabeth National Park, Uganda',
     speciesSlug: 'mete-machranga',
@@ -75,7 +75,7 @@ export const CURATED_REELS: ReelPost[] = [
     mediaUrl:
       'https://upload.wikimedia.org/wikipedia/commons/7/72/Common_kingfisher_%28Alcedo_atthis%29_in_Slovakia.webm',
     thumbUrl:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Common_kingfisher_%28Alcedo_atthis%29_in_Slovakia.webm/960px--Common_kingfisher_%28Alcedo_atthis%29_in_Slovakia.webm.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Common_kingfisher_%28Alcedo_atthis%29_in_Slovakia.webm/960px-Common_kingfisher_%28Alcedo_atthis%29_in_Slovakia.webm.jpg',
     mediaType: 'video',
     location: 'Slovakia',
     speciesSlug: 'machranga',
@@ -104,7 +104,7 @@ export const CURATED_REELS: ReelPost[] = [
     mediaUrl:
       'https://upload.wikimedia.org/wikipedia/commons/2/29/Graceful_Birds_in_the_Sky-Amazing_Bird_Sound-User_FREE_Videos.webm',
     thumbUrl:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Graceful_Birds_in_the_Sky-Amazing_Bird_Sound-User_FREE_Videos.webm/960px--Graceful_Birds_in_the_Sky-Amazing_Bird_Sound-User_FREE_Videos.webm.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Graceful_Birds_in_the_Sky-Amazing_Bird_Sound-User_FREE_Videos.webm/960px-Graceful_Birds_in_the_Sky-Amazing_Bird_Sound-User_FREE_Videos.webm.jpg',
     mediaType: 'video',
     tags: ['পাখি', 'বন্যপ্রাণী', 'প্রকৃতি', 'মুক্ত ভিডিও'],
     status: 'approved',
@@ -130,7 +130,7 @@ export const CURATED_REELS: ReelPost[] = [
     mediaUrl:
       'https://upload.wikimedia.org/wikipedia/commons/7/73/Birds_on_the_Post_-_%28Free_to_Use_HD_Stock_Video_Footage%29.webm',
     thumbUrl:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Birds_on_the_Post_-_%28Free_to_Use_HD_Stock_Video_Footage%29.webm/960px--Birds_on_the_Post_-_%28Free_to_Use_HD_Stock_Video_Footage%29.webm.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Birds_on_the_Post_-_%28Free_to_Use_HD_Stock_Video_Footage%29.webm/960px-Birds_on_the_Post_-_%28Free_to_Use_HD_Stock_Video_Footage%29.webm.jpg',
     mediaType: 'video',
     tags: ['পাখি', 'প্রকৃতি', 'মুক্ত ভিডিও'],
     status: 'approved',
@@ -155,7 +155,7 @@ export const CURATED_REELS: ReelPost[] = [
     body: 'স্বচ্ছ জলধারার এই ভিডিওটির মূল উৎসে ধারণস্থল উল্লেখ নেই। নির্মাতা এটি CC0-তে প্রকাশ করেছেন।',
     mediaUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/ef/Running_Stream_Of_Water.webm',
     thumbUrl:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Running_Stream_Of_Water.webm/960px--Running_Stream_Of_Water.webm.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Running_Stream_Of_Water.webm/960px-Running_Stream_Of_Water.webm.jpg',
     mediaType: 'video',
     tags: ['নদী', 'জলধারা', 'প্রকৃতি', 'মুক্ত ভিডিও'],
     status: 'approved',

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { requireAdminSession } from '@/lib/admin-guard'
 import { getRepo } from '@/lib/repo'
 import { toBn } from '@/lib/utils'
 import { speciesPath } from '@/lib/categories'
@@ -10,6 +11,7 @@ import { allMediaLicenses } from '@/data/seed/media-licenses'
 export const dynamic = 'force-dynamic'
 
 export default async function Page() {
+  await requireAdminSession()
   const repo = getRepo()
   const [rows, unverifiedList] = await Promise.all([
     repo.coverage(),

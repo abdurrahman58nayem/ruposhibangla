@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { avatarSrc } from '@/lib/avatar'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import PostCard from '@/components/PostCard'
@@ -47,14 +48,14 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <PostCard post={post} likedInitially={!!liked} />
+          <PostCard post={post} likedInitially={!!liked} priority />
 
           {author && (
             <div className="card mt-3 flex items-center gap-3 p-4">
               <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-forest-100 font-bold text-forest-800">
                 {author.avatar ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={author.avatar} alt="" className="h-full w-full object-cover" />
+                  <img src={avatarSrc(author.avatar)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 ) : (
                   author.name.slice(0, 1)
                 )}

@@ -86,15 +86,15 @@ export default function Feed({
   return (
     <>
       <div className="feed-grid">
-        {items.map((item) =>
+        {items.map((item, index) =>
           item.type === 'post' ? (
-            <PostCard key={item.key} post={item.data} likedInitially={likedIds.includes(item.data.id)} />
+            <PostCard key={item.key} post={item.data} likedInitially={likedIds.includes(item.data.id)} priority={index < 2} />
           ) : (
             <div key={item.key} className="feed-item">
               <div className="mb-1 flex items-center gap-1.5 px-1 text-[11px] font-semibold uppercase tracking-wide text-forest-700">
                 <span className="rounded-full bg-forest-50 px-2 py-0.5">তথ্যভাণ্ডার</span>
               </div>
-              <SpeciesCard s={item.data} />
+              <SpeciesCard s={item.data} priority={index < 2} />
             </div>
           ),
         )}

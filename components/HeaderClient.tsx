@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { avatarSrc, logoSrc } from '@/lib/avatar'
 import { createPortal } from 'react-dom'
 import { useRouter, usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -92,7 +93,7 @@ export default function HeaderClient({
             <Image src={settings.logoUrl} alt={settings.siteName} width={40} height={40} className="h-full w-full object-contain" />
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src="/brand/logo-mark.png" alt={settings.siteName} width={40} height={40} className="h-full w-full object-contain" />
+            <img src={logoSrc()} alt={settings.siteName} width={40} height={40} decoding="async" className="h-full w-full object-contain" />
           )}
         </span>
         <span className="min-w-0 leading-tight">
@@ -164,7 +165,7 @@ export default function HeaderClient({
             className="hidden h-9 w-9 place-items-center overflow-hidden rounded-full bg-forest-100 text-sm font-bold text-forest-800 md:grid"
           >
             {user.avatar ? (
-              <Image src={user.avatar} alt={user.name} width={36} height={36} className="h-full w-full object-cover" />
+              <Image src={avatarSrc(user.avatar)} alt={user.name} width={36} height={36} className="h-full w-full object-cover" />
             ) : (
               user.name.slice(0, 1)
             )}

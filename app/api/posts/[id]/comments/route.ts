@@ -6,7 +6,9 @@ import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const _rl = await rateGuard(req, RULES.read, 'comments-list')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const { id } = await params
   return NextResponse.json(await getRepo().listComments(id))
 }

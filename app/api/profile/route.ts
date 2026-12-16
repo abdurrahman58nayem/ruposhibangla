@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
-import { getSession, hashPassword } from '@/lib/auth'
+import { getSession, hashPassword, verifyPassword } from '@/lib/auth'
 import type { UserRecord } from '@/lib/types'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
 /** নিজের প্রোফাইল হালনাগাদ — নাম, পরিচিতি, ছবি, কভার, ইউজারনেম, পাসওয়ার্ড */
 export async function PATCH(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'profile')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session) return NextResponse.json({ error: 'লগইন করুন' }, { status: 401 })
   const body = (await req.json().catch(() => null)) as (Partial<UserRecord> & { password?: string }) | null
@@ -29,7 +32,22 @@ export async function PATCH(req: Request) {
     }
     patch.username = wanted
   }
-  if (body.password && String(body.password).length >= 6) patch.passwordHash = hashPassword(String(body.password))
+  // পাসওয়ার্ড বদলাতে বর্তমান পাসওয়ার্ড দিতেই হবে — সেশন চুরি হলেও যেন কেউ
+  // নীরবে পাসওয়ার্ড বদলে অ্যাকাউন্ট দখল করতে না পারে।
+  const newPassword = typeof body.password === 'string' ? body.password : ''
+  if (newPassword) {
+    if (newPassword.length < 6) return NextResponse.json({ error: 'নতুন পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে' }, { status: 400 })
+    if (newPassword.length > 128) return NextResponse.json({ error: 'পাসওয়ার্ড অনেক বড়' }, { status: 400 })
+    const current = typeof (body as { currentPassword?: unknown }).currentPassword === 'string' ? (body as { currentPassword: string }).currentPassword : ''
+    if (!current) return NextResponse.json({ error: 'পাসওয়ার্ড বদলাতে বর্তমান পাসওয়ার্ড দিন' }, { status: 400 })
+    const me = await repo.getUserById(session.id)
+    if (!me || !verifyPassword(current, me.passwordHash)) {
+      return NextResponse.json({ error: 'বর্তমান পাসওয়ার্ড সঠিক নয়' }, { status: 401 })
+    }
+    patch.passwordHash = hashPassword(newPassword)
+    // পাসওয়ার্ড বদলালে আগের রিসেট লিংকগুলো বাতিল
+    await repo.deletePasswordResetsForUser(session.id)
+  }
   if (body.deletionRequested) patch.deletionRequested = true
 
   const updated = await repo.updateUser(session.id, patch)

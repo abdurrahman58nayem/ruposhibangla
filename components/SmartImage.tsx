@@ -2,6 +2,8 @@
 
 import Image, { type ImageProps } from 'next/image'
 import { useState } from 'react'
+import { canOptimizeImage } from '@/lib/image-hosts.mjs'
+import { useApp } from '@/components/Providers'
 import { Leaf, PawPrint, Mountain, BookOpenText, Home } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -32,9 +34,15 @@ function ImageAttempt({
 }: Props) {
   const [failed, setFailed] = useState(!src)
   const [retryOriginal, setRetryOriginal] = useState(false)
-  // Bundled photographs already ship with the site. Do not make their display
-  // depend on an image-optimization service (or its deployment quota).
-  const direct = unoptimized || src?.startsWith('/seed/') || retryOriginal
+  // ডেটা সাশ্রয়ী মোডে ছবির মান কম (সেটিংসে যেমন বলা আছে)
+  const { dataSaver } = useApp()
+  // অপ্টিমাইজারে পাঠানো যায় না এমন ছবি (অনুমোদিত তালিকার বাইরের হোস্ট, data:/blob:)
+  // সরাসরি <img>-তে দেখানো হয় — next/image অনুমতিহীন হোস্টে রেন্ডার-এরর দিত।
+  const plain = !!src && !canOptimizeImage(src)
+  // বান্ডেল করা ছবিও (/seed/…) এখন অপ্টিমাইজারে যায়: পর্দার আকার অনুযায়ী ছোট WebP/AVIF
+  // (মোবাইলে সাধারণত ৩–৫ গুণ কম ডেটা)। অপ্টিমাইজার ব্যর্থ হলে (কোটা বা ত্রুটি)
+  // onError-এ মূল ছবিতে ফিরে যায়, তাই ছবি কখনো হারায় না।
+  const direct = unoptimized || retryOriginal
 
   if (failed) {
     const Icon =
@@ -70,22 +78,40 @@ function ImageAttempt({
 
   return (
     <div className={cn('relative overflow-hidden bg-forest-50', className)}>
-      <Image
-        src={src as string}
-        alt={alt}
-        {...rest}
-        key={direct ? 'original' : 'optimized'}
-        unoptimized={direct}
-        onError={(event) => {
-          if (!direct) {
-            setRetryOriginal(true)
-          } else {
-            setFailed(true)
-            onError?.(event)
-          }
-        }}
-        className={cn('h-full w-full object-cover', imgClassName)}
-      />
+      {plain ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={alt}
+          loading={rest.priority ? 'eager' : 'lazy'}
+          fetchPriority={rest.priority ? 'high' : undefined}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className={cn('h-full w-full object-cover', imgClassName)}
+        />
+      ) : (
+        <Image
+          src={src as string}
+          alt={alt}
+          {...rest}
+          // Next 15-এ `priority` শুধু লেজি-লোডিং বন্ধ করে; হাই প্রায়োরিটি পেতে
+          // `fetchPriority` আলাদাভাবে দিতে হয় (React 19 সরাসরি সমর্থন করে)।
+          fetchPriority={rest.priority ? 'high' : rest.fetchPriority}
+          quality={rest.quality ?? (dataSaver ? 50 : 75)}
+          key={direct ? 'original' : 'optimized'}
+          unoptimized={direct}
+          onError={(event) => {
+            if (!direct) {
+              setRetryOriginal(true)
+            } else {
+              setFailed(true)
+              onError?.(event)
+            }
+          }}
+          className={cn('h-full w-full object-cover', imgClassName)}
+        />
+      )}
     </div>
   )
 }

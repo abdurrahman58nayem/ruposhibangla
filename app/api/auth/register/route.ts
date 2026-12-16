@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getReadyRepo } from '@/lib/repo'
-import { hashPassword, createSessionToken, SESSION_COOKIE } from '@/lib/auth'
+import { hashPassword, createSessionToken, SESSION_COOKIE, isHttpsRequest } from '@/lib/auth'
 import { slugify, uid } from '@/lib/utils'
 import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 import type { UserRecord } from '@/lib/types'
@@ -42,15 +42,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে' }, { status: 409 })
   }
 
-  const isFirst = (await repo.listUsers()).filter((u) => u.role === 'admin').length === 0
-
   const user: UserRecord = {
     id: uid('user'),
     username,
     name,
     passwordHash: hashPassword(password),
     email: email.slice(0, 120),
-    role: isFirst ? 'admin' : 'user',
+    // অ্যাডমিন কেবল /setup দিয়ে তৈরি হয় — নিবন্ধনে কখনোই অ্যাডমিন দেওয়া হয় না
+    role: 'user',
     verified: false,
     avatar: '',
     bio: String(body?.bio || '').slice(0, 400),
@@ -68,6 +67,7 @@ export async function POST(req: Request) {
   res.cookies.set(SESSION_COOKIE, createSessionToken({ id: user.id, username, name, role: user.role }), {
     httpOnly: true,
     sameSite: 'lax',
+    secure: isHttpsRequest(req),
     path: '/',
     maxAge: 60 * 60 * 24 * 180,
   })

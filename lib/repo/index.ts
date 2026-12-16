@@ -16,7 +16,7 @@ export function getRepo(): Repo {
 let readyPromise: Promise<Repo> | null = null
 
 /**
- * init() একবারই চালায় — সিড ডেটা ঢোকানো ও প্রথম অ্যাডমিন (bootstrap) তৈরি নিশ্চিত করে।
+ * init() একবারই চালায় — সিড ডেটা ঢোকানো নিশ্চিত করে। (প্রথম অ্যাডমিন /setup পাতায় তৈরি হয়।)
  * লগইন, রেজিস্টার, অ্যাডমিন প্যানেল ও সেটআপ রুটে এটি ব্যবহার করা হয়।
  */
 export function getReadyRepo(): Promise<Repo> {

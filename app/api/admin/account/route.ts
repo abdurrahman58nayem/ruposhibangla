@@ -6,7 +6,9 @@ import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 export const dynamic = 'force-dynamic'
 
 /** বর্তমান অ্যাকাউন্টের তথ্য (পাসওয়ার্ড ছাড়া) */
-export async function GET() {
+export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'account-info')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   const repo = await getReadyRepo()
@@ -71,6 +73,8 @@ export async function PUT(req: Request) {
   if (!Object.keys(patch).length) return NextResponse.json({ ok: true, message: 'কিছু বদলানো হয়নি' })
 
   const updated = await repo.updateUser(user.id, patch)
+  // পাসওয়ার্ড বদলালে আগের রিসেট লিংকগুলো বাতিল
+  if (patch.passwordHash) await repo.deletePasswordResetsForUser(user.id)
   await repo.addAudit?.({
     id: `aud-${Date.now()}`,
     actorId: session.id,

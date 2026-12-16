@@ -35,6 +35,8 @@ type MArgs = {
   act?: string
   ident?: string
   colors?: string[]
+  /** প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ (public/illustrations/species/) — প্রকৃত ছবি নয় */
+  image?: string
   verified?: boolean
 }
 
@@ -71,7 +73,7 @@ function mm(a: MArgs): Species {
     threats: a.threat,
     conservationActions: a.act,
     colorTags: a.colors || ['#8a7059', '#4f4034', '#cdbb9c'],
-    image: '',
+    image: a.image || '',
     dataStatus: a.verified ? 'verified' : 'partial',
     sources: a.verified ? [IUCN, IUCN_BD, GBIF, EOFF] : [IUCN, IUCN_BD, GBIF, EOFF, NEEDS_CHECK],
   }
@@ -882,6 +884,7 @@ export const MORE_MAMMALS2: Species[] = [
     threat: 'বন ধ্বংস, গুহা বিঘ্ন, কীটনাশক।',
     act: 'বন ও গুহা সংরক্ষণ, কীটনাশক নিয়ন্ত্রণ।',
     colors: ['#6b5d4c', '#2b241a', '#a89880'],
+    image: '/illustrations/species/lomshomukhi-badur.jpg',
   }),
   mm({
     slug: 'chhoto-mouse-kan-badur',
@@ -966,6 +969,7 @@ export const MORE_MAMMALS2: Species[] = [
     threat: 'বাসস্থান হ্রাস, কীটনাশক।',
     act: 'গর্ত ও গাছ রক্ষা, জরিপ।',
     colors: ['#c2a55c', '#5c4a20', '#e2cf9c'],
+    image: '/illustrations/species/moru-holud-badur.jpg',
   }),
   mm({
     slug: 'chhoto-holud-badur',
@@ -1008,6 +1012,7 @@ export const MORE_MAMMALS2: Species[] = [
     threat: 'কীটনাশক, ভবন মেরামতে বাসা নষ্ট।',
     act: 'বাদুড়-বান্ধব ঘর তৈরি, সচেতনতা।',
     colors: ['#6d5c46', '#2a2214', '#a9977c'],
+    image: '/illustrations/species/dormers-pipistrelle.jpg',
   }),
   mm({
     slug: 'chhoto-bansh-badur',

@@ -103,6 +103,8 @@ export async function POST(req: Request) {
 
 /** ডায়াগনস্টিকস — কোন ধরনগুলো অনুমোদিত ও আজ কতটি বাকি */
 export async function GET(req: Request) {
+  const _rl = await guard(req, RULES.read, 'upload-info')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   const role = session?.role === 'admin' ? 'admin' : session ? 'user' : 'guest'
   return NextResponse.json({

@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { requireAdminSession } from '@/lib/admin-guard'
+import { avatarSrc } from '@/lib/avatar'
 import { getRepo } from '@/lib/repo'
 import { hasDb } from '@/lib/db/client'
 import { storageKindAsync } from '@/lib/storage'
@@ -10,6 +12,7 @@ import SpeciesSyncCard from '@/components/admin/SpeciesSyncCard'
 export const dynamic = 'force-dynamic'
 
 export default async function AdminDashboard() {
+  await requireAdminSession()
   const repo = getRepo()
   const [stats, jeno, users, sync] = await Promise.all([
     repo.stats(),
@@ -135,7 +138,7 @@ export default async function AdminDashboard() {
               <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-forest-100 font-bold text-forest-800">
                 {channel.avatar ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={channel.avatar} alt="" className="h-full w-full object-cover" />
+                  <img src={avatarSrc(channel.avatar)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 ) : (
                   channel.name.slice(0, 1)
                 )}

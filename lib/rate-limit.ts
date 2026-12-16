@@ -35,8 +35,15 @@ export const RULES = {
   upload: { windowMs: 60_000, max: 15 },
   /** আপলোড — প্রতি দিনে (আইপি/অ্যাকাউন্ট-ভিত্তিক কোটা) */
   uploadDaily: { windowMs: 24 * 60 * 60_000, max: 10 },
+  /** আপলোড করা ফাইল সার্ভ করা (`/api/media/…`) — এক পাতায় অনেক ছবি থাকতে পারে,
+   *  তাই সীমা বেশি; শুধু অপব্যবহার (R2 থেকে ব্যান্ডউইথ টানা) ঠেকাতে */
+  media: { windowMs: 60_000, max: 600 },
   /** সাধারণ GET */
   read: { windowMs: 60_000, max: 180 },
+  /** প্রজাতি তালিকা/সাজেশন — একটু ভারী GET, তাই সীমা কম */
+  search: { windowMs: 60_000, max: 60 },
+  /** লাইক/সেভ/ফলো — প্রতি মিনিটে (একই আইপি থেকে); স্বাভাবিক ব্যবহারে যেন না আটকায় */
+  react: { windowMs: 60_000, max: 60 },
 } satisfies Record<string, RateRule>
 
 function sweep(now: number) {

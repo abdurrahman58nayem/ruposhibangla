@@ -40,7 +40,8 @@ async function main() {
     }
   }
   for (const file of files) {
-    if (!file.startsWith('/seed/')) continue
+    // স্থানীয় ফাইলগুলো (public/seed ও public/illustrations) sharp দিয়ে খোলা যায় কি না
+    if (!file.startsWith('/seed/') && !file.startsWith('/illustrations/')) continue
     try {
       const metadata = await sharp(path.join(root, 'public', file)).metadata()
       assert.ok(metadata.width > 0 && metadata.height > 0)

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const items = await getRepo().listSpecies({ type: 'sahitto', limit: 100 })
-  const poets = await getRepo().listSpecies({ type: 'all', q: '', limit: 300 }).catch(() => [])
+  const poets = await getRepo().listSpecies({ type: 'all', q: '', limit: 300, fields: 'lite' }).catch(() => [])
 
   return (
     <div className="container-pb py-6">

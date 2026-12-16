@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { requireAdminSession } from '@/lib/admin-guard'
 import { getRepo } from '@/lib/repo'
 import SpeciesRowActions from '@/components/admin/SpeciesRowActions'
 import ImportExport from '@/components/admin/ImportExport'
@@ -9,6 +10,7 @@ import { speciesPath } from '@/lib/categories'
 export const dynamic = 'force-dynamic'
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string; type?: string }> }) {
+  await requireAdminSession()
   const sp = await searchParams
   const repo = getRepo()
   const rows = await repo.listSpecies({

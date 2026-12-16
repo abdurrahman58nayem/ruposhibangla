@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { headers } from 'next/headers'
 import SmartImage from './SmartImage'
 import { licenseFor } from '@/data/seed/media-licenses'
 import { imageGapFor } from '@/data/seed/image-gaps'
@@ -22,7 +23,12 @@ import type { Species, SpeciesType } from '@/lib/types'
 
 export default async function SpeciesDetail({ slug, type }: { slug: string; type: SpeciesType }) {
   const repo = getRepo()
-  const [s, session] = await Promise.all([repo.getSpecies(slug), getSession()])
+  const [s, session, nonce] = await Promise.all([
+    repo.getSpecies(slug),
+    getSession(),
+    // CSP ননস (মিডলওয়্যার) — JSON-LD স্ক্রিপ্ট ট্যাগে বসে
+    headers().then((h) => h.get('x-nonce') || undefined),
+  ])
   if (!s || (type && s.type !== type)) notFound()
   const canEdit = !!session && ['admin', 'super_admin', 'editor'].includes(session.role)
 
@@ -85,7 +91,10 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
       galleryItems.push(item)
     }
     if (s.image) {
-      const isIllustration = type === 'sthan' && s.image.startsWith('/illustrations/landscapes/')
+      /** §12 ― প্রকল্পের নিজস্ব চিত্রণ কখনোই প্রকৃত ছবির মতো দেখানো যাবে না */
+      const isIllustration = s.image.startsWith('/illustrations/')
+      const isRealisticIllustration = s.image.startsWith('/illustrations/species-realistic/')
+      const isSpeciesIllustration = s.image.startsWith('/illustrations/species/')
       push({
         src: s.image,
         credit: lic?.credit || undefined,
@@ -93,11 +102,15 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
         licenseUrl: lic?.licenseUrl,
         sourceUrl: lic?.source || undefined,
         licenseVerified: !!lic?.verified,
-        note: isIllustration
-          ? 'প্রতিনিধিত্বমূলক ইলাস্ট্রেশন—এই স্থানের নির্দিষ্ট ছবি নিচের Commons গ্যালারিতে দেখুন।'
-          : lic && !lic.verified
-            ? lic.note || 'মূল ফটোগ্রাফারের নাম ও সুনির্দিষ্ট লাইসেন্স যাচাই প্রক্রিয়াধীন'
-            : undefined,
+        note: isRealisticIllustration
+          ? 'রিয়েলস্টিক চিত্রণ (AI-সহায়তায় তৈরি)―আসল ছবির মতো দেখতে হলেও এটি কোনো প্রকৃত আলোকচিত্র বা নির্দিষ্ট নমুনার ছবি নয়; প্রজাতির সাধারণ চেহারা বোঝার জন্য প্রকল্পের নিজস্ব সৃষ্টি। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে এটি প্রতিস্থাপন করা হবে।'
+          : isSpeciesIllustration
+          ? 'প্রতিনিধিত্বমূলক চিত্রণ (AI-সহায়তায় তৈরি)―এটি কোনো নির্দিষ্ট নমুনার প্রকৃত ছবি নয়, প্রজাতির সাধারণ চেহারা বোঝার জন্য। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে এটি প্রতিস্থাপন করা হবে।'
+          : isIllustration
+            ? 'প্রতিনিধিত্বমূলক ইলাস্ট্রেশন—এই স্থানের নির্দিষ্ট ছবি নিচের Commons গ্যালারিতে দেখুন।'
+            : lic && !lic.verified
+              ? lic.note || 'মূল ফটোগ্রাফারের নাম ও সুনির্দিষ্ট লাইসেন্স যাচাই প্রক্রিয়াধীন'
+              : undefined,
         noteTone: lic && !lic.verified && !isIllustration ? 'amber' : 'plain',
         creditsLink: !!(lic && !lic.verified),
       })
@@ -136,7 +149,7 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
 
   return (
     <article className="pb-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Breadcrumb */}
       <nav className="container-pb pt-4 text-xs text-black/50">
@@ -414,6 +427,7 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
                       fallbackLabel={r.nameBn}
                       fallbackKind={r.type === 'udbhid' ? 'udbhid' : 'prani'}
                       width={80}
+                      sizes="80px"
                       height={80}
                       className="h-14 w-14 shrink-0 rounded-lg"
                     />

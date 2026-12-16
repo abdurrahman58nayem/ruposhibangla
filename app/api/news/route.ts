@@ -3,10 +3,13 @@ import { getRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
 import { slugify, uid } from '@/lib/utils'
 import type { News } from '@/lib/types'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'news')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const url = new URL(req.url)
   const rows = await getRepo().listNews({
     publishedOnly: url.searchParams.get('all') !== '1',
@@ -16,6 +19,8 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'news')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || session.role !== 'admin') return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   const body = (await req.json().catch(() => null)) as Partial<News> | null

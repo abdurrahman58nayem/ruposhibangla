@@ -8,6 +8,8 @@ import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'observations-list')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const url = new URL(req.url)
   const rows = (await getRepo().listObservations?.({
     status: url.searchParams.get('status') || undefined,

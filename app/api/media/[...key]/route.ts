@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import fs from 'node:fs/promises'
 import { contentTypeForKey, localUploadPath } from '@/lib/storage'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -19,7 +20,9 @@ export const runtime = 'nodejs'
  * নিরাপত্তা: পথ যাচাই (`..` নিষিদ্ধ), `Content-Type` এক্সটেনশন থেকেই নির্ধারিত
  * (ক্লায়েন্টের দাবি নয়), `nosniff` + `Content-Disposition: inline`।
  */
-export async function GET(_req: Request, ctx: { params: Promise<{ key: string[] }> }) {
+export async function GET(req: Request, ctx: { params: Promise<{ key: string[] }> }) {
+  const _rl = await rateGuard(req, RULES.media, 'media')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const { key } = await ctx.params
   const parts = Array.isArray(key) ? key : []
   if (!parts.length) return NextResponse.json({ error: 'ফাইল পাওয়া যায়নি' }, { status: 404 })

@@ -16,8 +16,10 @@ import {
 import type { Post } from '@/lib/types'
 import { compactBn, timeAgoBn, cn } from '@/lib/utils'
 import { categoryLabel } from '@/lib/categories'
+import { avatarSrc } from '@/lib/avatar'
+import FeedImage from './FeedImage'
 
-export default function PostCard({ post, likedInitially = false, dense = false }: { post: Post; likedInitially?: boolean; dense?: boolean }) {
+export default function PostCard({ post, likedInitially = false, dense = false, priority = false }: { post: Post; likedInitially?: boolean; dense?: boolean; priority?: boolean }) {
   const [likes, setLikes] = useState(post.likes)
   const [liked, setLiked] = useState(likedInitially)
   const [busy, setBusy] = useState(false)
@@ -116,11 +118,10 @@ export default function PostCard({ post, likedInitially = false, dense = false }
           </div>
         ) : post.mediaUrl ? (
           <div className="relative">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <FeedImage
               src={post.mediaUrl}
-              alt={post.title || 'শেয়ার করা ছবি'}
-              loading="lazy"
+              alt={post.title || 'শেয়ার করা ছবি'}
+              priority={priority}
               className={cn('w-full object-cover', dense ? 'max-h-80' : 'max-h-[520px]')}
             />
           </div>
@@ -142,7 +143,7 @@ export default function PostCard({ post, likedInitially = false, dense = false }
             <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full bg-forest-100 text-[11px] font-bold text-forest-800">
               {author.avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={author.avatar} alt="" className="h-full w-full object-cover" />
+                <img src={avatarSrc(author.avatar)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
               ) : (
                 authorName.slice(0, 1)
               )}

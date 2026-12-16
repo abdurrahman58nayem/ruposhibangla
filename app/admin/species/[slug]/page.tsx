@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { requireAdminSession } from '@/lib/admin-guard'
 import { notFound } from 'next/navigation'
 import { ExternalLink } from 'lucide-react'
 import SpeciesForm from '@/components/admin/SpeciesForm'
@@ -7,6 +8,7 @@ import { getRepo } from '@/lib/repo'
 export const dynamic = 'force-dynamic'
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  await requireAdminSession()
   const { slug } = await params
   const s = await getRepo().getSpecies(slug)
   if (!s) notFound()

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, ArrowRight } from 'lucide-react'
 import SmartImage from '@/components/SmartImage'
+import { illustrationKind, ILLUSTRATION_BADGE } from '@/lib/illustration'
 
 type Hit = { title: string; href: string; type: string; image?: string; imageKind?: 'prani' | 'udbhid' | 'sthan' | 'sahitto' | 'gram' }
 
@@ -66,12 +67,15 @@ export default function SearchBar({
 
     {open && (hits.length > 0 || loading || searched) && <div className="absolute left-0 right-0 top-full z-[80] mt-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl">
       {loading && <p className="px-4 py-2 text-xs text-black/50">খোঁজা হচ্ছে…</p>}
-      {!loading && hits.length > 0 && hits.map((hit) => <button key={`${hit.href}-${hit.title}`} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setOpen(false); router.push(hit.href) }}
-        className="flex w-full items-center gap-2.5 border-b border-black/5 px-3 py-2 text-left last:border-0 hover:bg-forest-50">
-        <SmartImage src={hit.image} alt="" fallbackLabel="" fallbackKind={hit.imageKind || 'gram'} width={48} height={48} className="h-11 w-11 shrink-0 rounded-lg" />
-        <span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold text-forest-900">{hit.title}</span><span className="mt-0.5 block truncate text-[10px] text-black/45">{hit.type}</span></span>
-        <ArrowRight size={14} className="shrink-0 text-forest-500" />
-      </button>)}
+      {!loading && hits.length > 0 && hits.map((hit) => {
+        const illustration = illustrationKind(hit.image)
+        return <button key={`${hit.href}-${hit.title}`} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setOpen(false); router.push(hit.href) }}
+          className="flex w-full items-center gap-2.5 border-b border-black/5 px-3 py-2 text-left last:border-0 hover:bg-forest-50">
+          <SmartImage src={hit.image} alt="" fallbackLabel="" fallbackKind={hit.imageKind || 'gram'} width={48} height={48} sizes="48px" className="h-11 w-11 shrink-0 rounded-lg" />
+          <span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold text-forest-900">{hit.title}</span><span className="mt-0.5 block truncate text-[10px] text-black/45">{hit.type}{illustration ? ` · ${ILLUSTRATION_BADGE[illustration]}` : ''}</span></span>
+          <ArrowRight size={14} className="shrink-0 text-forest-500" />
+        </button>
+      })}
       {!loading && searched && hits.length === 0 && <p className="px-4 py-3 text-xs text-black/55">“{q}” নামে কোনো ফলাফল পাওয়া যায়নি। অন্য বানান দিয়ে চেষ্টা করুন।</p>}
       <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={goToResults} className="w-full bg-forest-50 px-4 py-2.5 text-left text-xs font-semibold text-forest-800 hover:bg-forest-100">সব ফলাফল দেখুন →</button>
     </div>}

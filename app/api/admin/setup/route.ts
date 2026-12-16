@@ -3,6 +3,7 @@ import { getSql, schemaStatements, getSchemaSql, hasDb } from '@/lib/db/client'
 import { getReadyRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
 import { syncSummary } from '@/lib/repo/seed-sync'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
@@ -18,12 +19,21 @@ export const maxDuration = 120
  * `info` ও `sync` Neon ও লোকাল JSON — দুটোতেই চলে।
  */
 export async function POST(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'admin-setup')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const mode = new URL(req.url).searchParams.get('mode') || 'seed'
 
   const session = await getSession()
   const repo = await getReadyRepo()
   const users = await repo.listUsers().catch(() => [])
-  const needsBootstrap = users.length === 0
+  /**
+   * বুটস্ট্র্যাপ = সত্যিকারের খালি ডেটাবেজ (কোনো টেবিল নেই বা কিছুই নেই)।
+   * শুধু “কোনো ইউজার নেই” হলেই অনুমতি দিলে ঝুঁকি থাকত: সব ইউজার মুছে গেলে
+   * (যেমন অ্যাডমিন নিজের অ্যাকাউন্ট মুছলে) যে কেউ লগইন ছাড়াই `mode=seed` চালিয়ে
+   * পুরো ডেটাবেজ মুছে ফেলতে পারত। প্রজাতির টেবিলে ডেটা থাকলে অ্যাডমিন লাগবে।
+   */
+  const existingSpecies = await repo.listSpecies({ limit: 1, fields: 'lite' }).catch(() => [])
+  const needsBootstrap = users.length === 0 && existingSpecies.length === 0
   if (!needsBootstrap && (!session || session.role !== 'admin')) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }

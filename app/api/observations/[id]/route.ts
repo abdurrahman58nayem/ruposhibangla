@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
 import type { Observation } from '@/lib/types'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,6 +13,8 @@ async function requireAdminOrEditor() {
 
 /** যাচাইকরণ — অ্যাডমিন/এডিটর শনাক্তকরণ নিশ্চিত করতে পারবে */
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const _rl = await rateGuard(req, RULES.write, 'observations')
+  if (!_rl.ok) return tooManyRequests(_rl)
   if (!(await requireAdminOrEditor())) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   const { id } = await params
   const body = (await req.json().catch(() => null)) as Partial<Observation> | null
@@ -28,6 +31,8 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 }
 
 export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const _rl = await rateGuard(_req, RULES.write, 'observations')
+  if (!_rl.ok) return tooManyRequests(_rl)
   if (!(await requireAdminOrEditor())) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   const { id } = await params
   await getRepo().updateObservation?.(id, { status: 'rejected' })

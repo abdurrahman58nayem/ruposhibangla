@@ -117,6 +117,23 @@ create table if not exists users (
   created_at timestamptz default now()
 );
 
+/* একজনই অ্যাডমিন — /api/setup-এ একসাথে দুটি রিকোয়েস্ট এলে ডেটাবেজ-স্তরে দ্বিতীয়টি আটকে যায় */
+create unique index if not exists users_single_admin_idx on users (role) where role = 'admin';
+
+/* পাসওয়ার্ড রিসেট — ইমেইলে পাঠানো টোকেনের শুধু SHA-256 হ্যাশ রাখা হয় */
+create table if not exists password_resets (
+  id text primary key,
+  user_id text not null references users (id) on delete cascade,
+  token_hash text not null unique,
+  expires_at timestamptz not null,
+  used_at timestamptz,
+  created_at timestamptz default now()
+);
+
+create index if not exists password_resets_user_idx on password_resets (user_id);
+
+create index if not exists users_email_idx on users (lower(email));
+
 create table if not exists follows (
   follower_key text not null,
   user_id text not null,

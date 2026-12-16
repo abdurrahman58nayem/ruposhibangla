@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { logoSrc } from '@/lib/avatar'
 import { getRepo } from '@/lib/repo'
 import { Facebook, Instagram, Youtube, Twitter, Mail } from 'lucide-react'
 
@@ -19,7 +20,7 @@ export default async function SiteFooter() {
         <div>
           <div className="mb-3 flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={settings.logoUrl || '/brand/logo-mark.png'} alt="" className="h-9 w-9 rounded-full bg-white object-cover" />
+            <img src={logoSrc(settings.logoUrl)} alt="" loading="lazy" decoding="async" className="h-9 w-9 rounded-full bg-white object-cover" />
             <span className="text-lg font-bold text-white">{settings.siteName}</span>
           </div>
           <p className="text-sm leading-relaxed">{settings.footerNote}</p>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import SmartImage from '@/components/SmartImage'
+import IllustrationBadge from '@/components/IllustrationBadge'
 import { getRepo } from '@/lib/repo'
 import { Quote } from 'lucide-react'
 import { toBn } from '@/lib/utils'
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const repo = getRepo()
-  const all = await repo.listSpecies({ limit: 300 })
+  const all = await repo.listSpecies({ limit: 300, fields: 'lite' })
   const entries = all.flatMap((s) =>
     (s.poetViews || []).map((pv) => ({
       poet: pv.poet,
@@ -69,16 +70,21 @@ export default async function Page() {
                     href={`${e.species.type === 'prani' ? '/prani' : '/udbhid'}/${e.species.slug}#kobi`}
                     className="card group overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg"
                   >
-                    <SmartImage
-                      src={e.species.image}
-                      alt={e.species.nameBn}
-                      fallbackLabel={e.species.nameBn}
-                      fallbackKind={e.species.type === 'udbhid' ? 'udbhid' : 'prani'}
-                      width={500}
-                      height={300}
-                      className="aspect-[16/10] w-full"
-                      imgClassName="transition duration-500 group-hover:scale-105"
-                    />
+                    <div className="relative">
+                      <SmartImage
+                        src={e.species.image}
+                        alt={e.species.nameBn}
+                        fallbackLabel={e.species.nameBn}
+                        fallbackKind={e.species.type === 'udbhid' ? 'udbhid' : 'prani'}
+                        width={500}
+                        height={300}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        priority={i < 2}
+                        className="aspect-[16/10] w-full"
+                        imgClassName="transition duration-500 group-hover:scale-105"
+                      />
+                      <IllustrationBadge image={e.species.image} />
+                    </div>
                     <div className="p-4">
                       <p className="text-[11px] font-semibold uppercase tracking-wide text-forest-600">
                         {e.work || 'বাংলা কাব্য'}

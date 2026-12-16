@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -50,6 +51,8 @@ function toCsv(rows: Record<string, any>[]): string {
 
 /** জ্ঞানভান্ডার রপ্তানি — JSON বা CSV (§17) */
 export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'admin-species-export')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || !['admin', 'super_admin', 'editor'].includes(session.role)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })

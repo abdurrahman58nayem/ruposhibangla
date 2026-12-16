@@ -2,10 +2,13 @@ import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
 import type { News } from '@/lib/types'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const _rl = await rateGuard(req, RULES.write, 'news')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || session.role !== 'admin') return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   const { id } = await params
@@ -21,6 +24,8 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 }
 
 export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const _rl = await rateGuard(_req, RULES.write, 'news')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || session.role !== 'admin') return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   const { id } = await params

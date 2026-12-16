@@ -4,6 +4,7 @@ import { getSession } from '@/lib/auth'
 import { slugify } from '@/lib/utils'
 import { CATEGORIES } from '@/lib/categories'
 import type { Species, SpeciesType, GroupId, DataStatus } from '@/lib/types'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -143,6 +144,8 @@ function inferGroup(type: SpeciesType, category?: string): GroupId {
  * অনুমতি না দিলে সেটি এড়িয়ে যায় এবং রিপোর্টে দেখায়।
  */
 export async function POST(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'admin-species-import')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || !['admin', 'super_admin', 'editor'].includes(session.role)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
