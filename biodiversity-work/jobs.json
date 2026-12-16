@@ -1,7 +1,3 @@
 [
-  { "name": "gbif-insects", "script": "fetch_gbif.py", "args": "--group insects" },
-  { "name": "gbif-crustaceans", "script": "fetch_gbif.py", "args": "--group crustaceans" },
-  { "name": "gbif-fish", "script": "fetch_gbif.py", "args": "--group fish" },
-  { "name": "gbif-arachnids", "script": "fetch_gbif.py", "args": "--group arachnids" },
-  { "name": "gbif-molluscs", "script": "fetch_gbif.py", "args": "--group molluscs" }
+  { "name": "wiki-plants-sample", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/plants-sample.json --job wiki-plants-sample" }
 ]
