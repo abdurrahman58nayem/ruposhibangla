@@ -1,6 +1,5 @@
 entries 1154
 distinct wikidata items 1130
-429 from https://query.wikidata.org/sparql — waiting 120s (attempt 1/4)
 wikidata items 1125 with bn label 174 with bnwiki 148 with P18 698
 lead images usable 843 of 857
 categories to search 34
