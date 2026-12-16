@@ -65,8 +65,10 @@ jobs:
       - name: Run job
         run: |
           set -e
+          set -o pipefail
+          mkdir -p "biodiversity-work/out/$JOB"
           echo "job=$JOB"
-          python scripts/biodiversity/${{ matrix.script }} ${{ matrix.args }}
+          python scripts/biodiversity/${{ matrix.script }} ${{ matrix.args }} 2>&1 | tee "biodiversity-work/out/$JOB/log.txt"
 
       - name: Commit result
         if: always()

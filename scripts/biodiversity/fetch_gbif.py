@@ -33,10 +33,13 @@ WANTED = ("key", "nubKey", "acceptedKey", "accepted", "scientificName", "canonic
 
 def resolve_class(name: str) -> int | None:
     status, _, data = get_json(f"{API}/species/match", {"name": name, "rank": "CLASS"})
+    log("match", name, status, (data or {}).get("matchType"), (data or {}).get("usageKey"))
     if status == 200 and data and data.get("matchType") != "NONE":
         return data.get("usageKey")
-    status, _, data = get_json(f"{API}/species/search", {"q": name, "rank": "CLASS", "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c", "limit": 20})
+    status, _, data = get_json(f"{API}/species/search", {"q": name, "rank": "CLASS", "limit": 50})
+    log("search", name, status, "hits", len((data or {}).get("results", [])))
     for hit in (data or {}).get("results", []):
+        log("   ", hit.get("key"), hit.get("canonicalName"), hit.get("rank"), hit.get("taxonomicStatus"), hit.get("datasetKey"))
         if hit.get("canonicalName", "").lower() == name.lower():
             return hit.get("key")
     return None
@@ -51,7 +54,7 @@ def facet_species_keys(query: dict) -> tuple[int, dict[int, int]]:
         params = dict(query, facet="speciesKey", facetLimit=1000, facetOffset=offset, limit=0)
         status, _, data = get_json(f"{API}/occurrence/search", params, delay=0.4)
         if status != 200 or not data:
-            raise RuntimeError(f"GBIF occurrence search failed ({status})")
+            raise RuntimeError(f"GBIF occurrence search failed ({status}): {str(data)[:300]}")
         total = data.get("count", total)
         buckets = (data.get("facets") or [{}])[0].get("counts", [])
         if not buckets:
@@ -67,7 +70,11 @@ def facet_species_keys(query: dict) -> tuple[int, dict[int, int]]:
 
 
 def fetch_species(key: int) -> dict | None:
-    status, _, data = get_json(f"{API}/species/{key}", delay=0.05)
+    try:
+        status, _, data = get_json(f"{API}/species/{key}", delay=0.1, retries=3)
+    except Exception as exc:  # a single bad response must not sink the whole job
+        log("species lookup failed", key, repr(exc))
+        return None
     if status != 200 or not data:
         return None
     return {k: data.get(k) for k in WANTED}
@@ -89,7 +96,7 @@ def main() -> None:
     log(args.group, "occurrences", total, "species keys", len(counts))
     keys = sorted(counts, key=lambda k: -counts[k])
     species = []
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         for key, rec in zip(keys, pool.map(fetch_species, keys)):
             if not rec:
                 continue
