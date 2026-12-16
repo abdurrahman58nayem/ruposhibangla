@@ -1,0 +1,48 @@
+name: Credits verify (temporary)
+
+# One-off job: resolves source/author/license for the pending public/seed images through the
+# Wikimedia Commons API (pixel match + extmetadata) and uploads the result as an artifact.
+# This file is temporary and is removed once the credits have been applied.
+on:
+  push:
+    branches: [arena/169d9cbb-ruposhibangla]
+    paths:
+      - 'credits-work/pending.json'
+      - 'scripts/verify-media-credits.cjs'
+      - '.github/workflows/credits-verify.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: credits-verify
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CREDITS_DEADLINE_MIN: '75'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: ImageMagick
+        run: convert -version | head -1
+
+      - name: Verify image credits
+        run: node scripts/verify-media-credits.cjs credits-work/pending.json credits-work/out
+
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: credits-result
+          path: credits-work/out
+          retention-days: 3
+          if-no-files-found: warn
