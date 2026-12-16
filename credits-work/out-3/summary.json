@@ -1,7 +1,7 @@
 {
   "total": 111,
   "finished": 111,
-  "resumed": 97,
+  "resumed": 111,
   "verified": 84,
   "replace": 26,
   "pending": 1,
@@ -16,9 +16,9 @@
     "gallery-page→verified": 8
   },
   "downloads": {
-    "api": 46,
+    "api": 0,
     "api429": 0,
-    "dlOk": 72,
+    "dlOk": 0,
     "dl429": 0,
     "dlOther": 0,
     "dlError": 0,
