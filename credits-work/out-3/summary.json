@@ -1,0 +1,30 @@
+{
+  "total": 111,
+  "finished": 111,
+  "resumed": 0,
+  "verified": 74,
+  "replace": 26,
+  "pending": 11,
+  "byMethod": {
+    "empty+search→replace": 7,
+    "other+search→replace": 11,
+    "file-page→verified": 23,
+    "category": 4,
+    "category→verified": 41,
+    "category+search→replace": 8,
+    "category+search→verified": 2,
+    "other+search": 1,
+    "gallery-page→verified": 8,
+    "file-page": 6
+  },
+  "downloads": {
+    "api": 435,
+    "dlOk": 1875,
+    "dl429": 0,
+    "dlOther": 0,
+    "dlError": 0,
+    "cooldowns": 0
+  },
+  "failures": [],
+  "errors": []
+}
