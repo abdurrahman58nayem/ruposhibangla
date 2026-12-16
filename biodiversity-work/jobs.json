@@ -1,7 +1,3 @@
 [
-  { "name": "wiki-insects-0", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/insects-0.json --job wiki-insects-0" },
-  { "name": "wiki-insects-1", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/insects-1.json --job wiki-insects-1" },
-  { "name": "wiki-insects-2", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/insects-2.json --job wiki-insects-2" },
-  { "name": "wiki-insects-3", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/insects-3.json --job wiki-insects-3" },
-  { "name": "gbif-match-insect-genera", "script": "fetch_gbif_match.py", "args": "--input biodiversity-work/out/wiki-input/insects-genus-match.json --job gbif-match-insect-genera" }
+  { "name": "gbif-resolve-insects", "script": "fetch_gbif_resolve.py", "args": "--input biodiversity-work/out/wiki-input/insects-resolve.json --job gbif-resolve-insects" }
 ]
