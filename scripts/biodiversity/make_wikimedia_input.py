@@ -42,9 +42,27 @@ def plants() -> list[dict]:
     return list(seen.values())
 
 
+def insects() -> tuple[list[dict], list[str]]:
+    """Union of the iNaturalist species list and the GBIF occurrence list (accepted names)."""
+    out = os.path.join(OUT, "gbif-insects", "species.json")
+    gbif = {s["canonicalName"]: s for s in read_json(out)["species"]
+            if s["rank"] == "SPECIES" and s["taxonomicStatus"] == "ACCEPTED"}
+    inat = [r for r in read_json(os.path.join(OUT, "inat-insects", "species.json"))["species"] if r["rank"] == "species"]
+    names = sorted(set(gbif) | {r["name"] for r in inat})
+    entries = [{"key": n, "name": n, "synonyms": []} for n in names]
+    # names that only iNaturalist knows need their order/family from the GBIF backbone
+    need_match = sorted({r["name"] for r in inat} - set(gbif))
+    return entries, need_match
+
+
 def main() -> None:
     which = sys.argv[1] if len(sys.argv) > 1 else "plants"
-    entries = plants()
+    if which == "insects":
+        entries, need_match = insects()
+        write_json(os.path.join(OUT, "wiki-input", "insects-need-match.json"), need_match)
+        print("insects: need GBIF match for", len(need_match))
+    else:
+        entries = plants()
     write_json(os.path.join(OUT, "wiki-input", f"{which}.json"), entries)
     print(which, len(entries), "entries;", sum(len(e["synonyms"]) for e in entries), "synonyms")
 

@@ -1,6 +1,6 @@
 [
-  { "name": "wiki-plants-0", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/plants-0.json --job wiki-plants-0" },
-  { "name": "wiki-plants-1", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/plants-1.json --job wiki-plants-1" },
-  { "name": "wiki-plants-2", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/plants-2.json --job wiki-plants-2" },
-  { "name": "wiki-plants-3", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/plants-3.json --job wiki-plants-3" }
+  { "name": "wiki-insects-0", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/insects-0.json --job wiki-insects-0" },
+  { "name": "wiki-insects-1", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/insects-1.json --job wiki-insects-1" },
+  { "name": "wiki-insects-2", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/insects-2.json --job wiki-insects-2" },
+  { "name": "wiki-insects-3", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/insects-3.json --job wiki-insects-3" }
 ]

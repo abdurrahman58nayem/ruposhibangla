@@ -1,3 +1,3 @@
 [
-  { "name": "wiki-plants-sample", "script": "fetch_wikimedia.py", "args": "--input biodiversity-work/out/wiki-input/plants-sample.json --job wiki-plants-sample" }
+  { "name": "gbif-match-insects", "script": "fetch_gbif_match.py", "args": "--input biodiversity-work/out/wiki-input/insects-need-match.json --job gbif-match-insects" }
 ]
