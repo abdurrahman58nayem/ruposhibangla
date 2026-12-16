@@ -1,3 +1,0 @@
-which convert: MISSING
-/home/runner/work/_temp/d396d8d5-0c16-43fc-8953-80e0a93e91b7.sh: line 4: convert: command not found
-/home/runner/work/_temp/d396d8d5-0c16-43fc-8953-80e0a93e91b7.sh: line 5: convert: command not found

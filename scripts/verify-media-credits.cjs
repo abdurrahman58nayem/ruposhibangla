@@ -24,7 +24,7 @@
  * কমন্সের ছবি-সার্ভার রেট-লিমিট (HTTP 429) এড়াতে থাম্বনেইল ডাউনলোড কম ও ধীর রাখা হয়েছে;
  * 429 এলে বিরতি নেওয়া হয় এবং প্রয়োজনে স্থানীয় মাপের রেন্ডার (ক্যাশে থাকার সম্ভাবনা বেশি) ব্যবহার করা হয়।
  */
-const { spawn } = require('node:child_process')
+const { spawn, spawnSync } = require('node:child_process')
 const { createHash } = require('node:crypto')
 const fs = require('node:fs')
 const fsp = require('node:fs/promises')
@@ -869,12 +869,22 @@ async function processEntry(entry, outDir) {
 
 /* ───────────────────────── main ───────────────────────── */
 
+/** `convert` না থাকলে কোনো ছবি র‍্যাস্টার করা যাবে না — শুরুতেই থামা ভালো (চুপচাপ সব “pending” দেওয়ার চেয়ে) */
+function assertImageMagick() {
+  const probe = spawnSync('convert', ['-version'], { encoding: 'utf8' })
+  if (probe.error || probe.status !== 0) {
+    console.error('ImageMagick-এর `convert` পাওয়া যায়নি — পিক্সেল-ম্যাচিং অসম্ভব (apt-get install imagemagick)।')
+    process.exit(3)
+  }
+}
+
 async function main() {
   const [input, outDir = 'credits-work/out'] = process.argv.slice(2)
   if (!input) {
     console.error('usage: node scripts/verify-media-credits.cjs <pending.json> [outDir]')
     process.exit(2)
   }
+  assertImageMagick()
   const pending = JSON.parse(await fsp.readFile(input, 'utf8'))
   await fsp.mkdir(path.join(outDir, 'repl'), { recursive: true })
 
@@ -886,7 +896,9 @@ async function main() {
     const byFile = new Map((previous.entries || []).map((entry) => [entry.file, entry]))
     pending.forEach((entry, index) => {
       const done = byFile.get(entry.file)
-      if (done) {
+      // নেটওয়ার্ক/রেট-লিমিটজনিত ব্যর্থতা (“will retry”) থাকলে সেটি আবার চালানো হয়
+      const retry = done?.status === 'pending' && (done.notes || []).some((note) => /will retry/.test(note))
+      if (done && !retry) {
         results[index] = done
         resumed++
       }
