@@ -1,0 +1,37 @@
+{
+  "total": 111,
+  "finished": 111,
+  "resumed": 0,
+  "verified": 78,
+  "replace": 21,
+  "pending": 12,
+  "byMethod": {
+    "empty+search→replace": 6,
+    "empty+search→verified": 1,
+    "category→verified": 34,
+    "category": 2,
+    "gallery-page→verified": 9,
+    "file-page→verified": 29,
+    "category+search→replace": 4,
+    "other+search→replace": 7,
+    "wikipedia-page+search→verified": 1,
+    "file-page": 7,
+    "file-page+search": 1,
+    "gallery-page+search→replace": 2,
+    "category+search→verified": 1,
+    "other+search": 2,
+    "file-page+search→replace": 1,
+    "other+search→verified": 3,
+    "wikipedia-page+search→replace": 1
+  },
+  "downloads": {
+    "api": 416,
+    "dlOk": 1453,
+    "dl429": 0,
+    "dlOther": 0,
+    "dlError": 0,
+    "cooldowns": 0
+  },
+  "failures": [],
+  "errors": []
+}
