@@ -1,0 +1,6 @@
+species without image: 6
+429 from https://api.gbif.org/v1/occurrence/search — waiting 61s (attempt 1/4)
+429 from https://api.gbif.org/v1/occurrence/search — waiting 62s (attempt 1/4)
+429 from https://api.gbif.org/v1/occurrence/search — waiting 60s (attempt 1/4)
+probing 0 image URLs
+saved 6 records {'species': 6, 'matched': 6, 'with_bd': 0, 'global_only': 0, 'none': 6, 'ok': 0, 'licenses': {}, 'hosts': {}, 'specimen_only': 0}
