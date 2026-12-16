@@ -83,12 +83,16 @@ def main() -> None:
     ap.add_argument("--job", required=True)
     ap.add_argument("--shard", help="i/n — process every n-th entry starting at i")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--input", default="biodiversity-work/in/fetch-species.json")
     args = ap.parse_args()
     wiki: dict[str, dict] = {}
     for path in sorted(glob.glob(os.path.join(OUT, f"wiki-{args.group}-*", "wikimedia.json"))):
         wiki.update(read_json(path))
+    # only the species that are in the checklist (the Wikimedia pass covered a wider union)
+    wanted = {e.get("wiki_key") or e["key"] for e in read_json(args.input) if e.get("group") == args.group}
+    wiki = {k: v for k, v in wiki.items() if k in wanted}
     entries = shard(sorted(wiki.items()), args.shard, args.limit)
-    log(args.group, "entries", len(entries), "of", len(wiki))
+    log(args.group, "entries", len(entries), "of", len(wiki), "checklist species")
     bn = extracts("bn", [title_of(v.get("bnwiki") or "") for _, v in entries])
     en = extracts("en", [title_of(v.get("enwiki") or "") for _, v in entries])
     out: dict[str, dict] = {}

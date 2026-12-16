@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GBIF backbone details and Bangladesh occurrence facets for the checklist species.
+"""GBIF backbone details (accepted name, common names, descriptions, synonyms) for the checklist species.
 
 Input : biodiversity-work/in/fetch-species.json  ([{key, name, synonyms, group, gbif_key, ...}])
 Output: biodiversity-work/out/<job>/details.json ({key: {...}})
@@ -9,7 +9,9 @@ Per species:
   * `/species/<k>/vernacularNames`  Bengali and English common names
   * `/species/<k>/descriptions`     text descriptions (Bengali ones are kept in full)
   * `/species/<k>/synonyms`         synonyms of the accepted usage (insects)
-  * `/occurrence/search` facets     month / stateProvince / basisOfRecord / year for Bangladesh
+
+Bangladesh occurrence evidence (months, districts, basis of record) comes from the bulk pass
+(`fetch_gbif_bulk.py`): the occurrence search is throttled far harder than these endpoints.
 """
 from __future__ import annotations
 
@@ -19,14 +21,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import get_json, log, out_dir, read_json, write_json  # noqa: E402
+from common import STATS, get_json, log, out_dir, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 PLANT_CLASSES = {"Magnoliopsida", "Liliopsida", "Polypodiopsida", "Lycopodiopsida", "Pinopsida",
                  "Cycadopsida", "Gnetopsida"}
 BENGALI = {"ben", "bn", "beng", "ben_beng"}
 ENGLISH = {"eng", "en"}
-FIELDS = ("month", "stateProvince", "basisOfRecord", "year")
 
 
 def shard(entries: list[dict], spec: str | None, limit: int | None) -> list[dict]:
@@ -70,30 +71,6 @@ def match(entry: dict) -> dict | None:
                                      "order", "family", "genus", "species")} | {"taxonKey": key}
 
 
-def facets(taxon_key: int) -> dict:
-    base = {"taxonKey": taxon_key, "country": "BD", "limit": 0, "facetLimit": 100}
-    out: dict = {"count": 0}
-    data = get(f"{API}/occurrence/search", {**base, "facet": list(FIELDS)}, delay=0.15, retries=3)
-    if data:
-        out["count"] = data.get("count", 0)
-        for f in data.get("facets") or []:
-            if f.get("field") in FIELDS:
-                out[f["field"]] = {b["name"]: int(b["count"]) for b in f.get("counts") or []}
-    if all(f in out for f in FIELDS):
-        return out
-    for field in FIELDS:
-        if field in out:
-            continue
-        data = get(f"{API}/occurrence/search", {**base, "facet": field}, delay=0.15, retries=3)
-        if not data:
-            continue
-        out["count"] = data.get("count", 0)
-        for f in data.get("facets") or []:
-            if f.get("field") == field:
-                out[field] = {b["name"]: int(b["count"]) for b in f.get("counts") or []}
-    return out
-
-
 def process(entry: dict) -> tuple[str, dict]:
     m = match(entry)
     if not m:
@@ -134,7 +111,6 @@ def process(entry: dict) -> tuple[str, dict]:
         row["synonyms"] = list(dict.fromkeys(
             s.get("canonicalName") for s in sy.get("results") or []
             if s.get("rank") == "SPECIES" and s.get("canonicalName") and s.get("canonicalName") != m.get("canonicalName")))
-    row["occ"] = facets(k)
     return entry["key"], row
 
 
@@ -145,6 +121,7 @@ def main() -> None:
     ap.add_argument("--group", choices=("plants", "insects"))
     ap.add_argument("--shard", help="i/n — process every n-th entry starting at i")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
     entries = read_json(args.input)
     if args.group:
@@ -152,19 +129,14 @@ def main() -> None:
     entries = shard(entries, args.shard, args.limit)
     log("species:", len(entries))
     out: dict[str, dict] = {}
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for key, row in pool.map(process, entries):
             out[key] = row
-    stats = {"species": len(out), "matched": 0, "with_occurrences": 0, "with_bengali_name": 0,
-             "with_bengali_description": 0, "with_province": 0, "with_vernacular": 0}
+    stats = {"species": len(out), "matched": 0, "with_bengali_name": 0,
+             "with_bengali_description": 0, "with_vernacular": 0}
     for row in out.values():
         if row["match"]:
             stats["matched"] += 1
-        occ = row.get("occ") or {}
-        if occ.get("count"):
-            stats["with_occurrences"] += 1
-        if occ.get("stateProvince"):
-            stats["with_province"] += 1
         if any(v["language"] == "ben" for v in row.get("vernacular") or []):
             stats["with_bengali_name"] += 1
         if any(v["language"] == "ben" for v in row.get("descriptions") or []):
@@ -172,6 +144,7 @@ def main() -> None:
         if row.get("vernacular"):
             stats["with_vernacular"] += 1
     write_json(os.path.join(out_dir(args.job), "details.json"), out)
+    log("requests", STATS["requests"], "throttled", STATS["throttled"])
     log("saved", len(out), "records", stats)
 
 

@@ -2,14 +2,16 @@
 """Freely licensed occurrence images for species that have no usable Commons photo.
 
 Input : biodiversity-work/in/fetch-species.json  ([{key, name, synonyms, group, image, ...}])
+        biodiversity-work/out/gbif-bulk-*/bulk.json   (Bangladesh records, when already fetched)
 Output: biodiversity-work/out/<job>/media.json   ({key: {"match": {...}, "candidates": [...]}})
 
 For every species without an image the script
   1. resolves the name in the GBIF backbone (`/species/match`, kingdom/class constrained),
-  2. searches GBIF occurrence records that carry a still image — first from Bangladesh,
-     then from anywhere in the world when Bangladesh has none,
-  3. keeps only media under CC0 / CC BY 4.0 / CC BY-SA 4.0 (never NC or ND),
-  4. probes the image URL (HTTP status + content type) so that dead links are not imported.
+  2. takes photographs of the species from Bangladesh that the bulk pass already collected,
+  3. when Bangladesh has none, searches GBIF occurrence records with a still image from
+     anywhere in the world — iNaturalist research-grade records first,
+  4. keeps only media under CC0 / CC BY 4.0 / CC BY-SA 4.0 (never NC or ND),
+  5. probes the image URL (HTTP status + content type) so that dead links are not imported.
 
 Specimen photographs are kept but ranked below photographs of living organisms, and
 every candidate records its basis of record, licence, creator and source occurrence.
@@ -17,16 +19,19 @@ every candidate records its basis of record, licence, creator and source occurre
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import re
 import sys
+import threading
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import UA, get_json, log, out_dir, read_json, write_json  # noqa: E402
+from common import OUT, STATS, UA, get_json, log, out_dir, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 INAT_DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
@@ -39,10 +44,24 @@ RASTER_EXT = (".jpg", ".jpeg", ".png", ".webp")
 RASTER_FMT = ("image/jpeg", "image/png", "image/webp")
 PLANT_CLASSES = {"Magnoliopsida", "Liliopsida", "Polypodiopsida", "Lycopodiopsida", "Pinopsida",
                  "Cycadopsida", "Gnetopsida"}
-BASIS_RANK = {"HUMAN_OBSERVATION": 0, "LIVING_SPECIMEN": 1, "OCCURRENCE": 2, "MATERIAL_SAMPLE": 3,
-              "PRESERVED_SPECIMEN": 4}
+BASIS_RANK = {"HUMAN_OBSERVATION": 0, "LIVING_SPECIMEN": 1, "OCCURRENCE": 2, "OBSERVATION": 2,
+              "MACHINE_OBSERVATION": 2, "MATERIAL_SAMPLE": 3, "PRESERVED_SPECIMEN": 4}
 GOOD_HOSTS = ("inaturalist-open-data.s3.amazonaws.com", "static.inaturalist.org", "api.gbif.org")
 INAT_ORIGINAL = re.compile(r"^(https://inaturalist-open-data\.s3\.amazonaws\.com/photos/\d+/)original\.(jpe?g|png)$", re.I)
+PACE = 1.0                   # seconds between GBIF requests (all threads)
+
+_lock = threading.Lock()
+_last = 0.0
+
+
+def get(url: str, params: dict | None = None, retries: int = 4):
+    global _last
+    with _lock:
+        wait = _last + PACE - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last = time.monotonic()
+    return get_json(url, params, retries=retries)
 
 
 def shard(entries: list[dict], spec: str | None, limit: int | None) -> list[dict]:
@@ -61,7 +80,7 @@ def match(entry: dict) -> dict | None:
     else:
         params["kingdom"] = "Plantae"
     try:
-        status, _, data = get_json(f"{API}/species/match", params, delay=0.1, retries=4)
+        status, _, data = get(f"{API}/species/match", params)
     except Exception as exc:  # noqa: BLE001
         log("match failed", entry["name"], repr(exc))
         return None
@@ -95,14 +114,15 @@ def preferred_url(url: str) -> tuple[str, str]:
     return url, url
 
 
-def candidates(taxon_key: int, country: str | None) -> list[dict]:
+def candidates(taxon_key: int, dataset: str | None = None) -> list[dict]:
+    """Still images attached to occurrence records of the species, anywhere in the world."""
     params = {"taxonKey": taxon_key, "mediaType": "StillImage", "limit": 40}
-    if country:
-        params["country"] = country
+    if dataset:
+        params["datasetKey"] = dataset
     try:
-        status, _, data = get_json(f"{API}/occurrence/search", params, delay=0.2, retries=4)
+        status, _, data = get(f"{API}/occurrence/search", params)
     except Exception as exc:  # noqa: BLE001
-        log("occurrence search failed", taxon_key, country, repr(exc))
+        log("occurrence search failed", taxon_key, dataset, repr(exc))
         return []
     if status != 200 or not data:
         return []
@@ -115,11 +135,12 @@ def candidates(taxon_key: int, country: str | None) -> list[dict]:
             continue
         if occ.get("occurrenceStatus") not in (None, "PRESENT"):
             continue
+        rec_license = (occ.get("license") or "").strip().upper()
         for m in occ.get("media") or []:
             if (m.get("type") or "").lower() != "stillimage":
                 continue
             url = (m.get("identifier") or "").strip()
-            lic = (m.get("license") or "").strip().upper()
+            lic = (m.get("license") or "").strip().upper() or rec_license
             if not url.startswith("https://") or lic not in LICENSES or url in seen:
                 continue
             fmt = (m.get("format") or "").lower()
@@ -142,7 +163,7 @@ def candidates(taxon_key: int, country: str | None) -> list[dict]:
                 "recordedBy": occ.get("recordedBy") or "", "identifiedBy": occ.get("identifiedBy") or "",
                 "references": occ.get("references") or f"https://www.gbif.org/occurrence/{occ.get('key')}",
                 "scientificName": occ.get("scientificName") or "", "species": occ.get("species") or "",
-                "scope": "BD" if country else "global",
+                "scope": "global",
             })
     return out
 
@@ -176,7 +197,18 @@ def probe(url: str) -> dict:
     return {"ok": False, "status": 0, "contentType": "", "contentLength": "", "error": "range"}
 
 
-def process(entry: dict) -> tuple[str, dict]:
+def load_bulk() -> tuple[dict, dict]:
+    """species key -> Bangladesh record summary, and name -> key, from the bulk passes."""
+    by_key: dict[str, dict] = {}
+    for path in sorted(glob.glob(os.path.join(OUT, "gbif-bulk-*", "bulk.json"))):
+        for key, a in (read_json(path).get("species") or {}).items():
+            row = by_key.setdefault(key, {"name": a.get("name") or "", "media": []})
+            row["media"] += a.get("media") or []
+    by_name = {a["name"]: k for k, a in by_key.items() if a.get("name")}
+    return by_key, by_name
+
+
+def process(entry: dict, bulk: dict, by_name: dict) -> tuple[str, dict]:
     m = usable_match(match(entry), entry.get("group", ""))
     if not m:
         for syn in entry.get("synonyms") or []:
@@ -187,9 +219,16 @@ def process(entry: dict) -> tuple[str, dict]:
     row: dict = {"key": entry["key"], "name": entry["name"], "match": m, "candidates": []}
     if not m:
         return entry["key"], row
-    bd = sorted(candidates(m["taxonKey"], "BD"), key=rank)
-    glob = sorted(candidates(m["taxonKey"], None), key=rank) if not bd else []
-    row["candidates"] = (bd[:3] + glob[:3])
+    bd: list[dict] = []
+    summary = bulk.get(str(m["taxonKey"])) or bulk.get(by_name.get(m.get("canonicalName") or "", ""))
+    if summary:
+        bd = sorted(summary.get("media") or [], key=rank)
+    glob: list[dict] = []
+    if not bd:
+        glob = sorted(candidates(m["taxonKey"], INAT_DATASET), key=rank)
+        if not glob:
+            glob = sorted(candidates(m["taxonKey"]), key=rank)
+    row["candidates"] = bd[:3] + glob[:3]
     return entry["key"], row
 
 
@@ -199,13 +238,15 @@ def main() -> None:
     ap.add_argument("--job", required=True)
     ap.add_argument("--shard", help="i/n — process every n-th entry starting at i")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--workers", type=int, default=2)
     args = ap.parse_args()
     entries = [e for e in read_json(args.input) if not e.get("image")]
     entries = shard(entries, args.shard, args.limit)
-    log("species without image:", len(entries))
+    bulk, by_name = load_bulk()
+    log("species without image:", len(entries), "; Bangladesh records loaded for", len(bulk), "species")
     out: dict[str, dict] = {}
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for key, row in pool.map(process, entries):
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for key, row in pool.map(lambda e: process(e, bulk, by_name), entries):
             out[key] = row
     # probe the image URLs (at most three per species)
     todo = sorted({c["url"] for row in out.values() for c in row["candidates"][:3]})
@@ -237,7 +278,7 @@ def main() -> None:
             stats["licenses"][c["license"]] = stats["licenses"].get(c["license"], 0) + 1
             stats["hosts"][c["host"]] = stats["hosts"].get(c["host"], 0) + 1
     write_json(os.path.join(out_dir(args.job), "media.json"), out)
-    log("saved", len(out), "records", stats)
+    log("saved", len(out), "records", stats, "; requests", STATS["requests"], "throttled", STATS["throttled"])
 
 
 if __name__ == "__main__":
