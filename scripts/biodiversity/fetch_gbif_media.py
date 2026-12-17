@@ -29,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import STATS, UA, bulk_paths, license_code, license_info, log, out_dir, paced_get, read_json, write_json  # noqa: E402
+from common import STATS, UA, bulk_paths, license_code, license_info, log, out_dir, pacer, paced_get, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 INAT_DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
@@ -240,8 +240,14 @@ def main() -> None:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--sample", type=int, help="evenly spaced sample of this size (trial runs)")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--group", choices=["plants", "insects"], help="only this group (default: both)")
+    ap.add_argument("--gap", type=float, default=1.0,
+                    help="seconds between requests; a 429 still makes the script back off further")
     args = ap.parse_args()
+    pacer.base = pacer.gap = max(0.1, args.gap)
     entries = [e for e in read_json(args.input) if not e.get("image")]
+    if args.group:
+        entries = [e for e in entries if (e.get("group") == "insects") == (args.group == "insects")]
     if args.sample:
         step = max(1, len(entries) // args.sample)
         entries = entries[::step][:args.sample]

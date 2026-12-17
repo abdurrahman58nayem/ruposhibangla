@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import STATS, license_code, license_info, log, out_dir, paced_get, read_json, write_json  # noqa: E402
+from common import STATS, license_code, license_info, log, out_dir, pacer, paced_get, read_json, write_json  # noqa: E402
 
 API = "https://api.gbif.org/v1"
 COUNTRY = "BD"
@@ -49,7 +49,11 @@ GOOD_HOSTS = ("inaturalist-open-data.s3.amazonaws.com", "static.inaturalist.org"
 INAT_ORIGINAL = re.compile(r"^(https://inaturalist-open-data\.s3\.amazonaws\.com/photos/\d+/)original\.(jpe?g|png)$", re.I)
 
 PAGE = 300
-SOFT = 12000                # with --by-year a part larger than this is split by year
+SOFT = {"year": 12000, "dataset": 2000}     # a part larger than this is split (by year / by dataset)
+# --by-dataset splits a large part by each of these in turn (a facet never lists a record
+# that has no value for its field; such records go to one part that pages with a skip list)
+SPLIT_FIELDS = ["datasetKey", "basisOfRecord", "familyKey", "genusKey", "speciesKey", "stateProvince"]
+FACET_PAGE = 1000            # GBIF's limit for a facet
 MAX_RECORDS = 99000          # GBIF refuses offset + limit beyond 100,000
 FACET_LIMIT = 300
 KEEP_MEDIA = 6
@@ -70,8 +74,11 @@ def count(query: dict) -> int:
     return int(search(query, limit=0).get("count", 0))
 
 
-def facet(query: dict, field: str) -> dict[str, int]:
-    data = search(query, facet=field, facetLimit=FACET_LIMIT, limit=0)
+def facet(query: dict, field: str, limit: int | None = None, offset: int = 0) -> dict[str, int]:
+    extra = {"facet": field, "facetLimit": FACET_LIMIT if limit is None else limit, "limit": 0}
+    if offset:
+        extra["facetOffset"] = offset
+    data = search(query, **extra)
     out: dict[str, int] = {}
     for f in data.get("facets") or []:
         for b in f.get("counts") or []:
@@ -79,9 +86,31 @@ def facet(query: dict, field: str) -> dict[str, int]:
     return out
 
 
+def facet_all(query: dict, field: str) -> dict[str, int]:
+    """Every value of a facet, read page by page (a facet shows at most FACET_PAGE values at a time)."""
+    out: dict[str, int] = {}
+    offset = 0
+    page = FACET_PAGE
+    while True:
+        try:
+            part = facet(query, field, limit=page, offset=offset)
+        except RuntimeError:
+            if page > FACET_LIMIT:
+                page = FACET_LIMIT          # the API refused the larger page
+                continue
+            if offset:
+                break                       # the API does not page facets: keep the values we have
+            raise
+        fresh = {k: v for k, v in part.items() if k not in out}
+        out.update(fresh)
+        if len(part) < page or not fresh:
+            return out
+        offset += page
+
+
 def plan(query: dict, total: int, depth: int = 0, skip: dict | None = None,
          dropped: list[int] | None = None, span: int | None = None,
-         soft: int | None = None) -> list[tuple[dict, int, dict]]:
+         mode: str = "") -> list[tuple[dict, int, dict]]:
     """Split a query until every part fits into the offset window.
 
     A part is (query, count, skip); `skip` lists the records the part must ignore because
@@ -89,22 +118,36 @@ def plan(query: dict, total: int, depth: int = 0, skip: dict | None = None,
     `span` the number it has to page through (larger when records are skipped). Records
     that cannot be reached are counted in `dropped` and logged instead of failing the job.
 
-    `soft` asks for one part per year as soon as a part has more records than that: deep
-    offsets are slow, so a pass that would otherwise page through tens of thousands of
-    records in one go is split by year first (records without a year are then not covered).
+    `mode` splits a large part before it is paged, because deep offsets are slow:
+    "year" takes one part per year (records without a year are then not covered),
+    "dataset" one part per dataset, then per family, genus and species inside a dataset
+    that is still large (every record is kept).
     """
     skip = skip or {}
     dropped = dropped if dropped is not None else []
     span = total if span is None else span
-    if soft is not None and span > soft and depth <= 2:
-        years = {y: n for y, n in facet(query, "year").items() if y.isdigit()}
-        if len(years) > 1:
-            without = span - sum(years.values())
-            log("  split by year:", len(years), "years,", without, "records without a year")
-            leaves = [({**query, "year": y}, n, skip) for y, n in sorted(years.items())]
-            if without > 0:
-                log(f"  {without} records without a year are not covered")
-                dropped.append(without)
+    soft = SOFT.get(mode)
+    if mode == "dataset" and soft is not None and span > soft:
+        for field in SPLIT_FIELDS:
+            if field in query and not isinstance(query[field], (list, tuple)):
+                continue        # the part is already limited to one value of this field
+            parts = facet_all(query, field)
+            if len(parts) <= 1:
+                continue
+            leaves: list[tuple[dict, int, dict]] = []
+            seen = 0
+            for value, n in sorted(parts.items(), key=lambda kv: -kv[1]):
+                seen += n
+                leaves += plan({**query, field: value}, n, depth + 1, skip, dropped, span=n, mode=mode)
+            rest = total - seen
+            if rest > 0:
+                # records without a value for this field: page the part and skip the listed ones
+                if span <= MAX_RECORDS:
+                    leaves.append((query, rest, {**skip, field: set(parts)}))
+                else:
+                    log(f"  {rest} records without a {field} are not covered")
+                    dropped.append(rest)
+            log(f"  split by {field}: {len(parts)} values, {len(leaves)} parts")
             return leaves
     if span <= MAX_RECORDS:
         return [(query, total, skip)]
@@ -138,9 +181,14 @@ def plan(query: dict, total: int, depth: int = 0, skip: dict | None = None,
 
 
 def skip_record(occ: dict, skip: dict) -> bool:
-    if "datasetKey" in skip and occ.get("datasetKey") in skip["datasetKey"]:
-        return True
-    return bool(skip.get("year")) and occ.get("year") is not None
+    """True when another part already covers the record (`skip` maps a field to the values it covers)."""
+    for field, values in skip.items():
+        v = occ.get(field)
+        if v is None:
+            continue
+        if values is True or str(v) in values:
+            return True
+    return False
 
 
 def preferred_url(url: str) -> tuple[str, str]:
@@ -258,11 +306,16 @@ def main() -> None:
     ap.add_argument("--years", help="A-B — only records from this year range")
     ap.add_argument("--by-year", action="store_true",
                     help="one part per year (shallow offsets); records without a year are not covered")
+    ap.add_argument("--by-dataset", action="store_true",
+                    help="split by dataset, basis, family, genus, species and state (shallow offsets); keeps every record")
     ap.add_argument("--limit-pages", type=int, help="stop after this many pages (trial run)")
-    ap.add_argument("--workers", type=int, default=1, help="parallel parts; the aggregation is not thread-safe")
+    ap.add_argument("--workers", type=int, default=1, help="parallel parts")
+    ap.add_argument("--gap", type=float, default=1.0,
+                    help="seconds between requests; a 429 still makes the script back off further")
     ap.add_argument("--input", default="biodiversity-work/in/fetch-species.json")
     args = ap.parse_args()
 
+    pacer.base = pacer.gap = max(0.1, args.gap)
     need_media: set[str] = set()
     if os.path.exists(args.input):
         for e in read_json(args.input):
@@ -274,8 +327,9 @@ def main() -> None:
     if args.basis:
         base["basisOfRecord"] = BASIS[args.basis]
     out_path = os.path.join(out_dir(args.job), "bulk.json")
+    mode = "dataset" if args.by_dataset else "year" if args.by_year else ""
     state = {"group": args.group, "version": 2,
-             "query": {"base": base, "years": args.years or "", "byYear": bool(args.by_year)},
+             "query": {"base": base, "years": args.years or "", "mode": mode},
              "records": 0, "pages": 0, "species": {}, "done": []}
     if os.path.exists(out_path):
         old = read_json(out_path)
@@ -307,7 +361,7 @@ def main() -> None:
         log("group total", everything, "= observations by people", human, "+ other", other,
             "(the other list covers", other, "; unlisted", everything - human - other, ")")
     if leaves is None:
-        leaves = plan(query, total, dropped=dropped, soft=SOFT if args.by_year else None)
+        leaves = plan(query, total, dropped=dropped, mode=mode)
     log(args.group, args.basis or "all", args.years or "", "records", total, "parts", len(leaves),
         "species needing images", len(need_media), "not covered", sum(dropped))
 
@@ -315,6 +369,7 @@ def main() -> None:
     todo = [leaf for leaf in leaves if leaf_key(leaf[0], leaf[2]) not in done]
     pages_left = [args.limit_pages]
     plock = threading.Lock()
+    alock = threading.Lock()      # the per-species summaries are shared by the workers
 
     def run(leaf: tuple[dict, int, dict]) -> tuple[str, int, int, bool]:
         q, n, skip = leaf
@@ -331,7 +386,8 @@ def main() -> None:
             for occ in results:
                 if skip_record(occ, skip):
                     continue
-                add_record(state["species"], occ, need_media)
+                with alock:
+                    add_record(state["species"], occ, need_media)
                 got += 1
             pages += 1
             offset += len(results) or PAGE
@@ -363,10 +419,15 @@ def main() -> None:
             if complete:
                 state["done"].append(key)
             save()
+    done = set(state["done"])
+    state["total"] = total
+    state["dropped"] = sum(dropped)
+    state["complete"] = not failed and not dropped and all(leaf_key(leaf[0], leaf[2]) in done for leaf in leaves)
     save()
     with_media = sum(1 for a in state["species"].values() if a["media"])
     log("saved", len(state["species"]), "species;", state["records"], "records in", state["pages"], "pages;",
         with_media, "species with free Bangladesh images; failed parts", failed,
+        "; complete", state["complete"], "; not covered", state["dropped"],
         "; requests", STATS["requests"], "throttled", STATS["throttled"],
         "retry-after", sorted(set(STATS["retry_after"])))
     if failed:

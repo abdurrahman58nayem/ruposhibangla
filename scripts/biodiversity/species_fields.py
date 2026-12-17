@@ -910,9 +910,16 @@ class Sources:
             d = load(f)
             if d.get("version") != 2:      # written before media licences were read correctly
                 continue
+            q = d.get("query") or {}
+            mode = q.get("mode") or ("year" if q.get("byYear") else "")
+            # a pass that does not cover every record: by year (no records without a year),
+            # or a split pass that did not reach its end
+            partial = d.get("complete") is False or (mode in ("dataset", "year") and d.get("complete") is not True)
             for key, a in (d.get("species") or {}).items():
                 b = self.bulk.setdefault(key, {"name": a.get("name") or "", "count": 0, "human": 0, "other": 0,
                                                "media": []})
+                if partial:
+                    b["partial"] = True
                 human = "human" in os.path.basename(os.path.dirname(f))
                 b["count"] += a.get("count") or 0
                 b["human" if human else "other"] += a.get("count") or 0
@@ -1053,7 +1060,8 @@ def evidence_sentence(ev: dict | None) -> str:
         parts.append(f"{bn_num(ev['human'])}টি পর্যবেক্ষণ")
     if ev.get("other"):
         parts.append(f"{bn_num(ev['other'])}টি নমুনা")
-    return f"GBIF-এ বাংলাদেশ থেকে মোট {bn_num(ev['count'])}টি উপস্থিতির রেকর্ড রয়েছে ({' ও '.join(parts)})"
+    at_least = "অন্তত " if ev.get("partial") else ""
+    return f"GBIF-এ বাংলাদেশ থেকে {at_least}মোট {bn_num(ev['count'])}টি উপস্থিতির রেকর্ড রয়েছে ({' ও '.join(parts)})"
 
 
 def distribution_text(ev: dict | None, base: str, kind: str) -> str:
