@@ -1,0 +1,95 @@
+group total 152598 = observations by people 7686 + other 144912 (the other list covers 144912 ; unlisted 0 )
+  split by genusKey: 8 values, 9 parts
+  split by genusKey: 5 values, 6 parts
+  split by speciesKey: 4 values, 5 parts
+  split by genusKey: 23 values, 28 parts
+  split by genusKey: 30 values, 31 parts
+  split by speciesKey: 8 values, 9 parts
+  split by genusKey: 14 values, 23 parts
+  split by genusKey: 34 values, 35 parts
+  split by genusKey: 11 values, 12 parts
+  split by genusKey: 6 values, 7 parts
+  split by genusKey: 4 values, 5 parts
+  split by genusKey: 5 values, 6 parts
+  split by genusKey: 5 values, 6 parts
+  split by genusKey: 7 values, 8 parts
+  split by genusKey: 11 values, 12 parts
+  9448 records without a familyKey are not covered
+  split by familyKey: 372 values, 547 parts
+  split by genusKey: 14 values, 15 parts
+  split by stateProvince: 3 values, 3 parts
+  split by familyKey: 15 values, 32 parts
+  split by speciesKey: 25 values, 25 parts
+  split by genusKey: 3 values, 27 parts
+  split by familyKey: 2 values, 28 parts
+  split by datasetKey: 110 values, 714 parts
+insects other  records 144912 parts 714 species needing images 3039 not covered 9448
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c familyKey=3338 skip={"genusKey": ["1594502", "1594706", "1594760", "1595969", "1598542", "1599060", "1600513", "8262946"]}: 6000/15184
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c familyKey=3340 skip={"genusKey": ["1630740", "1631084", "1633624", "1635616", "1636260"]}: 6000/12414
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c familyKey=3343 skip={"genusKey": ["1446357", "1446776", "1446864", "1447370", "1447706", "1447956", "1448033", "1449280", "1449432", "1450386", "1450650", "1450872", "1450891", "1451579", "1451718", "1452976", "1453087", "1454015", "1455279", "1455710", "1456466", "7626166", "8552926"]}: 6000/3681
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c familyKey=9647 skip={"genusKey": ["10999115", "2024963", "2026034", "2026762", "2026774", "2027402", "2029376", "2029819", "2030018", "2030024", "2031211", "2032086", "2032820", "2034794", "2035229", "2035280", "2035460", "2036050", "2038207", "2038456", "2040350", "2041610", "2044091", "2045612", "2045978", "2048529", "2048891", "5735126", "7443796", "8222044"]}: 6000/5218
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c familyKey=5564 skip={"genusKey": ["1444063", "1456840", "1524126", "1527221", "1527624", "1528039", "1528971", "1529278", "1529674", "1529723", "1529845", "1529975", "1530579", "1531900"]}: 6000/1052
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.3s
+429 (retry-after 3s) — pausing 30s, gap now 1.7s
+429 (retry-after 3s) — pausing 30s, gap now 2.6s
+429 (retry-after 3s) — pausing 30s, gap now 3.5s
+429 (retry-after 3s) — pausing 30s, gap now 5.0s
+429 (retry-after 3s) — pausing 30s, gap now 6.8s
+429 (retry-after 3s) — pausing 30s, gap now 9.7s
+429 (retry-after 3s) — pausing 30s, gap now 13.1s
+429 (retry-after 3s) — pausing 30s, gap now 18.7s
+429 (retry-after 3s) — pausing 30s, gap now 28.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c familyKey=3340 skip={"genusKey": ["1630740", "1631084", "1633624", "1635616", "1636260"]}: 12000/12414
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c familyKey=3338 skip={"genusKey": ["1594502", "1594706", "1594760", "1595969", "1598542", "1599060", "1600513", "8262946"]}: 12000/15184
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 30.0s
+429 (retry-after 3s) — pausing 30s, gap now 10.7s
+429 (retry-after 3s) — pausing 30s, gap now 15.3s
