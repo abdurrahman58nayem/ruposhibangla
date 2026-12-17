@@ -139,6 +139,7 @@ def bulk_paths() -> list[str]:
     paths = sorted(glob.glob(os.path.join(OUT, "gbif-bulk-*", "bulk.json")))
     groups: dict[str, list[tuple[str, tuple[int, int]]]] = {}
     images: dict[str, list[tuple[str, tuple[int, int]]]] = {}
+    unreadable: set[str] = set()
     for path in paths:
         m = re.search(r"gbif-bulk-(\w+?)-(other\d+)", path)
         if not m:
@@ -147,6 +148,7 @@ def bulk_paths() -> list[str]:
             with open(path, encoding="utf-8") as fh:
                 d = json.load(fh)
         except (OSError, ValueError):
+            unreadable.add(path)        # a job stopped in the middle of a write
             continue
         rank = (1 if d.get("complete") else 0, int(d.get("records") or 0))
         if (d.get("query") or {}).get("mediaOnly"):
@@ -161,7 +163,7 @@ def bulk_paths() -> list[str]:
         if best[1][0] == 0:
             best = max(files, key=lambda item: item[1][1])
         skip.update(p for p, _ in files if p != best[0])
-    return [p for p in paths if p not in skip]
+    return [p for p in paths if p not in skip and p not in unreadable]
 
 
 def log(*args) -> None:
