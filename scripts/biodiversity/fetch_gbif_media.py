@@ -169,13 +169,16 @@ def rank(c: dict) -> tuple:
     return (host, basis, inat, dated, -(c["year"] or 0), c["url"])
 
 
+PROBE_TIMEOUT = 45.0
+
+
 def probe(url: str) -> dict:
     for use_range in (True, False):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/*"})
         if use_range:
             req.add_header("Range", "bytes=0-2047")
         try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=PROBE_TIMEOUT) as resp:
                 ctype = resp.headers.get("Content-Type", "")
                 body = resp.read(2048)
                 ok = resp.status in (200, 206) and ctype.lower().startswith("image/") and bool(body)
@@ -232,6 +235,37 @@ def process(entry: dict, bulk: dict, by_name: dict) -> tuple[str, dict]:
     return entry["key"], row
 
 
+def free_licence(c: dict) -> bool:
+    """CC0 or CC BY (any version) — the licences the project decided to use."""
+    lic = (c.get("license") or "").upper()
+    return lic == "CC0" or (lic.startswith("CC BY") and not any(x in lic for x in ("SA", "NC", "ND")))
+
+
+def probed(row: dict | None) -> bool:
+    cands = (row or {}).get("candidates") or []
+    return bool(cands) and all("ok" in c for c in cands)
+
+
+def process_bulk(entry: dict, bulk: dict, by_name: dict, old: dict | None) -> tuple[str, dict]:
+    """No GBIF request: only the Bangladesh images the bulk passes already collected."""
+    row = dict(old) if old else {"key": entry["key"], "name": entry["name"], "match": None, "candidates": []}
+    bd: list[dict] = []
+    seen: set[str] = set()
+    for nm in [entry["name"]] + list(entry.get("synonyms") or []):
+        key = by_name.get(nm)
+        for c in sorted((bulk.get(key) or {}).get("media") or [], key=rank):
+            if free_licence(c) and c["orig"] not in seen:
+                seen.add(c["orig"])
+                bd.append(c)
+        if bd:
+            if not row.get("match"):
+                row["match"] = {"taxonKey": int(key) if str(key).isdigit() else key, "canonicalName": nm,
+                                "matchType": "BULK", "viaSynonym": nm if nm != entry["name"] else None}
+            break
+    row["candidates"] = (bd[:2] + [c for c in (row.get("candidates") or []) if c.get("orig") not in seen])[:4]
+    return entry["key"], row
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default="biodiversity-work/in/fetch-species.json")
@@ -243,7 +277,14 @@ def main() -> None:
     ap.add_argument("--group", choices=["plants", "insects"], help="only this group (default: both)")
     ap.add_argument("--gap", type=float, default=1.0,
                     help="seconds between requests; a 429 still makes the script back off further")
+    ap.add_argument("--bulk-only", action="store_true",
+                    help="no GBIF requests: only the Bangladesh images already in the bulk passes")
+    ap.add_argument("--seed-from", help="job whose media.json is merged into this one (same sharding)")
+    ap.add_argument("--probe-workers", type=int, default=10)
+    ap.add_argument("--probe-timeout", type=float, default=45)
     args = ap.parse_args()
+    global PROBE_TIMEOUT
+    PROBE_TIMEOUT = args.probe_timeout
     pacer.base = pacer.gap = max(0.1, args.gap)
     entries = [e for e in read_json(args.input) if not e.get("image")]
     if args.group:
@@ -255,19 +296,32 @@ def main() -> None:
     bulk, by_name = load_bulk()
     out_path = os.path.join(out_dir(args.job), "media.json")
     out: dict[str, dict] = read_json(out_path) if os.path.exists(out_path) else {}
-    todo_entries = [e for e in entries if e["key"] not in out]
+    if args.seed_from and not out:
+        seed_path = os.path.join(out_dir(args.seed_from), "media.json")
+        if os.path.exists(seed_path):
+            out = read_json(seed_path)
+    if args.bulk_only:
+        todo_entries = [e for e in entries if not probed(out.get(e["key"]))]
+        work = lambda e: process_bulk(e, bulk, by_name, out.get(e["key"]))  # noqa: E731
+    else:
+        todo_entries = [e for e in entries if e["key"] not in out]
+        work = lambda e: process(e, bulk, by_name)  # noqa: E731
     log("species without image:", len(entries), "; already done:", len(out), "; to do:", len(todo_entries),
         "; Bangladesh records loaded for", len(bulk), "species")
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for i, (key, row) in enumerate(pool.map(lambda e: process(e, bulk, by_name), todo_entries), 1):
+        for i, (key, row) in enumerate(pool.map(work, todo_entries), 1):
             out[key] = row
             if i % 25 == 0:
                 write_json(out_path, out)
                 log("checkpoint", i, "of", len(todo_entries))
     # probe the image URLs (at most three per species)
-    todo = sorted({c["url"] for row in out.values() for c in row["candidates"][:3] if "ok" not in c})
+    if args.bulk_only:
+        todo = sorted({c["url"] for row in out.values() for c in row["candidates"]
+                       if "ok" not in c and free_licence(c)})
+    else:
+        todo = sorted({c["url"] for row in out.values() for c in row["candidates"][:3] if "ok" not in c})
     log("probing", len(todo), "image URLs")
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=args.probe_workers) as pool:
         for url, res in zip(todo, pool.map(probe, todo)):
             for row in out.values():
                 for c in row["candidates"]:
