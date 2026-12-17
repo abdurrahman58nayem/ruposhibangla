@@ -1,74 +1,74 @@
 [
   {
-    "name": "gbif-bulk-plants-other5",
+    "name": "gbif-bulk-plants-other6",
     "script": "fetch_gbif_bulk.py",
-    "args": "--group plants --job gbif-bulk-plants-other5 --basis other --by-dataset --media-only --workers 3 --gap 0.6",
+    "args": "--group plants --job gbif-bulk-plants-other6 --basis other --by-dataset --media-only --workers 3 --gap 0.8",
     "timeout": 70,
     "stepTimeout": 60
   },
   {
-    "name": "gbif-bulk-insects-other5",
+    "name": "gbif-bulk-insects-other6",
     "script": "fetch_gbif_bulk.py",
-    "args": "--group insects --job gbif-bulk-insects-other5 --basis other --by-dataset --media-only --workers 3 --gap 0.6",
+    "args": "--group insects --job gbif-bulk-insects-other6 --basis other --by-dataset --media-only --workers 3 --gap 0.8",
     "timeout": 70,
     "stepTimeout": 60
   },
   {
-    "name": "media-plants-b0",
+    "name": "media-plants-c0",
     "script": "fetch_gbif_media.py",
-    "args": "--job media-plants-b0 --group plants --shard 0/4 --gap 0.6",
+    "args": "--job media-plants-c0 --group plants --shard 0/4 --gap 0.8",
     "waitFor": [
-      "biodiversity-work/out/gbif-bulk-plants-other5/bulk.json"
+      "biodiversity-work/out/gbif-bulk-plants-other6/DONE"
     ],
     "timeout": 130,
     "stepTimeout": 60
   },
   {
-    "name": "media-plants-b1",
+    "name": "media-plants-c1",
     "script": "fetch_gbif_media.py",
-    "args": "--job media-plants-b1 --group plants --shard 1/4 --gap 0.6",
+    "args": "--job media-plants-c1 --group plants --shard 1/4 --gap 0.8",
     "waitFor": [
-      "biodiversity-work/out/gbif-bulk-plants-other5/bulk.json"
+      "biodiversity-work/out/gbif-bulk-plants-other6/DONE"
     ],
     "timeout": 130,
     "stepTimeout": 60
   },
   {
-    "name": "media-plants-b2",
+    "name": "media-plants-c2",
     "script": "fetch_gbif_media.py",
-    "args": "--job media-plants-b2 --group plants --shard 2/4 --gap 0.6",
+    "args": "--job media-plants-c2 --group plants --shard 2/4 --gap 0.8",
     "waitFor": [
-      "biodiversity-work/out/gbif-bulk-plants-other5/bulk.json"
+      "biodiversity-work/out/gbif-bulk-plants-other6/DONE"
     ],
     "timeout": 130,
     "stepTimeout": 60
   },
   {
-    "name": "media-plants-b3",
+    "name": "media-plants-c3",
     "script": "fetch_gbif_media.py",
-    "args": "--job media-plants-b3 --group plants --shard 3/4 --gap 0.6",
+    "args": "--job media-plants-c3 --group plants --shard 3/4 --gap 0.8",
     "waitFor": [
-      "biodiversity-work/out/gbif-bulk-plants-other5/bulk.json"
+      "biodiversity-work/out/gbif-bulk-plants-other6/DONE"
     ],
     "timeout": 130,
     "stepTimeout": 60
   },
   {
-    "name": "media-insects-b0",
+    "name": "media-insects-c0",
     "script": "fetch_gbif_media.py",
-    "args": "--job media-insects-b0 --group insects --shard 0/2 --gap 0.6",
+    "args": "--job media-insects-c0 --group insects --shard 0/2 --gap 0.8",
     "waitFor": [
-      "biodiversity-work/out/gbif-bulk-insects-other5/bulk.json"
+      "biodiversity-work/out/gbif-bulk-insects-other6/DONE"
     ],
     "timeout": 130,
     "stepTimeout": 60
   },
   {
-    "name": "media-insects-b1",
+    "name": "media-insects-c1",
     "script": "fetch_gbif_media.py",
-    "args": "--job media-insects-b1 --group insects --shard 1/2 --gap 0.6",
+    "args": "--job media-insects-c1 --group insects --shard 1/2 --gap 0.8",
     "waitFor": [
-      "biodiversity-work/out/gbif-bulk-insects-other5/bulk.json"
+      "biodiversity-work/out/gbif-bulk-insects-other6/DONE"
     ],
     "timeout": 130,
     "stepTimeout": 60

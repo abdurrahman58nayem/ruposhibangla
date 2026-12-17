@@ -130,11 +130,12 @@ def bulk_paths() -> list[str]:
     exist: by dataset (`…-other4`, every record), the full pass in one query (`…-other2`),
     by year (`…-other3`, which leaves out the records without a year) and an image-only
     pass (`mediaOnly`, far fewer records). The pass that covers the most records is
-    loaded — a complete one before an incomplete one — and every image-only pass with it.
+    loaded — a complete one before an incomplete one — and, the same way, the best
+    image-only pass.
     """
     paths = sorted(glob.glob(os.path.join(OUT, "gbif-bulk-*", "bulk.json")))
     groups: dict[str, list[tuple[str, tuple[int, int]]]] = {}
-    media_only: set[str] = set()
+    images: dict[str, list[tuple[str, tuple[int, int]]]] = {}
     for path in paths:
         m = re.search(r"gbif-bulk-(\w+?)-(other\d+)", path)
         if not m:
@@ -144,15 +145,19 @@ def bulk_paths() -> list[str]:
                 d = json.load(fh)
         except (OSError, ValueError):
             continue
-        if (d.get("query") or {}).get("mediaOnly"):
-            media_only.add(path)
-            continue
         rank = (1 if d.get("complete") else 0, int(d.get("records") or 0))
-        groups.setdefault(m.group(1), []).append((path, rank))
+        if (d.get("query") or {}).get("mediaOnly"):
+            images.setdefault(m.group(1), []).append((path, rank))
+        else:
+            groups.setdefault(m.group(1), []).append((path, rank))
     skip: set[str] = set()
-    for files in groups.values():
-        best = max(files, key=lambda item: item[1])[0]
-        skip.update(p for p, _ in files if p != best)
+    for files in list(groups.values()) + list(images.values()):
+        # of the passes of one kind, the complete one with the most records; an unfinished
+        # one only when none of them finished
+        best = max(files, key=lambda item: item[1])
+        if best[1][0] == 0:
+            best = max(files, key=lambda item: item[1][1])
+        skip.update(p for p, _ in files if p != best[0])
     return [p for p in paths if p not in skip]
 
 

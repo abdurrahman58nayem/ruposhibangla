@@ -26,6 +26,7 @@ import re
 import sys
 import threading
 import time
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlsplit
 
@@ -407,10 +408,14 @@ def main() -> None:
         return leaf_key(q, skip), got, pages, complete
 
     def save() -> None:
-        tidy(state["species"])
-        write_json(out_path, state)
+        # the workers add to the summaries while this runs: hold the lock, or the
+        # serialiser walks a dictionary that is changing under it
+        with alock:
+            tidy(state["species"])
+            write_json(out_path, state)
 
     failed = 0
+    last_save = [time.monotonic()]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = [pool.submit(run, leaf) for leaf in todo]
         for fut in as_completed(futures):
@@ -424,7 +429,9 @@ def main() -> None:
             state["pages"] += pages
             if complete:
                 state["done"].append(key)
-            save()
+            if time.monotonic() - last_save[0] > 20:      # a checkpoint every 20 s, not after every part
+                save()
+                last_save[0] = time.monotonic()
     done = set(state["done"])
     state["total"] = total
     state["dropped"] = sum(dropped)
@@ -438,6 +445,8 @@ def main() -> None:
         "retry-after", sorted(set(STATS["retry_after"])))
     if failed:
         raise SystemExit(1)
+    with open(os.path.join(out_dir(args.job), "DONE"), "w", encoding="utf-8") as fh:
+        fh.write(f"complete={state['complete']} records={state['records']} species={len(state['species'])}\n")
 
 
 if __name__ == "__main__":

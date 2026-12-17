@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: biodiversity-fetch-7
+  group: biodiversity-fetch-8
   cancel-in-progress: false
 
 jobs:

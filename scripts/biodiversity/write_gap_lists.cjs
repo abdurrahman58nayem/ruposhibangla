@@ -206,6 +206,14 @@ for (const [cat, list] of Object.entries(C)) {
       row.note = o.note
     }
     if (L1_EXTRA_NOTE[bn]) row.note = L1_EXTRA_NOTE[bn]
+    if (kind === 'species') {
+      // the same Bangla name on another record (a different species, or a genus-level record)
+      const same = byName.get(normBn(bn))
+      if (same && same !== row.rec) {
+        const note = `একই বাংলা নামে সাইটে আরও আছে: ${label(same)}${isNew(same) ? ' (নতুন)' : ''}`
+        row.note = row.note ? `${row.note} ${note}` : note
+      }
+    }
     row.added = !!(row.rec && isNew(row.rec))
     return row
   })
@@ -291,8 +299,10 @@ md += `| **মোট** | **${bnNum(allRows.length)}** | **${bnNum(count(allRows,
 const missingScope = missingIn(inScopeCats)
 if (!missingScope.length) md += 'কীটপতঙ্গ ও উদ্ভিদ বিভাগের কোনো প্রার্থী বাকি নেই।\n'
 for (const r of missingScope) md += bullet(r) + '\n'
+const insectRows = L1['কীটপতঙ্গ (সাধারণ)'].concat(L1['প্রজাপতি'])
+const insectMissing = insectRows.filter((r) => r.status === 'missing')
 md += `
-তালিকা-১-এর কীটপতঙ্গ ও প্রজাপতি বিভাগের ${bnNum(L1['কীটপতঙ্গ (সাধারণ)'].length + L1['প্রজাপতি'].length)}টি প্রার্থীর সবগুলো এখন সাইটে আছে। যে ছয়টি কীটপতঙ্গ বাল্ক তথ্যসূত্রে পাওয়া যায়নি (ভিমরুল, লাক্ষা পোকা, এরি রেশম পোকা, পঙ্গপাল, কমন ব্যান্ডেড পিকক, ক্লাব বিক), সেগুলো ব্যবহারকারীর তালিকার ভিত্তিতে যোগ করা হয়েছে; GBIF বা iNaturalist-এ বাংলাদেশ থেকে এদের কোনো উপস্থিতির রেকর্ড পাওয়া যায়নি — রেকর্ডেই তা লেখা আছে।
+তালিকা-১-এর কীটপতঙ্গ ও প্রজাপতি বিভাগের ${bnNum(insectRows.length)}টি প্রার্থীর মধ্যে ${bnNum(insectRows.length - insectMissing.length)}টি এখন সাইটে আছে${insectMissing.length ? `; বাকি ${bnNum(insectMissing.length)}টি (${insectMissing.map((r) => r.bn).join(', ')}) উপরে বলা কারণে যোগ হয়নি` : ''}। যে ছয়টি কীটপতঙ্গ বাল্ক তথ্যসূত্রে পাওয়া যায়নি (ভিমরুল, লাক্ষা পোকা, এরি রেশম পোকা, পঙ্গপাল, কমন ব্যান্ডেড পিকক, ক্লাব বিক), সেগুলো ব্যবহারকারীর তালিকার ভিত্তিতে যোগ করা হয়েছে; GBIF বা iNaturalist-এ বাংলাদেশ থেকে এদের কোনো উপস্থিতির রেকর্ড পাওয়া যায়নি — রেকর্ডেই তা লেখা আছে।
 
 ## ২. নামের পার্থক্য (প্রজাতি সাইটে আছে, নাম ভিন্ন)
 
@@ -339,6 +349,7 @@ const p = report ? report.plants : {}
 const i = report ? report.insects : {}
 const nameSrc = (o) => Object.entries(o || {}).map(([k, v]) => `${k} ${bnNum(v)}`).join(', ')
 md += `- **সংখ্যা:** নতুন উদ্ভিদ ${bnNum(newPlants.length)}টি, নতুন কীটপতঙ্গ ${bnNum(newInsects.length)}টি (মোট ${bnNum(newRecs.length)}টি রেকর্ড)। সিভিপিবি-র প্রজাতি-স্তরের সারি ${bnNum(p.rows || 0)}টি, যার মধ্যে ${bnNum(p.merged_into_seed || 0)}টি সাইটে আগেই ছিল। কীটপতঙ্গের ক্ষেত্রে GBIF ও iNaturalist-এর ${bnNum(i.union || 0)}টি নামের মধ্যে ${bnNum(i.included || 0)}টি অন্তর্ভুক্ত, ${bnNum(i.excluded || 0)}টি প্রমাণের নিয়মে বাদ (GBIF-এ বাংলাদেশ থেকে অন্তত ২টি রেকর্ড, অথবা iNaturalist-এ গবেষণা-মানের পর্যবেক্ষণ, অথবা প্রজাপতি)।
+- **লক্ষ্যমাত্রার তুলনায়:** সংবহনী উদ্ভিদ ৪,৬২৯টি ধরা হয়েছিল; সিভিপিবি-র তালিকায় প্রজাতি-স্তরের সারি পাওয়া গেছে ${bnNum(p.rows || 0)}টি — বাকি ${bnNum(4629 - (p.rows || 0))}টি কোন তথ্যসূত্র থেকে এসেছে তা যাচাই করা হয়নি। কীটপতঙ্গ ২,৪৯৩টি ধরা হয়েছিল; যোগ হয়েছে ${bnNum(newInsects.length)}টি — বাকি ${bnNum(2493 - newInsects.length)}টি বাংলাদেশ থেকে যথেষ্ট রেকর্ড না থাকায় বাদ (তালিকা-৩-এর বিষয়; ব্যবহারকারীর অনুমতি ছাড়া কোনো রেকর্ড মোছা হয়নি)।
 - **ছবি:** নতুন রেকর্ডের ${bnNum(newRecs.length - noImage.length)}টিতে মুক্ত-লাইসেন্সের ছবি আছে (Wikimedia Commons ${bnNum((p.with_image || 0) + (i.with_image || 0) - (p.gbif_image || 0) - (i.gbif_image || 0))}টি, GBIF ${bnNum((p.gbif_image || 0) + (i.gbif_image || 0))}টি); ${bnNum(noImage.length)}টিতে নেই — এগুলো \`data/seed/image-gaps.ts\`-এ কারণসহ তালিকাভুক্ত।
 - **বাংলা নাম:** উদ্ভিদ — ${nameSrc(p.name_source)}; কীটপতঙ্গ — ${nameSrc(i.name_source)}। ধ্বনি-অনুবাদ করা নামগুলো প্রচলিত নাম কি না, তা যাচাই করা হয়নি।
 - **বিবরণ:** প্রতিটি রেকর্ডে সব তথ্যক্ষেত্র পূর্ণ; কিন্তু প্রজাতিভিত্তিক বিস্তারিত বিবরণ (শনাক্তকরণ, আচরণ, প্রজনন, আবাস) বেশিরভাগ ক্ষেত্রে গোত্র বা বর্গের সাধারণ তথ্য এবং “এখনো সংযোজিত হয়নি” বাক্য দিয়ে পূরণ করা — উইকিপিডিয়ার ভূমিকাংশ যুক্ত থাকলে তা “যাচাইকৃত নয়” বা “অনূদিত নয়” চিহ্নসহ দেওয়া।
@@ -365,7 +376,7 @@ for (const kind of ['plant', 'insect', 'fish', 'invertebrate', 'place']) {
         : kind === 'fish' || kind === 'invertebrate' ? `নেই — এই আমদানির বাইরে (${kindTitle[kind]})`
           : 'নেই'
     } else if (r.status === 'genus') {
-      cell = `আছে — একই গণের ${bnNum(r.genusCount)}টি প্রজাতি, যেমন ${label(r.rec)}`
+      cell = `আছে — একই গণের ${bnNum(r.genusCount)}টি প্রজাতি, যেমন ${label(r.rec)}${r.added ? ' (নতুন)' : ''}`
     } else {
       cell = `আছে — ${label(r.rec)}${r.added ? ' (নতুন)' : ''}`
       if (r.rec && kind !== 'place' && !r.sameName) cell += r.status === 'override' ? `; নাম ভিন্ন` : `; তালিকার নামের বদলে এই নামে`
