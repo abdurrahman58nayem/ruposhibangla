@@ -1,58 +1,9 @@
 [
   {
-    "name": "media-plants-e0",
-    "script": "fetch_gbif_media.py",
-    "args": "--job media-plants-e0 --group plants --shard 0/4 --bulk-only --seed-from media-plants-d0 --probe-workers 16 --probe-timeout 25",
-    "timeout": 40,
-    "stepTimeout": 30
-  },
-  {
-    "name": "media-plants-e1",
-    "script": "fetch_gbif_media.py",
-    "args": "--job media-plants-e1 --group plants --shard 1/4 --bulk-only --seed-from media-plants-d1 --probe-workers 16 --probe-timeout 25",
-    "timeout": 40,
-    "stepTimeout": 30
-  },
-  {
-    "name": "media-plants-e2",
-    "script": "fetch_gbif_media.py",
-    "args": "--job media-plants-e2 --group plants --shard 2/4 --bulk-only --seed-from media-plants-d2 --probe-workers 16 --probe-timeout 25",
-    "timeout": 40,
-    "stepTimeout": 30
-  },
-  {
-    "name": "media-plants-e3",
-    "script": "fetch_gbif_media.py",
-    "args": "--job media-plants-e3 --group plants --shard 3/4 --bulk-only --seed-from media-plants-d3 --probe-workers 16 --probe-timeout 25",
-    "timeout": 40,
-    "stepTimeout": 30
-  },
-  {
-    "name": "media-insects-b0",
-    "script": "fetch_gbif_media.py",
-    "args": "--job media-insects-b0 --group insects --shard 0/4 --bulk-only --seed-from media-insects-a0 --probe-workers 16 --probe-timeout 25",
-    "timeout": 40,
-    "stepTimeout": 30
-  },
-  {
-    "name": "media-insects-b1",
-    "script": "fetch_gbif_media.py",
-    "args": "--job media-insects-b1 --group insects --shard 1/4 --bulk-only --seed-from media-insects-a1 --probe-workers 16 --probe-timeout 25",
-    "timeout": 40,
-    "stepTimeout": 30
-  },
-  {
-    "name": "media-insects-b2",
-    "script": "fetch_gbif_media.py",
-    "args": "--job media-insects-b2 --group insects --shard 2/4 --bulk-only --seed-from media-insects-a2 --probe-workers 16 --probe-timeout 25",
-    "timeout": 40,
-    "stepTimeout": 30
-  },
-  {
-    "name": "media-insects-b3",
-    "script": "fetch_gbif_media.py",
-    "args": "--job media-insects-b3 --group insects --shard 3/4 --bulk-only --seed-from media-insects-a3 --probe-workers 16 --probe-timeout 25",
-    "timeout": 40,
-    "stepTimeout": 30
+    "name": "probe-variants",
+    "script": "probe_variants.py",
+    "args": "--job probe-variants --from media-plants-e0 --from media-plants-e1 --from media-plants-e2 --from media-plants-e3 --from media-insects-b0 --from media-insects-b1 --per-host 1",
+    "timeout": 25,
+    "stepTimeout": 20
   }
 ]
