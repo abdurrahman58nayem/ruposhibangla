@@ -127,29 +127,32 @@ def bulk_paths() -> list[str]:
     """The GBIF bulk outputs to load.
 
     A group has one set of records that are not observations by people. Several passes can
-    exist: by dataset (`…-other4`, every record), the full pass in one query (`…-other2`)
-    and by year (`…-other3`, which leaves out the records without a year). The pass that
-    covers the most records is loaded — a complete one before an incomplete one.
+    exist: by dataset (`…-other4`, every record), the full pass in one query (`…-other2`),
+    by year (`…-other3`, which leaves out the records without a year) and an image-only
+    pass (`mediaOnly`, far fewer records). The pass that covers the most records is
+    loaded — a complete one before an incomplete one — and every image-only pass with it.
     """
     paths = sorted(glob.glob(os.path.join(OUT, "gbif-bulk-*", "bulk.json")))
-    groups: dict[str, dict[str, str]] = {}
+    groups: dict[str, list[tuple[str, tuple[int, int]]]] = {}
+    media_only: set[str] = set()
     for path in paths:
         m = re.search(r"gbif-bulk-(\w+?)-(other\d+)", path)
-        if m:
-            groups.setdefault(m.group(1), {})[m.group(2)] = path
+        if not m:
+            continue
+        try:
+            with open(path, encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if (d.get("query") or {}).get("mediaOnly"):
+            media_only.add(path)
+            continue
+        rank = (1 if d.get("complete") else 0, int(d.get("records") or 0))
+        groups.setdefault(m.group(1), []).append((path, rank))
     skip: set[str] = set()
     for files in groups.values():
-        best, best_rank = None, (-1, -1)
-        for path in files.values():
-            try:
-                with open(path, encoding="utf-8") as fh:
-                    d = json.load(fh)
-            except (OSError, ValueError):
-                continue
-            rank = (1 if d.get("complete") else 0, int(d.get("records") or 0))
-            if rank > best_rank:
-                best, best_rank = path, rank
-        skip.update(p for p in files.values() if p != best)
+        best = max(files, key=lambda item: item[1])[0]
+        skip.update(p for p, _ in files if p != best)
     return [p for p in paths if p not in skip]
 
 

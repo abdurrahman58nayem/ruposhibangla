@@ -142,7 +142,8 @@ def plan(query: dict, total: int, depth: int = 0, skip: dict | None = None,
             rest = total - seen
             if rest > 0:
                 # records without a value for this field: page the part and skip the listed ones
-                if span <= MAX_RECORDS:
+                # (only while that is shallow — a skip list means paging through the whole part)
+                if span <= soft:
                     leaves.append((query, rest, {**skip, field: set(parts)}))
                 else:
                     log(f"  {rest} records without a {field} are not covered")
@@ -308,6 +309,8 @@ def main() -> None:
                     help="one part per year (shallow offsets); records without a year are not covered")
     ap.add_argument("--by-dataset", action="store_true",
                     help="split by dataset, basis, family, genus, species and state (shallow offsets); keeps every record")
+    ap.add_argument("--media-only", action="store_true",
+                    help="only records with a still image: far fewer records, but the counts are not the species totals")
     ap.add_argument("--limit-pages", type=int, help="stop after this many pages (trial run)")
     ap.add_argument("--workers", type=int, default=1, help="parallel parts")
     ap.add_argument("--gap", type=float, default=1.0,
@@ -326,10 +329,13 @@ def main() -> None:
     base: dict = {"country": COUNTRY, **GROUPS[args.group]}
     if args.basis:
         base["basisOfRecord"] = BASIS[args.basis]
+    if args.media_only:
+        base["mediaType"] = "StillImage"
     out_path = os.path.join(out_dir(args.job), "bulk.json")
     mode = "dataset" if args.by_dataset else "year" if args.by_year else ""
     state = {"group": args.group, "version": 2,
-             "query": {"base": base, "years": args.years or "", "mode": mode},
+             "query": {"base": base, "years": args.years or "", "mode": mode,
+                       "mediaOnly": bool(args.media_only)},
              "records": 0, "pages": 0, "species": {}, "done": []}
     if os.path.exists(out_path):
         old = read_json(out_path)

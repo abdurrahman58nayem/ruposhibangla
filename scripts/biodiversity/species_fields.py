@@ -915,11 +915,15 @@ class Sources:
             # a pass that does not cover every record: by year (no records without a year),
             # or a split pass that did not reach its end
             partial = d.get("complete") is False or (mode in ("dataset", "year") and d.get("complete") is not True)
+            media_only = bool(q.get("mediaOnly"))
             for key, a in (d.get("species") or {}).items():
                 b = self.bulk.setdefault(key, {"name": a.get("name") or "", "count": 0, "human": 0, "other": 0,
                                                "media": []})
                 if partial:
                     b["partial"] = True
+                if media_only:              # images only: these records are not the species totals
+                    b["media"] += a.get("media") or []
+                    continue
                 human = "human" in os.path.basename(os.path.dirname(f))
                 b["count"] += a.get("count") or 0
                 b["human" if human else "other"] += a.get("count") or 0
