@@ -1,0 +1,6 @@
+group total 52347 = observations by people 3103 + other 11032 (the other list covers 11032 ; unlisted 38212 )
+  3 records without a familyKey are not covered
+  split by familyKey: 192 values, 192 parts
+  split by datasetKey: 52 values, 243 parts
+plants other  records 11032 parts 243 species needing images 3039 not covered 3
+saved 2939 species; 11029 records in 259 pages; 704 species with free Bangladesh images; failed parts 0 ; complete False ; not covered 3 ; requests 532 throttled 0 retry-after []
