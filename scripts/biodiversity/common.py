@@ -115,6 +115,7 @@ def get_json(url: str, params: dict | None = None, **kw):
 
 def write_json(path: str, data) -> None:
     """Write JSON through a temporary file, so that a crash never leaves half a file behind."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = f"{path}.tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
