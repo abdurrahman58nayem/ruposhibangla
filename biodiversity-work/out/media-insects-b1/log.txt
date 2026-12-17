@@ -1,25 +1,11 @@
-Traceback (most recent call last):
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_media.py", line 301, in <module>
-    main()
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_media.py", line 255, in main
-    bulk, by_name = load_bulk()
-                    ^^^^^^^^^^^
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_media.py", line 197, in load_bulk
-    data = read_json(path)
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/common.py", line 127, in read_json
-    return json.load(fh)
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 293, in load
-    return loads(fp.read(),
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
-    return _default_decoder.decode(s)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
-    obj, end = self.scan_once(s, idx)
-               ^^^^^^^^^^^^^^^^^^^^^^
-json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 814495 (char 814494)
+species without image: 209 ; already done: 0 ; to do: 209 ; Bangladesh records loaded for 5417 species
+checkpoint 25 of 209
+checkpoint 50 of 209
+checkpoint 75 of 209
+checkpoint 100 of 209
+checkpoint 125 of 209
+checkpoint 150 of 209
+checkpoint 175 of 209
+checkpoint 200 of 209
+probing 72 image URLs
+saved 209 records {'species': 209, 'matched': 48, 'with_bd': 48, 'global_only': 0, 'none': 161, 'ok': 27, 'licenses': {'CC BY 4.0': 70, 'CC0': 2}, 'hosts': {'caos.boldsystems.org': 22, 'data.nhm.ac.uk': 35, 'inaturalist-open-data.s3.amazonaws.com': 13, 'medialib.naturalis.nl': 2}, 'specimen_only': 18} ; requests 0 throttled 0
