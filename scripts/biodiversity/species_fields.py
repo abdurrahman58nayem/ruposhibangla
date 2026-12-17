@@ -1088,10 +1088,60 @@ def distribution_text(ev: dict | None, base: str, kind: str) -> str:
     return " ".join(bits)
 
 
+_PLACE_JUNK = re.compile(
+    r"^(unknown|no data|n/?a|none|not available|not recorded|not given|not specified|unspecified|unplaced|"
+    r"no locality|locality unknown|no information|data not captured|no additional data|illegible|and|&|\?+|-+)$",
+    re.I)
+_BRACKETED = re.compile(r"\[([^\]]*)\]")
+_COUNTRY_LABEL = re.compile(
+    r"\b(british india( and ceylon)?|east pakistan|e\.? pakistan|west pakistan|pakistan|(?<!east )india|ceylon)\b",
+    re.I)
+_OUTSIDE_BD = re.compile(
+    r"\b(chutia nagpur|chota nagpur|nagpur|jharkhand|bihar|odisha|orissa|west bengal|calcutta|kolkata|"
+    r"darjeeling|assam(?!\s+para)|meghalaya|tripura|manipur|mizoram|nagaland|arunachal|sikkim|nepal|bhutan|"
+    r"burma|myanmar|sri lanka|thailand|vietnam|china|taiwan|japan|malaysia|indonesia|philippines|africa|"
+    r"europe|america|usa|mexico|brazil|australia|madagascar|new guinea|singapore|hong kong|"
+    r"khasia|khasi|goalpara|cachar|cherrapunji|shillong)\b", re.I)
+
+
+def clean_place(text: str | None) -> str:
+    """A usable locality: no placeholder, no historical country label, not a place outside Bangladesh.
+
+    Old herbarium labels say "British India. Dacca." or "Sylhet, India" for places that are in
+    Bangladesh today; the country label is removed and what remains is kept.
+    """
+    s = _BRACKETED.sub(lambda m: " " if _PLACE_JUNK.match(m.group(1).strip()) else m.group(1),
+                       " ".join(str(text or "").split()))
+    s = _COUNTRY_LABEL.sub(" ", s)
+    out: list[str] = []
+    seen: set[str] = set()
+    for part in s.split(","):
+        part = " ".join(part.split()).strip(" .,;/-")
+        if not part or _PLACE_JUNK.match(part) or part.casefold() in seen:
+            continue
+        seen.add(part.casefold())
+        out.append(part)
+    s = ", ".join(out)
+    if not s or _OUTSIDE_BD.search(s):
+        return ""
+    return s
+
+
+def clean_places(locs) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for loc in locs:
+        s = clean_place(loc)
+        if s and s.casefold() not in seen:
+            seen.add(s.casefold())
+            out.append(s)
+    return out
+
+
 def where_text(ev: dict | None) -> str:
     if not ev or not ev.get("count"):
         return "সুনির্দিষ্ট স্থানের তথ্য এখনো সংযোজিত হয়নি।"
-    locs = [k for k, _ in (ev.get("localities") or collections.Counter()).most_common(5) if k]
+    locs = clean_places(k for k, _ in (ev.get("localities") or collections.Counter()).most_common(8))[:4]
     if locs:
         return f"GBIF রেকর্ডে উল্লিখিত স্থান: {join_bn(locs)}।"
     divs = divisions(ev)
@@ -1382,7 +1432,7 @@ def gbif_image(src: Sources, key: str) -> dict | None:
                              _BASIS_RANK.get(c.get("basisOfRecord") or "", 3)))
     pick = good[0]
     where = "বাংলাদেশ" if pick.get("scope") == "BD" else (pick.get("country") or "বাংলাদেশের বাইরে")
-    place = ", ".join(x for x in (pick.get("stateProvince"), pick.get("locality")) if x)
+    place = ", ".join(clean_place(x) for x in (pick.get("stateProvince"), pick.get("locality")) if clean_place(x))
     basis = {"HUMAN_OBSERVATION": "পর্যবেক্ষণ", "PRESERVED_SPECIMEN": "সংরক্ষিত নমুনা",
              "LIVING_SPECIMEN": "জীবিত নমুনা", "MATERIAL_SAMPLE": "নমুনা"}.get(pick.get("basisOfRecord") or "", "উপস্থিতির রেকর্ড")
     credit = pick.get("creator") or pick.get("rightsHolder") or "উল্লেখ নেই"
