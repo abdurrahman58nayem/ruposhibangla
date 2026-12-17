@@ -1,0 +1,19 @@
+species without image: 417 ; already done: 0 ; to do: 417 ; Bangladesh records loaded for 5557 species
+checkpoint 25 of 417
+checkpoint 50 of 417
+checkpoint 75 of 417
+checkpoint 100 of 417
+checkpoint 125 of 417
+checkpoint 150 of 417
+checkpoint 175 of 417
+checkpoint 200 of 417
+checkpoint 225 of 417
+checkpoint 250 of 417
+checkpoint 275 of 417
+checkpoint 300 of 417
+checkpoint 325 of 417
+checkpoint 350 of 417
+checkpoint 375 of 417
+checkpoint 400 of 417
+probing 749 image URLs
+saved 417 records {'species': 417, 'matched': 400, 'with_bd': 168, 'global_only': 156, 'none': 93, 'ok': 170, 'licenses': {'CC BY 4.0': 459, 'CC0': 55, 'CC BY-SA 4.0': 366}, 'hosts': {'inaturalist-open-data.s3.amazonaws.com': 316, 'medialib.naturalis.nl': 3, 'caos.boldsystems.org': 425, 'data.nhm.ac.uk': 101, 'collections.nmnh.si.edu': 8, 'media01.symbiota.org': 6, 'moth.tbn.org.tw': 2, 'indiabiodiversity.org': 2, 'objects.oab.tw': 3, 'assets.nrm.se': 6, 'images.collections.yale.edu': 3, 'ecdysis.org': 2, 'sfg.taxonworks.org': 3}, 'specimen_only': 50} ; requests 1546 throttled 0
