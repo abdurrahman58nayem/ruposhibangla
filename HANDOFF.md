@@ -7,9 +7,9 @@
 
 ## ০) এক লাইনে বর্তমান অবস্থা
 
-জ্ঞানভান্ডারে **<!-- stats:records -->১৯২৭<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->১৬৭৮<!-- /stats --> — মাছ <!-- stats:fish -->৩৯৮<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->১৯৩<!-- /stats -->, স্থান <!-- stats:places -->৫০<!-- /stats -->, সাহিত্য <!-- stats:literature -->৬<!-- /stats -->) · **ছবি <!-- stats:withImage -->১৯২৭<!-- /stats -->/<!-- stats:records -->১৯২৭<!-- /stats -->** (<!-- stats:imageGaps -->০<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
+জ্ঞানভান্ডারে **<!-- stats:records -->৮৬২৩<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->৩৯৩১<!-- /stats --> — মাছ <!-- stats:fish -->৩৯৮<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->৪৬৩৬<!-- /stats -->, স্থান <!-- stats:places -->৫০<!-- /stats -->, সাহিত্য <!-- stats:literature -->৬<!-- /stats -->) · **ছবি <!-- stats:withImage -->৬৬৭৮<!-- /stats -->/<!-- stats:records -->৮৬২৩<!-- /stats -->** (<!-- stats:imageGaps -->১৯৪৫<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
 **ভিডিও-এন্ট্রি <!-- stats:videos -->১৯৩<!-- /stats -->** (১৫৬ কমন্স সিড + ৩৭ ওয়েব) · তথ্যের অবস্থা: **<!-- stats:verified -->১৮৯১<!-- /stats --> verified**, <!-- stats:review -->২৯<!-- /stats --> review, <!-- stats:identityUncertain -->৬<!-- /stats --> identity_uncertain, <!-- stats:needsCorrection -->১<!-- /stats --> needs_correction ·
-মিডিয়া-ক্রেডিট **<!-- stats:credits -->১৯১৪<!-- /stats -->** (<!-- stats:creditsVerified -->১৯০৬<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৮<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
+মিডিয়া-ক্রেডিট **<!-- stats:credits -->৬৬৬৫<!-- /stats -->** (<!-- stats:creditsVerified -->৬৬৫৭<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৮<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
 
 > **সংখ্যা হাতে লিখবেন না।** ডকে `<!-- stats:key -->মান<!-- /stats -->` ব্লক থাকে; `npm run stats -- --write` সেগুলো
 > কোড থেকে হালনাগাদ করে, `npm run stats -- --check` (CI-তে) পুরোনো পেলে ব্যর্থ হয়। মোট সংখ্যার পূর্ণ টেবিল: `npm run stats`.
@@ -19,7 +19,7 @@
 
 ## ০.১) ছবি ও ভিডিও — রক্ষণাবেক্ষণ
 
-**অবস্থা: <!-- stats:withImage -->১৯২৭<!-- /stats -->/<!-- stats:records -->১৯২৭<!-- /stats -->-এ ছবি আছে।** নথিভুক্ত ফাঁক: **<!-- stats:imageGaps -->০<!-- /stats -->টি**। আগে তিনটি বাদুড়ের কোনো মুক্ত-লাইসেন্স ছবি ছিল না (শুধু বিস্তার-মানচিত্র); ২০২৬-১২-১০ থেকে সেগুলোতে ও আরও সাতটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ বসেছে (`public/illustrations/species/`) — এগুলো প্রকৃত ছবি নয়। একই দিন আরও দশটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব **রিয়েলস্টিক চিত্রণ** বসেছে (`public/illustrations/species-realistic/`) — আসল ছবির মতো দেখতে হলেও প্রকৃত আলোকচিত্র নয়।
+**অবস্থা: <!-- stats:withImage -->৬৬৭৮<!-- /stats -->/<!-- stats:records -->৮৬২৩<!-- /stats -->-এ ছবি আছে।** নথিভুক্ত ফাঁক: **<!-- stats:imageGaps -->১৯৪৫<!-- /stats -->টি**। আগে তিনটি বাদুড়ের কোনো মুক্ত-লাইসেন্স ছবি ছিল না (শুধু বিস্তার-মানচিত্র); ২০২৬-১২-১০ থেকে সেগুলোতে ও আরও সাতটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ বসেছে (`public/illustrations/species/`) — এগুলো প্রকৃত ছবি নয়। একই দিন আরও দশটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব **রিয়েলস্টিক চিত্রণ** বসেছে (`public/illustrations/species-realistic/`) — আসল ছবির মতো দেখতে হলেও প্রকৃত আলোকচিত্র নয়।
 নতুন কোনো প্রজাতির মুক্ত-লাইসেন্স ছবি না পাওয়া গেলে `data/seed/image-gaps.ts`-এ কারণসহ নথিভুক্ত করতে হবে — প্রজাতির পাতায় স্পষ্ট বার্তা দেখায়।
 
 | কাজ | কোথায় | কীভাবে |
@@ -182,7 +182,7 @@ AI_PROVIDER / AI_API_KEY   ঐচ্ছিক — না দিলে লোক�
 ### D. অবকাঠামো
 - **e2e (Playwright)** যোগ করা — এখন Vitest ৩৬টি + ১৭টি চুক্তি-পরীক্ষা (CI-তে `npm audit` ও `stats:check`-ও আছে)।
 - `app/api/admin/setup`-এর `syncSpecies()` ৮টি করে সমান্তরাল upsert চালায় (আর ১৭৭৩× একক নয়)।
-- `dataStatus`-এ <!-- stats:unverified -->৩৬<!-- /stats -->টি রেকর্ড verified নয় — কারণ `UNVERIFIED_REASONS`-এ; দ্বিতীয় সূত্রে যাচাই হলে সরান।
+- `dataStatus`-এ <!-- stats:unverified -->৬৭৩২<!-- /stats -->টি রেকর্ড verified নয় — কারণ `UNVERIFIED_REASONS`-এ; দ্বিতীয় সূত্রে যাচাই হলে সরান।
 - ইন-মেমোরি রেট লিমিট শুধু `UPSTASH_*` না থাকলে — প্রোডাকশনে সেট করা ভালো।
 - sitemap এখন ভাগ করা (`/sitemap.xml` index → `/sitemap/N.xml`, প্রতি ভাগে ৫০০) — সব রেকর্ড ঢোকে।
   ভাগের আকার বদলাতে `lib/sitemap.ts`-এর `SITEMAP_CHUNK`; `tests/unit/sitemap.test.ts` রক্ষা করে।

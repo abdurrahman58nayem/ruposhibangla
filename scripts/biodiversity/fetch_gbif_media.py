@@ -15,6 +15,10 @@ For every species without an image the script
 
 Specimen photographs are kept but ranked below photographs of living organisms, and
 every candidate records its basis of record, licence, creator and source occurrence.
+
+A host that answers 403 to every request variant (checked 2026-12-17: images.data.kew.org
+and caos.boldsystems.org behind a Cloudflare bot check, some medialib.naturalis.nl files)
+cannot be verified from the runner and is left out.
 """
 from __future__ import annotations
 
@@ -281,6 +285,8 @@ def main() -> None:
                     help="no GBIF requests: only the Bangladesh images already in the bulk passes")
     ap.add_argument("--seed-from", help="job whose media.json is merged into this one (same sharding)")
     ap.add_argument("--probe-workers", type=int, default=10)
+    ap.add_argument("--retry-failed", action="store_true",
+                    help="probe again the candidates that failed before (a new request variant, say)")
     ap.add_argument("--probe-timeout", type=float, default=45)
     args = ap.parse_args()
     global PROBE_TIMEOUT
@@ -317,7 +323,7 @@ def main() -> None:
     # probe the image URLs (at most three per species)
     if args.bulk_only:
         todo = sorted({c["url"] for row in out.values() for c in row["candidates"]
-                       if "ok" not in c and free_licence(c)})
+                       if ("ok" not in c or (args.retry_failed and not c["ok"])) and free_licence(c)})
     else:
         todo = sorted({c["url"] for row in out.values() for c in row["candidates"][:3] if "ok" not in c})
     log("probing", len(todo), "image URLs")

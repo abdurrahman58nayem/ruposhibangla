@@ -1124,6 +1124,8 @@ def clean_place(text: str | None) -> str:
     s = ", ".join(out)
     if not s or _OUTSIDE_BD.search(s):
         return ""
+    if len(s) > 70:                       # herbarium labels can run to several sentences
+        s = s[:70].rsplit(" ", 1)[0].rstrip(" .,;/-") + "…"
     return s
 
 
@@ -1141,7 +1143,7 @@ def clean_places(locs) -> list[str]:
 def where_text(ev: dict | None) -> str:
     if not ev or not ev.get("count"):
         return "সুনির্দিষ্ট স্থানের তথ্য এখনো সংযোজিত হয়নি।"
-    locs = clean_places(k for k, _ in (ev.get("localities") or collections.Counter()).most_common(8))[:4]
+    locs = clean_places(k for k, _ in (ev.get("localities") or collections.Counter()).most_common(8))[:3]
     if locs:
         return f"GBIF রেকর্ডে উল্লিখিত স্থান: {join_bn(locs)}।"
     divs = divisions(ev)
