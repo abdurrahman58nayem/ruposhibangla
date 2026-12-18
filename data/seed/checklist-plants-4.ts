@@ -512,7 +512,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/40020598/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -634,7 +634,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/190826180/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -685,7 +685,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Hemisteptia_lyrata-IMG_20170422_091530.jpg/960px-Hemisteptia_lyrata-IMG_20170422_091530.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -1365,7 +1365,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/264343274/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -1766,7 +1766,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/22937875/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -1816,7 +1816,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/MNH_DA_308-RUBI-0392_Scleromitrion_tenelliflorum_%28Blume%29_Korth.jpg/960px-MNH_DA_308-RUBI-0392_Scleromitrion_tenelliflorum_%28Blume%29_Korth.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -1842,7 +1842,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/400074007/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -1942,7 +1942,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/694545644/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF],
   },
   {
@@ -2094,7 +2094,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/631802666/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -2168,7 +2168,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/356726616/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -2193,7 +2193,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/190584060/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -2442,7 +2442,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/250062194/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -2722,7 +2722,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/735517777/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF],
   },
   {
@@ -3801,7 +3801,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/158319612/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -4001,7 +4001,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/368083941/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -5660,7 +5660,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Spermacoce_tenuior_17234016.jpg/960px-Spermacoce_tenuior_17234016.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -5785,7 +5785,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/72658415/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -5810,7 +5810,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/61949015/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -5862,7 +5862,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/587345270/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -6569,7 +6569,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Turpinia_cochinchinensis.jpg/960px-Turpinia_cochinchinensis.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -6796,7 +6796,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Staurogyne_spatulata.jpg/960px-Staurogyne_spatulata.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -6973,7 +6973,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Stenotaphrum_dimidiatum.jpg/960px-Stenotaphrum_dimidiatum.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -7378,7 +7378,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/276443147/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -7825,7 +7825,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Acanthaceae_Strobilanthes_alternata_1.jpg/960px-Acanthaceae_Strobilanthes_alternata_1.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -7922,7 +7922,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/174734704/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -8119,7 +8119,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hairy_Hemigraphis_%28Hemigraphis_hirta%29.jpg/960px-Hairy_Hemigraphis_%28Hemigraphis_hirta%29.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -8144,7 +8144,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Strobilanthes_persicifolia_%28Strobilanthes_isophyllus%29_-_Bloedel_Floral_Conservatory%2C_Queen_Elizabeth_Park_-_Vancouver%2C_Canada_-_DSC07481.JPG/960px-Strobilanthes_persicifolia_%28Strobilanthes_isophyllus%29_-_Bloedel_Floral_Conservatory%2C_Queen_Elizabeth_Park_-_Vancouver%2C_Canada_-_DSC07481.JPG",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF],
   },
   {
@@ -8168,7 +8168,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Strobilanthes_ixiocephalus_%2815962920479%29.jpg/960px-Strobilanthes_ixiocephalus_%2815962920479%29.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF],
   },
   {
@@ -8219,7 +8219,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Strobilanthes_pavala_%282060031026%29.jpg/960px-Strobilanthes_pavala_%282060031026%29.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -8518,7 +8518,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/515929178/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -8795,7 +8795,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Suregada_lanceolata_-1-kerala-India.jpg/960px-Suregada_lanceolata_-1-kerala-India.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -9324,7 +9324,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/176617825/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -9561,7 +9561,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     origin: "cultivated",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Syzygium_megacarpum-1-JNTBGRI-kerala-India.jpg/960px-Syzygium_megacarpum-1-JNTBGRI-kerala-India.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -10440,7 +10440,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Tadehagi_triquetrum_%284063937520%29.jpg/960px-Tadehagi_triquetrum_%284063937520%29.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -10466,7 +10466,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/38003643/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -10517,7 +10517,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Tainia_latifolia_%28Lindl.%29_Rchb._f._%E9%97%8A%E8%91%89%E6%9D%9C%E9%B5%91%E8%98%AD_%2815569042309%29.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -11044,7 +11044,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cape_Honeysuckle_%28Tecomaria_capensis%29_2.jpg/960px-Cape_Honeysuckle_%28Tecomaria_capensis%29_2.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -11171,7 +11171,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/163444463/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -11246,7 +11246,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/32075849/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -11576,7 +11576,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/119468619/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -12034,7 +12034,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/109480789/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -12183,7 +12183,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/307162032/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -12359,7 +12359,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/299716647/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -12749,7 +12749,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/520145839/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -12827,7 +12827,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/187270834/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -12852,7 +12852,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Themeda_arundinacea_%28Roxb.%29_A._Camus.jpg/960px-Themeda_arundinacea_%28Roxb.%29_A._Camus.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -13028,7 +13028,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/653698174/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -13655,7 +13655,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/118091598/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -13757,7 +13757,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Torenia_anagallis.jpg/960px-Torenia_anagallis.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -13783,7 +13783,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/176007995/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -13883,7 +13883,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/410976745/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -13957,7 +13957,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/380905471/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -14132,7 +14132,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/420545251/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -14360,7 +14360,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/767815020/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -14765,7 +14765,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/55060424/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -15049,7 +15049,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     origin: "cultivated",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Trigonella_esculenta_in_Split%2C_Croatia_20230518.jpg/960px-Trigonella_esculenta_in_Split%2C_Croatia_20230518.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -15174,7 +15174,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Tripidium_arundinaceum_-_Yu-Chang_Chen_-_540006724.jpeg/960px-Tripidium_arundinaceum_-_Yu-Chang_Chen_-_540006724.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -15226,7 +15226,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Tripidium_ravennae_kz01.jpg/960px-Tripidium_ravennae_kz01.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -15251,7 +15251,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/754001783/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -15326,7 +15326,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/159014263/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -15627,7 +15627,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/122288664/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -15652,7 +15652,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%28Typhonium%29%28cochleare%29%28%29%28p%29%28wp%29%28DTL%29%28%29%28D.T.Liddle3572%29%28%29.jpg/960px-%28Typhonium%29%28cochleare%29%28%29%28p%29%28wp%29%28DTL%29%28%29%28D.T.Liddle3572%29%28%29.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -15877,7 +15877,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/240809815/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -16254,7 +16254,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Urceolina_%C3%97_grandiflora_flower_in_Ishigaki%2C_Okinawa.jpg/960px-Urceolina_%C3%97_grandiflora_flower_in_Ishigaki%2C_Okinawa.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF],
   },
   {
@@ -16331,7 +16331,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/21759040/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF],
   },
   {
@@ -16409,7 +16409,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Urochloa_glumaris_259633923.jpg/960px-Urochloa_glumaris_259633923.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -16512,7 +16512,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Urochloa_ramosa_181533395.jpg/960px-Urochloa_ramosa_181533395.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -17041,7 +17041,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/327998751/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -17115,7 +17115,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/32/Acacia_eburnea.JPG",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -17368,7 +17368,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/451744265/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -18007,7 +18007,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     origin: "cultivated",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Vigna_pilosa.jpg/960px-Vigna_pilosa.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -18189,7 +18189,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/269127070/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -18342,7 +18342,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%E5%A6%82%E6%84%8F%E8%8D%89_Viola_arcuata_%28%E9%A6%99%E6%B8%AF%E8%A5%BF%E8%B2%A2%E7%8D%85%E5%AD%90%E6%9C%83%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83_Saikung%2C_Hong_Kong%29.jpg/960px-%E5%A6%82%E6%84%8F%E8%8D%89_Viola_arcuata_%28%E9%A6%99%E6%B8%AF%E8%A5%BF%E8%B2%A2%E7%8D%85%E5%AD%90%E6%9C%83%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83_Saikung%2C_Hong_Kong%29.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -18468,7 +18468,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/217834842/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -18493,7 +18493,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ", "কালো"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/457613288/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -18518,7 +18518,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "LC", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/183123061/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -18998,7 +18998,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Wajira_grahamiana_habitus.jpg/960px-Wajira_grahamiana_habitus.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -19174,7 +19174,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/154912513/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -19200,7 +19200,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/154912513/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -19474,7 +19474,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ", "হলুদ", "লাল"],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Wikstroemia_indica_Dee_Why.jpg/960px-Wikstroemia_indica_Dee_Why.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -19523,7 +19523,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/343428194/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -19548,7 +19548,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/373546900/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -20079,7 +20079,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/204635751/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -20537,7 +20537,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/476122784/large.jpeg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -20764,7 +20764,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/587019289/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -20789,7 +20789,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কৃষির সম্প্রসারণ ও জলবায়ু পরিবর্তন বাংলাদেশের উদ্ভিদের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/639131832/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {
@@ -20940,7 +20940,7 @@ export const CHECKLIST_PLANTS_4: Species[] = [
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, স্থানীয় পর্যায়ে রোপণ ও বনায়ন এবং আগ্রাসী প্রজাতির বিস্তার রোধ।",
     origin: "cultivated",
     conservation: "NE", colorTags: ["সবুজ"],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/593690688/large.jpg",
     dataStatus: 'partial', sources: [CVPB, POWO, GBIF, WIKIDATA],
   },
   {

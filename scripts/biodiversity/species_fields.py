@@ -1070,6 +1070,10 @@ class Sources:
         self.inat_images: dict[str, dict] = {}
         for f in sorted(glob.glob(os.path.join(OUT, "inat-*", "inat.json"))):
             self.inat_images.update(load(f))
+        # what Commons says about each of those files: categories, description, credit (verify_commons.py)
+        self.commons_verify: dict[str, dict] = {}
+        for f in sorted(glob.glob(os.path.join(OUT, "commons-*", "verify.json"))):
+            self.commons_verify.update(load(f))
 
     # -- lookups -------------------------------------------------------------------------------
     def evidence(self, key: str, name: str) -> dict | None:
@@ -1552,9 +1556,57 @@ _BASIS_RANK = {"HUMAN_OBSERVATION": 0, "LIVING_SPECIMEN": 1, "PRESERVED_SPECIMEN
 
 
 _SOURCE_RANK = {"hand": 0, "commons": 1, "inat": 2, "gbif": 3}
+# how sure the picture shows the species: 0 hand-checked, 1 named in the file's categories or a
+# research-grade iNaturalist observation, 2 named in the file's description or a GBIF record, 3 title only
+_STRENGTH = {("hand", ""): 0, ("commons", "category"): 1, ("inat", ""): 1, ("commons", "description"): 2,
+             ("gbif", ""): 2, ("commons", "title"): 3}
 _COMMONS_LICENCE = re.compile(r"^(?:cc0|public domain|pd|cc by(?:-sa)?\b)", re.I)
 _COMMONS_NO = re.compile(r"\b(?:nc|nd)\b|non-?commercial|no ?deriv", re.I)
 MEDIA_CHECKED = "২০২৬-১২-১৮"      # the day of the iNaturalist / Commons searches
+
+# A file found by its title is not always a photograph of the species. These patterns read the
+# categories, the description and the credit that verify_commons.py fetched.
+_COMMONS_DRAWING = re.compile(
+    r"botanical illustrations?|\billustrations?\b|\bdrawings?\b|\bengravings?\b|\blithographs?\b|\bplates?\b|\bprints?\b|"
+    r"\bpaintings?\b|\bsketches\b|woodcuts?|\betchings?\b|mezzotint|aquatint|chromolith|icones plantarum|icones art collection|"
+    r"paxton|curtis['’]s botanical|blanco\d|flora de filipinas|\broxburgh\b|atlas des plantes|american flora|description de l|"
+    r"monograph of oriental cicad|moths of india|fauna of british india|\bhampson\b|william lucas distant|w\. ?l\. ?distant|"
+    r"\bfmib\b|freshwater and marine image bank|century of (?:new and rare )?indian|annals of the royal botanic garden|"
+    r"history of sumatra|pd-scan|pd-art|new york public library|biodiversity heritage library|"
+    r"from gallica|planche botanique|\bdrawn by\b|\bdrawing by\b|\bdel\.[, ]|\blit\.[, ]|\bsc\.[, ]|\billustrator\b", re.I)
+_COMMONS_WOOD = re.compile(r"\bwood\b|xyloth|collection de bois|bois de", re.I)
+_COMMONS_SPECIMEN = re.compile(
+    r"herbarium|\bspecimens?\b|holotype|isotype|lectotype|syntype|paratype|collections of the .*museum|"
+    r"national museum of natural history|smithsonian institution|wiki api connector upload|naturalis biodiversity center|"
+    r"\brbins\b|beetles collection|insect collection|nmnhbotany|naturalis_biodiversity_center|mnh_da|\(am_ak", re.I)
+# "Botanical specimen in the … Garden": a living plant in a collection, not a preserved specimen
+_COMMONS_LIVING = re.compile(r"botanical gardens?|botanic garden|botanischer garten|jardin botanique|hortus botanicus|"
+                             r"conservator|greenhouse|glasshouse|arboretum|\bzoo\b|potted plants|plants in .*garden", re.I)
+# a picture of a part is shown only when the whole organism has no picture
+_COMMONS_PART = re.compile(r"basal portion|inflorescence|flowers?|leaves|\bleaf\b|fruits?|seeds?|pods?|bark|roots?|"
+                           r"\bstem\b|trunk|tuber|bulb|close-?up|detail", re.I)
+_COMMONS_UNSURE = re.compile(r"\?|unidentified|check needed|uncertain|disputed|dubious|possibly|misidentif", re.I)
+_COMMONS_CULTIVAR = re.compile(r"var[._ ]|subsp|ssp[._ ]|\bcv[._ ]|['’\"][^'’\"]{2,}['’\"]|\bcultivar", re.I)
+_COMMONS_CULTIVAR_CAT = re.compile(r"cultivars?|\([a-z]+ group\)|\bgrex\b|\bseries\b", re.I)
+# a life stage, a body part or a disease symptom instead of the organism
+_COMMONS_STAGE = re.compile(r"caterpillar|larva|pupa|\beggs?\b|\bnymphs?\b|forewing|hindwing|wing venation|preying|"
+                            r"feeding on|parasitiz|\bon the wall\b|phyllody|infected|diseased|শুঁয়োপোকা|পোকে|লার্ভা|ডিম", re.I)
+_COMMONS_STAGE_CAT = re.compile(
+    r"\(caterpillar\)|\(larva|\(pupa|\(egg|\blarvae\b|\bcaterpillars\b|\bnymphs?\b|\bgalls?\b|leaf mines|\bmines\b|"
+    r"\b(?:insects?|bees?|butterfl(?:y|ies)|moths?|beetles?|bugs?|spiders?|flies|wasps?|ants?) on\b|predation|preying|parasitoid", re.I)
+# the species is named as the background of the picture ("… found in the host plant <species>")
+_COMMONS_CONTEXT = re.compile(r"\b(?:on|upon|with|found|host|feeding|visiting|pollinating)\s*$|"
+                              r"\b(?:preying|host plants?|found (?:in|on)|feeding on|parasitiz)", re.I)
+# a plant record must not be illustrated by an animal (a homonym such as the grasshopper Erianthus
+# versicolor), an insect record not by a plant
+_ANIMAL_WORDS = re.compile(
+    r"coleoptera|lepidoptera|diptera|hemiptera|orthoptera|hymenoptera|araneae|insecta|\binsects?\b|\bmoths?\b|\bbeetles?\b|"
+    r"\bbutterfl|\bgrasshoppers?\b|\bcicadas?\b|\btrue bugs\b|\bspiders?\b|\bbees?\b|\bflies\b|\bwasps?\b|\bants?\b|"
+    r"\bdragonfl|\btermites?\b|mantodea|phasmida|neuroptera|thysanoptera|trichoptera|ephemeroptera|odonata|blattodea|"
+    r"siphonaptera|diplopoda|chilopoda|gastropoda|mollusca", re.I)
+_PLANT_WORDS = re.compile(
+    r"botanical illustrations?|\bflora\b|\bherbarium\b|\bplants? of\b|\btrees? of\b|\bflowers? of\b|\bferns?\b|\borchids?\b|"
+    r"\bgrasses\b|\bvegetation\b|\bplantae\b", re.I)
 
 
 def _usable(src: Sources, key: str, c: dict) -> bool:
@@ -1562,53 +1614,145 @@ def _usable(src: Sources, key: str, c: dict) -> bool:
     return bool(c.get("ok")) and _free_licence(c) and (key, c.get("url")) not in src.media_rejected
 
 
-def _commons_usable(src: Sources, key: str, c: dict) -> bool:
-    """A Commons file found by title / category search: a freely licensed raster on a Wikimedia host."""
+def _plain(text: str) -> str:
+    """lower case, hybrid sign and underscores removed, single spaces"""
+    return " ".join(str(text or "").lower().replace("×", " ").replace("_", " ").split())
+
+
+def _name_re(name: str) -> re.Pattern:
+    """The name as a pattern: "Aphodius (Aganocrossus) urostigma" and "(Eulophia)(bicallosa)" also match."""
+    return re.compile(r"(?<!\w)" + r"[\s()]*".join(re.escape(w) for w in name.split()) + r"(?!\w)")
+
+
+def _name_match(text: str, names: list[str]):
+    """The first place where one of the names occurs in the text (or None)."""
+    low = _plain(text)
+    best = None
+    for n in names:
+        if n:
+            m = _name_re(n).search(low)
+            if m and (best is None or m.start() < best.start()):
+                best = m
+    return best
+
+
+def _names_in(text: str, names: list[str]) -> bool:
+    return _name_match(text, names) is not None
+
+
+def commons_check(src: Sources, key: str, c: dict, names: list[str], group: str = "plants") -> dict:
+    """What is known about a Commons file that the title / category search found for a species.
+
+    Compares the file's categories, description and credit (verify_commons.py) with the species
+    name. Returns {"ok": bool, "why": str, "identity": "category" | "description" | "title" | "",
+    "kind": "photo" | "specimen" | ""}.
+    """
     url = c.get("url") or ""
     lic = (c.get("license") or "").strip()
-    return ((url.startswith("https://upload.wikimedia.org/") or url.startswith("https://thumb.wikimedia.org/"))
-            and bool(_COMMONS_LICENCE.match(lic)) and not _COMMONS_NO.search(lic)
-            and (key, url) not in src.media_rejected)
+    no = lambda why: {"ok": False, "why": why, "identity": "", "kind": ""}
+    if not (url.startswith("https://upload.wikimedia.org/") or url.startswith("https://thumb.wikimedia.org/")):
+        return no("host")
+    if not _COMMONS_LICENCE.match(lic) or _COMMONS_NO.search(lic):
+        return no("licence")
+    if (key, url) in src.media_rejected:
+        return no("rejected")
+    v = src.commons_verify.get(c.get("file") or "")
+    if not v:
+        return no("unchecked")
+    title = (c.get("file") or "")[5:]
+    cats = v.get("cats") or []
+    cat_text = " | ".join(cats + (v.get("hidden") or []))
+    everything = " | ".join([title, cat_text, v.get("artist") or "", v.get("credit") or "",
+                             v.get("desc") or "", v.get("object") or ""])
+    if _COMMONS_DRAWING.search(everything):
+        return no("drawing")
+    if _COMMONS_WOOD.search(title + " | " + cat_text):
+        return no("wood")
+    if "?" in title or _COMMONS_UNSURE.search(cat_text):
+        return no("unsure")
+    if _COMMONS_CULTIVAR.search(title) or _COMMONS_CULTIVAR_CAT.search(cat_text):
+        return no("cultivar")
+    if _COMMONS_STAGE.search(title) or _COMMONS_STAGE_CAT.search(cat_text):
+        return no("stage")
+    if (_ANIMAL_WORDS if group == "plants" else _PLANT_WORDS).search(cat_text):
+        return no("organism")
+    names = list(dict.fromkeys(_plain(n) for n in names if n))
+    m = _name_match(title, names)
+    if m and _COMMONS_CONTEXT.search(_plain(title[:m.start()])):
+        return no("stage")               # "<another thing> on / found in the host plant <the species>"
+    if any(_names_in(cat, names) for cat in cats + (v.get("hidden") or [])):
+        identity = "category"
+    elif _names_in(v.get("desc") or "", names) or _names_in(v.get("object") or "", names):
+        identity = "description"
+    elif m:
+        identity = "title"
+    else:
+        return no("other species")
+    kind = ("specimen" if _COMMONS_SPECIMEN.search(title + " | " + cat_text) and not _COMMONS_LIVING.search(cat_text)
+            else "photo")
+    return {"ok": True, "why": "", "identity": identity, "kind": kind}
+
+
+def commons_verdict(src: Sources, key: str, c: dict, names: list[str], group: str = "plants") -> dict | None:
+    """The usable Commons file for a species with its identity evidence, or None."""
+    r = commons_check(src, key, c, names, group)
+    return {"identity": r["identity"], "kind": r["kind"]} if r["ok"] else None
 
 
 def media_candidates(src: Sources, names: list[str], hand: dict | None = None,
-                     url_ok=None) -> list[tuple[dict, str]]:
+                     url_ok=None, group: str = "plants") -> list[tuple[dict, str]]:
     """Every image candidate of a species that may be shown, best first: (candidate, provider).
 
     Providers: the hand-checked register (`hand`), the Commons title / category search (`commons`),
     the iNaturalist search (`inat`) and the GBIF occurrence media (`gbif`). A Bangladesh record comes
-    first, then a living organism over a preserved specimen, then the source.
+    first, then a living organism over a preserved specimen, then the surer identification, then the
+    source.
     """
-    out: list[tuple[dict, str]] = []
+    out: list[tuple[dict, str, int, str, str]] = []
     seen: set[str] = set()
 
-    def add(key: str, c: dict, provider: str) -> None:
+    def add(key: str, c: dict, provider: str, strength: int, basis: str, scope: str) -> None:
         url = c.get("url") or c.get("image") or ""
         if not url or url in seen or (key, url) in src.media_rejected:
             return
         if provider == "commons":
-            if not _commons_usable(src, key, c) or (url_ok and not url_ok(url)):
+            if url_ok and not url_ok(url):
                 return
-            c = {**c, "basisOfRecord": c.get("basisOfRecord") or "HUMAN_OBSERVATION",
-                 "scope": c.get("scope") or "global"}
-        elif provider != "hand" and not _usable(src, key, c):
+        elif provider == "hand":
+            basis, scope = c.get("basisOfRecord") or "HUMAN_OBSERVATION", c.get("scope") or "global"
+        elif not _usable(src, key, c):
             return
         seen.add(url)
-        out.append((c, provider))
+        out.append((c, provider, strength, basis, scope))
 
     for key in names:
         if hand:
-            add(key, hand, "hand")
-        for c in (src.commons_search.get(key) or {}).get("candidates") or []:
-            add(key, c, "commons")
+            add(key, hand, "hand", _STRENGTH[("hand", "")], "", "")
+        row = src.commons_search.get(key) or {}
+        all_names = list(dict.fromkeys(_plain(n) for n in names + [row.get("name") or "", row.get("matched") or ""] if n))
+        cands = row.get("candidates") or []
+        checks = [commons_check(src, key, c, all_names, group) for c in cands]
+        # a name that Commons uses for an animal (or a plant) of another kingdom is a homonym:
+        # when one file of this species is categorised as the wrong organism and its title carries
+        # the name, every file titled with that name shows the wrong organism
+        homonyms = {n for c, x in zip(cands, checks)
+                    if x["why"] == "organism" and any(_names_in(c.get("file") or "", [n]) for n in all_names)
+                    for n in all_names}
+        kept = [(i, c, x) for i, (c, x) in enumerate(zip(cands, checks))
+                if x["ok"] and not any(_names_in(c.get("file") or "", [n]) for n in homonyms)]
+        # the whole organism before a part of it; otherwise the order of the search
+        kept.sort(key=lambda t: (1 if _COMMONS_PART.search((t[1].get("file") or "")[5:].replace("_", " ")) else 0, t[0]))
+        for _, c, x in kept:
+            c = {**c, "identity": x["identity"], "kind": x["kind"]}
+            add(key, c, "commons", _STRENGTH[("commons", x["identity"])],
+                "PRESERVED_SPECIMEN" if x["kind"] == "specimen" else "HUMAN_OBSERVATION", "global")
         for c in (src.inat_images.get(key) or {}).get("candidates") or []:
-            add(key, c, "inat")
+            add(key, c, "inat", _STRENGTH[("inat", "")], c.get("basisOfRecord") or "HUMAN_OBSERVATION",
+                c.get("scope") or "global")
         for c in (src.media.get(key) or {}).get("candidates") or []:
-            add(key, c, "gbif")
-    out.sort(key=lambda t: (0 if t[0].get("scope") == "BD" else 1,
-                            _BASIS_RANK.get(t[0].get("basisOfRecord") or "", 3),
-                            _SOURCE_RANK[t[1]]))
-    return out
+            add(key, c, "gbif", _STRENGTH[("gbif", "")], c.get("basisOfRecord") or "", c.get("scope") or "global")
+    out.sort(key=lambda t: (0 if t[4] == "BD" else 1, _BASIS_RANK.get(t[3], 3), t[2], _SOURCE_RANK[t[1]]))
+    return [(c, provider) for c, provider, *_ in out]
 
 
 def _gbif_row(pick: dict) -> dict:
@@ -1637,12 +1781,13 @@ def _inat_row(pick: dict) -> dict:
             "license": pick.get("license") or "", "licenseUrl": pick.get("licenseUrl") or "", "note": note}
 
 
-def media_image(src: Sources, names: list[str], hand: dict | None = None, url_ok=None) -> dict | None:
+def media_image(src: Sources, names: list[str], hand: dict | None = None, url_ok=None,
+                group: str = "plants") -> dict | None:
     """The best freely licensed image found for a species that has no Commons / Wikidata photo.
 
     `url_ok` lets the caller refuse a URL (the builder checks the Commons thumbnail contract).
     """
-    for c, provider in media_candidates(src, names, hand, url_ok):
+    for c, provider in media_candidates(src, names, hand, url_ok, group):
         if provider == "hand":
             return {"image": c["image"], "provider": "hand", "candidate": c}
         if provider == "commons":
@@ -1653,10 +1798,14 @@ def media_image(src: Sources, names: list[str], hand: dict | None = None, url_ok
 
 
 def gbif_image_status(src: Sources, key: str) -> str:
-    """Why a species has no image from the online sources: ok | sa_only | broken | none."""
-    if media_candidates(src, [key]):
+    """Why a species has no image from the online sources: ok | sa_only | broken | unusable | none."""
+    if media_candidates(src, [key], group="insects" if key.startswith("ci-") else "plants"):
         return "ok"
-    cands = ((src.media.get(key) or {}).get("candidates") or []) + ((src.inat_images.get(key) or {}).get("candidates") or [])
-    if any(c.get("ok") for c in cands):
+    gbif = (src.media.get(key) or {}).get("candidates") or []
+    if any(c.get("ok") for c in gbif):
         return "sa_only"
-    return "broken" if cands else "none"
+    if gbif or (src.inat_images.get(key) or {}).get("candidates"):
+        return "broken"
+    if (src.commons_search.get(key) or {}).get("candidates"):
+        return "unusable"            # files were found, none is a usable picture of the species
+    return "none"

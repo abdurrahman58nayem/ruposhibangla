@@ -582,7 +582,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/164908075/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -805,7 +805,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Adrapsa_geometroides_-_Huey_-_575711477.jpeg/960px-Adrapsa_geometroides_-_Huey_-_575711477.jpeg",
     conflictingInfo: "উইকিপিডিয়ার বিবরণে গোত্র হিসেবে Noctuidae উল্লেখ আছে, যা এই রেকর্ডের শ্রেণিবিন্যাস (Erebidae) থেকে ভিন্ন।",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
@@ -1030,7 +1030,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/179734538/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -1103,7 +1103,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/268527361/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -1201,7 +1201,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Aphodius_%28Aganocrossus%29_urostigma_Harold%2C_1862.png/960px-Aphodius_%28Aganocrossus%29_urostigma_Harold%2C_1862.png",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -1425,7 +1425,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/658669634/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -2159,7 +2159,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/373846346/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -2234,7 +2234,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://upload.wikimedia.org/wikipedia/commons/7/72/Aloa_lactinea_%281396214914%29.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -2458,7 +2458,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/410060223/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -2807,7 +2807,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Amrasca_biguttula_-_Swarochi_Tathagath_-_330223445.jpeg/960px-Amrasca_biguttula_-_Swarochi_Tathagath_-_330223445.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -2832,7 +2832,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/564910141/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -2857,7 +2857,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/270774129/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -3303,7 +3303,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/675254933/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -3623,7 +3623,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Anopheles_rossii.jpg/960px-Anopheles_rossii.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -3918,7 +3918,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/123840045/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -3992,7 +3992,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/NHMUK014092695_Anthrenus_Anthrenodes_maculifer_Reitter_HT_whole_dorsal_X_3.2.jpg/960px-NHMUK014092695_Anthrenus_Anthrenodes_maculifer_Reitter_HT_whole_dorsal_X_3.2.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -4658,7 +4658,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/247156843/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -4733,7 +4733,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Aplomya_metallica_243138740.jpg/960px-Aplomya_metallica_243138740.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -5079,7 +5079,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Archigenes_neophron_-_dhfischer_-_523176162.jpeg/960px-Archigenes_neophron_-_dhfischer_-_523176162.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -5577,7 +5577,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Arhopala_silhetensis_-_Rejoice_Gassah_-_223173067.jpeg/960px-Arhopala_silhetensis_-_Rejoice_Gassah_-_223173067.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -5777,7 +5777,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "LC", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/664760583/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -6301,7 +6301,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Aspidimorpha_miliaris.jpg/960px-Aspidimorpha_miliaris.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -6822,7 +6822,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Atrophaneura_astorion_GaroHills_Meghalaya.jpg/960px-Atrophaneura_astorion_GaroHills_Meghalaya.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -6972,7 +6972,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/609128684/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -7295,7 +7295,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://data.nhm.ac.uk/media/12d58a18-c573-4abc-b421-e20b96b50146",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -7394,7 +7394,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://data.nhm.ac.uk/media/c151731e-5a0a-4869-92f3-e16c5c3b9a03",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -7469,7 +7469,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/27959832/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -7715,7 +7715,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://data.nhm.ac.uk/media/c4d5039e-589d-4ccc-a628-69458cc9734a",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -7815,7 +7815,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/707370117/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -8214,7 +8214,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/257562253/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -8238,7 +8238,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/500950689/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -8312,7 +8312,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Bastilla_crameri.jpg/960px-Bastilla_crameri.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -8539,7 +8539,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/365254697/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -8638,7 +8638,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/460410920/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -8688,7 +8688,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Bibasis_mahintha_-_Ian_Dugdale_-_548270831.jpeg/960px-Bibasis_mahintha_-_Ian_Dugdale_-_548270831.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -9585,7 +9585,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/769764889/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -9633,7 +9633,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/455652525/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -9783,7 +9783,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/303176223/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -9933,7 +9933,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/464708542/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -10256,7 +10256,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/RZ114_Camptozada_mirabilis_%285572553336%29.jpg/960px-RZ114_Camptozada_mirabilis_%285572553336%29.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -10875,7 +10875,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Celatoxia_albidisca_%E2%80%93_White-disc_Hedge_Blue.jpg/960px-Celatoxia_albidisca_%E2%80%93_White-disc_Hedge_Blue.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -10900,7 +10900,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/350351154/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -11219,7 +11219,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/104693959/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -11343,7 +11343,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Cerynea_sumatrana_%2850983385581%29.jpg/960px-Cerynea_sumatrana_%2850983385581%29.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -11469,7 +11469,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/548776656/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -11817,7 +11817,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Chiasmia_eleonora_%2818611612829%29.jpg/960px-Chiasmia_eleonora_%2818611612829%29.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -11917,7 +11917,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/282740056/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -12016,7 +12016,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/534359097/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -12115,7 +12115,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/443026778/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -12537,7 +12537,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/27650557/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -13057,7 +13057,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/176679114/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -13132,7 +13132,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/260126858/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -13207,7 +13207,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/117762838/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -13257,7 +13257,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/155628029/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -13528,7 +13528,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "LC", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/102581725/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -13849,7 +13849,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/47527275/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -14470,7 +14470,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/760308356/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -14769,7 +14769,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/14727552/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -14968,7 +14968,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://collections.nmnh.si.edu/media/?i=15533361&h=1244",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -15680,7 +15680,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/327919616/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -15804,7 +15804,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://data.nhm.ac.uk/media/00566b55-2ca0-42f4-97a3-18e14e2912b3",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -15854,7 +15854,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/694559348/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -15928,7 +15928,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Cymatura_bizonata_%28from_projects.biodiversity.be%29_ID-757.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -15953,7 +15953,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Cyme_euprepioides_%28Walker%2C_1862%29_-_WLB_DSC_7067.jpg/960px-Cyme_euprepioides_%28Walker%2C_1862%29_-_WLB_DSC_7067.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -16101,7 +16101,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/58965430/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -16174,7 +16174,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/169056255/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -16642,7 +16642,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/130520479/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -16715,7 +16715,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/410317279/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -16789,7 +16789,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/160333526/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -16913,7 +16913,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://upload.wikimedia.org/wikipedia/commons/2/23/Diaphania_bicolor_-_lovelymon_lamin_-_83024082.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -17314,7 +17314,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/607622273/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -17363,7 +17363,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/154173716/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -17735,7 +17735,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/76634898/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -18006,7 +18006,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/175690612/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -18031,7 +18031,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/12744193/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -18377,7 +18377,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/223428529/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -18402,7 +18402,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/676907835/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -18502,7 +18502,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Tachys_politus_Motschulsky%2C_1851.png/960px-Tachys_politus_Motschulsky%2C_1851.png",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -18926,7 +18926,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/175861920/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -18951,7 +18951,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/175578431/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -19174,7 +19174,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Erebid_Moth_%28Erebus_caprimulgus%29_female_drinking_..._%2818116695924%29.jpg/960px-Erebid_Moth_%28Erebus_caprimulgus%29_female_drinking_..._%2818116695924%29.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -19695,7 +19695,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/68022321/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -19844,7 +19844,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/597171267/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -19968,7 +19968,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/379112467/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -20018,7 +20018,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Eudocima_homaena_%2833138665960%29.jpg/960px-Eudocima_homaena_%2833138665960%29.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -20292,7 +20292,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/228312770/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -20415,7 +20415,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/758532388/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -21009,7 +21009,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://collections.nmnh.si.edu/media/?i=13738804&h=1024",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -21280,7 +21280,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/751811599/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -21528,7 +21528,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/486528555/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -21552,7 +21552,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/599972469/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -21602,7 +21602,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/2857262/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -21652,7 +21652,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/649915892/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -21853,7 +21853,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/70350990/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -21951,7 +21951,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/313302132/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -22001,7 +22001,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Gametis_versicolor.jpg/960px-Gametis_versicolor.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -22099,7 +22099,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/408145328/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -22124,7 +22124,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Gastrosericus_rothneyi.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -22248,7 +22248,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Common_Yellow-breasted_Flat_%28Gerosis_bhagava%29_from_Ezhimala%2C_Kannur%2C_Kerala_01.jpg/960px-Common_Yellow-breasted_Flat_%28Gerosis_bhagava%29_from_Ezhimala%2C_Kannur%2C_Kerala_01.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -22348,7 +22348,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/553799032/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -22396,7 +22396,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/600547391/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -22495,7 +22495,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/60346669/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -22865,7 +22865,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://media01.symbiota.org/media/scan/MSU_MSUC/201511/MSUC20532_1448247542.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -22988,7 +22988,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/357403070/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -23013,7 +23013,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/49130276/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -23459,7 +23459,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "DD", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/54689078/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -23508,7 +23508,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://data.nhm.ac.uk/media/48d3babc-36eb-4d74-886a-28fc8d0fcdbd",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -23757,7 +23757,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/158104613/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -24003,7 +24003,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/331914592/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -24376,7 +24376,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/8807972/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -24476,7 +24476,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/249069641/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -24576,7 +24576,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/76834890/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -24823,7 +24823,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/412222752/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
   {
@@ -24847,7 +24847,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/15590077/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -25339,7 +25339,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/311197079/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -25364,7 +25364,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/163719101/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -25389,7 +25389,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/284064544/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -25462,7 +25462,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/149679819/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -25487,7 +25487,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://data.nhm.ac.uk/media/0ddfa847-6739-4408-8ea8-9bf4ddbcbb32",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -26007,7 +26007,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/196584780/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -26107,7 +26107,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/231950521/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -26207,7 +26207,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/454676683/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -26281,7 +26281,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/55286422/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -26381,7 +26381,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/454605391/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -26406,7 +26406,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Hypomedon_debilicornis_%28Wollaston%2C_1857%29.png/960px-Hypomedon_debilicornis_%28Wollaston%2C_1857%29.png",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -26904,7 +26904,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/77227907/large.jpeg",
     conflictingInfo: "উইকিপিডিয়ার বিবরণে গোত্র হিসেবে Cossidae উল্লেখ আছে, যা এই রেকর্ডের শ্রেণিবিন্যাস (Metarbelidae) থেকে ভিন্ন।",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIPEDIA, WIKIDATA],
   },
@@ -27474,7 +27474,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/326308781/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -27698,7 +27698,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/97438227/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -27896,7 +27896,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://data.nhm.ac.uk/media/21ed9163-b7b3-4846-bb13-ca0adb94e4a4",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -28069,7 +28069,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Close_wing_Basking_of_Lacturnea_lacturnus_%28Godart%2C_%281824%29%29_-_Orange-crowned_Cupid_%28Male%29_Butterfly_DSC_0664a_27.jpg/960px-Close_wing_Basking_of_Lacturnea_lacturnus_%28Godart%2C_%281824%29%29_-_Orange-crowned_Cupid_%28Male%29_Butterfly_DSC_0664a_27.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -28118,7 +28118,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/403078247/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -28193,7 +28193,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Lamprigera_yunnana.jpg/960px-Lamprigera_yunnana.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -28442,7 +28442,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://upload.wikimedia.org/wikipedia/commons/5/58/Lema_praeusta_-_Boson_-_547618245.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -28467,7 +28467,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Lemuriana_apicalis_%28Germar%2C1830%29%2C_Male.jpg/960px-Lemuriana_apicalis_%28Germar%2C1830%29%2C_Male.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -28589,7 +28589,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/553086983/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -28664,7 +28664,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/445639462/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN],
   },
   {
@@ -29350,7 +29350,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/572439443/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -29673,7 +29673,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/354317724/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -29698,7 +29698,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/117752556/large.jpg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
   {
@@ -29748,7 +29748,7 @@ export const CHECKLIST_INSECTS_1: Species[] = [
     threats: "প্রজাতিটির নির্দিষ্ট হুমকির তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল ধ্বংস, কীটনাশকের ব্যবহার, আলোকদূষণ ও জলবায়ু পরিবর্তন বাংলাদেশের কীটপতঙ্গের প্রধান হুমকি।",
     conservationActions: "প্রজাতিটির জন্য নির্দিষ্ট সংরক্ষণ পদক্ষেপের তথ্য এখনো সংযোজিত হয়নি। সাধারণভাবে আবাসস্থল সংরক্ষণ, কীটনাশকের যৌক্তিক ব্যবহার ও আলোকদূষণ কমানো।",
     conservation: "NE", colorTags: [],
-    image: "",
+    image: "https://inaturalist-open-data.s3.amazonaws.com/photos/280288246/large.jpeg",
     dataStatus: 'partial', sources: [GBIF, INAT, IUCN, WIKIDATA],
   },
 ]

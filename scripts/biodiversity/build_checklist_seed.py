@@ -703,12 +703,14 @@ if os.path.exists(_extra_path):
 
 # GBIF details, Wikidata facts, Wikipedia leads, Bangladesh occurrence evidence and GBIF images
 SRC = sf.Sources()
-GAP_REASON = ("Wikimedia Commons এবং GBIF-এ (বাংলাদেশের উপস্থিতি রেকর্ড, iNaturalist ও অন্যান্য উৎস) এই প্রজাতির "
-              "মুক্ত-লাইসেন্স (CC0/PD/CC BY) ছবি পাওয়া যায়নি (২০২৬-১২-১৬ অনুসন্ধান)।")
+GAP_REASON = ("Wikimedia Commons (শিরোনাম ও বিভাগ অনুসন্ধান), iNaturalist এবং GBIF-এ (বাংলাদেশের উপস্থিতি রেকর্ড ও অন্যান্য উৎস) "
+              "এই প্রজাতির মুক্ত-লাইসেন্স (CC0/PD/CC BY) ছবি পাওয়া যায়নি (২০২৬-১২-১৮ অনুসন্ধান)।")
 GAP_REASONS = {
     "sa_only": ("Wikimedia Commons-এ ছবি নেই; GBIF-এ শুধু CC BY-SA (share-alike) লাইসেন্সের ছবি পাওয়া গেছে, "
                 "যা এই প্রকল্পে ব্যবহারের সিদ্ধান্ত হয়নি (২০২৬-১২-১৬ অনুসন্ধান)।"),
     "broken": ("Wikimedia Commons-এ ছবি নেই; GBIF-এ পাওয়া ছবির ঠিকানাগুলো অকার্যকর (২০২৬-১২-১৬ যাচাই)।"),
+    "unusable": ("Wikimedia Commons-এ পাওয়া ফাইলগুলো এই প্রজাতির ব্যবহারযোগ্য ছবি নয় — চিত্র, কাঠের নমুনা, "
+                 "অথবা অন্য প্রজাতির ছবি (২০২৬-১২-১৮ যাচাই)।"),
 }
 
 
@@ -1065,7 +1067,7 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
             wiki_key=wiki.get("key") or g["names"][0],
             distribution_base=dist_base, sources=["GBIF", "IUCN"] if is_extra else None)
         if not image:
-            photo = online_photo(slug, name_bn, [sci] + g["names"])
+            photo = online_photo(slug, name_bn, [sci] + g["names"], group="insects")
             if photo:
                 # a photograph found online becomes the main image; its credit goes to the licence register
                 image = photo["image"]
@@ -1182,13 +1184,13 @@ def real_photo_row(p: dict, slug: str, name_bn: str) -> dict:
 PHOTO_STATS = {"hand": "real_photo", "commons": "commons_photo", "inat": "inat_photo", "gbif": "gbif_image"}
 
 
-def online_photo(slug: str, name_bn: str, names: list[str]) -> dict | None:
+def online_photo(slug: str, name_bn: str, names: list[str], group: str = "plants") -> dict | None:
     """The photograph the online sources have for a species: `{"image", "row", "provider"}`.
 
     The hand-checked register, the Commons title / category search, the iNaturalist search and the
     GBIF occurrence media are compared in one list — a Bangladesh record first.
     """
-    found = sf.media_image(SRC, names, hand=hand_candidate(slug), url_ok=commons_url_ok)
+    found = sf.media_image(SRC, names, hand=hand_candidate(slug), url_ok=commons_url_ok, group=group)
     if not found:
         return None
     provider, c = found["provider"], found["candidate"]
@@ -1196,6 +1198,8 @@ def online_photo(slug: str, name_bn: str, names: list[str]) -> dict | None:
         row = real_photo_row(c, slug, name_bn)
     elif provider == "commons":
         row = media_entry(found["image"], c, slug, name_bn, checked=sf.MEDIA_CHECKED)
+        how = {"category": "ফাইলের বিভাগে", "description": "ফাইলের বিবরণে", "title": "ফাইলের নামে"}[c["identity"]]
+        row["note"] += f"; প্রজাতির নাম {how} পাওয়া গেছে" + ("; সংরক্ষিত নমুনা" if c.get("kind") == "specimen" else "")
     else:
         row = {**found["license"], "subject": name_bn, "slug": slug, "kind": "image", "verified": True}
     return {"image": found["image"], "row": row, "provider": provider}
