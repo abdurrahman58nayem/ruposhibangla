@@ -1,16 +1,18 @@
 # Species illustrations — realistic style, still not photographs
 
-These ten images are AI-assisted illustrations made for this project (second batch, 2026-12-10).
+The first ten images here are AI-assisted illustrations made for this project (second batch,
+2026-12-10); seven more were added on 2026-12-18 (see “List-1 species” below).
 They were made to look like real photographs, but each one is an **illustration** of a species for
 which no usable free-licensed (CC0 / CC BY / CC BY-SA) photograph could be found. They are **not**
 documentary photographs of any specimen and must never be presented as such.
 
-Every file is a 1200×800 JPEG. Each was generated from a text prompt only — no existing photograph or
-illustration was supplied as input. The prompts were written from the diagnostic features recorded in
-the species record and from the description in the Marine Biodiversity Portal of Bangladesh (body
-shape, fin counts, colour pattern); for *Bembrops caudimacula*, which has no portal page, from
-FishBase. The original renders (1376×768, one 1408×768) were scaled to 1200 px wide and placed on a
-1200×800 canvas; the remaining strip is a blurred, feathered extension of the picture itself.
+Every file is a 1200×800 JPEG, generated from a text prompt only — no existing photograph or
+illustration was supplied as input. For the first ten, the prompts were written from the diagnostic
+features recorded in the species record and from the description in the Marine Biodiversity Portal of
+Bangladesh (body shape, fin counts, colour pattern); for *Bembrops caudimacula*, which has no portal
+page, from FishBase. The original renders (1376×768, one 1408×768) were scaled to 1200 px wide and
+placed on a 1200×800 canvas; the remaining strip is a blurred, feathered extension of the picture
+itself.
 
 | File | Species | Why there was no photograph |
 |---|---|---|
@@ -51,6 +53,26 @@ How the site treats them:
 
 When a real, freely licensed photograph becomes available, point the species' `image` at it,
 then delete the illustration file and its credit record.
+
+## List-1 species (from 2026-12-18)
+
+Seven more files were made for species added from list 1. For each of them the search of 2026-12-18
+found no usable free-licensed photograph.
+
+| File | Species | Record |
+|---|---|---|
+| `tera.jpg` | টেরা *Barbonymus terio* | species |
+| `kakile.jpg` | কাকিলে *Acanthocobitis botia* | species |
+| `tara-bain.jpg` | তারা বাইন *Macrognathus aculeatus* | species |
+| `ostar.jpg` | ওস্টার *Crassostrea* | genus (no single species) |
+| `tara-machh.jpg` | তারা মাছ *Asterias* | genus (no single species) |
+| `octopus.jpg` | অক্টোপাস *Octopus* | genus (no single species) |
+| `millipede.jpg` | মিলিপিড *Julus* | genus (no single species) |
+
+Each is a 1200×800 JPEG made the same way as the first ten: the picture was generated from a text
+prompt alone, written from the diagnostic features in the species record (body shape, colour pattern,
+habitat), and the scene around the animal (water, bottom, plants) is invented. For the four
+genus-level records the picture shows the general form of the genus, not a particular species.
 
 ## Checklist species (from 2026-12-17)
 

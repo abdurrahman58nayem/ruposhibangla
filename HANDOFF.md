@@ -7,9 +7,9 @@
 
 ## ০) এক লাইনে বর্তমান অবস্থা
 
-জ্ঞানভান্ডারে **<!-- stats:records -->৮৬২৩<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->৩৯৩১<!-- /stats --> — মাছ <!-- stats:fish -->৩৯৮<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->৪৬৩৬<!-- /stats -->, স্থান <!-- stats:places -->৫০<!-- /stats -->, সাহিত্য <!-- stats:literature -->৬<!-- /stats -->) · **ছবি <!-- stats:withImage -->৭৪৯৮<!-- /stats -->/<!-- stats:records -->৮৬২৩<!-- /stats -->** (<!-- stats:imageGaps -->১১২৫<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
-**ভিডিও-এন্ট্রি <!-- stats:videos -->১৯৩<!-- /stats -->** (১৫৬ কমন্স সিড + ৩৭ ওয়েব) · তথ্যের অবস্থা: **<!-- stats:verified -->১৮৯১<!-- /stats --> verified**, <!-- stats:review -->২৯<!-- /stats --> review, <!-- stats:identityUncertain -->৬<!-- /stats --> identity_uncertain, <!-- stats:needsCorrection -->১<!-- /stats --> needs_correction ·
-মিডিয়া-ক্রেডিট **<!-- stats:credits -->৭৪৮৫<!-- /stats -->** (<!-- stats:creditsVerified -->৭৪৭৭<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৮<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
+জ্ঞানভান্ডারে **<!-- stats:records -->৮৭৩৯<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->৩৯৫১<!-- /stats --> — মাছ <!-- stats:fish -->৪০৬<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->৪৬৩৭<!-- /stats -->, স্থান <!-- stats:places -->১০৩<!-- /stats -->, সাহিত্য <!-- stats:literature -->৪৮<!-- /stats -->) · **ছবি <!-- stats:withImage -->৭৬১১<!-- /stats -->/<!-- stats:records -->৮৭৩৯<!-- /stats -->** (<!-- stats:imageGaps -->১১২৮<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
+**ভিডিও-এন্ট্রি <!-- stats:videos -->১৯৩<!-- /stats -->** (১৫৬ কমন্স সিড + ৩৭ ওয়েব) · তথ্যের অবস্থা: **<!-- stats:verified -->১৮৯১<!-- /stats --> verified**, <!-- stats:review -->৩৫<!-- /stats --> review, <!-- stats:identityUncertain -->৯<!-- /stats --> identity_uncertain, <!-- stats:needsCorrection -->১<!-- /stats --> needs_correction ·
+মিডিয়া-ক্রেডিট **<!-- stats:credits -->৭৫৯৮<!-- /stats -->** (<!-- stats:creditsVerified -->৭৫৯০<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৮<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
 
 > **সংখ্যা হাতে লিখবেন না।** ডকে `<!-- stats:key -->মান<!-- /stats -->` ব্লক থাকে; `npm run stats -- --write` সেগুলো
 > কোড থেকে হালনাগাদ করে, `npm run stats -- --check` (CI-তে) পুরোনো পেলে ব্যর্থ হয়। মোট সংখ্যার পূর্ণ টেবিল: `npm run stats`.
@@ -19,7 +19,7 @@
 
 ## ০.১) ছবি ও ভিডিও — রক্ষণাবেক্ষণ
 
-**অবস্থা: <!-- stats:withImage -->৭৪৯৮<!-- /stats -->/<!-- stats:records -->৮৬২৩<!-- /stats -->-এ ছবি আছে।** নথিভুক্ত ফাঁক: **<!-- stats:imageGaps -->১১২৫<!-- /stats -->টি**। আগে তিনটি বাদুড়ের কোনো মুক্ত-লাইসেন্স ছবি ছিল না (শুধু বিস্তার-মানচিত্র); ২০২৬-১২-১০ থেকে সেগুলোতে ও আরও সাতটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ বসেছে (`public/illustrations/species/`) — এগুলো প্রকৃত ছবি নয়। একই দিন আরও দশটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব **রিয়েলস্টিক চিত্রণ** বসেছে (`public/illustrations/species-realistic/`) — আসল ছবির মতো দেখতে হলেও প্রকৃত আলোকচিত্র নয়।
+**অবস্থা: <!-- stats:withImage -->৭৬১১<!-- /stats -->/<!-- stats:records -->৮৭৩৯<!-- /stats -->-এ ছবি আছে।** নথিভুক্ত ফাঁক: **<!-- stats:imageGaps -->১১২৮<!-- /stats -->টি**। আগে তিনটি বাদুড়ের কোনো মুক্ত-লাইসেন্স ছবি ছিল না (শুধু বিস্তার-মানচিত্র); ২০২৬-১২-১০ থেকে সেগুলোতে ও আরও সাতটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ বসেছে (`public/illustrations/species/`) — এগুলো প্রকৃত ছবি নয়। একই দিন আরও দশটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব **রিয়েলস্টিক চিত্রণ** বসেছে (`public/illustrations/species-realistic/`) — আসল ছবির মতো দেখতে হলেও প্রকৃত আলোকচিত্র নয়।
 
 ২০২৬-১২-১৮: অনলাইনে পাওয়া ১৮টি প্রকৃত আলোকচিত্র (১৩টি উদ্ভিদ, ৫টি কীটপতঙ্গ; ১২টি iNaturalist, ৫টি Wikimedia Commons, ১টি GBIF) ও GBIF/iNaturalist-এর আরও ১১টি ছবি রেকর্ডে বসেছে — ২৯টি রেকর্ডে ছবি যোগ বা বদল হয়েছে, নথিভুক্ত ফাঁক ১,৭৪৪ থেকে ১,৭২০। প্রকৃত ছবির লেখক, লাইসেন্স ও উৎসের পাতা যাচাই করে `biodiversity-work/in/real-photos.json`-এ রাখা; বাংলাদেশি ছবি আগে, না থাকলে বিদেশি (বাংলাদেশি দুটি: রাজশাহীর *Schistophleps kendricki* ও সিলেটের ১৮৩০ সালের *Acanthus leucostachyus* নমুনা)। পাঁচটি রেকর্ডে নিজস্ব চিত্রণের বদলে প্রকৃত ছবি বসেছে (দুটি হার্বেরিয়াম নমুনা); *Acacia suma*-য় শনাক্তকরণ-সংশয় থাকায় চিত্রণই রাখা হয়েছে (`in/media-rejects.json`)। `media-sample`/`media-smoke` ট্রায়াল ফাইল আর আসল ফলাফলকে ঢেকে দেয় না।
 ২০২৬-১২-১৮ (অনলাইন অনুসন্ধান): ছবিহীন ১,৭১০টি প্রজাতির জন্য GitHub Actions-এ iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, CC0/CC BY; বাংলাদেশ আগে) ও Wikimedia Commons (শিরোনাম ও বিভাগ অনুসন্ধান) চালানো হয়েছে (`biodiversity-work/out/inat-sweep-*/`, `commons-sweep-*/`, `commons-verify/`)। ৫৭২টি প্রজাতিতে প্রকৃত আলোকচিত্র বসেছে (৪২৪টি iNaturalist, ১৪৬টি Commons; বাংলাদেশি ছবি ১৩টি) এবং GBIF-এর আরও ১৩টি — নথিভুক্ত ফাঁক ১,৭১০ থেকে ১,১২৫। Commons ফাইলের শনাক্তকরণ `verify_commons.py`-র ফলাফল (বিভাগ, বিবরণ, লেখক) দেখে যাচাই করা হয়েছে: চিত্র, কাঠের নমুনা, জাত (cultivar), জীবন-চর্যার ধাপ, অন্য প্রজাতির ছবি ও সমনামী প্রাণীর ছবি বাদ দেওয়া হয়েছে (`in/media-rejects.json`-এ আরও দুটি)। ছবিগুলো চোখে দেখে যাচাই করা হয়নি — API-এর তথ্যের ভিত্তিতে যাচাই; প্রতিটি ছবির উৎসের পাতা `/credits`-এ দেওয়া আছে।
@@ -185,7 +185,7 @@ AI_PROVIDER / AI_API_KEY   ঐচ্ছিক — না দিলে লোক�
 ### D. অবকাঠামো
 - **e2e (Playwright)** যোগ করা — এখন Vitest ৩৬টি + ১৭টি চুক্তি-পরীক্ষা (CI-তে `npm audit` ও `stats:check`-ও আছে)।
 - `app/api/admin/setup`-এর `syncSpecies()` ৮টি করে সমান্তরাল upsert চালায় (আর ১৭৭৩× একক নয়)।
-- `dataStatus`-এ <!-- stats:unverified -->৬৭৩২<!-- /stats -->টি রেকর্ড verified নয় — কারণ `UNVERIFIED_REASONS`-এ; দ্বিতীয় সূত্রে যাচাই হলে সরান।
+- `dataStatus`-এ <!-- stats:unverified -->৬৮৪৮<!-- /stats -->টি রেকর্ড verified নয় — কারণ `UNVERIFIED_REASONS`-এ; দ্বিতীয় সূত্রে যাচাই হলে সরান।
 - ইন-মেমোরি রেট লিমিট শুধু `UPSTASH_*` না থাকলে — প্রোডাকশনে সেট করা ভালো।
 - sitemap এখন ভাগ করা (`/sitemap.xml` index → `/sitemap/N.xml`, প্রতি ভাগে ৫০০) — সব রেকর্ড ঢোকে।
   ভাগের আকার বদলাতে `lib/sitemap.ts`-এর `SITEMAP_CHUNK`; `tests/unit/sitemap.test.ts` রক্ষা করে।

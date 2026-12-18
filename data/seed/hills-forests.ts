@@ -3,7 +3,7 @@ const FOREST_DEPT = { title: 'বাংলাদেশ বন অধিদপ্
 const COMMONS = { title: 'Wikimedia Commons — মুক্ত-লাইসেন্স মিডিয়া', url: 'https://commons.wikimedia.org/' }
 
 type Landscape = {
-  slug: string; bn: string; en: string; category?: 'পাহাড়' | 'বনাঞ্চল'; district: string
+  slug: string; bn: string; en: string; otherNames?: string[]; category?: 'পাহাড়' | 'বনাঞ্চল'; district: string
   habitat: string; summary: string; note: string; season?: string; where?: string
 }
 
@@ -12,7 +12,7 @@ type Landscape = {
 const LANDSCAPES: Landscape[] = [
   { slug: 'chittagong-hill-tracts', bn: 'পার্বত্য চট্টগ্রাম', en: 'Chittagong Hill Tracts', category: 'পাহাড়', district: 'রাঙামাটি, খাগড়াছড়ি ও বান্দরবান', habitat: 'পাহাড়, উপত্যকা, ঝিরি ও চিরসবুজ-অর্ধচিরসবুজ বন', summary: 'বাংলাদেশের দক্ষিণ-পূর্বের বিস্তৃত পাহাড়ি ভূপ্রকৃতি—বন, নদী-ছড়া ও বহু জাতিগোষ্ঠীর নিজস্ব সংস্কৃতির আবাস।', note: 'এটি একটি ভৌগোলিক অঞ্চল; নিচে থাকা নির্দিষ্ট পাহাড়, হ্রদ ও সংরক্ষিত বনাঞ্চল আলাদা স্থান হিসেবে দেওয়া হয়েছে।', where: 'রাঙামাটি, খাগড়াছড়ি ও বান্দরবান জেলায় বিভিন্ন পর্যটন ও সংরক্ষিত এলাকা।' },
   { slug: 'sajek-valley', bn: 'সাজেক উপত্যকা', en: 'Sajek Valley', category: 'পাহাড়', district: 'রাঙামাটি (বাঘাইছড়ি)', habitat: 'পাহাড়ি উপত্যকা, বন ও ঝিরি', summary: 'রাঙামাটির উত্তরাংশের পাহাড়ি উপত্যকা; মেঘ, বনঢাকা ঢাল ও স্থানীয় জনপদের জন্য পরিচিত।', note: 'সাজেক একটি বসতিপূর্ণ পাহাড়ি পর্যটন এলাকা—একে জাতীয় উদ্যান বা অক্ষত বন হিসেবে চিহ্নিত করা হচ্ছে না।', season: 'শুষ্ক মৌসুমে যাতায়াত তুলনামূলক সহজ; বর্ষায় আবহাওয়া ও সড়কের অবস্থা যাচাই করুন।', where: 'বাঘাইছড়ি উপজেলা, রাঙামাটি।' },
-  { slug: 'keokradong', bn: 'কেওক্রাডং', en: 'Keokradong', category: 'পাহাড়', district: 'বান্দরবান', habitat: 'পাহাড়ি বন, ঝিরি ও উঁচু ঢাল', summary: 'বান্দরবানের পরিচিত উচ্চ পাহাড়ি শৃঙ্গ; ট্রেকিং রুট ও পার্বত্য ভূদৃশ্যের জন্য জনপ্রিয়।', note: 'দেশের সর্বোচ্চ শৃঙ্গের দাবিতে বিভিন্ন সময়ে ভিন্ন পরিমাপ ব্যবহৃত হয়েছে; তাই এখানে উচ্চতার র‍্যাঙ্ক দাবি করা হয়নি।', season: 'যাত্রার আগে স্থানীয় কর্তৃপক্ষের অনুমতি, আবহাওয়া ও নিরাপত্তা-নির্দেশনা যাচাই করুন।', where: 'রুমা উপজেলা, বান্দরবান।' },
+  { slug: 'keokradong', bn: 'কেওক্রাডং', en: 'Keokradong', otherNames: ['ক্যাকরাইডং'], category: 'পাহাড়', district: 'বান্দরবান', habitat: 'পাহাড়ি বন, ঝিরি ও উঁচু ঢাল', summary: 'বান্দরবানের পরিচিত উচ্চ পাহাড়ি শৃঙ্গ; ট্রেকিং রুট ও পার্বত্য ভূদৃশ্যের জন্য জনপ্রিয়।', note: 'দেশের সর্বোচ্চ শৃঙ্গের দাবিতে বিভিন্ন সময়ে ভিন্ন পরিমাপ ব্যবহৃত হয়েছে; তাই এখানে উচ্চতার র‍্যাঙ্ক দাবি করা হয়নি।', season: 'যাত্রার আগে স্থানীয় কর্তৃপক্ষের অনুমতি, আবহাওয়া ও নিরাপত্তা-নির্দেশনা যাচাই করুন।', where: 'রুমা উপজেলা, বান্দরবান।' },
   { slug: 'tazing-dong', bn: 'তাজিংডং (বিজয়)', en: 'Tazing Dong', category: 'পাহাড়', district: 'বান্দরবান', habitat: 'পাহাড়ি বন ও পর্বতশ্রেণি', summary: 'বান্দরবানের দুর্গম পাহাড়ি শৃঙ্গ, স্থানীয়ভাবে তাজিংডং বা বিজয় নামে পরিচিত।', note: 'উচ্চতা ও দেশের সর্বোচ্চ শৃঙ্গ-সংক্রান্ত প্রকাশিত তথ্য উৎসভেদে আলাদা; যাচাই ছাড়া নির্দিষ্ট উচ্চতা দেখানো হয়নি।', where: 'রুমা-থানচি পাহাড়ি এলাকা, বান্দরবান।' },
   { slug: 'bogalake', bn: 'বগা লেক', en: 'Boga Lake', category: 'পাহাড়', district: 'বান্দরবান', habitat: 'পাহাড়ি হ্রদ, বন ও ঢাল', summary: 'বান্দরবানের উঁচু পাহাড়ি অঞ্চলের প্রাকৃতিক হ্রদ; পাহাড়ি জনপদ ও ট্রেকিং-পথের সঙ্গে যুক্ত।', note: 'প্রবেশ ও রাত্রিযাপনের নিয়ম পরিবর্তিত হতে পারে; স্থানীয় প্রশাসন/অনুমোদিত গাইডের নির্দেশনা মানুন।', where: 'রুমা উপজেলা, বান্দরবান।' },
   { slug: 'nilgiri-bandarban', bn: 'নীলগিরি', en: 'Nilgiri Hills', category: 'পাহাড়', district: 'বান্দরবান', habitat: 'পাহাড়ি বন, ঢাল ও মেঘাচ্ছন্ন শৃঙ্গ', summary: 'বান্দরবানের পরিচিত পাহাড়ি দর্শনস্থান; উঁচু ঢাল ও মেঘময় দৃশ্যের জন্য পরিচিত।', note: 'এটি পর্যটন-দর্শনস্থান; আশপাশের বন ও পাহাড়ি বাস্তুতন্ত্রের প্রতি সম্মান রেখে ভ্রমণ করুন।', where: 'থানচি সড়ক, বান্দরবান।' },
@@ -51,7 +51,7 @@ const LANDSCAPES: Landscape[] = [
 
 export const HILLS_AND_FORESTS: Species[] = LANDSCAPES.map((p) => ({
   slug: p.slug, type: 'sthan', group: 'pahar', category: p.category || 'পাহাড়',
-  nameBn: p.bn, nameEn: p.en, scientificName: '—', taxonomy: { kingdom: '—' },
+  nameBn: p.bn, nameEn: p.en, ...(p.otherNames ? { otherNames: p.otherNames } : {}), scientificName: '—', taxonomy: { kingdom: '—' },
   summary: p.summary,
   description: `${p.summary} ${p.note}`,
   physical: p.habitat,
@@ -78,6 +78,7 @@ export const PLACE_COMMONS_CATEGORIES: Record<string, string[]> = {
   sitakunda: ['Sitakunda_Eco_Park', 'Chandranath_Hill'],
   'chittagong-hill-tracts': ['Chittagong_Hill_Tracts'], 'sajek-valley': ['Rangamati_District', 'Sajek_Valley'],
   keokradong: ['Keokradong'], 'tazing-dong': ['Tazing_Dong'], bogalake: ['Boga_Lake'],
+  'khowai-nodi': ['Khowai_River'],
   'nilgiri-bandarban': ['Bandarban_District'], alutila: ['Khagrachhari_District', 'Alutila_Cave'],
   'satchari-national-park': ['Satchari_National_Park'], 'rema-kalenga': ['Rema-Kalenga_Wildlife_Sanctuary'],
   'chunati-wildlife-sanctuary': ['Chunati_Wildlife_Sanctuary'], 'teknaf-wildlife-sanctuary': ['Teknaf_Wildlife_Sanctuary'],

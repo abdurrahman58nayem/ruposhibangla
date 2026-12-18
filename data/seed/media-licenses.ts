@@ -12,6 +12,7 @@ import { MORE_FISH24_MEDIA } from './more-fish24'
 import { MORE_FISH25_MEDIA } from './more-fish25'
 import { MORE_FISH26_MEDIA } from './more-fish26'
 import { CHECKLIST_MEDIA_LICENSES } from './checklist-media'
+import { LIST1_MEDIA_LICENSES } from './list1-media'
 
 /**
  * মিডিয়া লাইসেন্স রেকর্ড (§12) — প্রকাশের আগে প্রতিটি ছবি/ভিডিওর উৎস, লেখক ও লাইসেন্স যাচাই করা বাধ্যতামূলক।
@@ -13378,6 +13379,9 @@ export const MEDIA_LICENSES: MediaLicense[] = [
 
   // চেকলিস্ট রেকর্ডের Commons ও GBIF ছবির ক্রেডিট (স্বয়ংক্রিয়ভাবে তৈরি)
   ...CHECKLIST_MEDIA_LICENSES,
+
+  // তালিকা-১ থেকে যোগ করা রেকর্ডের Commons ছবির ক্রেডিট (২০২৬-১২-১৮; উৎস ও লাইসেন্স যাচাইকৃত)
+  ...LIST1_MEDIA_LICENSES,
 ]
 
 /** নিবন্ধিত ছবির দ্রুত খোঁজ — একই ফাইলের প্রথম রেকর্ডটিই ফলাফল (আগের `.find`-এর মতো) */

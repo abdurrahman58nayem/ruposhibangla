@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import SmartImage from './SmartImage'
 import { licenseFor } from '@/data/seed/media-licenses'
 import { imageGapFor } from '@/data/seed/image-gaps'
+import { PLACE_COMMONS_CATEGORIES } from '@/data/seed/hills-forests'
 import PostCard from './PostCard'
 import SpeciesCard from './SpeciesCard'
 import { getRepo } from '@/lib/repo'
@@ -45,6 +46,8 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
   ])
   const relatedSpecies = related.filter((x) => x.slug !== s.slug).slice(0, 4)
   const lic = licenseFor(s.image)
+  /** স্থানের পাতায় নিচে Commons গ্যালারি দেখানো হয় কি না — ইলাস্ট্রেশনের নোট তার ওপর নির্ভর করে */
+  const hasCommonsGallery = type === 'sthan' && !!PLACE_COMMONS_CATEGORIES[s.slug]?.length
   /** §12 — নথিভুক্ত ফাঁক: ছবি পাওয়া যায়নি এমন প্রজাতির কারণ স্পষ্ট করে বলা */
   const gap = s.image ? undefined : imageGapFor(s.slug)
   const status = iucnInfo(s.conservation)
@@ -107,7 +110,9 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
           : isSpeciesIllustration
           ? 'প্রতিনিধিত্বমূলক চিত্রণ (AI-সহায়তায় তৈরি)―এটি কোনো নির্দিষ্ট নমুনার প্রকৃত ছবি নয়, প্রজাতির সাধারণ চেহারা বোঝার জন্য। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে এটি প্রতিস্থাপন করা হবে।'
           : isIllustration
-            ? 'প্রতিনিধিত্বমূলক ইলাস্ট্রেশন—এই স্থানের নির্দিষ্ট ছবি নিচের Commons গ্যালারিতে দেখুন।'
+            ? hasCommonsGallery
+              ? 'প্রতিনিধিত্বমূলক ইলাস্ট্রেশন—এই স্থানের নির্দিষ্ট ছবি নিচের Commons গ্যালারিতে দেখুন।'
+              : 'প্রতিনিধিত্বমূলক ইলাস্ট্রেশন (AI-সহায়তায় তৈরি)—এটি এই স্থানের প্রকৃত আলোকচিত্র নয়, স্থানের সাধারণ চেহারা বোঝার জন্য প্রকল্পের নিজস্ব সৃষ্টি। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে এটি প্রতিস্থাপন করা হবে।'
             : lic && !lic.verified
               ? lic.note || 'মূল ফটোগ্রাফারের নাম ও সুনির্দিষ্ট লাইসেন্স যাচাই প্রক্রিয়াধীন'
               : undefined,

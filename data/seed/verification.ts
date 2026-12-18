@@ -2,6 +2,7 @@ import type { Conservation, DataStatus, Species } from '@/lib/types'
 import { normalizeConservationBn } from '@/lib/utils'
 import { enrichSpeciesDetails } from './details/enrichment'
 import { CHECKLIST_UNVERIFIED } from './checklist-status'
+import { LIST1_UNVERIFIED_REASONS } from './list1-unverified'
 
 /**
  * প্রজাতি ও উদ্ভিদের তথ্য যাচাইকরণ (Verification Engine)
@@ -344,6 +345,8 @@ const SEED_UNVERIFIED_REASONS: Record<string, UnverifiedReason> = {
 export const UNVERIFIED_REASONS: Record<string, UnverifiedReason> = {
   ...SEED_UNVERIFIED_REASONS,
   ...CHECKLIST_UNVERIFIED,
+  // তালিকা-১ থেকে যোগ করা ১১৬টি রেকর্ড — প্রতিটির সুনির্দিষ্ট কারণ (list1-unverified.ts)
+  ...LIST1_UNVERIFIED_REASONS,
 }
 
 /** রেকর্ডটি চেকলিস্ট-ভিত্তিক (cv-/ci-) কি না — এদের যাচাইয়ের কারণ প্রজাতি-পরিচয়ের নয়, বিবরণের */

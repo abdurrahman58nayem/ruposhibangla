@@ -99,18 +99,20 @@ const L1_OVERRIDE = {
   'মাল্টা': { slug: 'kamala', note: 'সাইটে “কমলা” (Citrus reticulata) রেকর্ডে আছে — সিভিপিবি-তে Citrus sinensis এরই সমার্থক; “মাল্টা” নামটি ওই রেকর্ডের বিকল্প নামে (“মাল্টা জাতীয় কমলা”) যুক্ত।' },
   'বিষকাঁটালি': { slug: 'cv-croton-bonplandianus', note: 'প্রজাতিটি সাইটে “বন তুলসী” (Croton bonplandianus) নামে আছে। “বিষকাঁটালি” নামটি বাংলাদেশে Persicaria-র প্রজাতির জন্য প্রচলিত, তাই ওই নামে নতুন রেকর্ড করা হয়নি (সাইটে Persicaria-র ২৭টি প্রজাতির কয়েকটিতে নামটি আছে)।' },
   'কালোবিষ': { slug: 'cv-gloriosa-superba', note: 'প্রজাতিটি সাইটে “উলট চন্ডাল” (Gloriosa superba) নামে আছে। “কালোবিষ” নামে Andrographis paniculata-ও পরিচিত (সাইটে “কালমেঘ”), তাই নামটি কোনো রেকর্ডে ব্যবহার করা হয়নি।' },
-  'অ্যানোফিলিস মশা': { status: 'missing', note: 'তালিকায় Anopheles stephensi; সাইটে একই বাংলা নামে Anopheles vagus আছে। A. stephensi যোগ হয়নি (এই আমদানিতে কীটপতঙ্গের তালিকায় পাওয়া যায়নি)।' },
   'মাজরা পোকা': { slug: 'dhaner-majra-poka', note: 'তালিকায় Blatta (আরশোলার গণ) — সম্ভবত ভুল বৈজ্ঞানিক নাম; সাইটে ধানের মাজরা পোকা (Scirpophaga incertulas) আছে।' },
+  'বিল': { slug: 'bil', note: '“বিল” কোনো নির্দিষ্ট স্থান নয়, সমভূমির একটি সাধারণ জলাভূমি-ধরন; সাইটে “বিল” নামে সেই ধারণার একটি পরিচিতিমূলক রেকর্ড আছে।' },
+  'খোয়াইছড়া': { slug: 'khowai-nodi', note: 'সাইটে “খোয়াই নদী” রেকর্ডে “খোয়াইছড়া” বিকল্প নাম হিসেবে যুক্ত।' },
 }
-const L1_EXTRA_NOTE = {
-  'গ্লাডিওলাস': 'সিভিপিবি-র বাংলাদেশ উদ্ভিদ তালিকায় Gladiolus নেই এবং নামটি গণ-পর্যায়ের; যাচাইকৃত প্রজাতি-স্তরের তথ্য ছাড়া রেকর্ড করা হয়নি।',
-}
-
 // ------------------------------------------------------------------ সূচি
 const nfc = (s) => (s || '').normalize('NFC').trim()
 const norm = (s) => nfc(s).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
 const normBn = (s) => nfc(s).replace(/[()[\]{}.,;:'"“”‘’।॥\-–—_\s‌‍]+/g, '')
-const isNew = (s) => s.slug.startsWith('cv-') || s.slug.startsWith('ci-')
+// চেকলিস্ট আমদানি (cv-/ci- স্লাগ) এবং তালিকা-১ আমদানি (manifest.json-এর স্লাগ)
+const isChecklistNew = (s) => s.slug.startsWith('cv-') || s.slug.startsWith('ci-')
+const LIST1_NEW_SLUGS = new Set(
+  JSON.parse(fs.readFileSync(path.join(root, 'biodiversity-work/in/list-img/manifest.json'), 'utf8')).map((r) => r.slug),
+)
+const isNew = (s) => isChecklistNew(s) || LIST1_NEW_SLUGS.has(s.slug)
 const bySlug = new Map(SPECIES.map((s) => [s.slug, s]))
 const bySci = new Map(), bySyn = new Map(), byGenus = new Map(), byName = new Map(), byOther = new Map()
 for (const s of SPECIES) {
@@ -140,6 +142,48 @@ const LIT_PRESENT = {
   'কাজী নজরুল ইসলাম': 'নজরুলের ঝড় ও বাজপাখি',
   'জীবনানন্দ দাশ': 'জীবনানন্দের বন ও নদী',
   'সুকান্ত ভট্টাচার্য': 'সুকান্তের ধানখেত ও ছাতা',
+  'বিদ্রোহী': 'বিদ্রোহী',
+  'বনলতা সেন': 'বনলতা সেন',
+  'ধানসিঁড়ি': 'ধানসিঁড়ি',
+  'কপোতাক্ষ': 'কপোতাক্ষ',
+  'ঝরা পালা': 'ঝরা পালক',
+  'গীতাঞ্জলি': 'গীতাঞ্জলি',
+  'রেখাচিত্র': 'রেখাচিত্র',
+  'ভাটিয়ালি': 'ভাটিয়ালি',
+  'সারি': 'সারি',
+  'বাউল': 'বাউল',
+  'পালাগান': 'পালাগান',
+  'ময়মনসিংহ গীতিকা': 'ময়মনসিংহ গীতিকা',
+  'পুঁথি': 'পুঁথি',
+  'রামায়ণ': 'রামায়ণ',
+  'মহাভারত': 'মহাভারত',
+  'মনসামঙ্গল': 'মনসামঙ্গল',
+  'চণ্ডীমঙ্গল': 'চণ্ডীমঙ্গল',
+  'অন্নদামঙ্গল': 'অন্নদামঙ্গল',
+  'বিষাদসিন্ধু': 'বিষাদসিন্ধু',
+  'অগ্নিবীণা': 'অগ্নিবীণা',
+  'সোনার তরী': 'সোনার তরী',
+  'ধূসর পাণ্ডুলিপি': 'ধূসর পাণ্ডুলিপি',
+  'নৌকা': 'নৌকাযাত্রা',
+  'আবার আসিব ফিরে': 'আবার আসিব ফিরে',
+  'বাংলার মুখ আমি দেখিয়াছি': 'বাংলার মুখ আমি দেখিয়াছি',
+  'আঠারো বছর বয়স': 'আঠারো বছর বয়স',
+  'নির্ঝরের স্বপ্নভঙ্গ': 'নির্ঝরের স্বপ্নভঙ্গ',
+  'আল মাহমুদ': 'আল মাহমুদ',
+  'শামসুর রাহমান': 'শামসুর রাহমান',
+  'হুমায়ূন আহমেদ': 'হুমায়ূন আহমেদ',
+  'সত্যজিৎ রায়': 'সত্যজিৎ রায়',
+  'বিভূতিভূষণ বন্দ্যোপাধ্যায়': 'বিভূতিভূষণ বন্দ্যোপাধ্যায়',
+  'শরৎচন্দ্র': 'শরৎচন্দ্র',
+  'বঙ্কিমচন্দ্র': 'বঙ্কিমচন্দ্র',
+  'মাইকেল মধুসূদন': 'মাইকেল মধুসূদন',
+  'ফররুখ আহমদ': 'ফররুখ আহমদ',
+  'শহীদ কাদরী': 'শহীদ কাদরী',
+  'নির্মলেন্দু গুণ': 'নির্মলেন্দু গুণ',
+  'আসাদ চৌধুরী': 'আসাদ চৌধুরী',
+  'আলাউদ্দিন আল আজাদ': 'আলাউদ্দিন আল আজাদ',
+  'সৈয়দ শামসুল হক': 'সৈয়দ শামসুল হক',
+  'হাসান আরিফ': 'হাসান আরিফ',
 }
 
 function findSpecies(bn, sciName) {
@@ -205,7 +249,6 @@ for (const [cat, list] of Object.entries(C)) {
       if (!row.rec && o.slug) throw new Error(`override: no record ${o.slug} for ${bn}`)
       row.note = o.note
     }
-    if (L1_EXTRA_NOTE[bn]) row.note = L1_EXTRA_NOTE[bn]
     if (kind === 'species') {
       // the same Bangla name on another record (a different species, or a genus-level record)
       const same = byName.get(normBn(bn))
@@ -224,7 +267,7 @@ const L2 = L2_NAMES.map((bn) => {
   const [sci, kind] = L2_INFO[bn]
   if (kind === 'place') {
     const rec = findPlace(bn)
-    return { bn, sci, kind, status: rec ? 'place' : 'missing', rec, added: false }
+    return { bn, sci, kind, status: rec ? 'place' : 'missing', rec, added: !!(rec && isNew(rec)) }
   }
   const f = findSpecies(bn, sci)
   const row = { bn, sci, kind, status: f.status, rec: f.rec, genusCount: f.count || 0, added: !!(f.rec && isNew(f.rec)) }
@@ -261,7 +304,7 @@ if (review) {
 // ------------------------------------------------------------------ নথি
 const reportPath = path.join(root, 'biodiversity-work/out/checklist/report.json')
 const report = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : null
-const newRecs = SPECIES.filter(isNew)
+const newRecs = SPECIES.filter(isChecklistNew)
 const newPlants = newRecs.filter((s) => s.type === 'udbhid')
 const newInsects = newRecs.filter((s) => s.group === 'kitpotongo')
 const noImage = newRecs.filter((s) => !s.image)
@@ -279,7 +322,7 @@ const bullet = (r) => `- ${r.bn}${r.sci ? ` (${r.sci})` : ''}${r.note ? ` — ${
 
 let md = `# তালিকা-১: ফাঁক-বিশ্লেষণ (বিস্তারিত)
 
-তালিকা-১-এর ${bnNum(sum(catOrder.map((c) => L1[c]), 'length') || catOrder.reduce((a, c) => a + L1[c].length, 0))}টি প্রার্থী (${bnNum(catOrder.length)}টি বিভাগ) উদ্ভিদ ও কীটপতঙ্গ আমদানির পর সাইটে কোথায় দাঁড়িয়ে আছে — কোনটি যোগ হয়েছে, কোনটি হয়নি এবং কেন। প্রতিটি সিদ্ধান্ত স্বয়ংক্রিয়ভাবে যাচাই করা হয়েছে (বৈজ্ঞানিক নাম, সমার্থক নাম, বাংলা নাম ও বিকল্প নাম মিলিয়ে); যেখানে স্বয়ংক্রিয় মিল যথেষ্ট নয়, সেখানে কারণ লেখা আছে।
+তালিকা-১-এর ${bnNum(sum(catOrder.map((c) => L1[c]), 'length') || catOrder.reduce((a, c) => a + L1[c].length, 0))}টি প্রার্থী (${bnNum(catOrder.length)}টি বিভাগ) উদ্ভিদ ও কীটপতঙ্গ আমদানি এবং তালিকা-১-এর নিজস্ব সংযোজনের পর সাইটে কোথায় দাঁড়িয়ে আছে — কোনটি যোগ হয়েছে, কোনটি হয়নি এবং কেন। প্রতিটি সিদ্ধান্ত স্বয়ংক্রিয়ভাবে যাচাই করা হয়েছে (বৈজ্ঞানিক নাম, সমার্থক নাম, বাংলা নাম ও বিকল্প নাম মিলিয়ে); যেখানে স্বয়ংক্রিয় মিল যথেষ্ট নয়, সেখানে কারণ লেখা আছে।
 
 ## সংক্ষিপ্ত ফলাফল
 
@@ -315,34 +358,46 @@ for (const r of renamed) {
   md += `| ${r.bn}${r.sci ? ` (${r.sci})` : ''} | ${label(r.rec)}${r.added ? ' — নতুন' : ''} | ${how}${r.note ? `; ${r.note}` : ''} |\n`
 }
 md += `
-“নতুন” চিহ্নিত রেকর্ডগুলো এই আমদানিতে যোগ হয়েছে। একই বাংলা নামে ভিন্ন প্রজাতি সাইটে থাকলে (যেমন অ্যানোফিলিস মশা) সেটি “যোগ হয়নি” তালিকায় দেওয়া হয়েছে।
+“নতুন” চিহ্নিত রেকর্ডগুলো উদ্ভিদ ও কীটপতঙ্গ আমদানিতে অথবা তালিকা-১-এর নিজস্ব সংযোজনে যোগ হয়েছে। একই বাংলা নামে ভিন্ন প্রজাতি সাইটে থাকলে সেটি মন্তব্যে উল্লেখ করা হয়েছে।
 
-## ৩. এই আমদানির বাইরে (মাছ, উভচর, অন্যান্য অমেরুদণ্ডী)
-
-এই আমদানিতে শুধু সংবহনী উদ্ভিদ ও কীটপতঙ্গ যোগ করা হয়েছে। নিচের প্রার্থীরা সাইটে নেই:
+## ৩. মাছ, উভচর, অন্যান্য অমেরুদণ্ডী
 
 `
-for (const r of missingIn(outScopeCats)) md += `- ${r.bn}${r.sci ? ` (${r.sci})` : ''}\n`
+const missingOut = missingIn(outScopeCats)
+if (missingOut.length) {
+  md += 'নিচের প্রার্থীরা সাইটে নেই:\n\n'
+  for (const r of missingOut) md += `- ${r.bn}${r.sci ? ` (${r.sci})` : ''}\n`
+} else {
+  md += 'এই বিভাগগুলোর সব প্রার্থী এখন সাইটে আছে।\n'
+}
 md += `
-সাইটে আগে থেকেই থাকা এই বিভাগের প্রার্থী: ${presentIn(outScopeCats).map((r) => `${r.bn}${r.added ? ' (নতুন)' : ''}`).join(' · ')}।
+এই বিভাগের প্রার্থী: ${presentIn(outScopeCats).map((r) => `${r.bn}${r.added ? ' (নতুন)' : ''}`).join(' · ')}।
 
 ## ৪. স্থান (নদী-জলাভূমি-দ্বীপ, পাহাড় ও বনাঞ্চল)
 
-সাইটে স্থানের রেকর্ড আছে (${bnNum(placeRecs.length)}টি), কিন্তু তালিকা-১-এর বেশিরভাগ নদী, বিল, দ্বীপ ও পাহাড় নেই। নিচে যেগুলো নেই:
-
-**নদী-জলাভূমি-দ্বীপ (${bnNum(count(L1['নদী-জলাভূমি-দ্বীপ'], (r) => r.status === 'missing'))}টি):** ${L1['নদী-জলাভূমি-দ্বীপ'].filter((r) => r.status === 'missing').map((r) => r.bn).join(' · ')}
-
-**পাহাড় ও বনাঞ্চল (${bnNum(count(L1['পাহাড় ও বনাঞ্চল'], (r) => r.status === 'missing'))}টি):** ${L1['পাহাড় ও বনাঞ্চল'].filter((r) => r.status === 'missing').map((r) => r.bn).join(' · ')}
-
-সাইটে আছে: ${L1['নদী-জলাভূমি-দ্বীপ'].concat(L1['পাহাড় ও বনাঞ্চল']).filter((r) => r.status !== 'missing').map((r) => `${r.bn} (“${r.rec.nameBn}”)`).join(' · ')}।
+`
+const placeRows = L1['নদী-জলাভূমি-দ্বীপ'].concat(L1['পাহাড় ও বনাঞ্চল'])
+const placeMissing = placeRows.filter((r) => r.status === 'missing')
+md += `সাইটে স্থানের রেকর্ড আছে ${bnNum(placeRecs.length)}টি। তালিকা-১-এর ${bnNum(placeRows.length)}টি স্থানের মধ্যে ${bnNum(placeRows.length - placeMissing.length)}টি সাইটে আছে, ${bnNum(placeMissing.length)}টি নেই।\n`
+if (placeMissing.length) {
+  md += `\n**নদী-জলাভূমি-দ্বীপ (${bnNum(count(L1['নদী-জলাভূমি-দ্বীপ'], (r) => r.status === 'missing'))}টি):** ${L1['নদী-জলাভূমি-দ্বীপ'].filter((r) => r.status === 'missing').map((r) => r.bn).join(' · ')}\n`
+  md += `\n**পাহাড় ও বনাঞ্চল (${bnNum(count(L1['পাহাড় ও বনাঞ্চল'], (r) => r.status === 'missing'))}টি):** ${L1['পাহাড় ও বনাঞ্চল'].filter((r) => r.status === 'missing').map((r) => r.bn).join(' · ')}\n`
+}
+md += `
+সাইটে আছে: ${placeRows.filter((r) => r.status !== 'missing').map((r) => `${r.bn} (“${r.rec.nameBn}”)${r.added ? ' — নতুন' : ''}`).join(' · ')}।
 
 ## ৫. সাহিত্য
 
-সাইটে সাহিত্য-বিষয়ক রেকর্ড আছে ${bnNum(litRecs.length)}টি। তালিকা-১-এর ${bnNum(L1['সাহিত্য'].length)}টি নামের মধ্যে ${bnNum(count(L1['সাহিত্য'], (r) => r.status !== 'missing'))}টি আছে (${L1['সাহিত্য'].filter((r) => r.status !== 'missing').map((r) => `${r.bn} → “${r.rec.nameBn}”`).join(' · ')}); বাকি ${bnNum(count(L1['সাহিত্য'], (r) => r.status === 'missing'))}টি নেই:
+`
+const litRows = L1['সাহিত্য']
+const litMissing = litRows.filter((r) => r.status === 'missing')
+md += `সাইটে সাহিত্য-বিষয়ক রেকর্ড আছে ${bnNum(litRecs.length)}টি। তালিকা-১-এর ${bnNum(litRows.length)}টি নামের মধ্যে ${bnNum(litRows.length - litMissing.length)}টি আছে (${litRows.filter((r) => r.status !== 'missing').map((r) => `${r.bn} → “${r.rec.nameBn}”${r.added ? ' — নতুন' : ''}`).join(' · ')})`
+md += litMissing.length
+  ? `; বাকি ${bnNum(litMissing.length)}টি নেই:\n\n${litMissing.map((r) => r.bn).join(' · ')}।\n`
+  : '। কোনো নাম বাকি নেই।\n'
+md += `
 
-${L1['সাহিত্য'].filter((r) => r.status === 'missing').map((r) => r.bn).join(' · ')}।
-
-## ৬. আমদানির সীমাবদ্ধতা
+## ৬. উদ্ভিদ ও কীটপতঙ্গ আমদানির সীমাবদ্ধতা
 
 `
 const p = report ? report.plants : {}

@@ -4,7 +4,8 @@
  * দুই ধরনের ফাইল আছে, দুটিই AI-সহায়তায় তৈরি এবং প্রকল্পের জন্যই রাখা:
  *
  * ১) `public/illustrations/landscapes/` — তিনটি ছবি শুধু **সাধারণ দৃষ্টান্ত**:
- *    কোনও নির্দিষ্ট নদী/বন/পাহাড়ের বাস্তব ছবি নয়।
+ *    কোনও নির্দিষ্ট নদী/বন/পাহাড়ের বাস্তব ছবি নয়; এবং তালিকা-১ থেকে যোগ করা তিনটি স্থানের
+ *    (খোয়াই নদী, সাতভাইখুম, দেবতার পাহাড়) প্রতিনিধিত্বমূলক চিত্রণ — নির্দিষ্ট স্থানের বাস্তব ছবি নয়।
  * ২) `public/illustrations/species/` — যেসব প্রজাতির কোনো মুক্ত-লাইসেন্স (CC0 / CC BY / CC BY-SA)
  *    ছবি পাওয়া যায়নি, তাদের **প্রতিনিধিত্বমূলক চিত্রণ**: কোনো নির্দিষ্ট নমুনার প্রকৃত ছবি নয়,
  *    প্রজাতির সাধারণ চেহারা বোঝার জন্য।
@@ -130,6 +131,14 @@ const REALISTIC_ILLUSTRATIONS: { slug: string; subject: string }[] = [
   { slug: 'two-spined-yellowtail-stargazer', subject: 'সোনালী তারামুখী (Uranoscopus cognatus) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
   { slug: 'fuscomaculatus-stargazer', subject: 'ফুসকোম্যাকুলেটাস স্টারগেজার (Uranoscopus fuscomaculatus) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
   { slug: 'guttatus-stargazer', subject: 'ফোটন মাছ (Uranoscopus guttatus) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
+  // তালিকা-১ থেকে যোগ করা রেকর্ড (২০২৬-১২-১৮) — মুক্ত-লাইসেন্সের ব্যবহারযোগ্য ছবি পাওয়া যায়নি
+  { slug: 'tera', subject: 'টেরা (Barbonymus terio) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
+  { slug: 'kakile', subject: 'কাকিলে (Acanthocobitis botia) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
+  { slug: 'tara-bain', subject: 'তারা বাইন (Macrognathus aculeatus) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
+  { slug: 'ostar', subject: 'ওস্টার (Crassostrea) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
+  { slug: 'tara-machh', subject: 'তারা মাছ (Asterias) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
+  { slug: 'octopus', subject: 'অক্টোপাস (Octopus) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
+  { slug: 'millipede', subject: 'মিলিপিড (Julus) — রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়' },
 ]
 
 const REALISTIC_ILLUSTRATION_LICENSES: MediaLicense[] = REALISTIC_ILLUSTRATIONS.map((entry) => ({
@@ -144,9 +153,39 @@ const REALISTIC_ILLUSTRATION_LICENSES: MediaLicense[] = REALISTIC_ILLUSTRATIONS.
   note: REALISTIC_NOTE,
 }))
 
+/* ------------------------------------------------------------------ */
+/* তালিকা-১ থেকে যোগ করা স্থানের প্রতিনিধিত্বমূলক চিত্রণ (২০২৬-১২-১৮)    */
+/* ------------------------------------------------------------------ */
+
+const PLACE_CREDIT = 'রূপসী বাংলা — প্রকল্পের জন্য তৈরি প্রতিনিধিত্বমূলক চিত্রণ (AI-সহায়তায়; প্রকৃত আলোকচিত্র নয়)'
+const PLACE_SOURCE = '/illustrations/landscapes/README.md'
+
+/**
+ * প্রতিটি এন্ট্রির ফাইল: `public/illustrations/landscapes/<slug>.jpg`।
+ * নির্দিষ্ট স্থানের নামে বসানো হলেও এগুলো সেই স্থানের বাস্তব ছবি নয় — স্থানের সাধারণ চেহারা বোঝার জন্য তৈরি।
+ */
+const PLACE_ILLUSTRATIONS: { slug: string; nameBn: string; scene: string }[] = [
+  { slug: 'khowai-nodi', nameBn: 'খোয়াই নদী', scene: 'পাহাড়ি নদী' },
+  { slug: 'satbhai-khum', nameBn: 'সাতভাইখুম', scene: 'পাহাড়ি খুম (জলপ্রপাত)' },
+  { slug: 'debota-pahar', nameBn: 'দেবতার পাহাড়', scene: 'পাহাড়ি ঢাল ও ঝিরি' },
+]
+
+const PLACE_ILLUSTRATION_LICENSES: MediaLicense[] = PLACE_ILLUSTRATIONS.map((entry) => ({
+  file: `/illustrations/landscapes/${entry.slug}.jpg`,
+  subject: `${entry.nameBn} — প্রতিনিধিত্বমূলক চিত্রণ, প্রকৃত ছবি নয়`,
+  slug: entry.slug,
+  kind: 'image',
+  credit: PLACE_CREDIT,
+  source: PLACE_SOURCE,
+  license: LICENSE,
+  verified: true,
+  note: `প্রতিনিধিত্বমূলক চিত্রণ (AI-সহায়তায় তৈরি) — এটি ${entry.nameBn}-এর প্রকৃত আলোকচিত্র নয়; ${entry.scene}-এর সাধারণ চেহারা বোঝার জন্য প্রকল্পের নিজস্ব সৃষ্টি। দৃশ্যপট কাল্পনিক। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে একই পথে ফাইলটি প্রতিস্থাপন করুন।`,
+}))
+
 export const ILLUSTRATION_LICENSES: MediaLicense[] = [
   ...LANDSCAPE_ILLUSTRATION_LICENSES,
   ...SPECIES_ILLUSTRATION_LICENSES,
   ...REALISTIC_ILLUSTRATION_LICENSES,
+  ...PLACE_ILLUSTRATION_LICENSES,
   ...CHECKLIST_ILLUSTRATION_LICENSES,
 ]

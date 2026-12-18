@@ -35,7 +35,35 @@ export type SpeciesImageGap = {
  * চেকলিস্ট-ভিত্তিক নতুন রেকর্ডগুলোর নথিভুক্ত ফাঁক (স্বয়ংক্রিয়ভাবে তৈরি)।
  * কারণগুলো প্রজাতিভেদে সুনির্দিষ্ট — কোন উৎসে কী পাওয়া যায়নি।
  */
-export const SPECIES_IMAGE_GAPS: SpeciesImageGap[] = [...CHECKLIST_IMAGE_GAPS]
+/**
+ * তালিকা-১ থেকে যোগ করা সাহিত্য-রেকর্ড যাদের কোনো ছবি নেই (২০২৬-১২-১৮)।
+ * মুক্ত-লাইসেন্সের প্রাসঙ্গিক ছবি পাওয়া যায়নি এবং প্রকল্পের চিত্রণও তৈরি করা হয়নি।
+ */
+const LIST1_IMAGE_GAPS: SpeciesImageGap[] = [
+  {
+    slug: 'rekhachitra',
+    nameBn: 'রেখাচিত্র',
+    scientificName: '—',
+    reason:
+      'আবুল ফজলের “রেখাচিত্র” গ্রন্থের মুক্ত-লাইসেন্সের প্রাসঙ্গিক ছবি (প্রচ্ছদ বা পাণ্ডুলিপি) ২০২৬-১২-১৮-এর অনুসন্ধানে পাওয়া যায়নি; প্রকল্পের নিজস্ব চিত্রণও তৈরি করা হয়নি।',
+  },
+  {
+    slug: 'farrukh-ahmad',
+    nameBn: 'ফররুখ আহমদ',
+    scientificName: '—',
+    reason:
+      'ফররুখ আহমদের মুক্ত-লাইসেন্সের প্রামাণ্য প্রতিকৃতি ২০২৬-১২-১৮-এর অনুসন্ধানে পাওয়া যায়নি; প্রকল্পের নিজস্ব চিত্রণও তৈরি করা হয়নি।',
+  },
+  {
+    slug: 'hasan-arif',
+    nameBn: 'হাসান আরিফ',
+    scientificName: '—',
+    reason:
+      '“হাসান আরিফ” নামে কোনো কবি বা লেখকের পরিচয় নির্ভরযোগ্য উৎসে পাওয়া যায়নি, তাই কারও প্রতিকৃতি বসানো হয়নি; মুক্ত-লাইসেন্সের ছবিও নেই।',
+  },
+]
+
+export const SPECIES_IMAGE_GAPS: SpeciesImageGap[] = [...CHECKLIST_IMAGE_GAPS, ...LIST1_IMAGE_GAPS]
 
 export const SPECIES_IMAGE_GAP_SLUGS: string[] = SPECIES_IMAGE_GAPS.map((g) => g.slug)
 
