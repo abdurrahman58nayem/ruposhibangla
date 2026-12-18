@@ -1,93 +1,9 @@
 [
   {
-    "name": "probe-variants",
-    "script": "probe_variants.py",
-    "args": "--job probe-variants --from media-plants-e0 --from media-plants-e1 --from media-plants-e2 --from media-plants-e3 --from media-insects-b0 --from media-insects-b1 --per-host 1",
-    "timeout": 25,
-    "stepTimeout": 20
-  },
-  {
-    "name": "inat-sweep-01",
-    "script": "fetch_inat_images.py",
-    "args": "--input biodiversity-work/in/sweep-01.json --job inat-sweep-01",
-    "timeout": 120,
-    "stepTimeout": 110
-  },
-  {
-    "name": "inat-sweep-02",
-    "script": "fetch_inat_images.py",
-    "args": "--input biodiversity-work/in/sweep-02.json --job inat-sweep-02",
-    "timeout": 120,
-    "stepTimeout": 110
-  },
-  {
-    "name": "inat-sweep-03",
-    "script": "fetch_inat_images.py",
-    "args": "--input biodiversity-work/in/sweep-03.json --job inat-sweep-03",
-    "timeout": 120,
-    "stepTimeout": 110
-  },
-  {
-    "name": "inat-sweep-04",
-    "script": "fetch_inat_images.py",
-    "args": "--input biodiversity-work/in/sweep-04.json --job inat-sweep-04",
-    "timeout": 120,
-    "stepTimeout": 110
-  },
-  {
-    "name": "inat-sweep-05",
-    "script": "fetch_inat_images.py",
-    "args": "--input biodiversity-work/in/sweep-05.json --job inat-sweep-05",
-    "timeout": 120,
-    "stepTimeout": 110
-  },
-  {
-    "name": "inat-sweep-06",
-    "script": "fetch_inat_images.py",
-    "args": "--input biodiversity-work/in/sweep-06.json --job inat-sweep-06",
-    "timeout": 120,
-    "stepTimeout": 110
-  },
-  {
-    "name": "inat-sweep-07",
-    "script": "fetch_inat_images.py",
-    "args": "--input biodiversity-work/in/sweep-07.json --job inat-sweep-07",
-    "timeout": 120,
-    "stepTimeout": 110
-  },
-  {
-    "name": "inat-sweep-08",
-    "script": "fetch_inat_images.py",
-    "args": "--input biodiversity-work/in/sweep-08.json --job inat-sweep-08",
-    "timeout": 120,
-    "stepTimeout": 110
-  },
-  {
-    "name": "commons-sweep-1",
-    "script": "fetch_commons_search.py",
-    "args": "--input biodiversity-work/in/sweep-01.json --input biodiversity-work/in/sweep-02.json --job commons-sweep-1",
-    "timeout": 90,
-    "stepTimeout": 80
-  },
-  {
-    "name": "commons-sweep-2",
-    "script": "fetch_commons_search.py",
-    "args": "--input biodiversity-work/in/sweep-03.json --input biodiversity-work/in/sweep-04.json --job commons-sweep-2",
-    "timeout": 90,
-    "stepTimeout": 80
-  },
-  {
-    "name": "commons-sweep-3",
-    "script": "fetch_commons_search.py",
-    "args": "--input biodiversity-work/in/sweep-05.json --input biodiversity-work/in/sweep-06.json --job commons-sweep-3",
-    "timeout": 90,
-    "stepTimeout": 80
-  },
-  {
-    "name": "commons-sweep-4",
-    "script": "fetch_commons_search.py",
-    "args": "--input biodiversity-work/in/sweep-07.json --input biodiversity-work/in/sweep-08.json --job commons-sweep-4",
-    "timeout": 90,
-    "stepTimeout": 80
+    "name": "commons-verify",
+    "script": "verify_commons.py",
+    "args": "--from commons-sweep-1 --from commons-sweep-2 --from commons-sweep-3 --from commons-sweep-4 --job commons-verify",
+    "timeout": 40,
+    "stepTimeout": 35
   }
 ]
