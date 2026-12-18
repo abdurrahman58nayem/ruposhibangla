@@ -4,6 +4,7 @@ import { getSession } from '@/lib/auth'
 import { slugify } from '@/lib/utils'
 import { CATEGORIES } from '@/lib/categories'
 import type { Species, SpeciesType, GroupId, DataStatus } from '@/lib/types'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -143,6 +144,8 @@ function inferGroup(type: SpeciesType, category?: string): GroupId {
  * অনুমতি না দিলে সেটি এড়িয়ে যায় এবং রিপোর্টে দেখায়।
  */
 export async function POST(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'admin-species-import')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || !['admin', 'super_admin', 'editor'].includes(session.role)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
@@ -168,7 +171,7 @@ export async function POST(req: Request) {
 
   const updateExisting = new URL(req.url).searchParams.get('update') === '1'
   const repo = getRepo()
-  const existingAll = await repo.listSpecies({ limit: 5000 })
+  const existingAll = await repo.listSpecies({ limit: 10000, fields: 'lite' })
   const bySlug = new Map(existingAll.map((s) => [s.slug, s]))
   const byName = new Map(existingAll.map((s) => [norm(s.nameBn), s]))
   const bySci = new Map(existingAll.filter((s) => s.scientificName).map((s) => [norm(s.scientificName), s]))

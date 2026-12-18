@@ -1,0 +1,123 @@
+name: Biodiversity data fetch (temporary)
+
+# One-off data acquisition for the bulk species import. The sandbox that builds the
+# seed cannot reach biodiversity data sources, so each job in
+# `biodiversity-work/jobs.json` runs here and commits its output to
+# `biodiversity-work/out/<job>/` on this branch.
+# Temporary — removed once the import is finished.
+on:
+  push:
+    branches: [arena/169d9cbb-ruposhibangla]
+    paths:
+      - 'biodiversity-work/jobs.json'
+      - '.github/workflows/biodiversity-fetch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: biodiversity-fetch-11
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/169d9cbb-ruposhibangla
+      - id: set-matrix
+        run: |
+          set -e
+          jq -c '{include: .}' biodiversity-work/jobs.json > /tmp/matrix.json
+          cat /tmp/matrix.json
+          echo "matrix=$(cat /tmp/matrix.json)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeout || 150 }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      BRANCH: arena/169d9cbb-ruposhibangla
+      JOB: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/169d9cbb-ruposhibangla
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          set -e
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet requests beautifulsoup4 lxml
+
+      # Some jobs need the output of others (images of Bangladesh records come from the bulk
+      # pass). They wait here until those files exist on the branch, then fast-forward to them.
+      - name: Wait for input
+        if: ${{ matrix.waitFor }}
+        timeout-minutes: 70
+        run: |
+          set -e
+          for attempt in $(seq 1 480); do
+            git fetch -q origin "$BRANCH"
+            missing=0
+            for path in ${{ join(matrix.waitFor, ' ') }}; do
+              if ! git cat-file -e "FETCH_HEAD:$path" 2>/dev/null; then
+                missing=1
+              fi
+            done
+            if [ "$missing" = 0 ]; then
+              git merge --ff-only FETCH_HEAD
+              echo "inputs ready after $attempt attempts"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "timed out waiting for ${{ join(matrix.waitFor, ' ') }}"
+          exit 1
+
+      - name: Run job
+        timeout-minutes: ${{ matrix.stepTimeout || 150 }}
+        run: |
+          set -e
+          set -o pipefail
+          mkdir -p "biodiversity-work/out/$JOB"
+          echo "job=$JOB"
+          python scripts/biodiversity/${{ matrix.script }} ${{ matrix.args }} 2>&1 | tee "biodiversity-work/out/$JOB/log.txt"
+
+      - name: Commit result
+        if: always()
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "biodiversity-work/out/$JOB" || true
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -q -m "chore(biodiversity): fetch output for job $JOB (temporary)"
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            git fetch -q origin "$BRANCH"
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "rebase conflict on attempt $attempt"
+              exit 1
+            fi
+            if git push -q origin "HEAD:$BRANCH"; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1

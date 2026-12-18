@@ -1,0 +1,8 @@
+species: 6
+429 from https://api.gbif.org/v1/occurrence/search — waiting 62s (attempt 1/3)
+429 from https://api.gbif.org/v1/occurrence/search — waiting 61s (attempt 1/3)
+429 from https://api.gbif.org/v1/occurrence/search — waiting 63s (attempt 1/3)
+429 from https://api.gbif.org/v1/occurrence/search — waiting 63s (attempt 1/3)
+429 from https://api.gbif.org/v1/occurrence/search — waiting 61s (attempt 1/3)
+429 from https://api.gbif.org/v1/occurrence/search — waiting 60s (attempt 1/3)
+saved 6 records {'species': 6, 'matched': 6, 'with_occurrences': 4, 'with_bengali_name': 0, 'with_bengali_description': 0, 'with_province': 0, 'with_vernacular': 5}

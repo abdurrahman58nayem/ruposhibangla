@@ -1,21 +1,18 @@
 import Link from 'next/link'
 import { Images } from 'lucide-react'
 import SmartImage from './SmartImage'
+import IllustrationBadge from './IllustrationBadge'
 import { iucnInfo, toBn } from '@/lib/utils'
 import { speciesPath, categoryLabel } from '@/lib/categories'
 import type { Species } from '@/lib/types'
 import CategoryIcon, { toneOf } from '@/components/icons/CategoryIcon'
 
-export default function SpeciesCard({ s, compact = false }: { s: Species; compact?: boolean }) {
+export default function SpeciesCard({ s, compact = false, priority = false }: { s: Species; compact?: boolean; priority?: boolean }) {
   const status = iucnInfo(s.conservation)
   const href = speciesPath(s)
   const tone = toneOf(s.group)
+  /** সংরক্ষণ-অবস্থা (ঝুঁকি) সব কার্ডে ছবির উপরে বাম দিকে দেখায় — নিচে আলাদা কোনো চিপ নেই। */
   const showIucn = s.type === 'prani' || s.type === 'udbhid' || s.conservation !== 'NE'
-  /** IUCN স্ট্যাটাস যেন কার্ডে একবারই দেখায় — ঝুঁকিপূর্ণ প্রজাতির জন্য ছবির উপরে ব্যাজ,
-   *  বাকিদের জন্য নিচের চিপ; দুই জায়গায় একসাথে কখনও নয়। */
-  const overlayIucn =
-    showIucn && (status.threatened || status.code === 'EW' || status.code === 'EX')
-  const chipIucn = showIucn && !overlayIucn
   /** মোট ছবি — প্রধান + গ্যালারি + যাচাইকৃত মিডিয়া (ডুপ্লিকেট বাদ) */
   const photoUrls = new Set<string>()
   if (s.image) photoUrls.add(s.image)
@@ -42,6 +39,7 @@ export default function SpeciesCard({ s, compact = false }: { s: Species; compac
           width={600}
           height={400}
           sizes="(max-width: 640px) 50vw, 300px"
+          priority={priority}
           className={compact ? 'aspect-[4/3] w-full' : 'aspect-[4/3] w-full'}
           imgClassName="transition duration-500 group-hover:scale-105"
         />
@@ -52,19 +50,15 @@ export default function SpeciesCard({ s, compact = false }: { s: Species; compac
           <CategoryIcon id={s.group} size={12} variant="mono" strokeWidth={2.1} />
           {s.category || categoryLabel(s.group)}
         </span>
-        {s.type === 'sthan' && s.image?.startsWith('/illustrations/landscapes/') && (
-          <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[9px] font-medium text-white backdrop-blur">
-            প্রতিনিধিত্বমূলক ইলাস্ট্রেশন
-          </span>
-        )}
+        <IllustrationBadge image={s.image} />
         {photoCount > 1 && (
           <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur">
             <Images size={11} /> {toBn(photoCount)}টি ছবি
           </span>
         )}
-        {overlayIucn && (
+        {showIucn && (
           <span
-            className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm ${status.color}`}
+            className={`absolute left-2 top-2 max-w-[calc(100%-5.5rem)] truncate rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm ${status.color}`}
             title={`${status.code} — ${status.en}: ${status.meaning}`}
           >
             {status.code} · {status.meaning}
@@ -77,18 +71,6 @@ export default function SpeciesCard({ s, compact = false }: { s: Species; compac
         </h3>
         <p className="mt-0.5 truncate text-[11.5px] italic text-black/50">{s.scientificName}</p>
         {!compact && <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-black/65">{s.summary}</p>}
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          {chipIucn && (
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${status.color}`}
-              title={`${status.code} — ${status.en}: ${status.meaning}`}
-            >
-              <span className="font-extrabold">{status.code}</span>
-              <span>·</span>
-              <span>{status.meaning}</span>
-            </span>
-          )}
-        </div>
       </div>
     </Link>
   )

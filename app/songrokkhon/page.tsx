@@ -4,7 +4,7 @@ import { ShieldCheck, ExternalLink, BookOpen, CheckCircle2, AlertTriangle } from
 import { getReadyRepo } from '@/lib/repo'
 import { IUCN, IUCN_ORDER, toBn, bnDate, excerpt } from '@/lib/utils'
 import { speciesPath } from '@/lib/categories'
-import { UNVERIFIED_REASONS, iucnUnassessedReason } from '@/data/seed/verification'
+import { UNVERIFIED_REASONS, iucnUnassessedReason, isChecklistRecord } from '@/data/seed/verification'
 import { DATA_STATUS_LABEL } from '@/lib/i18n'
 
 export const dynamic = 'force-dynamic'
@@ -19,7 +19,7 @@ const FOCUS_ORDER = ['CR', 'EN', 'VU', 'NT'] as const
 export default async function Page() {
   const repo = await getReadyRepo()
   const [all, news, coverage] = await Promise.all([
-    repo.listSpecies({ limit: 5000 }),
+    repo.listSpecies({ limit: 10000, fields: 'lite' }),
     repo.listNews({ publishedOnly: true, limit: 5 }),
     repo.coverage(),
   ])
@@ -41,6 +41,12 @@ export default async function Page() {
   const verifiedList = all.filter((s) => (s.dataStatus || 'partial') === 'verified')
   const unverifiedList = all.filter((s) => (s.dataStatus || 'partial') !== 'verified')
   const verified = verifiedList.length
+  // চেকলিস্ট-ভিত্তিক রেকর্ড হাজারের বেশি — পাতা বোঝা না করতে সেগুলোর প্রথম ৫০টি দেখানো হয়;
+  // বাকিগুলো একই কারণে যাচাইকৃত নয় এবং জ্ঞানভান্ডারে পাওয়া যায় (gyan?status=unverified)।
+  const identityUnverified = unverifiedList.filter((s) => !isChecklistRecord(s.slug))
+  const checklistUnverified = unverifiedList.filter((s) => isChecklistRecord(s.slug))
+  const shownUnverified = [...identityUnverified, ...checklistUnverified.slice(0, 50)]
+  const hiddenUnverified = unverifiedList.length - shownUnverified.length
 
   const neDdSpecies = bioSpecies.filter((s) => s.conservation === 'NE' || s.conservation === 'DD')
 
@@ -86,7 +92,7 @@ export default async function Page() {
               <AlertTriangle size={15} className="text-amber-700" /> যাচাই করা যায়নি
             </p>
             <p className="text-[11px] text-amber-900/75">
-              গণ-স্তর (spp.) বা প্রজাতি-পরিচয় অনিশ্চিত
+              পরিচয় অনিশ্চিত বা বিবরণ যাচাই বাকি
             </p>
             <p className="mt-1.5 text-2xl font-bold text-amber-950">{toBn(unverifiedList.length)}</p>
             <p className="text-[10.5px] font-medium text-amber-900">
@@ -209,12 +215,12 @@ export default async function Page() {
           <div>
             <h2 className="flex items-center gap-2 text-lg font-bold text-forest-900">
               <AlertTriangle size={19} className="text-amber-600" />
-              যে {toBn(unverifiedList.length)}টি রেকর্ড একক প্রজাতি হিসেবে যাচাই করা যায়নি — এবং কেন যাচাই করা যায়নি
+              যে {toBn(unverifiedList.length)}টি রেকর্ড এখনো পূর্ণাঙ্গ যাচাইকৃত নয় — এবং কেন
             </h2>
             <p className="mt-1 max-w-3xl text-xs leading-relaxed text-black/60">
               আমাদের জ্ঞানভান্ডারের <b>{toBn(total)}</b>টি রেকর্ডের মধ্যে <b>{toBn(verified)}টি ({toBn(Math.round((verified / Math.max(1, total)) * 100))}%)</b>{' '}
-              পূর্ণাঙ্গভাবে যাচাইকৃত। নিচের <b>{toBn(unverifiedList.length)}টি</b> রেকর্ডকে একক নিশ্চিত বন্য প্রজাতি হিসেবে{' '}
-              <b>“যাচাইকৃত”</b> দেখানো হয়নি — প্রতিটির সুনির্দিষ্ট বৈজ্ঞানিক কারণ নিচে দেওয়া হলো:
+              পূর্ণাঙ্গভাবে যাচাইকৃত। বাকি <b>{toBn(unverifiedList.length)}টি</b> রেকর্ডকে <b>“যাচাইকৃত”</b> দেখানো হয়নি:{' '}
+              প্রজাতি-পরিচয় বা বন্য উপস্থিতির অনিশ্চয়তায় <b>{toBn(identityUnverified.length)}টি</b>, আর চেকলিস্ট-ভিত্তিক রেকর্ডে বিস্তারিত বিবরণ ও বাংলা নাম মাঠপর্যায়ে যাচাই বাকি থাকায় <b>{toBn(checklistUnverified.length)}টি</b>।
             </p>
           </div>
           <Link
@@ -236,7 +242,7 @@ export default async function Page() {
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5">
-              {unverifiedList.map((s) => {
+              {shownUnverified.map((s) => {
                 const meta = UNVERIFIED_REASONS[s.slug]
                 const stLabel = DATA_STATUS_LABEL[s.dataStatus || 'partial']?.bn || s.dataStatus
                 return (
@@ -264,13 +270,25 @@ export default async function Page() {
                       </span>
                     </td>
                     <td className="p-3 leading-relaxed text-black/80">
-                      {s.conflictingInfo || meta?.reason || 'নির্দিষ্ট প্রজাতি-স্তরের উপাত্ত যাচাই বাকি।'}
+                      {meta?.reason || s.conflictingInfo || 'নির্দিষ্ট প্রজাতি-স্তরের উপাত্ত যাচাই বাকি।'}
+                      {meta?.reason && s.conflictingInfo && s.conflictingInfo !== meta.reason && (
+                        <span className="mt-1 block text-amber-900">উল্লেখ্য: {s.conflictingInfo}</span>
+                      )}
                     </td>
                   </tr>
                 )
               })}
             </tbody>
           </table>
+          {hiddenUnverified > 0 && (
+            <p className="mt-3 text-xs leading-relaxed text-black/60">
+              চেকলিস্ট-ভিত্তিক আরও <b>{toBn(hiddenUnverified)}টি</b> রেকর্ড একই কারণে এখনো পূর্ণাঙ্গ যাচাইকৃত নয় —{' '}
+              <Link href="/gyan?status=unverified" className="font-semibold text-forest-800 underline">
+                জ্ঞানভান্ডারে সব দেখুন
+              </Link>
+              ।
+            </p>
+          )}
         </div>
       </section>
 

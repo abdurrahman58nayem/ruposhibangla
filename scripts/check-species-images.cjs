@@ -27,6 +27,9 @@ async function main() {
     assert.equal(resolveSpeciesImage(s.slug, '   '), s.image)
     assert.equal(resolveSpeciesImage(s.slug, '/uploads/custom.jpg'), '/uploads/custom.jpg')
     for (const alias of s.synonyms || []) {
+      // ছবিহীন (নথিভুক্ত ফাঁক) রেকর্ডের বিকল্প নাম কোনো ছবিতে মেলে না — এটি স্বাভাবিক।
+      // অন্য সব রেকর্ডে বিকল্প নাম অবশ্যই ছবিতে মিলতে হবে (পুরোনো ডুপ্লিকেট স্লাগের নিরাপত্তা)।
+      if (!s.image && gapSlugs.has(s.slug)) continue
       assert.ok(resolveSpeciesImage(alias, ''), `legacy alias: ${alias}`)
     }
   }
@@ -40,7 +43,8 @@ async function main() {
     }
   }
   for (const file of files) {
-    if (!file.startsWith('/seed/')) continue
+    // স্থানীয় ফাইলগুলো (public/seed ও public/illustrations) sharp দিয়ে খোলা যায় কি না
+    if (!file.startsWith('/seed/') && !file.startsWith('/illustrations/')) continue
     try {
       const metadata = await sharp(path.join(root, 'public', file)).metadata()
       assert.ok(metadata.width > 0 && metadata.height > 0)

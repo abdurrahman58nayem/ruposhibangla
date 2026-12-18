@@ -1,0 +1,2 @@
+crustaceans occurrences 23617 species keys 146
+saved 146 records; ranks {'SPECIES': 146} ; top [('Scylla olivacea', 148), ('Penaeus monodon', 127), ('Macrobrachium rosenbergii', 105), ('Penaeus semisulcatus', 92), ('Penaeus indicus', 65)]

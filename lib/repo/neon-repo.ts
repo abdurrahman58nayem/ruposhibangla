@@ -1,17 +1,17 @@
-import { getSql } from '@/lib/db/client'
+import { getSql, schemaStatements } from '@/lib/db/client'
 import { resolveSpeciesImage, resolveSpeciesMedia } from '@/lib/species-image'
 import type {
   Species, Post, Comment, UserRecord, News, Jeno, SiteSettings, Stats,
-  AiQuestion, Notification, SavedItem, Report, Observation, AuditLog, CoverageRow, CoverageAggregate,
+  AiQuestion, Notification, SavedItem, Report, Observation, AuditLog, CoverageRow, CoverageAggregate, PasswordReset,
 } from '@/lib/types'
 import { normalizeCategoryName } from '@/lib/categories'
 import { mapCoverageAggregates } from '@/lib/coverage'
 import { normalizeConservationBn } from '@/lib/utils'
-import { ensureAdminUser } from '@/lib/bootstrap'
 import { DEFAULT_SETTINGS, SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } from '@/data/seed'
 import { verifySpeciesRecord } from '@/data/seed/verification'
 import type { Repo, SpeciesQuery, PostQuery, PostPage } from './types'
 import { pendingSeedSpecies, makeSyncResult, syncSummary, SEED_SPECIES_COUNT } from './seed-sync'
+import { toLiteSpecies } from './lite'
 import type { SpeciesSyncOptions } from './seed-sync'
 
 const J = (v: unknown) => JSON.stringify(v ?? [])
@@ -25,6 +25,37 @@ const P = (v: string | undefined | null): any[] => {
 }
 
 type SpeciesRow = Record<string, any>
+
+/**
+ * `password_resets` টেবিল নিশ্চিত করে — DDL এক জায়গায়ই (`db/schema.sql`); মাইগ্রেশন
+ * না চালানো থাকলেও প্রথম রিসেট অনুরোধে টেবিল তৈরি হয়। প্রতি প্রসেসে একবার।
+ */
+let resetTableReady: Promise<void> | null = null
+function ensureResetTable(): Promise<void> {
+  if (!resetTableReady) {
+    const ddl = schemaStatements().filter((s) => /^create (table|index) if not exists password_resets\b/i.test(s))
+    if (!ddl.length) return Promise.reject(new Error('db/schema.sql-এ password_resets DDL পাওয়া যায়নি'))
+    resetTableReady = (async () => {
+      const sql = getSql()
+      for (const stmt of ddl) await sql(stmt)
+    })().catch((e) => {
+      resetTableReady = null
+      throw e
+    })
+  }
+  return resetTableReady
+}
+
+function rowToReset(r: any): PasswordReset {
+  return {
+    id: r.id,
+    userId: r.user_id,
+    tokenHash: r.token_hash,
+    expiresAt: new Date(r.expires_at).toISOString(),
+    usedAt: r.used_at ? new Date(r.used_at).toISOString() : null,
+    createdAt: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
+  }
+}
 
 function parseJson<T>(v: unknown, fallback: T): T {
   try {
@@ -318,7 +349,6 @@ export const neonRepo: Repo = {
   async init() {
     const sql = getSql()
     await sql`select 1`
-    await ensureAdminUser(neonRepo)
     await seedIfEmptyNeon(neonRepo)
     await syncSpeciesOnBoot(neonRepo)
   },
@@ -334,16 +364,30 @@ export const neonRepo: Repo = {
     const grpFilter = umbrella ? null : grp
     const typeFilter = umbrella ? 'prani' : type
     const cons = q.conservation && q.conservation !== 'all' ? q.conservation : null
-    const st = q.dataStatus && q.dataStatus !== 'all' ? q.dataStatus : null
+    // 'unverified' কোনো সংরক্ষিত মান নয় — যাচাইকৃত নয় এমন সব রেকর্ড (json রেপোর মতো)
+    const unverifiedOnly = q.dataStatus === 'unverified'
+    const st = !unverifiedOnly && q.dataStatus && q.dataStatus !== 'all' ? q.dataStatus : null
     const term = q.q ? `%${q.q.trim().toLowerCase()}%` : null
-    const limit = q.limit ?? 5000
+    const limit = q.limit ?? 10000
     const offset = q.offset ?? 0
-    const rows = await sql`
-      select * from species
+    /**
+     * `fields: 'lite'` — ভারী লেখার কলামগুলো ডেটাবেজ থেকেই আনা হয় না (TOAST
+     * ডিকমপ্রেশন ও নেটওয়ার্ক ট্রান্সফার দুটোই বাঁচে)। শেপ নিশ্চিত করতে
+     * `toLiteSpecies()` দিয়ে একই ফিল্ডগুলো JS-এও বাদ দেওয়া হয়।
+     */
+    const lite = q.fields === 'lite'
+    const rows = lite
+      ? await sql`
+      select slug, type, category, "group", name_bn, name_en, scientific_name, other_names,
+        summary, habitat, diet, size_info, conservation, conservation_bn, color_tags, image,
+        gallery, poet_views, synonyms, taxonomy, origin, media, data_status, last_verified_at,
+        conflicting_info, status_locked_at, sensitive, featured, views, created_at, updated_at
+      from species
       where (${typeFilter}::text is null or type = ${typeFilter})
         and (${cat}::text is null or category = ${cat})
         and (${grpFilter}::text is null or "group" = ${grpFilter})
         and (${cons}::text is null or conservation = ${cons})
+        and (${unverifiedOnly}::boolean = false or data_status is distinct from 'verified')
         and (${st}::text is null or data_status = ${st})
         and (${term}::text is null or lower(
               name_bn || ' ' || coalesce(name_en,'') || ' ' || coalesce(scientific_name,'') || ' ' ||
@@ -354,7 +398,25 @@ export const neonRepo: Repo = {
       order by featured desc, name_bn asc, slug asc
       limit ${limit} offset ${offset}
     `
-    return asRows(rows).map(rowToSpecies)
+      : await sql`
+      select * from species
+      where (${typeFilter}::text is null or type = ${typeFilter})
+        and (${cat}::text is null or category = ${cat})
+        and (${grpFilter}::text is null or "group" = ${grpFilter})
+        and (${cons}::text is null or conservation = ${cons})
+        and (${unverifiedOnly}::boolean = false or data_status is distinct from 'verified')
+        and (${st}::text is null or data_status = ${st})
+        and (${term}::text is null or lower(
+              name_bn || ' ' || coalesce(name_en,'') || ' ' || coalesce(scientific_name,'') || ' ' ||
+              category || ' ' || coalesce(summary,'') || ' ' || coalesce(habitat,'') || ' ' || coalesce(other_names,'') || ' ' || coalesce(conservation,'') || ' ' || coalesce(conservation_bn,'')
+            ) like ${term})
+        and (${!!q.featured}::boolean = false or featured = true)
+        and (${!q.hasVideo}::boolean = true or media like '%"kind":"video"%' or media like '%"kind": "video"%')
+      order by featured desc, name_bn asc, slug asc
+      limit ${limit} offset ${offset}
+    `
+    const mapped = asRows(rows).map(rowToSpecies)
+    return lite ? mapped.map(toLiteSpecies) : mapped
   },
 
   async countSpecies(q: SpeciesQuery): Promise<number> {
@@ -668,6 +730,11 @@ export const neonRepo: Repo = {
     const rows = await sql`select * from users where id = ${id}`
     return asRows(rows)[0] ? rowToUser(asRows(rows)[0]) : null
   },
+  async getUserByEmail(email) {
+    const sql = getSql()
+    const rows = await sql`select * from users where lower(email) = ${email.trim().toLowerCase()} limit 1`
+    return asRows(rows)[0] ? rowToUser(asRows(rows)[0]) : null
+  },
   async listUsers() {
     const sql = getSql()
     const rows = await sql`select * from users order by created_at desc`
@@ -690,7 +757,39 @@ export const neonRepo: Repo = {
   async deleteUser(id) {
     const sql = getSql()
     await sql`delete from follows where user_id = ${id}`
+    // password_resets-এ user_id-তে on delete cascade আছে; টেবিল না থাকলেও যেন না আটকায়
+    try {
+      await ensureResetTable()
+      await sql`delete from password_resets where user_id = ${id}`
+    } catch {
+      /* টেবিল নেই — রিসেট ব্যবহৃত হয়নি */
+    }
     await sql`delete from users where id = ${id}`
+  },
+
+  // ---------- password reset ----------
+  async createPasswordReset(r) {
+    await ensureResetTable()
+    const sql = getSql()
+    await sql`insert into password_resets (id, user_id, token_hash, expires_at, used_at, created_at)
+      values (${r.id}, ${r.userId}, ${r.tokenHash}, ${r.expiresAt}, ${r.usedAt || null}, ${r.createdAt})`
+  },
+  async getPasswordResetByHash(tokenHash) {
+    await ensureResetTable()
+    const sql = getSql()
+    const rows = await sql`select * from password_resets where token_hash = ${tokenHash} limit 1`
+    return asRows(rows)[0] ? rowToReset(asRows(rows)[0]) : null
+  },
+  async consumePasswordReset(id) {
+    await ensureResetTable()
+    const sql = getSql()
+    const rows = await sql`update password_resets set used_at = now() where id = ${id} and used_at is null returning id`
+    return asRows(rows).length > 0
+  },
+  async deletePasswordResetsForUser(userId) {
+    await ensureResetTable()
+    const sql = getSql()
+    await sql`delete from password_resets where user_id = ${userId}`
   },
 
   // ---------- follows ----------

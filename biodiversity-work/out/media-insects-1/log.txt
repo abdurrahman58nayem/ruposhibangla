@@ -1,0 +1,88 @@
+species without image: 417 ; already done: 0 ; to do: 417 ; Bangladesh records loaded for 5557 species
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 25 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 50 of 417
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 1.1s
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 1.1s
+429 (retry-after 3s) — pausing 30s, gap now 1.3s
+429 (retry-after 3s) — pausing 30s, gap now 1.3s
+429 (retry-after 3s) — pausing 30s, gap now 1.2s
+checkpoint 75 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 100 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 125 of 417
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 150 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 175 of 417
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 1.1s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 200 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 225 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 250 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 275 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 300 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 325 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+checkpoint 350 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 375 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.0s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+checkpoint 400 of 417
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+probing 754 image URLs
+saved 417 records {'species': 417, 'matched': 392, 'with_bd': 176, 'global_only': 152, 'none': 89, 'ok': 178, 'licenses': {'CC BY-SA 4.0': 324, 'CC BY 4.0': 498, 'CC0': 51}, 'hosts': {'caos.boldsystems.org': 391, 'data.nhm.ac.uk': 145, 'assets.nrm.se': 3, 'inaturalist-open-data.s3.amazonaws.com': 307, 'medialib.naturalis.nl': 10, 'images.ala.org.au': 3, 'collections.nmnh.si.edu': 9, 'media01.symbiota.org': 1, 'moth.tbn.org.tw': 1, 'specify-media.science.ku.dk': 3}, 'specimen_only': 58} ; requests 1636 throttled 69

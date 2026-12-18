@@ -7,9 +7,9 @@
 
 ## ০) এক লাইনে বর্তমান অবস্থা
 
-জ্ঞানভান্ডারে **<!-- stats:records -->১৯১০<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->১৬৬১<!-- /stats --> — মাছ <!-- stats:fish -->৩৮১<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->১৯৩<!-- /stats -->, স্থান <!-- stats:places -->৫০<!-- /stats -->, সাহিত্য <!-- stats:literature -->৬<!-- /stats -->) · **ছবি <!-- stats:withImage -->১৯০৭<!-- /stats -->/<!-- stats:records -->১৯১০<!-- /stats -->** (<!-- stats:imageGaps -->৩<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
-**ভিডিও-এন্ট্রি <!-- stats:videos -->১৯৩<!-- /stats -->** (১৫৬ কমন্স সিড + ৩৭ ওয়েব) · তথ্যের অবস্থা: **<!-- stats:verified -->১৮৭৪<!-- /stats --> verified**, <!-- stats:review -->২৯<!-- /stats --> review, <!-- stats:identityUncertain -->৬<!-- /stats --> identity_uncertain, <!-- stats:needsCorrection -->১<!-- /stats --> needs_correction ·
-মিডিয়া-ক্রেডিট **<!-- stats:credits -->১৮৯৪<!-- /stats -->** (<!-- stats:creditsVerified -->১২২৫<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৬৬৯<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
+জ্ঞানভান্ডারে **<!-- stats:records -->৮৭৩৯<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->৩৯৫১<!-- /stats --> — মাছ <!-- stats:fish -->৪০৬<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->৪৬৩৭<!-- /stats -->, স্থান <!-- stats:places -->১০৩<!-- /stats -->, সাহিত্য <!-- stats:literature -->৪৮<!-- /stats -->) · **ছবি <!-- stats:withImage -->৭৬১১<!-- /stats -->/<!-- stats:records -->৮৭৩৯<!-- /stats -->** (<!-- stats:imageGaps -->১১২৮<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
+**ভিডিও-এন্ট্রি <!-- stats:videos -->১৯৩<!-- /stats -->** (১৫৬ কমন্স সিড + ৩৭ ওয়েব) · তথ্যের অবস্থা: **<!-- stats:verified -->১৮৯১<!-- /stats --> verified**, <!-- stats:review -->৩৫<!-- /stats --> review, <!-- stats:identityUncertain -->৯<!-- /stats --> identity_uncertain, <!-- stats:needsCorrection -->১<!-- /stats --> needs_correction ·
+মিডিয়া-ক্রেডিট **<!-- stats:credits -->৭৫৯৮<!-- /stats -->** (<!-- stats:creditsVerified -->৭৫৯০<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৮<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
 
 > **সংখ্যা হাতে লিখবেন না।** ডকে `<!-- stats:key -->মান<!-- /stats -->` ব্লক থাকে; `npm run stats -- --write` সেগুলো
 > কোড থেকে হালনাগাদ করে, `npm run stats -- --check` (CI-তে) পুরোনো পেলে ব্যর্থ হয়। মোট সংখ্যার পূর্ণ টেবিল: `npm run stats`.
@@ -19,8 +19,11 @@
 
 ## ০.১) ছবি ও ভিডিও — রক্ষণাবেক্ষণ
 
-**অবস্থা: <!-- stats:withImage -->১৯০৭<!-- /stats -->/<!-- stats:records -->১৯১০<!-- /stats -->-এ ছবি আছে।** বাকি **<!-- stats:imageGaps -->৩<!-- /stats -->টি** বাদুড়ের কোনো মুক্ত-লাইসেন্স ছবি নেই (শুধু বিস্তার-মানচিত্র) —
-`data/seed/image-gaps.ts`-এ কারণসহ নথিভুক্ত, প্রজাতির পাতায় স্পষ্ট বার্তা দেখায়।
+**অবস্থা: <!-- stats:withImage -->৭৬১১<!-- /stats -->/<!-- stats:records -->৮৭৩৯<!-- /stats -->-এ ছবি আছে।** নথিভুক্ত ফাঁক: **<!-- stats:imageGaps -->১১২৮<!-- /stats -->টি**। আগে তিনটি বাদুড়ের কোনো মুক্ত-লাইসেন্স ছবি ছিল না (শুধু বিস্তার-মানচিত্র); ২০২৬-১২-১০ থেকে সেগুলোতে ও আরও সাতটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ বসেছে (`public/illustrations/species/`) — এগুলো প্রকৃত ছবি নয়। একই দিন আরও দশটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব **রিয়েলস্টিক চিত্রণ** বসেছে (`public/illustrations/species-realistic/`) — আসল ছবির মতো দেখতে হলেও প্রকৃত আলোকচিত্র নয়।
+
+২০২৬-১২-১৮: অনলাইনে পাওয়া ১৮টি প্রকৃত আলোকচিত্র (১৩টি উদ্ভিদ, ৫টি কীটপতঙ্গ; ১২টি iNaturalist, ৫টি Wikimedia Commons, ১টি GBIF) ও GBIF/iNaturalist-এর আরও ১১টি ছবি রেকর্ডে বসেছে — ২৯টি রেকর্ডে ছবি যোগ বা বদল হয়েছে, নথিভুক্ত ফাঁক ১,৭৪৪ থেকে ১,৭২০। প্রকৃত ছবির লেখক, লাইসেন্স ও উৎসের পাতা যাচাই করে `biodiversity-work/in/real-photos.json`-এ রাখা; বাংলাদেশি ছবি আগে, না থাকলে বিদেশি (বাংলাদেশি দুটি: রাজশাহীর *Schistophleps kendricki* ও সিলেটের ১৮৩০ সালের *Acanthus leucostachyus* নমুনা)। পাঁচটি রেকর্ডে নিজস্ব চিত্রণের বদলে প্রকৃত ছবি বসেছে (দুটি হার্বেরিয়াম নমুনা); *Acacia suma*-য় শনাক্তকরণ-সংশয় থাকায় চিত্রণই রাখা হয়েছে (`in/media-rejects.json`)। `media-sample`/`media-smoke` ট্রায়াল ফাইল আর আসল ফলাফলকে ঢেকে দেয় না।
+২০২৬-১২-১৮ (অনলাইন অনুসন্ধান): ছবিহীন ১,৭১০টি প্রজাতির জন্য GitHub Actions-এ iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, CC0/CC BY; বাংলাদেশ আগে) ও Wikimedia Commons (শিরোনাম ও বিভাগ অনুসন্ধান) চালানো হয়েছে (`biodiversity-work/out/inat-sweep-*/`, `commons-sweep-*/`, `commons-verify/`)। ৫৭২টি প্রজাতিতে প্রকৃত আলোকচিত্র বসেছে (৪২৪টি iNaturalist, ১৪৬টি Commons; বাংলাদেশি ছবি ১৩টি) এবং GBIF-এর আরও ১৩টি — নথিভুক্ত ফাঁক ১,৭১০ থেকে ১,১২৫। Commons ফাইলের শনাক্তকরণ `verify_commons.py`-র ফলাফল (বিভাগ, বিবরণ, লেখক) দেখে যাচাই করা হয়েছে: চিত্র, কাঠের নমুনা, জাত (cultivar), জীবন-চর্যার ধাপ, অন্য প্রজাতির ছবি ও সমনামী প্রাণীর ছবি বাদ দেওয়া হয়েছে (`in/media-rejects.json`-এ আরও দুটি)। ছবিগুলো চোখে দেখে যাচাই করা হয়নি — API-এর তথ্যের ভিত্তিতে যাচাই; প্রতিটি ছবির উৎসের পাতা `/credits`-এ দেওয়া আছে।
+নতুন কোনো প্রজাতির মুক্ত-লাইসেন্স ছবি না পাওয়া গেলে `data/seed/image-gaps.ts`-এ কারণসহ নথিভুক্ত করতে হবে — প্রজাতির পাতায় স্পষ্ট বার্তা দেখায়।
 
 | কাজ | কোথায় | কীভাবে |
 |---|---|---|
@@ -28,6 +31,8 @@
 | লেখক/লাইসেন্স যাচাই | কমন্স API `extmetadata` (`Artist` + `LicenseShortName`) | `verified: true` + `licenseUrl`; না পেলে `verified: false` (“যাচাই বাকি”) — **কখনোই কল্পিত ক্রেডিট নয়** |
 | ছবি আদৌ দেখা যাচ্ছে কিনা | `scripts/audit-species-images.cjs` | `npm run audit:images` · `-- --check` (দূরবর্তী লিংক, ইন্টারনেট দরকার) |
 | নিজস্ব সাধারণ চিত্রণ | `public/illustrations/landscapes/` + `data/seed/media-illustrations.ts` | **verified:true**, ক্রেডিট “প্রকল্পের নিজস্ব চিত্রণ” — এগুলো কোনো নির্দিষ্ট স্থানের বাস্তব ছবি নয় |
+| প্রজাতির প্রতিনিধিত্বমূলক চিত্রণ | `public/illustrations/species/` + `data/seed/media-illustrations.ts` + `data/seed/illustrated-fish1.ts` | **verified:true**, ক্রেডিট “প্রকল্পের জন্য তৈরি প্রতিনিধিত্বমূলক চিত্রণ (AI-সহায়তায়)” — কোনো নমুনার প্রকৃত ছবি নয়; কার্ডে ব্যাজ ও পাতায় নোট দেখায় |
+| প্রজাতির রিয়েলস্টিক চিত্রণ (ধাপ ২) | `public/illustrations/species-realistic/` + `data/seed/media-illustrations.ts` + `data/seed/illustrated-fish2.ts` | **verified:true**, ক্রেডিট “প্রকল্পের জন্য তৈরি রিয়েলস্টিক চিত্রণ (AI-সহায়তায়; প্রকৃত আলোকচিত্র নয়)” — কার্ডে “AI-চিত্রণ · প্রকৃত ছবি নয়” ব্যাজ, অনুসন্ধান-তালিকায় একই লেবেল ও পাতায় নোট দেখায় |
 | নথিভুক্ত ফাঁক | `data/seed/image-gaps.ts` | তালিকার বাইরে কোনো প্রজাতি ছবিহীন থাকলে **`npm test` ব্যর্থ হয়** |
 
 **নিয়ম (§12):** বিস্তার/রেঞ্জ-মানচিত্র, ডায়াগ্রাম, স্ট্যাম্প বা অন্য প্রজাতির ছবি কখনোই “প্রজাতির ছবি”
@@ -61,12 +66,38 @@
 
 ---
 
+### ১.১) ২০২৬-১২-১৫/১৬ সেশন — অপ্টিমাইজেশন ও নিরাপত্তা (সব লোকালে পরীক্ষিত)
+
+| কাজ | কোথায় | অবস্থা |
+|---|---|---|
+| **ছবি অপ্টিমাইজেশন** — `/seed/` বাইপাস সরানো; সব ছবি `/_next/image`-এ (AVIF/WebP), ১৪টি ব্যবহারে `sizes` যোগ; ফিডের ছবির জন্য `FeedImage`; ডেটা-সেভার মোডে quality ৫০; পর্দার উপরের প্রথম ছবিগুলোতে `priority` + `fetchPriority=high` | `components/SmartImage.tsx`, `components/FeedImage.tsx`, `components/SpeciesCard.tsx`, `lib/image-hosts.mjs`, `next.config.mjs` | ✅ হোম পেজের ৩৪টি ছবি ৩.৭৮ MB → ০.৭৬ MB (মোবাইল ৩৯০@২, ৮০% ছোট; `scripts/measure-home-images.cjs`) |
+| **অপ্টিমাইজারের হোস্ট সীমা** — `*.wikimedia.org`, `*.r2.dev` + `NEXT_PUBLIC_IMAGE_REMOTE_HOSTS`; তালিকার বাইরের হোস্ট সরাসরি `<img>` | `lib/image-hosts.mjs` | ✅ সিডের ১২২১টি দূরের ছবির সব হোস্ট অনুমোদিত |
+| **CSP (ননস)** + `CSP_MODE` / `CSP_FRAME_ANCESTORS`; থিম স্ক্রিপ্ট ও JSON-LD-তে ননস | `middleware.ts`, `lib/csp.ts`, `app/layout.tsx`, `components/SpeciesDetail.tsx` | ✅ ৬৩/৬৩ স্ক্রিপ্টে ননস |
+| **রেট লিমিট সব রুটে** — ৪২টি রুট-ফাইলের ৭১টি হ্যান্ডলারের সবটিতে guard (লেখা, প্রমাণীকরণ, ভারী GET, লগআউট, `/api/media`, `/api/ai/q`); নতুন `search` (৬০/মিনিট) ও `media` (৬০০/মিনিট) রুল | `app/api/**`, `lib/rate-limit.ts` | ✅ ৪২৯ যাচাই |
+| **Wikimedia ২০২৬ থাম্বনেইল পরিবর্তন** — সব ৭৮টি থাম্বনেইল URL মানসম্মত প্রস্থে (৭৭×৯৬০px, ১×১২৮০px); ভাঙা ৬টি URL ঠিক (প্রজাতির ছবির NFD→NFC নাম ১টি, রিলের `960px--` ৫টি); নতুন অফলাইন চেক (স্ট্যাটিক + রানটাইম পাস) | `data/seed/more-fish15.ts`, `data/seed/media-licenses.ts`, `lib/curated-reels.ts`, `scripts/check-commons-urls.cjs` | ✅ ১,৩৮৪টি URL যাচাই |
+| **সেশন স্বাক্ষর তুলনা সময়-নিরপেক্ষ** (`timingSafeEqual`); নতুন ইউনিট টেস্ট | `lib/auth.ts`, `tests/unit/auth.test.ts`, `tests/unit/csp.test.ts` | ✅ |
+| **পাসওয়ার্ড বদলাতে বর্তমান পাসওয়ার্ড** | `app/api/profile/route.ts`, `components/SettingsForm.tsx` | ✅ ৪০০/৪০১/২০০ যাচাই |
+| **পাসওয়ার্ড রিসেট ফ্লো** — টোকেন (SHA-256 হ্যাশ), ৩০ মিনিট, একবার ব্যবহারযোগ্য; Resend/Brevo/log মেইলার | `lib/password-reset.ts`, `lib/mailer.ts`, `app/api/auth/{forgot,reset}-password`, `app/{forgot,reset}-password`, `password_resets` টেবিল | ✅ end-to-end পরীক্ষিত (`EMAIL_PROVIDER=log`) |
+| **`SETUP_TOKEN`** (ঐচ্ছিক সেটআপ টোকেন) | `lib/setup.ts`, `app/api/setup/route.ts`, `components/SetupForm.tsx` | ✅ টেস্ট ১৫/১৫ |
+| **`/api/species` হালকা রেকর্ড** ডিফল্ট (৬৫৮ KB → ১২৬ KB); `full=1` শুধু অ্যাডমিন | `app/api/species/route.ts` | ✅ |
+| **অব্যবহৃত `isAdmin()`** সরানো; `AUTH_SECRET` ছোট হলে সতর্কতা | `lib/auth.ts` | ✅ |
+| `/observations`-এ ছবিসহ পর্যবেক্ষণ থাকলে ক্র্যাশ (width/height ছিল না) | `app/observations/page.tsx` | ✅ ঠিক |
+| ডক: `docs/species-media-gallery.md`-এর পুরোনো সংখ্যা, `SECURITY.md` পুরোপুরি হালনাগাদ, `DEPLOYMENT.md` §৮–৯, `.env.example` | — | ✅ |
+
+**পরীক্ষা-লগ (এই সেশন):** `npx vitest run` ১২ ফাইল ১০৩/১০৩ ✅ · `npm run test:contract` (SmartImage চুক্তি + নতুন Commons URL চেক) ✅ · `tsc --noEmit` ০ ✅ · `next lint` ০ ✅ · `npm run build` সফল (স্ট্যাটিক পাতা ১৩/১৩) ✅ · `stats:check` ✅ · প্রোডাকশন সার্ভারে CSP-এর তিন মোড, ৪২৯ (logout/media/jeno), সেশন-টোকেন যাচাই ✅
+
+---
+
 ## ২) পরিবেশ ভেরিয়েবল (Vercel / `.env.local`)
 
 ```
 DATABASE_URL            Neon pooled connection string — GitHub secret-এও দিন (Workflow-এর জন্য)
-AUTH_SECRET             লম্বা র‍্যান্ডম স্ট্রিং (openssl rand -base64 32)
-ADMIN_USERNAME / ADMIN_EMAIL / ADMIN_PASSWORD   প্রথম অ্যাডমিন bootstrap-এ (env থাকলে)
+AUTH_SECRET             কমপক্ষে ৩২ অক্ষরের র‍্যান্ডম স্ট্রিং (openssl rand -base64 32)
+অ্যাডমিন                কোনো env বাধ্যতামূলক নয় — /setup পাতায় প্রথম ইমেইল+পাসওয়ার্ড দিলেই একমাত্র অ্যাডমিন
+SETUP_TOKEN             ঐচ্ছিক — দিলে /setup ফর্মে টোকেন লাগে
+EMAIL_PROVIDER          ঐচ্ছিক — resend | brevo | log; সাথে RESEND_API_KEY বা BREVO_API_KEY এবং EMAIL_FROM
+CSP_MODE                ঐচ্ছিক — enforce (ডিফল্ট) | report-only | off; CSP_FRAME_ANCESTORS
+NEXT_PUBLIC_IMAGE_REMOTE_HOSTS / NEXT_IMAGE_UNOPTIMIZED   ঐচ্ছিক — অপ্টিমাইজারের অতিরিক্ত হোস্ট / অপ্টিমাইজার বন্ধ
 NEXT_PUBLIC_SITE_URL    https://আপনার-ডোমেইন
 R2_*                    ঐচ্ছিক — /admin/media থেকে বসানো যায়
 UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN   ঐচ্ছিক — কেন্দ্রীয় রেট লিমিট
@@ -75,7 +106,8 @@ AI_PROVIDER / AI_API_KEY   ঐচ্ছিক — না দিলে লোক�
 > ⚠️ পাসওয়ার্ড/ক্রেডেনশিয়াল রিপোজিটরিতে কমিট **কখনো নয়**। `.env.local` gitignored।
 
 **Neon আপডেট:** নতুন কলামগুলো (`db/schema.sql`-এর শেষ অংশ: `species.stub_archive`, `species.status_locked_at`,
-`users.cover`, `users.deletion_requested`, `news.kind/publisher/source_url/published_at`, `jeno.kind`) বসাতে `migrate.yml` → Run workflow
+`users.cover`, `users.deletion_requested`, `news.kind/publisher/source_url/published_at`, `jeno.kind`) এবং নতুন
+`password_resets` টেবিল + `users_email_idx` বসাতে `migrate.yml` → Run workflow
 অথবা `DATABASE_URL="…" node scripts/migrate.mjs` চালান। `add column if not exists` — বারবার চালানো নিরাপদ।
 
 ---
@@ -94,7 +126,7 @@ AI_PROVIDER / AI_API_KEY   ঐচ্ছিক — না দিলে লোক�
 - **মাছ ব্যাচ ২৪** (`data/seed/more-fish24.ts`): rows **515, 516, 519, 521, 523–531, 533**; ১৪টি direct checklist match ও নতুন accepted taxon। Row517 আগের seed-এ; low-resolution rows518/520/522/532 বাদ। WoRMS mapping ও Commons license/dimension/MD5 সহ বিস্তারিত audit §45।
 - **মাছ ব্যাচ ২৫** (`data/seed/more-fish25.ts`): Table-I rows **534–536, 538–548**—১৪টি নতুন accepted taxon; row537 আগে seed-এ। Taxonomy, global category, image identity/license/credit/MD5 audit §46-এ।
 - **মাছ ব্যাচ ২৬** (`data/seed/more-fish26.ts`, ১৪×৩১-কী): Table-I rows **549–554, 556, 558–559, 561–564, 566**। Row564 checklist *Premnas biaculeatus* WoRMS accepted *Amphiprion biaculeatus*; row566 *Stegastes fasciolatus* → accepted *Plectroglyphidodon fasciolatus*; checklist names alias/source হিসেবে রক্ষিত। Rows555/557/560 eligible Commons media না থাকায় বাদ; row565-এর surfaced exact photo 600×449; row567-তে historical images/অননুমোদিত license; row568-এ accepted-name correction হলেও eligible image নেই। ১৪টি WoRMS ID/order/family, Table-I habitat/local names/global IUCN এবং Commons identity/credit/license/dimension/MD5 checker-এ enforced। Pomacentridae-র WoRMS order `Ovalentaria incertae sedis`। Paper-global LC2/NE11/VU1; CC BY-SA4.0×5, BY-SA3.0×3, BY4.0×2, BY2.0×2, BY3.0×1, CC0×1। কোনো national IUCN status যোগ হয়নি। Batch12–26 cumulative direct Table-I match **198**; পরবর্তী row565, stop-marker712 বহাল। Audit §47। `npm test` contract chain-এ Batch26 checker যুক্ত।
-- প্রকৃত বর্তমান মোট (`npm run stats`): **1,910 records / 1,661 animals / 381 fish / 1,907 image-bearing / 1,894 media credits (1,225 verified; 669 pending)**। `npm test` (Vitest ২৬/২৬ + সব contract), TypeScript, lint ও `git diff --check` পাস। কোনো commit/push/PR/merge হয়নি।
+- প্রকৃত বর্তমান মোট (`npm run stats`): **1,927 records / 1,678 animals / 398 fish / 1,927 image-bearing / 1,914 media credits (1,906 verified; 8 pending)**। `npm test` (Vitest ১০৩/১০৩ + সব contract), TypeScript, lint ও `git diff --check` পাস। কোনো commit/push/PR/merge হয়নি।
 
 - **Batch27 research queue only — no seed/edit created:** Commons and exact-name WoRMS candidates were screened for Table-I rows 569–596. Working 14-photo shortlist (still requires Table-I crosswalk + final page/license review before seeding): row569 *Heteropriacanthus cruentatus*, Aphia 127004, file `Catalufa (Heteropriacanthus cruentatus), franja marina Teno-Rasca, Tenerife, España, 2022-01-06, DD 40.jpg` (3,881×2,587, Diego Delso, CC BY-SA 4.0); row570 *Priacanthus hamrur*, 218360, `Catalufa espejuelo (Priacanthus hamrur), Zanzíbar, Tanzania, 2024-05-31, DD 48.jpg` (7,402×4,935, featured underwater, Diego Delso, CC BY-SA 4.0); row573 *Diagramma pictum*, 218536, `Diagramma pictum JNC1848.JPG` (2,282×1,882, Jean-Lou Justine, CC BY-SA 4.0; named New Caledonia museum specimen); row575 *Plectorhinchus vittatus*, 218545, `Plectorhinchus vittatus 263330574.jpg` (2,048×1,353, fishhead/iNaturalist, CC0); row576 *Pomadasys argenteus*, 218570, `Pomadasys argenteus.jpg` (2,048×1,536, jamesh111/iNaturalist, CC BY 4.0); row579 *P. kaakan*, 218566, `Pomadasys kaakan (FDA 148).jpg` (1,280×960, U.S. FDA/J. Deeds, US-Gov public domain; reference specimen); row582 *Lutjanus argentimaculatus*, 218498, `Mangrove Snapper - Lutjanus argentimaculatus.jpg` (3,532×2,052, Bernd/Flickr, CC BY-SA 2.0); row583 *L. bohar*, 218479, `Pargo de dos manchas (Lutjanus bohar), Zanzíbar, Tanzania, 2024-05-31, DD 01.jpg` (4,114×2,743, Diego Delso, CC BY-SA 4.0); row584 *L. ehrenbergii*, 218489, `Lutjanus ehrenbergii.jpg` (3,072×2,304, Matthieu Sontag, CC BY-SA 4.0); row586 *L. fulviflamma*, 218490, `Pargo de mancha negra (Lutjanus fulviflamma), mar Rojo, Egipto, 2023-04-15, DD 89.jpg` (3,835×2,557, Diego Delso, CC BY-SA 4.0); row587 *L. fulvus*, 218475, `Blacktail snapper (Lutjanus fulvus) (46863118781).jpg` (3,343×2,507, Rickard Zerpe, CC BY 2.0); row588 *L. gibbus*, 218480, `Lutjanus gibbus Maldives 2.JPG` (2,940×2,146, Julien Bidet/MDC Seamarc, CC BY-SA 4.0); row589 *L. indicus*, 835109, `Lutjanus indicus 341445649.jpg` (2,048×1,492, portioid/iNaturalist, CC BY-SA 4.0); row591 *L. lemniscatus*, 218485, `Lutjanus lemniscatus 335477781.jpg` (2,048×1,243, portioid/iNaturalist, CC BY 4.0). WoRMS order screens: Priacanthidae `Priacanthiformes`; Haemulidae and Lutjanidae `Eupercaria incertae sedis`. Lower-priority/excluded candidates already screened: rows571 photo only 600×375/diagram montage; 572 photo source is a market/catch context requiring identity decision; 574 only 640×480 exact photo; 577 no Commons image; 578/580/581 only historical plate/scan; 585 exact field choice only 600×379; 590 only 950×633; 592 only historical plates; 594 surfaced aquarium or historical plate; 595 potential CC BY 2.0 field image 2,163×1,622; 596 field image 1,024×628. Remaining task: inspect checklist row values and Bangladesh local names/habitat/status for chosen 14, compute actual Commons MD5 upload paths, check for duplicates, then create Batch27 data/checker/audit §48. WoRMS REST query bases: `https://www.marinespecies.org/rest/AphiaRecordsByName/{encoded-name}?like=false&marine_only=true`.
 
@@ -133,7 +165,7 @@ AI_PROVIDER / AI_API_KEY   ঐচ্ছিক — না দিলে লোক�
 ### A. বাকি তথ্য-ফাঁক (অনুমান ছাড়া)
 - **৬৬টি “অন্য/স্থানীয় নাম” নেই** (৬০টি স্তন্যপায়ী + ৪ মাছ + ১ পোকা + ১ অণুজীব) — নির্ভরযোগ্য সূত্র থেকে নাম যোগ করুন, অনুমান নয়।
 - **৩৭টি পাহাড়/বন রেকর্ডে উচ্চতা/আয়তন নেই** — সরকারি/বন বিভাগের সূত্র থেকে।
-- **৬৬৯টি ছবির ক্রেডিট যাচাই** — কমন্স API (`extmetadata`) দিয়ে; ইন্টারনেট দরকার।
+- **৬৬৯টি ছবির ক্রেডিট যাচাই — সম্পন্ন (২০২৬-১২-১৬):** ৫২১টি পিকসেল-ম্যাচে যাচাইকৃত, ১৪০টি যাচাইকৃত কমন্স ছবি দিয়ে প্রতিস্থাপিত; **৮টি বাকি** — কমন্সে উপযুক্ত মুক্ত-লাইসেন্স ছবি পাওয়া যায়নি (batashi-machh, rita, helencha, amer-mukul-poka, pabla, chhela, terai-byang, shobuj-bhubonchil)।
 - `/admin/coverage`-এ “ক্ষেত্র-ভিত্তিক পূর্ণতা” টেবিল থেকেই অগ্রাধিকার ঠিক করুন।
 
 ### B. ভিডিও
@@ -153,7 +185,7 @@ AI_PROVIDER / AI_API_KEY   ঐচ্ছিক — না দিলে লোক�
 ### D. অবকাঠামো
 - **e2e (Playwright)** যোগ করা — এখন Vitest ৩৬টি + ১৭টি চুক্তি-পরীক্ষা (CI-তে `npm audit` ও `stats:check`-ও আছে)।
 - `app/api/admin/setup`-এর `syncSpecies()` ৮টি করে সমান্তরাল upsert চালায় (আর ১৭৭৩× একক নয়)।
-- `dataStatus`-এ <!-- stats:unverified -->৩৬<!-- /stats -->টি রেকর্ড verified নয় — কারণ `UNVERIFIED_REASONS`-এ; দ্বিতীয় সূত্রে যাচাই হলে সরান।
+- `dataStatus`-এ <!-- stats:unverified -->৬৮৪৮<!-- /stats -->টি রেকর্ড verified নয় — কারণ `UNVERIFIED_REASONS`-এ; দ্বিতীয় সূত্রে যাচাই হলে সরান।
 - ইন-মেমোরি রেট লিমিট শুধু `UPSTASH_*` না থাকলে — প্রোডাকশনে সেট করা ভালো।
 - sitemap এখন ভাগ করা (`/sitemap.xml` index → `/sitemap/N.xml`, প্রতি ভাগে ৫০০) — সব রেকর্ড ঢোকে।
   ভাগের আকার বদলাতে `lib/sitemap.ts`-এর `SITEMAP_CHUNK`; `tests/unit/sitemap.test.ts` রক্ষা করে।

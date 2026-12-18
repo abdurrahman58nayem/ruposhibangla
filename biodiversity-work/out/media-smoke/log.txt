@@ -1,0 +1,3 @@
+species without image: 6 ; Bangladesh records loaded for 0 species
+probing 0 image URLs
+saved 6 records {'species': 6, 'matched': 6, 'with_bd': 0, 'global_only': 0, 'none': 6, 'ok': 0, 'licenses': {}, 'hosts': {}, 'specimen_only': 0} ; requests 18 throttled 0

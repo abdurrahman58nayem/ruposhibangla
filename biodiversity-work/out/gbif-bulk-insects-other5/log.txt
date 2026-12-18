@@ -1,0 +1,22 @@
+group total 152598 = observations by people 7672 + other 43871 (the other list covers 43871 ; unlisted 101055 )
+  5045 records without a genusKey are not covered
+  split by genusKey: 5 values, 5 parts
+  4165 records without a genusKey are not covered
+  split by genusKey: 24 values, 24 parts
+  4154 records without a genusKey are not covered
+  split by genusKey: 5 values, 5 parts
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+  2267 records without a genusKey are not covered
+  split by genusKey: 21 values, 21 parts
+  1353 records without a genusKey are not covered
+  split by genusKey: 30 values, 30 parts
+  1230 records without a familyKey are not covered
+  split by familyKey: 317 values, 397 parts
+  split by datasetKey: 18 values, 414 parts
+insects other  records 43871 parts 414 species needing images 3039 not covered 18214
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.2s
+429 (retry-after 3s) — pausing 30s, gap now 1.7s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.3s
+saved 823 species; 25657 records in 446 pages; 315 species with free Bangladesh images; failed parts 0 ; complete False ; not covered 18214 ; requests 938 throttled 6 retry-after [3.0]

@@ -40,6 +40,8 @@ function legacyCategory(group: string): string {
 }
 
 export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'posts-list')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const url = new URL(req.url)
   const page = await getRepo().listPosts({
     status: (url.searchParams.get('status') as any) || 'approved',

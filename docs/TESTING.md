@@ -116,13 +116,14 @@
 ## স্বয়ংক্রিয় পরীক্ষা
 
 ```bash
-npm run test:unit       # Vitest — কভারেজ, রেট-লিমিট, sitemap-ভাগ, আপলোড-নিরাপত্তা, যাচাই-লক
-npm run test:contract   # ছবি, ক্রেডিট-রেজিস্টার, ভিডিও, SmartImage + ১৪টি মাছ-ব্যাচ
+npm run test:unit       # Vitest — কভারেজ, রেট-লিমিট, সেশন/পাসওয়ার্ড, CSP, সেটআপ, রিসেট, sitemap-ভাগ, আপলোড-নিরাপত্তা, যাচাই-লক
+npm run test:contract   # ছবি, ক্রেডিট-রেজিস্টার, ভিডিও, SmartImage, Commons URL (md5/প্রস্থ) + ১৪টি মাছ-ব্যাচ
 npm test                # দুটোই
 npm run stats:check     # ডকের সংখ্যা সিডের সাথে মিলছে কি না (CI-তে বাধ্যতামূলক)
 npm run lint            # ESLint
 ./node_modules/.bin/tsc --noEmit
 npm audit --omit=dev --audit-level=high   # সরবরাহ-শৃঙ্খলা (CI-তে বাধ্যতামূলক)
+node scripts/measure-home-images.cjs        # চালু সার্ভারে হোম পেজের ছবির ডেটা-খরচ (টেস্ট নয়)
 ```
 
 | ফাইল | কী রক্ষা করে |
@@ -133,10 +134,16 @@ npm audit --omit=dev --audit-level=high   # সরবরাহ-শৃঙ্খ�
 | `tests/unit/verification.test.ts` | `statusLockedAt` লক, `ORIGIN_OVERRIDES` ছড়িয়ে না পড়া |
 | `tests/unit/sitemap.test.ts` | প্রতি ভাগে সীমা, কোনো রেকর্ড বাদ/দুইবার নয় |
 | `tests/unit/upload.test.ts` | SVG/HTML ব্লক, ফাইলনেম-এক্সটেনশন উপেক্ষা, path traversal, MIME-সীমা |
+| `tests/unit/auth.test.ts` | সেশন টোকেন: জাল/পরিবর্তিত স্বাক্ষর বাতিল; পাসওয়ার্ড হ্যাশ ও যাচাই |
+| `tests/unit/csp.test.ts` | CSP মোড, `frame-ancestors` যাচাই, `script-src`-এ `unsafe-inline`/`unsafe-eval` নেই |
+| `tests/unit/setup.test.ts` | সেটআপ ফর্মের যাচাই, ইউজারনেম তৈরি, `SETUP_TOKEN` |
+| `tests/unit/password-reset.test.ts` | রিসেট টোকেন হ্যাশ, মেয়াদ, একবার ব্যবহার, নতুন পাসওয়ার্ড যাচাই, রিসেট ইমেইল |
+| `tests/unit/ai.test.ts` | এআই ইঞ্জিনের রিট্রিভাল ও উত্তর তৈরি |
+| `tests/unit/lite.test.ts` | লাইট রেপোজিটরি ও অ্যাডমিন গার্ড |
 
-> **নতুন বাগ ধরা পড়লে আগে টেস্ট লিখুন** — উপরের ছয়টি ফাইলের বাইরে নতুন ফাইল যোগ করলে `vitest run` নিজেই সেটি তুলে নেবে।
+> **নতুন বাগ ধরা পড়লে আগে টেস্ট লিখুন** — উপরের ফাইলগুলোর বাইরে নতুন ফাইল যোগ করলে `vitest run` নিজেই সেটি তুলে নেবে।
 
-কভারেজ টেস্টের মূল দাবি: **প্রাণীজগৎ ছাতা-রো মোটে গোনা হয় না** (নইলে <!-- stats:records -->১৯১০<!-- /stats -->-এর জায়গায় প্রায় দ্বিগুণ কাল্পনিক যোগফল দেখায়)
+কভারেজ টেস্টের মূল দাবি: **প্রাণীজগৎ ছাতা-রো মোটে গোনা হয় না** (নইলে <!-- stats:records -->৮৭৩৯<!-- /stats -->-এর জায়গায় প্রায় দ্বিগুণ কাল্পনিক যোগফল দেখায়)
 এবং স্থান/সাহিত্যের অপ্রযোজ্য ক্ষেত্র ফাঁক হিসেবে গোনা হয় না।
 
 ## দ্রুত স্মোক টেস্ট (কপি-পেস্ট)

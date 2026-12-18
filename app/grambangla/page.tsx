@@ -61,9 +61,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
 
       <section className="container-pb mt-6">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {HIGHLIGHTS.map((h) => (
+          {HIGHLIGHTS.map((h, i) => (
             <figure key={h.src} className="card overflow-hidden">
-              <SmartImage src={h.src} alt={h.title} width={400} height={300} className="aspect-[4/3] w-full" />
+              <SmartImage src={h.src} alt={h.title} width={400} height={300} sizes="(max-width: 640px) 50vw, 25vw" priority={i < 4} className="aspect-[4/3] w-full" />
               <figcaption className="p-3">
                 <p className="text-sm font-semibold text-forest-900">{h.title}</p>
                 <p className="text-[11px] text-black/50">{h.note}</p>

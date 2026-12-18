@@ -1,0 +1,30 @@
+group total 52347 = observations by people 3103 + other 11032 (the other list covers 11032 ; unlisted 38212 )
+  3 records without a familyKey are not covered
+  split by familyKey: 192 values, 192 parts
+  split by datasetKey: 52 values, 243 parts
+plants other  records 11032 parts 243 species needing images 3039 not covered 3
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.3s
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.3s
+429 (retry-after 3s) — pausing 30s, gap now 1.8s
+Traceback (most recent call last):
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 444, in <module>
+    main()
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 427, in main
+    save()
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 411, in save
+    write_json(out_path, state)
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/common.py", line 119, in write_json
+    json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 357, in _iterencode_dict
+    for key, value in items:
+                      ^^^^^
+RuntimeError: dictionary changed size during iteration

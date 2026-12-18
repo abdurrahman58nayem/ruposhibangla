@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { headers } from 'next/headers'
 import SmartImage from './SmartImage'
 import { licenseFor } from '@/data/seed/media-licenses'
 import { imageGapFor } from '@/data/seed/image-gaps'
+import { PLACE_COMMONS_CATEGORIES } from '@/data/seed/hills-forests'
 import PostCard from './PostCard'
 import SpeciesCard from './SpeciesCard'
 import { getRepo } from '@/lib/repo'
@@ -12,7 +14,7 @@ import { speciesPath, typeLabel, isCetaceanOrMarine, isBatSpecies } from '@/lib/
 import SpeciesActions from '@/components/SpeciesActions'
 import SpeciesSections from '@/components/SpeciesSections'
 import { IucnSpeciesCard } from '@/components/IucnGuide'
-import { UNVERIFIED_REASONS } from '@/data/seed/verification'
+import { UNVERIFIED_REASONS, isChecklistRecord } from '@/data/seed/verification'
 import SpeciesVideoEmbed, { type VideoEmbed } from '@/components/SpeciesVideoEmbed'
 import SpeciesGallery, { type GalleryItem } from '@/components/SpeciesGallery'
 import CommonsPlaceMedia from '@/components/CommonsPlaceMedia'
@@ -22,7 +24,12 @@ import type { Species, SpeciesType } from '@/lib/types'
 
 export default async function SpeciesDetail({ slug, type }: { slug: string; type: SpeciesType }) {
   const repo = getRepo()
-  const [s, session] = await Promise.all([repo.getSpecies(slug), getSession()])
+  const [s, session, nonce] = await Promise.all([
+    repo.getSpecies(slug),
+    getSession(),
+    // CSP ননস (মিডলওয়্যার) — JSON-LD স্ক্রিপ্ট ট্যাগে বসে
+    headers().then((h) => h.get('x-nonce') || undefined),
+  ])
   if (!s || (type && s.type !== type)) notFound()
   const canEdit = !!session && ['admin', 'super_admin', 'editor'].includes(session.role)
 
@@ -39,6 +46,8 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
   ])
   const relatedSpecies = related.filter((x) => x.slug !== s.slug).slice(0, 4)
   const lic = licenseFor(s.image)
+  /** স্থানের পাতায় নিচে Commons গ্যালারি দেখানো হয় কি না — ইলাস্ট্রেশনের নোট তার ওপর নির্ভর করে */
+  const hasCommonsGallery = type === 'sthan' && !!PLACE_COMMONS_CATEGORIES[s.slug]?.length
   /** §12 — নথিভুক্ত ফাঁক: ছবি পাওয়া যায়নি এমন প্রজাতির কারণ স্পষ্ট করে বলা */
   const gap = s.image ? undefined : imageGapFor(s.slug)
   const status = iucnInfo(s.conservation)
@@ -85,7 +94,10 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
       galleryItems.push(item)
     }
     if (s.image) {
-      const isIllustration = type === 'sthan' && s.image.startsWith('/illustrations/landscapes/')
+      /** §12 ― প্রকল্পের নিজস্ব চিত্রণ কখনোই প্রকৃত ছবির মতো দেখানো যাবে না */
+      const isIllustration = s.image.startsWith('/illustrations/')
+      const isRealisticIllustration = s.image.startsWith('/illustrations/species-realistic/')
+      const isSpeciesIllustration = s.image.startsWith('/illustrations/species/')
       push({
         src: s.image,
         credit: lic?.credit || undefined,
@@ -93,11 +105,17 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
         licenseUrl: lic?.licenseUrl,
         sourceUrl: lic?.source || undefined,
         licenseVerified: !!lic?.verified,
-        note: isIllustration
-          ? 'প্রতিনিধিত্বমূলক ইলাস্ট্রেশন—এই স্থানের নির্দিষ্ট ছবি নিচের Commons গ্যালারিতে দেখুন।'
-          : lic && !lic.verified
-            ? lic.note || 'মূল ফটোগ্রাফারের নাম ও সুনির্দিষ্ট লাইসেন্স যাচাই প্রক্রিয়াধীন'
-            : undefined,
+        note: isRealisticIllustration
+          ? 'রিয়েলস্টিক চিত্রণ (AI-সহায়তায় তৈরি)―আসল ছবির মতো দেখতে হলেও এটি কোনো প্রকৃত আলোকচিত্র বা নির্দিষ্ট নমুনার ছবি নয়; প্রজাতির সাধারণ চেহারা বোঝার জন্য প্রকল্পের নিজস্ব সৃষ্টি। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে এটি প্রতিস্থাপন করা হবে।'
+          : isSpeciesIllustration
+          ? 'প্রতিনিধিত্বমূলক চিত্রণ (AI-সহায়তায় তৈরি)―এটি কোনো নির্দিষ্ট নমুনার প্রকৃত ছবি নয়, প্রজাতির সাধারণ চেহারা বোঝার জন্য। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে এটি প্রতিস্থাপন করা হবে।'
+          : isIllustration
+            ? hasCommonsGallery
+              ? 'প্রতিনিধিত্বমূলক ইলাস্ট্রেশন—এই স্থানের নির্দিষ্ট ছবি নিচের Commons গ্যালারিতে দেখুন।'
+              : 'প্রতিনিধিত্বমূলক ইলাস্ট্রেশন (AI-সহায়তায় তৈরি)—এটি এই স্থানের প্রকৃত আলোকচিত্র নয়, স্থানের সাধারণ চেহারা বোঝার জন্য প্রকল্পের নিজস্ব সৃষ্টি। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে এটি প্রতিস্থাপন করা হবে।'
+            : lic && !lic.verified
+              ? lic.note || 'মূল ফটোগ্রাফারের নাম ও সুনির্দিষ্ট লাইসেন্স যাচাই প্রক্রিয়াধীন'
+              : undefined,
         noteTone: lic && !lic.verified && !isIllustration ? 'amber' : 'plain',
         creditsLink: !!(lic && !lic.verified),
       })
@@ -136,7 +154,7 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
 
   return (
     <article className="pb-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Breadcrumb */}
       <nav className="container-pb pt-4 text-xs text-black/50">
@@ -256,12 +274,17 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
           ) : (
             <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-[11.5px] leading-relaxed text-amber-950">
               <b>
-                কেন এই রেকর্ডটি একক প্রজাতি হিসেবে যাচাই করা যায়নি
+                {isChecklistRecord(s.slug) ? 'কেন এই রেকর্ডটি এখনো পূর্ণাঙ্গ যাচাইকৃত নয়' : 'কেন এই রেকর্ডটি একক প্রজাতি হিসেবে যাচাই করা যায়নি'}
                 {UNVERIFIED_REASONS[s.slug]?.category ? ` (${UNVERIFIED_REASONS[s.slug].category})` : ''}:
               </b>{' '}
-              {s.conflictingInfo ||
-                UNVERIFIED_REASONS[s.slug]?.reason ||
-                'নির্দিষ্ট দ্বিপদ বৈজ্ঞানিক নাম বা মাঠপর্যায়ের নিশ্চিত উপাত্তের অভাবে চূড়ান্ত যাচাই সম্পন্ন করা যায়নি।'}{' '}
+              {UNVERIFIED_REASONS[s.slug]?.reason ||
+                s.conflictingInfo ||
+                'নির্দিষ্ট দ্বিপদ বৈজ্ঞানিক নাম বা মাঠপর্যায়ের নিশ্চিত উপাত্তের অভাবে চূড়ান্ত যাচাই সম্পন্ন করা যায়নি।'}
+              {UNVERIFIED_REASONS[s.slug]?.reason &&
+                s.conflictingInfo &&
+                s.conflictingInfo !== UNVERIFIED_REASONS[s.slug].reason && (
+                  <span className="mt-1 block">উল্লেখ্য: {s.conflictingInfo}</span>
+                )}{' '}
               আপনার কাছে প্রামাণ্য তথ্য থাকলে <b>জেনো</b>-তে পাঠিয়ে দিন।
             </div>
           )}
@@ -414,6 +437,7 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
                       fallbackLabel={r.nameBn}
                       fallbackKind={r.type === 'udbhid' ? 'udbhid' : 'prani'}
                       width={80}
+                      sizes="80px"
                       height={80}
                       className="h-14 w-14 shrink-0 rounded-lg"
                     />

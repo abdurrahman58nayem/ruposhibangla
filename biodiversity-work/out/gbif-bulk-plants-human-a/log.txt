@@ -1,0 +1,3 @@
+group total 52347 = observations by people 4258 + other 48089 (the other list covers 48089 ; unlisted 0 )
+plants human 1800-2021 records 1848 parts 1 species needing images 3035 not covered 0
+saved 504 species; 1848 records in 7 pages; 0 species with free Bangladesh images; failed parts 0 ; requests 22 throttled 0 retry-after []

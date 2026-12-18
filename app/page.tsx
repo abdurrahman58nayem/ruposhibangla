@@ -51,7 +51,7 @@ export default async function HomePage() {
     repo.listSpecies({ featured: true, limit: 50 }),
     repo.listNews({ publishedOnly: true, limit: 3 }),
     buildFeedPage({ limit: 12, withSpecies: true }),
-    repo.listSpecies({ limit: 200 }),
+    repo.listSpecies({ limit: 200, fields: 'lite' }),
   ])
 
   // বাংলাদেশের বিভিন্ন দলের বিশিষ্ট প্রজাতিগুলো সামনে রাখা — পাখি, বাঘ, তিমি, শুশুক, মাছ ও ফুল
@@ -140,8 +140,8 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {curatedFeatured.slice(0, 8).map((s) => (
-            <SpeciesCard key={s.slug} s={s} />
+          {curatedFeatured.slice(0, 8).map((s, i) => (
+            <SpeciesCard key={s.slug} s={s} priority={i < 4} />
           ))}
         </div>
       </section>
@@ -184,6 +184,7 @@ export default async function HomePage() {
                   fallbackLabel="প্রকৃতির খবর"
                   width={500}
                   height={280}
+                  sizes="(max-width: 640px) 100vw, 33vw"
                   className="aspect-[16/9] w-full"
                   imgClassName="transition duration-500 group-hover:scale-105"
                 />
@@ -212,7 +213,7 @@ export default async function HomePage() {
             { src: '/seed/village/nouka.jpg', label: 'নদীপাড় ও নৌকার ঘাট' },
             { src: '/seed/village/haat.jpg', label: 'হাটবাজার ও লোকজ জীবন' },
           ].map((photo) => <Link key={photo.src} href="/grambangla" className="card group overflow-hidden">
-            <SmartImage src={photo.src} alt={photo.label} width={480} height={320} className="aspect-[4/3] w-full" imgClassName="transition duration-500 group-hover:scale-105" />
+            <SmartImage src={photo.src} alt={photo.label} width={480} height={320} sizes="(max-width: 640px) 50vw, 25vw" className="aspect-[4/3] w-full" imgClassName="transition duration-500 group-hover:scale-105" />
             <p className="p-2.5 text-xs font-semibold text-forest-900">{photo.label}</p>
           </Link>)}
         </div>
@@ -269,7 +270,6 @@ export default async function HomePage() {
                 alt={`${place.title} — বাংলার প্রকৃতি`}
                 width={720}
                 height={405}
-                unoptimized
                 sizes="(max-width: 640px) 78vw, 33vw"
                 className="aspect-[16/9] w-full"
                 imgClassName="transition duration-500 group-hover:scale-105"

@@ -1,0 +1,3 @@
+group total 152598 = observations by people 7686 + other 144912 (the other list covers 144912 ; unlisted 0 )
+insects human 2025-2026 records 2681 parts 1 species needing images 3035 not covered 0
+saved 607 species; 2681 records in 9 pages; 0 species with free Bangladesh images; failed parts 0 ; requests 26 throttled 0 retry-after []

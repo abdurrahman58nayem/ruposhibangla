@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getSession } from '@/lib/auth'
 import { getReadyRepo } from '@/lib/repo'
 import { loadR2Config, R2_SECRET_KEYS } from '@/lib/storage'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -19,7 +20,9 @@ async function requireAdmin() {
 }
 
 /** বর্তমান R2 অবস্থা — ক্রেডেনশিয়াল মাস্ক করা হয়, কখনো পুরোটা পাঠানো হয় না */
-export async function GET() {
+export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'admin-storage')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await requireAdmin()
   if (!session) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
 
@@ -48,6 +51,8 @@ export async function GET() {
 
 /** R2 ক্রেডেনশিয়াল সংরক্ষণ (ডেটাবেজে, সার্ভার-সাইড) */
 export async function PUT(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'admin-storage')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await requireAdmin()
   if (!session) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
 
@@ -88,7 +93,9 @@ export async function PUT(req: Request) {
 }
 
 /** সব R2 ক্রেডেনশিয়াল মুছে ফেলা */
-export async function DELETE() {
+export async function DELETE(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'admin-storage')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await requireAdmin()
   if (!session) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
 
@@ -106,7 +113,9 @@ export async function DELETE() {
 }
 
 /** সংযোগ পরীক্ষা — বাকেটে HeadBucket পাঠিয়ে */
-export async function POST() {
+export async function POST(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'admin-storage')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await requireAdmin()
   if (!session) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
 

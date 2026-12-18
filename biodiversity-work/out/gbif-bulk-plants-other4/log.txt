@@ -1,0 +1,45 @@
+group total 52347 = observations by people 4258 + other 48089 (the other list covers 48089 ; unlisted 0 )
+  split by stateProvince: 2 values, 3 parts
+  split by speciesKey: 3 values, 6 parts
+  split by genusKey: 13 values, 18 parts
+  split by genusKey: 10 values, 10 parts
+  split by familyKey: 22 values, 48 parts
+  split by speciesKey: 5 values, 6 parts
+  split by genusKey: 4 values, 9 parts
+  split by familyKey: 16 values, 24 parts
+  split by speciesKey: 5 values, 6 parts
+  split by genusKey: 5 values, 10 parts
+  split by familyKey: 13 values, 22 parts
+  split by familyKey: 193 values, 194 parts
+  split by familyKey: 4 values, 4 parts
+  split by datasetKey: 114 values, 401 parts
+plants other  records 48089 parts 401 species needing images 3039 not covered 0
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] country=BD datasetKey=07044577-bd82-4089-9f3a-f4a9d2170b2e familyKey=3073 genusKey=2703455 kingdomKey=6 speciesKey=2703459 skip={"stateProvince": ["Dacca", "Sylhet"]}: 6000/6999
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] country=BD datasetKey=07044577-bd82-4089-9f3a-f4a9d2170b2e familyKey=3073 genusKey=2703455 kingdomKey=6 skip={"speciesKey": ["2703459", "2703463", "4135983"]}: 6000/80
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] country=BD datasetKey=be2dc14a-3f5b-44dd-81fc-4d0a8b5cad84 familyKey=3073 genusKey=2703455 kingdomKey=6 speciesKey=2703459: 6000/6841
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] country=BD datasetKey=be2dc14a-3f5b-44dd-81fc-4d0a8b5cad84 familyKey=3073 genusKey=2703455 kingdomKey=6 skip={"speciesKey": ["2703459", "2703463", "2703464", "4135983", "6710874"]}: 6000/23
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] country=BD datasetKey=85818aea-f762-11e1-a439-00145eb45e9a familyKey=3073 genusKey=2703455 kingdomKey=6 speciesKey=2703459: 5861/5861
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] country=BD datasetKey=85818aea-f762-11e1-a439-00145eb45e9a familyKey=3073 genusKey=2703455 kingdomKey=6 skip={"speciesKey": ["2703459", "2703463", "4110225", "4135983", "6710874"]}: 5957/38
+429 (retry-after 3s) — pausing 30s, gap now 0.9s
+429 (retry-after 3s) — pausing 30s, gap now 1.2s
+429 (retry-after 3s) — pausing 30s, gap now 1.8s
+Traceback (most recent call last):
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 438, in <module>
+    main()
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 421, in main
+    save()
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/fetch_gbif_bulk.py", line 405, in save
+    write_json(out_path, state)
+  File "/home/runner/work/ruposhibangla/ruposhibangla/scripts/biodiversity/common.py", line 119, in write_json
+    json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/encoder.py", line 357, in _iterencode_dict
+    for key, value in items:
+                      ^^^^^
+RuntimeError: dictionary changed size during iteration

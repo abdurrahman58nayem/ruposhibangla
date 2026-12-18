@@ -340,6 +340,16 @@ export type UserRecord = PublicUser & {
   deletionRequested?: boolean
 }
 
+export type PasswordReset = {
+  id: string
+  userId: string
+  /** ইমেইলে পাঠানো টোকেনের SHA-256 হ্যাশ — মূল টোকেন কখনো রাখা হয় না */
+  tokenHash: string
+  expiresAt: string
+  usedAt?: string | null
+  createdAt: string
+}
+
 export type AuditLog = {
   id: string
   actorId: string

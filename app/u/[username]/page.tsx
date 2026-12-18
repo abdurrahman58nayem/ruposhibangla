@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { avatarSrc } from '@/lib/avatar'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Feed from '@/components/Feed'
@@ -9,6 +10,7 @@ import { BadgeCheck, CalendarDays, Camera, MapPin } from 'lucide-react'
 import ProfileControls, { ProfileAvatarButton } from '@/components/ProfileControls'
 import { buildFeedPage } from '@/lib/feed'
 import CuratedReelsShelf from '@/components/CuratedReelsShelf'
+import FeedImage from '@/components/FeedImage'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,8 +40,7 @@ export default async function Page({ params }: { params: Promise<{ username: str
       <div className="card overflow-hidden">
         <div className="relative h-24 overflow-hidden bg-gradient-to-r from-forest-600 via-forest-700 to-forest-900 sm:h-32">
           {user.cover ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={user.cover} alt="" className="h-full w-full object-cover" />
+            <FeedImage src={user.cover} alt="" sizes="100vw" className="h-full w-full object-cover" />
           ) : null}
           <ProfileControls isOwn={session?.id === user.id} cover={user.cover} />
         </div>
@@ -49,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ username: str
             <span className="grid h-20 w-20 place-items-center overflow-hidden rounded-2xl border-4 border-white bg-forest-100 text-2xl font-bold text-forest-800">
               {user.avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={user.avatar} alt="" className="h-full w-full object-cover" />
+                <img src={avatarSrc(user.avatar, 'md')} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
               ) : (
                 user.name.slice(0, 1)
               )}

@@ -1,9 +1,11 @@
 import SpeciesForm from '@/components/admin/SpeciesForm'
+import { requireAdminSession } from '@/lib/admin-guard'
 import type { Species } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
-export default function Page() {
+export default async function Page() {
+  await requireAdminSession()
   const blank: Species = {
     slug: '',
     type: 'prani',

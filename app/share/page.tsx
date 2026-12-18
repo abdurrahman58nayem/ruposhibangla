@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function Page({ searchParams }: { searchParams: Promise<{ species?: string; category?: string; kind?: string }> }) {
   const sp = await searchParams
   const repo = getRepo()
-  const [all, session] = await Promise.all([repo.listSpecies({ limit: 500 }), getSession()])
+  const [all, session] = await Promise.all([repo.listSpecies({ limit: 500, fields: 'lite' }), getSession()])
   const options = all.map((s) => ({ slug: s.slug, nameBn: s.nameBn, category: s.category, type: s.type }))
 
   return (

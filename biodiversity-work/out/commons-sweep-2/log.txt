@@ -1,0 +1,24 @@
+species 428 already done 0 to do 428
+20/428 done; with photo 3
+40/428 done; with photo 7
+60/428 done; with photo 12
+80/428 done; with photo 13
+100/428 done; with photo 17
+120/428 done; with photo 20
+140/428 done; with photo 23
+160/428 done; with photo 27
+180/428 done; with photo 34
+200/428 done; with photo 35
+220/428 done; with photo 35
+240/428 done; with photo 40
+260/428 done; with photo 42
+280/428 done; with photo 44
+300/428 done; with photo 46
+320/428 done; with photo 47
+340/428 done; with photo 52
+360/428 done; with photo 56
+380/428 done; with photo 59
+400/428 done; with photo 63
+420/428 done; with photo 68
+428/428 done; with photo 70
+saved 428 species; with photo 70

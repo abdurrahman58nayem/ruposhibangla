@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getReadyRepo } from '@/lib/repo'
-import { verifyPassword, createSessionToken, SESSION_COOKIE } from '@/lib/auth'
+import { verifyPassword, createSessionToken, SESSION_COOKIE, isHttpsRequest } from '@/lib/auth'
 import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
@@ -33,6 +33,7 @@ export async function POST(req: Request) {
   res.cookies.set(SESSION_COOKIE, createSessionToken({ id: user.id, username: user.username, name: user.name, role: user.role }), {
     httpOnly: true,
     sameSite: 'lax',
+    secure: isHttpsRequest(req),
     path: '/',
     maxAge: 60 * 60 * 24 * 180,
   })

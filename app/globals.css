@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+/* ফন্ট এখন স্ব-হোস্ট করা (app/fonts.css) — Google Fonts-এর রেন্ডার-ব্লকিং @import সরানো হয়েছে। */
 
 @tailwind base;
 @tailwind components;

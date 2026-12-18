@@ -1,0 +1,43 @@
+[
+ {
+  "key": "Vespa orientalis",
+  "name": "Vespa orientalis",
+  "synonyms": [],
+  "group": "insects"
+ },
+ {
+  "key": "Laccifer lacca",
+  "name": "Laccifer lacca",
+  "synonyms": [
+   "Kerria lacca"
+  ],
+  "group": "insects"
+ },
+ {
+  "key": "Samia ricini",
+  "name": "Samia ricini",
+  "synonyms": [
+   "Samia cynthia ricini",
+   "Attacus ricini"
+  ],
+  "group": "insects"
+ },
+ {
+  "key": "Locusta migratoria",
+  "name": "Locusta migratoria",
+  "synonyms": [],
+  "group": "insects"
+ },
+ {
+  "key": "Papilio crino",
+  "name": "Papilio crino",
+  "synonyms": [],
+  "group": "insects"
+ },
+ {
+  "key": "Libythea myrrha",
+  "name": "Libythea myrrha",
+  "synonyms": [],
+  "group": "insects"
+ }
+]

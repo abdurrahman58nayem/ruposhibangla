@@ -1,0 +1,4 @@
+group total 152598 = observations by people 7686 + other 144912 (the other list covers 144912 ; unlisted 0 )
+insects human  records 7686 parts 1 species needing images 3035 not covered 0
+  basisOfRecord=['HUMAN_OBSERVATION'] classKey=216 country=BD: 6000/7686
+saved 1046 species; 7686 records in 26 pages; 31 species with free Bangladesh images; failed parts 0 ; requests 60 throttled 0 retry-after []

@@ -1,0 +1,3 @@
+species: 1121
+requests 4367 throttled 0
+saved 1121 records {'species': 1121, 'matched': 1082, 'with_bengali_name': 68, 'with_bengali_description': 0, 'with_vernacular': 465}

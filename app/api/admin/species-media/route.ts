@@ -3,6 +3,7 @@ import { getSession } from '@/lib/auth'
 import { getReadyRepo } from '@/lib/repo'
 import type { SpeciesMedia, SpeciesMediaVerification } from '@/lib/types'
 import { discoverSpeciesMedia, getPexelsRateLimit, isSpeciesMediaLicenseAllowed, verifyDiscoveredCandidate } from '@/lib/species-media-discovery'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -25,6 +26,8 @@ function audit(repo: Awaited<ReturnType<typeof getReadyRepo>>, actor: NonNullabl
 }
 
 export async function GET(request: Request) {
+  const _rl = await rateGuard(request, RULES.read, 'admin-species-media')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const actor = await getActor()
   if (!actor) return json({ error: 'unauthorized' }, 401)
   const params = new URL(request.url).searchParams
@@ -41,7 +44,7 @@ export async function GET(request: Request) {
   if (mode === 'queue') {
     const statusValue = params.get('status') || 'needs_review'
     if (!STATUSES.has(statusValue as SpeciesMediaVerification)) return json({ error: 'invalid status' }, 400)
-    const species = await repo.listSpecies({ limit: 5000 })
+    const species = await repo.listSpecies({ limit: 10000, fields: 'lite' })
     const items = species.flatMap((s) => (s.media || [])
       .filter((m) => m.verificationStatus === statusValue)
       .map((media) => ({ species: { slug: s.slug, nameBn: s.nameBn, nameEn: s.nameEn, scientificName: s.scientificName }, media })))
@@ -68,6 +71,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const _rl = await rateGuard(request, RULES.write, 'admin-species-media')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const actor = await getActor()
   if (!actor) return json({ error: 'unauthorized' }, 401)
   const body = await request.json().catch(() => null) as Record<string, unknown> | null

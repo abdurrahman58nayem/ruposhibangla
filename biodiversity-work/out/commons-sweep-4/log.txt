@@ -1,0 +1,32 @@
+species 426 already done 0 to do 426
+20/426 done; with photo 3
+429 from https://commons.wikimedia.org/w/api.php — retry-after 28s, waiting 64s (attempt 1/3)
+40/426 done; with photo 7
+60/426 done; with photo 9
+429 from https://commons.wikimedia.org/w/api.php — retry-after 30s, waiting 63s (attempt 1/3)
+80/426 done; with photo 12
+100/426 done; with photo 15
+429 from https://commons.wikimedia.org/w/api.php — retry-after 30s, waiting 63s (attempt 1/3)
+120/426 done; with photo 17
+140/426 done; with photo 22
+429 from https://commons.wikimedia.org/w/api.php — retry-after 30s, waiting 61s (attempt 1/3)
+160/426 done; with photo 22
+180/426 done; with photo 28
+429 from https://commons.wikimedia.org/w/api.php — retry-after 30s, waiting 61s (attempt 1/4)
+200/426 done; with photo 32
+220/426 done; with photo 34
+240/426 done; with photo 36
+429 from https://commons.wikimedia.org/w/api.php — retry-after 30s, waiting 61s (attempt 1/3)
+260/426 done; with photo 40
+280/426 done; with photo 43
+429 from https://commons.wikimedia.org/w/api.php — retry-after 30s, waiting 63s (attempt 1/3)
+300/426 done; with photo 48
+320/426 done; with photo 51
+340/426 done; with photo 54
+429 from https://commons.wikimedia.org/w/api.php — retry-after 30s, waiting 62s (attempt 1/3)
+360/426 done; with photo 57
+380/426 done; with photo 57
+400/426 done; with photo 57
+420/426 done; with photo 61
+426/426 done; with photo 62
+saved 426 species; with photo 62

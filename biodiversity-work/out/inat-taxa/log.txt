@@ -1,0 +1,15 @@
+names 10 taxon ids 73
+  fetched 30 of 30 taxa
+  fetched 30 of 30 taxa
+  fetched 13 of 13 taxa
+  Alcaeus varicornis: Hemiptera / Pentatomidae / Alcaeus
+  Ebenocypha trimaculata: Odonata / Chlorocyphidae / Ebenocypha
+  Lacturnea lacturnus: Lepidoptera / Lycaenidae / Lacturnea
+  Ochralea nigripes: Coleoptera / Chrysomelidae / Ochralea
+  Paraxenoacria spinosa: Lepidoptera / Peleopodidae / Paraxenoacria
+  Patulognatha patula: Lepidoptera / Eupterotidae / Patulognatha
+  Purpurata iopasalis: Lepidoptera / Crambidae / Purpurata
+  Storthecoris nigriceps: Hemiptera / Pentatomidae / Storthecoris
+  Trigonrecava taeniata: Hemiptera / Ricaniidae / Trigonrecava
+  Validiblatta australasiae: Blattodea / Blattidae / Validiblatta
+saved 10 of 10 names; requests 6 throttled 0

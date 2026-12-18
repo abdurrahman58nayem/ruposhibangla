@@ -50,7 +50,7 @@ export default async function Page({
   }
   const [total, allInGroup] = await Promise.all([
     repo.countSpecies(filters),
-    repo.listSpecies({ group, type, q: q || undefined, limit: 5000 }),
+    repo.listSpecies({ group, type, q: q || undefined, limit: 10000, fields: 'lite' }),
   ])
 
   const countsByIucn: Partial<Record<Conservation, number>> = {}
@@ -205,8 +205,8 @@ export default async function Page({
 
       {items.length ? (
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {items.map((s) => (
-            <SpeciesCard key={s.slug} s={s} />
+          {items.map((s, i) => (
+            <SpeciesCard key={s.slug} s={s} priority={i < 4} />
           ))}
         </div>
       ) : (

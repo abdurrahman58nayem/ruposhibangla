@@ -340,7 +340,7 @@ export const MORE_FISH15: Species[] = [
     threats: 'প্রজাতি-নির্দিষ্ট বৈশ্বিক মূল্যায়ন ও জনসংখ্যা-প্রবণতা নেই; উপকূলীয় জলাভূমির পরিবর্তন সম্ভাব্য চাপ।',
     conservationActions: 'IUCN মূল্যায়নের জন্য তথ্য সংগ্রহ; মোহনা-উপকূলীয় আবাস ও নমুনা-ভিত্তিক জরিপ।',
     colorTags: ['#9d9278', '#c7b99c', '#e4d9bf'],
-    image: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Kurtus_indicus_-_Indian_humphead_%28%E0%A6%9B%E0%A7%8B%E0%A6%9F_%E0%A6%AA%E0%A7%9F%E0%A6%B8%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Kurtus_indicus_-_Indian_humphead_%28%E0%A6%9B%E0%A7%8B%E0%A6%9F_%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A6%B8%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg',
     dataStatus: 'partial',
     sources: [IUCN, FISH_BD, GBIF, MARINE_FISH_BD, BDFISH_HARVEST, COMMONS('Kurtus indicus - Indian humphead (ছোট পয়সা মাছ) 01.jpg')],
   },

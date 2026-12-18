@@ -1,0 +1,3 @@
+species with a Wikidata item: 6
+chain sizes: genus 4 family 4 order 4 class 3
+saved 6 species; with habitat 0 leaf 0 flower colour 0 fruit colour 0 height 0 wingspan 0 length 0 use 4 pollinator 0 host 0 eaten by 0 source of 1 endemic 0 author 0 year 0 synonyms 1 ; taxa names 8 with bn label 3

@@ -34,6 +34,8 @@ export async function POST(req: Request) {
 
 /** রিপোর্টের অবস্থা পরিবর্তন — অ্যাডমিন/এডিটর */
 export async function PATCH(req: Request) {
+  const _rl = await rateGuard(req, RULES.write, 'reports')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   if (!session || !['admin', 'super_admin', 'editor'].includes(session.role)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })

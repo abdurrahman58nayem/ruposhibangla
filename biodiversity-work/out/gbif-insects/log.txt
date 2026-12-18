@@ -1,0 +1,3 @@
+split {'classKey': 216} by familyKey parts 433
+insects occurrences 152598 species keys 2700
+saved 2700 records; ranks {'SPECIES': 2700} ; top [('Tanytarsus formosanus', 1952), ('Bactrocera dorsalis', 1666), ('Bactrocera cucurbitae', 1509), ('Musca crassirostris', 1339), ('Bactrocera tau', 1198)]

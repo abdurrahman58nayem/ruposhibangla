@@ -54,8 +54,13 @@ assert.equal(
   `species image without a credits record: ${unregisteredSpeciesImageRefs.map((s) => `${s.slug} (${s.image})`).join(', ')}`,
 )
 const photoLicense = licenseFor('/seed/prani/jal-moyur.jpg')
-assert.equal(photoLicense?.verified, false, 'unverified image licence must remain explicitly pending')
-assert.equal(photoLicense?.license, 'যাচাই বাকি')
+assert.equal(photoLicense?.verified, true, 'verified image licence must be marked verified')
+assert.equal(photoLicense?.license, 'CC BY-SA 4.0')
+assert.ok(photoLicense?.credit, 'verified image must name its author')
 assert.match(photoLicense?.source || '', /^https:\/\/commons\.wikimedia\.org\//)
+// যেসব ছবির উৎস এখনো শনাক্ত হয়নি, তাদের লাইসেন্স স্পষ্টভাবে “যাচাই বাকি” থাকতে হবে
+const pendingLicense = licenseFor('/seed/prani/rita.jpg')
+assert.equal(pendingLicense?.verified, false, 'unverified image licence must remain explicitly pending')
+assert.equal(pendingLicense?.license, 'যাচাই বাকি')
 
 console.log(JSON.stringify({ seedVideos: expectedVideos, speciesReels: reels.length, canonicalVideoOverlaps: canonicalVideoOverlaps.length, creditRegisterRecords: creditEntries.length, verifiedCreditRecords: creditEntries.filter((entry) => entry.verified).length, pendingCreditRecords: creditEntries.filter((entry) => !entry.verified).length, speciesImageReferences: speciesImageRefs.length, imageReferencesUsingUnregisteredPlaceholder: unregisteredSpeciesImageRefs.length, unverifiedImageAttribution: 'explicitly pending' }, null, 2))

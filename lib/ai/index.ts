@@ -9,6 +9,8 @@ export type Doc = {
   text: string
   keywords: string
   href: string
+  /** প্রজাতির বাংলা নাম (শুধু species ডকে) — র‍্যাঙ্কিংয়ে পুরো নাম/মূল শব্দ মেলাতে লাগে */
+  name?: string
 }
 
 const STOP = new Set([
@@ -18,12 +20,33 @@ const STOP = new Set([
   'the','a','an','is','are','of','about','tell','me','what','where','when','how','please','and','or','in','to',
 ])
 
-export function tokenize(q: string): string[] {
-  return (q || '')
+/** শব্দের সীমানা — স্পেস, যতিচিহ্ন, হাইফেন, স্ল্যাশ */
+const WORD_SPLIT = /[\s\u0964,.;:!?()\[\]"'`~*|\\<>{}।\-–—/]+/
+
+/**
+ * বাংলা যুক্তাক্ষরের রূপভেদ এক করা (য়/য়, ড়/ড়, ঢ়/ঢ়)।
+ * মোবাইল কীবোর্ডে দুই রকম কোডপয়েন্টই আসে; আগে এখানে মেলানো হতো না — “স্তন্যপায়ী”
+ * লিখলে “স্তন্যপায়ী” পাওয়া যেত না।
+ */
+function norm(s: string): string {
+  return (s || '')
+    .normalize('NFC')
+    .replace(/\u09AF\u09BC/g, '\u09DF')
+    .replace(/\u09A1\u09BC/g, '\u09DC')
+    .replace(/\u09A2\u09BC/g, '\u09DD')
     .toLowerCase()
+}
+
+function wordSet(s: string): Set<string> {
+  const out = new Set<string>()
+  for (const w of norm(s).split(WORD_SPLIT)) if (w) out.add(w)
+  return out
+}
+
+export function tokenize(q: string): string[] {
+  return norm(q)
     .replace(/[।,;:!?()\[\]"'`~*|\\<>{}\n\t]/g, ' ')
-    .split(/\s+/)
-    .map((t) => t.trim())
+    .split(WORD_SPLIT)
     .filter((t) => t.length >= 2 && !STOP.has(t))
 }
 
@@ -36,6 +59,7 @@ export function buildDocs(species: Species[], news: News[], posts: Post[], setti
       id: `species:${s.slug}`,
       type: 'species',
       title: `${s.nameBn} (${s.nameEn})`,
+      name: s.nameBn,
       text: [
         s.summary,
         s.description,
@@ -51,6 +75,8 @@ export function buildDocs(species: Species[], news: News[], posts: Post[], setti
         `রং: ${(s.colorTags || []).join(', ')}`,
       ]
         .filter(Boolean)
+        // অংশগুলোর শেষে আগে থেকেই দাঁড়ি থাকলে “।।” হতো — খুলে নিয়ে আবার জোড়া দেওয়া হয়
+        .map((part) => part.replace(/[।\s]+$/, ''))
         .join('। '),
       keywords: [
         s.nameBn, s.nameEn, s.scientificName, s.category,
@@ -119,24 +145,44 @@ export function buildDocs(species: Species[], news: News[], posts: Post[], setti
   return docs
 }
 
+/**
+ * প্রশ্নের সাথে ডক মিলিয়ে স্কোর দেয়।
+ *
+ * স্কোরিংয়ের মূল কথা: নামের সাথে পুরো শব্দের মিল > নামের অংশের মিল > লেখার ভেতরের মিল।
+ * আগে শুধু সাবস্ট্রিং মিল ছিল — “বাঘ” প্রশ্নে “বাঘাইর” (মাছ) ও “বাঘ-লেজ বানর” এগিয়ে যেত,
+ * “মাছি” প্রশ্নে “মৌমাছি”। এখন পুরো শব্দ, পুরো নাম ও নামের শেষ শব্দে (মূল নাম — যেমন
+ * “বাংলার বাঘ”, “নোনা কুমির”) আলাদা বোনাস আছে।
+ */
 export function retrieve(docs: Doc[], query: string, k = 5): { doc: Doc; score: number }[] {
   const tokens = tokenize(query)
   if (!tokens.length) return []
-  const raw = query.trim().toLowerCase()
+  const raw = norm(query).trim()
   const scored = docs.map((doc) => {
-    const title = doc.title.toLowerCase()
-    const kw = doc.keywords.toLowerCase()
-    const text = doc.text.toLowerCase()
+    const title = norm(doc.title)
+    const kw = norm(doc.keywords)
+    const text = norm(doc.text)
+    const titleWords = wordSet(doc.title)
+    const kwWords = wordSet(doc.keywords)
     let score = 0
     for (const t of tokens) {
       if (title.includes(t)) score += 7
       if (kw.includes(t)) score += 5
       const occurrences = text.split(t).length - 1
       if (occurrences > 0) score += Math.min(occurrences, 6) * 1.2
+      if (titleWords.has(t)) score += 6
+      if (kwWords.has(t)) score += 4
     }
     if (raw && title.includes(raw)) score += 20
     if (raw && kw.includes(raw)) score += 12
-    if (doc.type === 'species') score *= 1.15
+    if (doc.type === 'species') {
+      score *= 1.15
+      if (doc.name) {
+        const name = norm(doc.name)
+        const nameWords = name.split(WORD_SPLIT).filter(Boolean)
+        if (tokens.includes(name)) score += 15
+        else if (nameWords.length && tokens.includes(nameWords[nameWords.length - 1])) score += 10
+      }
+    }
     return { doc, score }
   })
   return scored

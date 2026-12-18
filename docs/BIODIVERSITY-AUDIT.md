@@ -1302,3 +1302,88 @@ Paper-global categories: **LC 2, NE 11, VU 1**; no national IUCN status was adde
 **Not added:** row555 *Neopomacentrus taeniurus* surfaced only historical plates; row557 *Pomacentrus bangladeshius* had no Commons exact-name image; row560 *Pomacentrus proteus* had no eligible exact-name Commons image. Row565 *Pristotis obtusirostris* surfaced an exact 600×449 market/fish photo, below the selected-photo quality floor. Row567 *Stegastes lividus* surfaced only historical plates or a `Copyrighted free use` image, which is not an approved free license; row568 *Stegastes obreptus* has a WoRMS accepted-name change to *Plectroglyphidodon obreptus* (AphiaID 1605254) but no eligible Commons image surfaced. The taxonomy/candidates were recorded without adding those taxa.
 
 Batch26 adds 14 direct Table-I matches; Batch12–26 cumulative audited matches **198**. Next checklist candidate is row565; stop-marker712 remains mandatory. No earlier raw seed, media or credit record was deleted or overwritten.
+
+## ৪৮) চিত্রিত প্রজাতি — ধাপ ১: মুক্ত-লাইসেন্স ছবি নেই এমন ১০ প্রজাতির প্রতিনিধিত্বমূলক চিত্রণ (২০২৬-১২-১০)
+
+**উদ্দেশ্য:** যেসব প্রজাতির মুক্ত-লাইসেন্স (CC0 / CC BY / CC BY-SA) ছবি পাওয়া যায়নি, তাদের জন্য প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ তৈরি — কোনো নমুনার প্রকৃত ছবি নয়। সাইটে এগুলো “প্রতিনিধিত্বমূলক চিত্রণ” ব্যাজ/নোটসহ দেখানো হয়; প্রকৃত মুক্ত-লাইসেন্স ছবি পাওয়া গেলে একই পথে প্রতিস্থাপন করতে হবে।
+
+**নির্বাচন:** সাইটে আগে ছবিহীন তিনটি বাদুড় (`SPECIES_IMAGE_GAPS`) + Habib & Islam (2021) Table-I-এর সাতটি সরাসরি row (365, 399, 405, 408, 430, 433, 442), যেগুলো আগের ব্যাচগুলোতে (১৬–২০) শুধু ছবির কারণেই বাদ ছিল। প্রতিটি নাম WoRMS-এ accepted; কোনোটিই আগের সিডে নেই।
+
+**লাইসেন্স যাচাই (২০২৬-১২-১০):** iNaturalist-এ research-grade পর্যবেক্ষণ + CC0/BY/BY-SA ছবি — সাত প্রজাতিতেই ০টি। পোর্টাল / GBIF / Fishes of Australia-এর ছবিগুলো মুক্ত নয় (CC BY-NC / “Usage Conditions Apply”) — কোনোটিই ব্যবহার করা হয়নি।
+
+| Row | প্রজাতি (WoRMS AphiaID) | স্লাগ | আগে বাদ যাওয়ার কারণ |
+|---:|---|---|---|
+| — | *Myotis annectans* | `lomshomukhi-badur` | কমন্সে শুধু বিস্তার-মানচিত্র |
+| — | *Scotoecus pallidus* | `moru-holud-badur` | কমন্সে প্রজাতির কোনো ছবি নেই |
+| — | *Scotozous dormeri* | `dormers-pipistrelle` | মুক্ত-লাইসেন্স ছবি পাওয়া যায়নি |
+| 365 | *Decapterus kurroides* (218428) | `redtail-scad` | কমন্স ফাইলের লাইসেন্স অনিষ্পন্ন |
+| 399 | *Callionymus carebares* (273169) | `indian-deepwater-dragonet` | শুধু ঐতিহাসিক প্লেট |
+| 405 | *Neoepinnula orientalis* (159713) | `sackfish` | exact-name ছবি মাত্র ৬৪০×১৮১ |
+| 408 | *Trichiurus gangeticus* (274022) | `ganges-hairtail` | exact-taxon মুক্ত ছবি নেই |
+| 430 | *Champsodon capensis* (220337) | `gaper` | ১৮৯৮ সালের প্লেট |
+| 433 | *Parapercis diplospilus* (276991) | `doublespot-grubfish` | exact-taxon ছবি নেই |
+| 442 | *Uranoscopus marmoratus* (274042) | `tara-gajar` | ১৮৭৮ সালের প্লেট |
+
+**ফাইল ও রেকর্ড:** ছবি `public/illustrations/species/<slug>.jpg` (১০টি, ১২০০×৮০০, বিবরণ ও প্রতিস্থাপন-নিয়ম ওই ফোল্ডারের `README.md`-এ); ক্রেডিট/লাইসেন্স `data/seed/media-illustrations.ts`-এ (`ILLUSTRATION_LICENSES`; license “প্রকল্পের নিজস্ব চিত্রণ”, `verified: true`); মাছের রেকর্ড `data/seed/illustrated-fish1.ts` (`ILLUSTRATED_FISH1`, ৭টি); বাদুড়ের `image` `data/seed/more-mammals2.ts`-এ; `SPECIES_IMAGE_GAPS` এখন খালি। ইউআই: `components/SpeciesCard.tsx` (ব্যাজ) ও `components/SpeciesDetail.tsx` (নোট) — `/illustrations/` দিয়ে শুরু হওয়া যেকোনো ছবিতে।
+
+**সীমাবদ্ধতা:** মাছের রেকর্ডগুলোতে কেবল Table-I-এর তথ্য (row, স্থানীয় নাম, habitat codes, paper-reported global IUCN) ও পোর্টালের বৈশিষ্ট্য-বিবরণ আছে; খাদ্য/আচরণ/প্রজনন অনুমান করে বসানো হয়নি। শ্রেণিবিন্যাসে WoRMS-এর বর্গ ব্যবহার করা হয়েছে (পোর্টালের বর্গ আলাদা হলে description-এ উল্লেখ আছে)। এই সাতটি row-এর ছবি Commons-যাচাইকৃত আলোকচিত্র নয়, তাই ব্যাচ ১২–২৬-এর audited photo-match গণনা (১৯৮) অপরিবর্তিত; পরবর্তী সাধারণ প্রার্থী এখনো row 565, stop-marker 712।
+
+## ৪৯) চিত্রিত প্রজাতি — ধাপ ২: ১০টি সামুদ্রিক মাছের রিয়েলস্টিক চিত্রণ (২০২৬-১২-১০)
+
+**উদ্দেশ্য:** যেসব প্রজাতির ব্যবহারযোগ্য মুক্ত-লাইসেন্স (CC0 / CC BY / CC BY-SA) আলোকচিত্র পাওয়া যায়নি, তাদের জন্য প্রকল্পের নিজস্ব রিয়েলস্টিক চিত্রণ — আসল ছবির মতো দেখতে হলেও কোনো নমুনার প্রকৃত আলোকচিত্র নয়। সাইটে এগুলো “AI-চিত্রণ · প্রকৃত ছবি নয়” ব্যাজ/নোটসহ দেখানো হয়; প্রকৃত মুক্ত-লাইসেন্স ছবি পাওয়া গেলে একই পথে প্রতিস্থাপন করতে হবে।
+
+**নির্বাচন:** Habib & Islam (2021) Table-I-এর দশটি সরাসরি row (387, 402, 403, 406, 422, 431, 435, 438, 440, 441)। ৪০২, ৪০৩, ৪০৬, ৪৩১, ৪৩৮, ৪৪০, ৪৪১ আগের ব্যাচগুলোতে ছবির কারণেই বাদ ছিল; ৩৮৭-ও অপর্যাপ্ত রেজোলিউশনের কারণে বাদ। ৪২২-এর বাদ যাওয়ার কারণ `scripts/check-marine-fish-batch19.cjs`-এর `exclusions`-এ নথিভুক্ত (ঐতিহাসিক ছবি/স্ক্যান), কিন্তু এই অডিটে নেই; ৪৩৫-এর জন্য কোথাও কারণ লেখা নেই — দুটিই এই ধাপে যাচাই করা হয়েছে। প্রতিটি নাম WoRMS-এ accepted; কোনোটিই আগের সিডে নেই (বৈজ্ঞানিক নাম, বাংলা নাম ও স্লাগ যাচাই)।
+
+**লাইসেন্স যাচাই (২০২৬-১২-১০):** iNaturalist-এ research-grade পর্যবেক্ষণ + CC0/BY/BY-SA ছবি — নয় প্রজাতিতেই ০টি; *Uraspis uraspis*-এ ৪টি ফলাফল এসেছে, কিন্তু চারটিই *U. helvola* হিসেবে শনাক্ত। পোর্টাল / GBIF / Fishes of Australia / FishBase-এর ছবিগুলো মুক্ত নয় (CC BY-NC / “Usage Conditions Apply”) — কোনোটিই ব্যবহার করা হয়নি।
+
+| Row | প্রজাতি (WoRMS AphiaID) | স্লাগ | আগে বাদ যাওয়ার কারণ / এই ধাপের যাচাই |
+|---:|---|---|---|
+| 387 | *Uraspis uraspis* (218448) | `whitemouth-jack` | ৩২৪×১৩৭-এর Commons ফাইল অগ্রহণযোগ্য; ৭৮৪×৪৫২-এর ফাইলটির জন্য নিচের নোট দেখুন |
+| 402 | *Callionymus profundus* (1007186) | `profundus-dragonet` | exact-taxon ছবি নেই |
+| 403 | *Callionymus sagitta* (219775) | `arrow-dragonet` | শুধু ঐতিহাসিক প্লেট/স্ক্যান |
+| 406 | *Eupleurogrammus muticus* (280752) | `smallhead-hairtail` | শুধু ঐতিহাসিক Ford প্লেট |
+| 422 | *Scomberomorus lineolatus* (273814) | `streaked-seerfish` | সরকারি-ডোমেইন অঙ্কন ও ঐতিহাসিক ছাপচিত্র; আলোকচিত্র নেই |
+| 431 | *Parapercis alboguttata* (219153) | `whitespot-sandsmelt` | Commons-এর একমাত্র ছবি ১৪০×৯৩ |
+| 435 | *Bembrops caudimacula* (219141) | `tailspot-duckbill` | শুধু ঐতিহাসিক প্লেট; পোর্টালে পাতা নেই |
+| 438 | *Uranoscopus cognatus* (274034) | `two-spined-yellowtail-stargazer` | exact-taxon ছবি নেই |
+| 440 | *Uranoscopus fuscomaculatus* (274038) | `fuscomaculatus-stargazer` | exact-taxon ছবি নেই |
+| 441 | *Uranoscopus guttatus* (274039) | `guttatus-stargazer` | শুধু ঐতিহাসিক ছাপচিত্র ও অপ্রাসঙ্গিক চিত্র |
+
+**row 387 সম্পর্কে বিশেষ নোট:** Wikimedia Commons-এ “Uraspis uraspis 2.JPG” (Kare Kare, ৭৮৪×৪৫২, CC BY-SA 3.0, “Whitemouth jack”, ৫ অক্টোবর ২০১২) এবং “Uraspis uraspis.jpg” (৩২৪×১৩৭, Darwin NT, ২০০৬) আছে। বড়টি কেবল ২৫০ px-এর থাম্বনেইল হিসেবে দেখা গেছে (মাছটি নৌকার ডেকে হাতে ধরা, লেজ কাটা); মূল ফাইলটি এই পরিবেশে ডাউনলোড করা যায়নি। ৭৮৪×৪৫২ ক্যাটালগের গৃহীত আলোকচিত্রগুলোর (≈১,৩০০×৯০০; বর্জিত: ৬০০×৪৪৯, ৬০০×২০৩) তুলনায় ছোট। তাই এখানে AI-চিত্রণ রাখা হয়েছে; মূল ফাইলটি পাওয়া গেলে আসল আলোকচিত্রটি দিয়ে বদলে ফেলা উচিত।
+
+**ফাইল ও রেকর্ড:** ছবি `public/illustrations/species-realistic/<slug>.jpg` (১০টি, ১২০০×৮০০; বিবরণ ও প্রতিস্থাপন-নিয়ম ওই ফোল্ডারের `README.md`-এ); ক্রেডিট/লাইসেন্স `data/seed/media-illustrations.ts`-এ (`REALISTIC_ILLUSTRATION_LICENSES`; license “প্রকল্পের নিজস্ব চিত্রণ”, `verified: true`); মাছের রেকর্ড `data/seed/illustrated-fish2.ts` (`ILLUSTRATED_FISH2`, ১০টি)। ইউআই: `lib/illustration.ts` + `components/IllustrationBadge.tsx` (ব্যাজ — কার্ড, কবির চোখে পাতা ও অনুসন্ধান-তালিকা), `components/SpeciesDetail.tsx` (নোট)।
+
+**সীমাবদ্ধতা:** রেকর্ডগুলোতে কেবল Table-I-এর তথ্য (row, স্থানীয় নাম, habitat codes, paper-reported global IUCN) ও পোর্টালের বৈশিষ্ট্য-বিবরণ আছে (*Bembrops caudimacula*-র ক্ষেত্রে FishBase); খাদ্য/আচরণ/প্রজনন অনুমান করে বসানো হয়নি। শ্রেণিবিন্যাসে WoRMS-এর বর্গ ব্যবহার করা হয়েছে (পোর্টালের বর্গ আলাদা হলে description-এ উল্লেখ আছে)। পাঁচটি বাংলা নাম প্রকল্পের দেওয়া (প্রফান্ডাস ড্রাগনেট, অ্যারো ড্রাগনেট, স্ট্রিকড সিয়ারফিশ, ফুসকোম্যাকুলেটাস স্টারগেজার, চেপ্টা বাইলা)। Table-I-তে row 435-এর ইংরেজি নাম “Green humphead parrotfish” (row 453-এর নাম) এবং row 441-এ “Dollfus' Stargrazer” (row 439-এর নাম) ছাপা আছে — সম্ভবত কপি-ভুল; রেকর্ডে তা উল্লেখ করে সঠিক নাম ব্যবহার করা হয়েছে। এই দশটি row-এর ছবি Commons-যাচাইকৃত আলোকচিত্র নয়, তাই ব্যাচ ১২–২৬-এর audited photo-match গণনা (১৯৮) অপরিবর্তিত; পরবর্তী সাধারণ প্রার্থী এখনো row 565, stop-marker 712।
+
+---
+
+## পুনঃস্ক্রিনিং (২০২৬-১২-১০) — আগে বাদ পড়া সামুদ্রিক মাছের row
+
+আগের ব্যাচগুলোতে “উপযুক্ত Commons ছবি পাওয়া যায়নি” বা “মানসম্মত নয়” বলে বাদ দেওয়া row-গুলো ২০২৬-১২-১০-এ Commons API-তে (`list=search`, `intitle:"<নাম>"`, namespace 6) আবার খোঁজা হয়েছে। যেসব ফাইল পাওয়া গেছে সেগুলোর মাপ, লাইসেন্স ও শিল্পী `prop=imageinfo&iiprop=size|extmetadata` দিয়ে দেখা হয়েছে। ছবির কপি এই স্যান্ডবক্সে ডাউনলোড করা যায়নি, তাই নতুন প্রার্থীদের **চোখে দেখে যাচাই** এখনো বাকি।
+
+| row | ট্যাক্সন | ২০২৬-১২-১০-এর ফলাফল |
+|---|---|---|
+| 459 | *Scarus zufar* | কোনো ফাইল নেই |
+| 461 | *Gerres argyreus* | কোনো ফাইল নেই |
+| 462 | *Gerres erythrourus* | কোনো ফাইল নেই |
+| 464 | *Gerres infasciatus* | কোনো ফাইল নেই |
+| 465 | *Gerres oblongus* | **নতুন প্রার্থী:** `Long Rayed Silver Biddy(Pranjil or Gerres oblongus)..jpg` — ৭২০×১২৮০, CC BY-SA 4.0, Kavana V Nayak, ২০২৬-০২-২০ (আধুনিক আলোকচিত্র) |
+| 468 | *Synagrops japonicus* | একমাত্র ফাইল `Synagrops japonicus.png` (৬০০×২০৩, CC BY 4.0) — আগের মতোই মানসীমার নিচে |
+| 476 | *Upeneus supravittatus* | কোনো ফাইল নেই |
+| 480 | *Pempheris molucca* | শুধু ঐতিহাসিক প্লেট (`Pempheris molucca Ford 42.jpg`, UBA print) |
+| 491 | *Chelidoperca margaritifera* | কোনো ফাইল নেই |
+| 500 | *Epinephelus latifasciatus* | একমাত্র ফাইল `Epinephelus latifasciatus.jpg` (৯৩৬×৪২৬, Public domain) — শিল্পী George Henry Ford, অর্থাৎ ঐতিহাসিক প্লেট; আগের সিদ্ধান্ত বহাল |
+| 517 | *Gazza minuta* | সিডে আগে থেকেই আছে (`data/seed/more-fish14.ts`) |
+| 518 | *Leiognathus brevirostris* | কোনো ফাইল নেই (আগের স্ক্রিনিংয়ে ৩০০×২৫৫-এর একটি ছবি উঠেছিল) |
+| 520 | *Nuchequula gerreoides* | কোনো ফাইল নেই (আগে ৩০০×২২৫) |
+| 522 | *Secutor insidiator* | `Secutor insidiator.png` (৩০০×১৫৩, CC BY 3.0) ও প্লেট-ভিত্তিক SVG — মানসীমার নিচে |
+| 532 | *Roa jayakari* | ৩টি ফাইল (৪৫০×৪০৩, ৫০১×৫৪৭, ৬০০×৫৪৭; CC BY 3.0) — আগের মতোই ছোট |
+| 555 | *Neopomacentrus taeniurus* | কোনো ফাইল নেই |
+| 560 | *Pomacentrus proteus* | কোনো ফাইল নেই |
+| 565 | *Pristotis obtusirostris* | একমাত্র ফাইল `Pristotis obtusirostris.png` (৬০০×৪৪৯, CC BY 3.0, বাজারের মাছ) — মানসীমার নিচে |
+| 567 | *Stegastes lividus* | একমাত্র ফাইল `Stegastes lividus.jpg` (৬৩৯×৪২৮) — লাইসেন্স “Copyrighted free use”, অনুমোদিত নয় |
+| 568 | *Stegastes obreptus* → WoRMS-গৃহীত *Plectroglyphidodon obreptus* (AphiaID 1605254) | **নতুন প্রার্থী:** গৃহীত নামে ৬টি iNaturalist-আমদানিকৃত আলোকচিত্র (১৬৪৯–২০৪৮ px; CC0, CC BY 4.0 ও CC BY-SA 4.0) |
+
+row557 (*Pomacentrus bangladeshius*) এবার পুনরায় খোঁজা হয়নি।
+
+**সিদ্ধান্ত:** row465 ও row568-এর প্রার্থীরা নিয়ম অনুযায়ী যোগ করার উপযুক্ত (exact-taxon, আধুনিক আলোকচিত্র, অনুমোদিত লাইসেন্স, মানসীমার উপরে); বাকি সব row-এ আগের সিদ্ধান্ত বহাল। এই সেশনে রেকর্ড যোগ করা হয়নি — খোলা PR #27-এ ব্যাচ ২৭–২৮ রয়েছে, তাই ব্যাচ-নম্বরের সংঘর্ষ এড়াতে পরবর্তী ব্যাচে (২৯+) যোগ করতে হবে; row568-এ Table-I-এর বাংলা নামও সংগ্রহ করতে হবে।

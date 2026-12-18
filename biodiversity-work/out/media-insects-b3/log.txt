@@ -1,0 +1,4 @@
+species without image: 208 ; already done: 208 ; to do: 41 ; Bangladesh records loaded for 5417 species
+checkpoint 25 of 41
+probing 0 image URLs
+saved 208 records {'species': 208, 'matched': 198, 'with_bd': 94, 'global_only': 73, 'none': 41, 'ok': 93, 'licenses': {'CC BY 4.0': 248, 'CC BY-SA 4.0': 154, 'CC0': 18}, 'hosts': {'data.nhm.ac.uk': 73, 'assets.nrm.se': 3, 'caos.boldsystems.org': 181, 'inaturalist-open-data.s3.amazonaws.com': 159, 'medialib.naturalis.nl': 1, 'collections.nmnh.si.edu': 3}, 'specimen_only': 31} ; requests 0 throttled 0

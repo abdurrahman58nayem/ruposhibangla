@@ -1,0 +1,4 @@
+species with a Wikidata item: 2116
+429 from https://www.wikidata.org/w/api.php — retry-after 11s, waiting 61s (attempt 1/5)
+chain nodes: 4708 ; species with genus 2111 family 2115 order 0 class 1228
+saved 2116 species; with habitat 0 leaf 0 flower colour 0 fruit colour 0 height 0 wingspan 30 length 0 use 0 pollinator 0 host 549 eaten by 10 source of 2 endemic 45 author 0 year 0 synonyms 96 ; taxa names 247 with bn label 23

@@ -21,7 +21,7 @@ export default async function sitemap({ id }: { id?: number } = {}): Promise<Met
   try {
     const repo = getRepo()
     // limit না দিলে রিপো সব রেকর্ড ফেরত দেয় (json + neon দুই স্টোরেই)
-    const species = await repo.listSpecies({})
+    const species = await repo.listSpecies({ fields: 'lite' })
     const news = chunk === 0 ? await repo.listNews({ publishedOnly: true, limit: 200 }) : []
     const posts = chunk === 0 ? await repo.listPosts({ status: 'approved', limit: 200 }) : { items: [] as { id: string; createdAt: string }[] }
 

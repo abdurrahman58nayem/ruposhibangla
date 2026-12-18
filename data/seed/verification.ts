@@ -1,6 +1,8 @@
 import type { Conservation, DataStatus, Species } from '@/lib/types'
 import { normalizeConservationBn } from '@/lib/utils'
 import { enrichSpeciesDetails } from './details/enrichment'
+import { CHECKLIST_UNVERIFIED } from './checklist-status'
+import { LIST1_UNVERIFIED_REASONS } from './list1-unverified'
 
 /**
  * প্রজাতি ও উদ্ভিদের তথ্য যাচাইকরণ (Verification Engine)
@@ -106,10 +108,9 @@ export const IUCN_VERIFIED_OVERRIDES: Record<
 /**
  * যেসব রেকর্ড একক বন্য প্রজাতি হিসেবে `verified` করা যায়নি — প্রতিটির সুনির্দিষ্ট কারণ।
  */
-export const UNVERIFIED_REASONS: Record<
-  string,
-  { status: Exclude<DataStatus, 'verified'>; category: string; reason: string }
-> = {
+type UnverifiedReason = { status: Exclude<DataStatus, 'verified'>; category: string; reason: string }
+
+const SEED_UNVERIFIED_REASONS: Record<string, UnverifiedReason> = {
   // --- ১) প্রজাতি-পরিচয় বা শ্রেণিবিন্যাসগত অস্পষ্টতা ---
   'kuno-byang': {
     status: 'identity_uncertain',
@@ -337,6 +338,23 @@ export const UNVERIFIED_REASONS: Record<
 }
 
 /**
+ * চেকলিস্ট-ভিত্তিক নতুন রেকর্ড (data/seed/checklist-*.ts) কখনোই স্বয়ংক্রিয়ভাবে `verified` হয় না।
+ * এদের নাম ও শ্রেণিবিন্যাস চেকলিস্ট/উপস্থিতি-রেকর্ড থেকে নেওয়া, কিন্তু বিস্তারিত বিবরণ ও বাংলা নামের
+ * প্রচলিত বানান মাঠপর্যায়ে যাচাই করা হয়নি — তাই `partial` থাকে (কারণ: checklist-status.ts)।
+ */
+export const UNVERIFIED_REASONS: Record<string, UnverifiedReason> = {
+  ...SEED_UNVERIFIED_REASONS,
+  ...CHECKLIST_UNVERIFIED,
+  // তালিকা-১ থেকে যোগ করা ১১৬টি রেকর্ড — প্রতিটির সুনির্দিষ্ট কারণ (list1-unverified.ts)
+  ...LIST1_UNVERIFIED_REASONS,
+}
+
+/** রেকর্ডটি চেকলিস্ট-ভিত্তিক (cv-/ci-) কি না — এদের যাচাইয়ের কারণ প্রজাতি-পরিচয়ের নয়, বিবরণের */
+export function isChecklistRecord(slug: string): boolean {
+  return Object.prototype.hasOwnProperty.call(CHECKLIST_UNVERIFIED, slug)
+}
+
+/**
  * কোনো প্রজাতির IUCN সংরক্ষণ অবস্থা `NE` (এখনো মূল্যায়ন করা হয়নি) বা `DD` (তথ্য অপর্যাপ্ত) হলে
  * কেন সেটির ঝুঁকি মূল্যায়ন/নির্ধারণ করা যায়নি — তার সুনির্দিষ্ট কারণ ফেরত দেয়।
  */
@@ -473,6 +491,16 @@ export function verifySpeciesRecord(raw: Species): Species {
 
   // ১.৫) উৎপত্তি ফিল্ড ফাঁকা থাকলে প্রমাণিত দেশীয় রেকর্ডে বসানো
   if (!s.origin && ORIGIN_OVERRIDES[s.slug]) s.origin = ORIGIN_OVERRIDES[s.slug]
+
+  // ১.৬) চেকলিস্ট-ভিত্তিক রেকর্ড: বিস্তারিত বিবরণ মাঠপর্যায়ে যাচাই বাকি।
+  //      কখনোই স্বয়ংক্রিয়ভাবে `verified` করা হয় না, আর স্টাব-সম্প্রসারণও (enrich) প্রযোজ্য নয় —
+  //      যে তথ্য কোনো উৎসে পাওয়া যায়নি, তা রেকর্ডে স্পষ্টভাবে “এখনো সংযোজিত হয়নি” বলা আছে।
+  const checklist = CHECKLIST_UNVERIFIED[s.slug]
+  if (checklist) {
+    s.sources = ensureSources(s)
+    s.dataStatus = checklist.status
+    return s
+  }
 
   // ২) কয়েকটি ক্লাসিক রেকর্ডে অনুপস্থিত শনাক্তকরণ/বিস্তৃতি পূরণ
   if (s.slug === 'nona-kumir') {

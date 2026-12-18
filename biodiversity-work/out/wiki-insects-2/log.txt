@@ -1,0 +1,7 @@
+entries 909
+distinct wikidata items 844
+wikidata items 843 with bn label 89 with bnwiki 63 with P18 476
+lead images usable 514 of 543
+categories to search 35
+category images usable 112 of 152
+saved 909 records; with image 481 ; bn label 89 ; bnwiki only 1 ; iucn 36

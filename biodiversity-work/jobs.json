@@ -1,0 +1,9 @@
+[
+  {
+    "name": "commons-verify",
+    "script": "verify_commons.py",
+    "args": "--from commons-sweep-1 --from commons-sweep-2 --from commons-sweep-3 --from commons-sweep-4 --job commons-verify",
+    "timeout": 40,
+    "stepTimeout": 35
+  }
+]

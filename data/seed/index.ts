@@ -44,6 +44,8 @@ import { MORE_FISH23 } from './more-fish23'
 import { MORE_FISH24 } from './more-fish24'
 import { MORE_FISH25 } from './more-fish25'
 import { MORE_FISH26 } from './more-fish26'
+import { ILLUSTRATED_FISH1 } from './illustrated-fish1'
+import { ILLUSTRATED_FISH2 } from './illustrated-fish2'
 import { MORE_HERPS } from './more-herps'
 import { MORE_REPTILES } from './more-reptiles'
 import { MORE_REPTILES2 } from './more-reptiles2'
@@ -113,6 +115,13 @@ import { SEED_IMAGE_BY_SLUG, SEED_IMAGES } from './media-images'
 import { SEED_VIDEOS } from './media-videos'
 import { WEB_VIDEOS } from './media-web-videos'
 import { withDetails, DETAILS_COUNT } from './details'
+import { CHECKLIST_PLANTS_1 } from './checklist-plants-1'
+import { CHECKLIST_PLANTS_2 } from './checklist-plants-2'
+import { CHECKLIST_PLANTS_3 } from './checklist-plants-3'
+import { CHECKLIST_PLANTS_4 } from './checklist-plants-4'
+import { CHECKLIST_INSECTS_1 } from './checklist-insects-1'
+import { CHECKLIST_INSECTS_2 } from './checklist-insects-2'
+import { CHECKLIST_MERGES } from './checklist-merges'
 
 /**
  * পুরোনো/উত্তরাধিকারসূত্রে পাওয়া রেকর্ডে `group` না থাকলে বিভাগ থেকে অনুমান করা হয়।
@@ -208,6 +217,9 @@ function fillFrom(target: Species, src: Species) {
   }
 }
 
+/** চেকলিস্ট-ভিত্তিক নতুন রেকর্ড (cv-/ci-) কি না */
+const isChecklistSeed = (s: Species) => s.slug.startsWith('cv-') || s.slug.startsWith('ci-')
+
 function dedupe(list: Species[]): Species[] {
   const byKey = new Map<string, Species>()
   const out: Species[] = []
@@ -221,6 +233,11 @@ function dedupe(list: Species[]): Species[] {
         break
       }
     }
+    // চেকলিস্ট-ভিত্তিক রেকর্ড কখনোই যাচাইকৃত সিড-রেকর্ডের ভেতরে গলে যায় না — সিডে ওই প্রজাতি
+    // থাকলে বিল্ডার তা আগেই বাদ দেয় (কেবল তালিকা-১-এর নাম পাঠায়); এখানে যে ক্ষেত্রটি বাকি থাকে
+    // তা হলো সিডের গণ-স্তরের রেকর্ড (যেমন বাঁশ, Bambusa spp.) — সেটির পাশে প্রজাতি-স্তরের রেকর্ডটি
+    // আলাদা থাকে, আর যাচাইকৃত রেকর্ডে অ-যাচাইকৃত লেখা ঢোকে না।
+    if (target && isChecklistSeed(s) && !isChecklistSeed(target)) target = undefined
     if (!target) {
       const copy: Species = { ...s }
       out.push(copy)
@@ -236,7 +253,10 @@ function dedupe(list: Species[]): Species[] {
 const ALL_SPECIES_SEED: Species[] = [
   ...BIRDS, ...ANIMALS, ...PLANTS, ...FISH, ...REPTILES, ...AMPHIBIANS,
   ...INSECTS, ...INVERTEBRATES, ...FUNGI_ALGAE, ...MICROBES, ...PLACES, ...HILLS_AND_FORESTS, ...LITERATURE,
-  ...EXTRA_SPECIES, ...MORE_PLANTS, ...MORE_ANIMALS, ...MORE_BIRDS, ...MORE_FISH, ...MORE_FISH2, ...MORE_FISH3, ...MORE_FISH4, ...MORE_FISH5, ...MORE_FISH6, ...MORE_FISH7, ...MORE_FISH8, ...MORE_FISH9, ...MORE_FISH10, ...MORE_FISH11, ...MORE_FISH12, ...MORE_FISH13, ...MORE_FISH14, ...MORE_FISH15, ...MORE_FISH16, ...MORE_FISH17, ...MORE_FISH18, ...MORE_FISH19, ...MORE_FISH20, ...MORE_FISH21, ...MORE_FISH22, ...MORE_FISH23, ...MORE_FISH24, ...MORE_FISH25, ...MORE_FISH26, ...MORE_HERPS, ...MORE_REPTILES, ...MORE_REPTILES2, ...MORE_REPTILES3, ...MORE_REPTILES4, ...MORE_REPTILES5, ...MORE_REPTILES6, ...MORE_REPTILES7, ...MORE_REPTILES8, ...MORE_REPTILES9, ...MORE_REPTILES10, ...MORE_REPTILES11, ...MORE_AMPHIBIANS1, ...MORE_AMPHIBIANS2, ...MORE_AMPHIBIANS3, ...MORE_AMPHIBIANS4, ...MORE_MAMMALS, ...MORE_MAMMALS2, ...MORE_PLANTS2, ...MORE_INSECTS, ...MORE_BIRDS2, ...MORE_BIRDS3, ...MORE_BIRDS4, ...MORE_BIRDS5, ...MORE_BIRDS6, ...MORE_BIRDS7, ...MORE_BIRDS8, ...MORE_BIRDS9, ...MORE_BIRDS10, ...MORE_BIRDS11, ...MORE_BIRDS12, ...MORE_BIRDS13, ...MORE_BIRDS14, ...MORE_BIRDS15, ...MORE_BIRDS16, ...MORE_BIRDS17, ...MORE_BIRDS18, ...MORE_BIRDS19, ...MORE_BIRDS20, ...MORE_BIRDS21, ...MORE_BIRDS22, ...MORE_BIRDS23, ...MORE_BIRDS24, ...MORE_BIRDS25, ...MORE_BIRDS26, ...MORE_BIRDS27, ...MORE_BIRDS28, ...MORE_BIRDS29, ...MORE_BIRDS30, ...MORE_BIRDS31, ...MORE_BIRDS32, ...MORE_BIRDS33, ...MORE_BIRDS34, ...MORE_BIRDS35, ...MORE_BIRDS36, ...MORE_BIRDS37, ...MORE_BIRDS38, ...MORE_BIRDS39, ...MORE_BIRDS40, ...MORE_BIRDS41, ...MORE_BIRDS42, ...MORE_BIRDS43, ...MORE_BIRDS44, ...MORE_PLANTS3, ...MORE_INSECTS2,
+  ...EXTRA_SPECIES, ...MORE_PLANTS, ...MORE_ANIMALS, ...MORE_BIRDS, ...MORE_FISH, ...MORE_FISH2, ...MORE_FISH3, ...MORE_FISH4, ...MORE_FISH5, ...MORE_FISH6, ...MORE_FISH7, ...MORE_FISH8, ...MORE_FISH9, ...MORE_FISH10, ...MORE_FISH11, ...MORE_FISH12, ...MORE_FISH13, ...MORE_FISH14, ...MORE_FISH15, ...MORE_FISH16, ...MORE_FISH17, ...MORE_FISH18, ...MORE_FISH19, ...MORE_FISH20, ...MORE_FISH21, ...MORE_FISH22, ...MORE_FISH23, ...MORE_FISH24, ...MORE_FISH25, ...MORE_FISH26, ...ILLUSTRATED_FISH1, ...ILLUSTRATED_FISH2, ...MORE_HERPS, ...MORE_REPTILES, ...MORE_REPTILES2, ...MORE_REPTILES3, ...MORE_REPTILES4, ...MORE_REPTILES5, ...MORE_REPTILES6, ...MORE_REPTILES7, ...MORE_REPTILES8, ...MORE_REPTILES9, ...MORE_REPTILES10, ...MORE_REPTILES11, ...MORE_AMPHIBIANS1, ...MORE_AMPHIBIANS2, ...MORE_AMPHIBIANS3, ...MORE_AMPHIBIANS4, ...MORE_MAMMALS, ...MORE_MAMMALS2, ...MORE_PLANTS2, ...MORE_INSECTS, ...MORE_BIRDS2, ...MORE_BIRDS3, ...MORE_BIRDS4, ...MORE_BIRDS5, ...MORE_BIRDS6, ...MORE_BIRDS7, ...MORE_BIRDS8, ...MORE_BIRDS9, ...MORE_BIRDS10, ...MORE_BIRDS11, ...MORE_BIRDS12, ...MORE_BIRDS13, ...MORE_BIRDS14, ...MORE_BIRDS15, ...MORE_BIRDS16, ...MORE_BIRDS17, ...MORE_BIRDS18, ...MORE_BIRDS19, ...MORE_BIRDS20, ...MORE_BIRDS21, ...MORE_BIRDS22, ...MORE_BIRDS23, ...MORE_BIRDS24, ...MORE_BIRDS25, ...MORE_BIRDS26, ...MORE_BIRDS27, ...MORE_BIRDS28, ...MORE_BIRDS29, ...MORE_BIRDS30, ...MORE_BIRDS31, ...MORE_BIRDS32, ...MORE_BIRDS33, ...MORE_BIRDS34, ...MORE_BIRDS35, ...MORE_BIRDS36, ...MORE_BIRDS37, ...MORE_BIRDS38, ...MORE_BIRDS39, ...MORE_BIRDS40, ...MORE_BIRDS41, ...MORE_BIRDS42, ...MORE_BIRDS43, ...MORE_BIRDS44, ...MORE_PLANTS3, ...MORE_INSECTS2,
+  // চেকলিস্ট-ভিত্তিক নতুন রেকর্ড সবার শেষে — একই প্রজাতির পুরোনো রেকর্ড থাকলে সেটিই মূল থাকে
+  ...CHECKLIST_PLANTS_1, ...CHECKLIST_PLANTS_2, ...CHECKLIST_PLANTS_3, ...CHECKLIST_PLANTS_4,
+  ...CHECKLIST_INSECTS_1, ...CHECKLIST_INSECTS_2,
 ].map(normalize)
 
 /** আস্থা কম (low) এমন সিড-ছবি গ্যালারিতে অতিরিক্ত হিসেবে বসানো হয় না */
@@ -271,9 +291,29 @@ function withSeedVideos(list: Species[]): Species[] {
   })
 }
 
-export const SPECIES: Species[] = withDetails(withSeedVideos(withSeedImages(dedupe(ALL_SPECIES_SEED)))).map(
-  verifySpeciesRecord,
-)
+/**
+ * চেকলিস্ট-ভিত্তিক সংযোজন: সিডে আগে থেকেই থাকা প্রজাতির রেকর্ডে তালিকা-১-এর নাম (otherNames) এবং
+ * রেকর্ডে ছবি না থাকলে একটি Wikimedia Commons ছবি যোগ করে। রেকর্ডের যাচাই-অবস্থা বা অন্য কোনো
+ * তথ্য বদলায় না; কোনো নতুন রেকর্ড তৈরি হয় না।
+ */
+function withChecklistMerges(list: Species[]): Species[] {
+  if (!CHECKLIST_MERGES.length) return list
+  const bySlug = new Map(CHECKLIST_MERGES.map((m) => [m.slug, m]))
+  return list.map((s) => {
+    const m = bySlug.get(s.slug)
+    if (!m) return s
+    const names = [...new Set([...(s.otherNames || []), ...(m.otherNames || [])])].filter(
+      (n) => n && n.trim() !== (s.nameBn || '').trim(),
+    )
+    const image = s.image || m.image || ''
+    if (names.length === (s.otherNames || []).length && image === (s.image || '')) return s
+    return { ...s, otherNames: names, image }
+  })
+}
+
+export const SPECIES: Species[] = withDetails(
+  withSeedVideos(withSeedImages(withChecklistMerges(dedupe(ALL_SPECIES_SEED)))),
+).map(verifySpeciesRecord)
 
 /** কতগুলো রেকর্ড ডুপ্লিকেট হিসেবে এক করা হয়েছে (স্বচ্ছতার জন্য) */
 export const SPECIES_STATS = {

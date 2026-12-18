@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react'
 import SmartImage from './SmartImage'
+import IllustrationBadge from './IllustrationBadge'
 import { cn, toBn } from '@/lib/utils'
 
 /** গ্যালারির একটি ছবি — ক্রেডিট/লাইসেন্স থাকলে ছবির নিচে সূত্রসহ দেখানো হয় */
@@ -182,6 +183,9 @@ export default function SpeciesGallery({
           />
         </button>
 
+          {/* প্রকল্পের নিজস্ব চিত্রণ হলে ছবির ওপরেই লেবেল — বড় ছবিতে যেন প্রকৃত আলোকচিত্র বলে ভুল না হয় */}
+          <IllustrationBadge image={current?.src} className="pointer-events-none bottom-3 left-3 text-[11px]" />
+
         {count > 1 && (
           <>
             <button
@@ -267,13 +271,16 @@ export default function SpeciesGallery({
             </button>
           )}
           <figure className="max-h-full w-full max-w-5xl overflow-y-auto rounded-xl bg-white dark:bg-[#102017]" onClick={(e) => e.stopPropagation()}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={current.src}
-              alt={current.caption ? `${name} — ${current.caption}` : name}
-              className="max-h-[72vh] w-full bg-black object-contain"
-              referrerPolicy="no-referrer"
-            />
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={current.src}
+                alt={current.caption ? `${name} — ${current.caption}` : name}
+                className="max-h-[72vh] w-full bg-black object-contain"
+                referrerPolicy="no-referrer"
+              />
+              <IllustrationBadge image={current.src} className="pointer-events-none bottom-3 left-3 text-xs" />
+            </div>
             <figcaption className="p-3">
               <p className="text-xs font-semibold text-forest-900 dark:text-white">
                 {name} <span className="font-normal text-black/45">· ছবি {toBn(active + 1)}/{toBn(count)}</span>

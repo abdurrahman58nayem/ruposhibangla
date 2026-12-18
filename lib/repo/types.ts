@@ -1,7 +1,7 @@
 import type {
   Species, Post, Comment, UserRecord, News, Jeno, SiteSettings, Stats, SpeciesType,
   PostCategory, PostKind, AiQuestion, Notification, SavedItem, Report, Observation,
-  AuditLog, CoverageRow, GroupId, DataStatus, Conservation,
+  AuditLog, CoverageRow, GroupId, DataStatus, Conservation, PasswordReset,
 } from '@/lib/types'
 import type { SpeciesSyncOptions, SpeciesSyncResult } from './seed-sync'
 
@@ -15,6 +15,11 @@ export type SpeciesQuery = {
   featured?: boolean
   /** true হলে শুধু ভিডিও-আছে এমন প্রজাতি (রিলস ফিডের জন্য) */
   hasVideo?: boolean
+  /**
+   * 'lite' হলে ভারী বিস্তারিত লেখার ফিল্ড ছাড়া রেকর্ড আসে (কার্ড/তালিকার জন্য)।
+   * ডিফল্ট 'full' — বিস্তারিত পাতা ও অ্যাডমিন ফর্মে পুরো রেকর্ড লাগে।
+   */
+  fields?: 'full' | 'lite'
   limit?: number
   offset?: number
 }
@@ -73,6 +78,8 @@ export interface Repo {
   createUser(u: UserRecord): Promise<UserRecord>
   getUserByUsername(username: string): Promise<UserRecord | null>
   getUserById(id: string): Promise<UserRecord | null>
+  /** ইমেইল (ছোট হাতের) দিয়ে ব্যবহারকারী — পাসওয়ার্ড রিসেটের জন্য */
+  getUserByEmail(email: string): Promise<UserRecord | null>
   listUsers(): Promise<UserRecord[]>
   updateUser(id: string, patch: Partial<UserRecord>): Promise<UserRecord | null>
   deleteUser(id: string): Promise<void>
@@ -120,6 +127,13 @@ export interface Repo {
   listAiQuestions?(opts?: { status?: string }): Promise<AiQuestion[]>
   getAiQuestionByCode?(code: string): Promise<AiQuestion | null>
   updateAiQuestion?(id: string, patch: Partial<AiQuestion>): Promise<AiQuestion | null>
+
+  // --- password reset ---
+  createPasswordReset(r: PasswordReset): Promise<void>
+  getPasswordResetByHash(tokenHash: string): Promise<PasswordReset | null>
+  /** একবারই ব্যবহারযোগ্য — সফল হলে true, আগেই ব্যবহৃত/না থাকলে false */
+  consumePasswordReset(id: string): Promise<boolean>
+  deletePasswordResetsForUser(userId: string): Promise<void>
 
   // --- audit ---
   addAudit?(log: AuditLog): Promise<void>

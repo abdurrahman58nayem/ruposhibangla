@@ -77,15 +77,18 @@ export default function UsersTable({ initial }: { initial: Omit<UserRecord, 'pas
                     </div>
                   </td>
                   <td className="p-3">
-                    <select
-                      value={u.role}
-                      onChange={(e) => patch(u.id, { role: e.target.value as UserRole })}
-                      className="rounded-lg border border-black/10 px-2 py-1 text-xs"
-                    >
-                      <option value="user">ব্যবহারকারী</option>
-                      <option value="partner">পার্টনার</option>
-                      <option value="admin">অ্যাডমিন</option>
-                    </select>
+                      {u.role === 'admin' ? (
+                        <span className="rounded-full bg-forest-50 px-2.5 py-1 text-[11px] font-semibold text-forest-800">অ্যাডমিন</span>
+                      ) : (
+                        <select
+                          value={u.role}
+                          onChange={(e) => patch(u.id, { role: e.target.value as UserRole })}
+                          className="rounded-lg border border-black/10 px-2 py-1 text-xs"
+                        >
+                        <option value="user">ব্যবহারকারী</option>
+                        <option value="partner">পার্টনার</option>
+                        </select>
+                      )}
                   </td>
                   <td className="p-3">
                     <button

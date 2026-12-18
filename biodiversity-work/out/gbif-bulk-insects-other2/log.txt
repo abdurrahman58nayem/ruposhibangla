@@ -1,0 +1,7 @@
+group total 152598 = observations by people 7686 + other 144912 (the other list covers 144912 ; unlisted 0 )
+  split by year: 27 years, 521 records without a year
+  521 records without a year are not covered
+insects other  records 144912 parts 136 species needing images 3035 not covered 521
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c year=2014: 6000/55506
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c year=2014: 12000/55506
+  basisOfRecord=['OBSERVATION', 'MACHINE_OBSERVATION', 'MATERIAL_SAMPLE', 'PRESERVED_SPECIMEN', 'FOSSIL_SPECIMEN', 'LIVING_SPECIMEN', 'MATERIAL_CITATION', 'OCCURRENCE'] classKey=216 country=BD datasetKey=040c5662-da76-4782-a48e-cdea1892d14c year=2014: 18000/55506

@@ -34,13 +34,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
 
       {!!results.species.length && <section className="mb-8">
         <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-bold text-forest-900">প্রাণী, উদ্ভিদ ও প্রাকৃতিক স্থান</h2><span className="text-xs text-black/45">{toBn(results.species.length)}টি</span></div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{results.species.map((item) => <SpeciesCard key={item.slug} s={item}/>)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{results.species.map((item, i) => <SpeciesCard key={item.slug} s={item} priority={i < 4}/>)}</div>
       </section>}
 
       {!!results.news.length && <section className="mb-8">
         <h2 className="mb-3 text-lg font-bold text-forest-900">প্রকৃতির খবর ও গবেষণা</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{results.news.map((item) => <Link key={item.id} href={`/khobor/${item.slug}`} className="card group overflow-hidden">
-          <SmartImage src={item.cover} alt={item.title} fallbackKind="gram" fallbackLabel="প্রকৃতির খবর" width={500} height={280} className="aspect-[16/9] w-full" imgClassName="transition duration-500 group-hover:scale-105" />
+          <SmartImage src={item.cover} alt={item.title} fallbackKind="gram" fallbackLabel="প্রকৃতির খবর" width={500} height={280} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[16/9] w-full" imgClassName="transition duration-500 group-hover:scale-105" />
           <div className="p-4"><span className="rounded-full bg-forest-50 px-2 py-0.5 text-[10px] font-semibold text-forest-700">{item.kind === 'research' ? 'গবেষণা' : item.kind === 'conservation' ? 'সংরক্ষণ' : 'সংবাদ'}</span><h3 className="mt-2 text-sm font-bold text-forest-900">{item.title}</h3><p className="mt-1 line-clamp-2 text-xs text-black/55">{item.excerpt}</p><p className="mt-2 text-[10px] text-black/40">{bnDate(item.publishedAt || item.createdAt)}</p></div>
         </Link>)}</div>
       </section>}
@@ -53,7 +53,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
       {!!observations.length && <section className="mb-8">
         <h2 className="mb-3 text-lg font-bold text-forest-900">ব্যবহারকারীর প্রকৃতি পর্যবেক্ষণ</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{observations.map((item) => <Link key={item.id} href={`/observations?q=${encodeURIComponent(q)}`} className="card flex gap-3 p-3 hover:bg-forest-50">
-          <SmartImage src={item.photoUrl} alt={item.guessedName || item.name} fallbackKind="gram" fallbackLabel="পর্যবেক্ষণ" width={100} height={100} className="h-20 w-24 shrink-0 rounded-lg" />
+          <SmartImage src={item.photoUrl} alt={item.guessedName || item.name} fallbackKind="gram" fallbackLabel="পর্যবেক্ষণ" width={100} height={100} sizes="100px" className="h-20 w-24 shrink-0 rounded-lg" />
           <span className="min-w-0"><span className="block truncate text-sm font-bold text-forest-900">{item.guessedName || item.speciesSlug || item.name}</span><span className="mt-1 block text-[11px] text-black/45">{item.name} · {item.status === 'verified' ? 'যাচাইকৃত' : 'পর্যালোচনাধীন'}</span>{item.notes && <span className="mt-1 line-clamp-2 block text-xs text-black/60">{item.notes}</span>}</span>
         </Link>)}</div>
       </section>}

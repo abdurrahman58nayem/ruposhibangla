@@ -13,3 +13,11 @@ next-env.d.ts
 
 # image_search-এ ডাউনলোড হওয়া অস্থায়ী ছবি (রিসাইজ করার পর public/seed-এ যায়)
 image-search/
+
+# তাৎক্ষণিক ডেটা-ফেচ কাজের কাঁচা ফলাফল (GitHub Actions রানার থেকে; সিডে নয়)
+credits-work/
+biodiversity-work/
+
+# পাইথন বাইটকোড
+__pycache__/
+*.pyc

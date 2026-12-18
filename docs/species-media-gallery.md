@@ -17,10 +17,10 @@
 
 Each new `SpeciesMedia` record can store: `title`, `creator`, `creatorUrl`, `sourcePlatform`, `sourceId`/`mediaId`, `url`/`directMediaUrl`, `sourceUrl`, `license`, `licenseUrl`, `attributionText`, `commercialUse`, `modificationPermission`, `scientificName`, `identificationConfidence`, `identificationBasis`, `verificationStatus`, `verificationNote`, `lastVerifiedAt`, `lastReviewedAt`, and `lastCheckedAt`. `lastVerifiedAt` is reserved for a full human license/identity approval; URL availability checks have a separate timestamp.
 
-## Legacy media baseline and rollout gate (2026-10-18)
+## Legacy media baseline and rollout gate (baseline 2026-10-18; counts refreshed 2026-12-15)
 
-- The repository's combined credit register contains 1,426 file/species records: 757 are marked verified in existing metadata and 669 remain pending. The 627 local `SEED_IMAGES` not represented by an existing exact file/species credit row are included as pending records on `/credits`; they are not silently credited or promoted.
-- The species catalog has 1,448 image references. Thirty-seven references (seven to the shared hills placeholder and thirty to the shared forest placeholder) are generic local illustrations, not registered species photographs.
+- The repository's combined credit register contains 1,914 file/species records: 1,245 are marked verified in existing metadata and 669 remain pending. The 669 local `SEED_IMAGES` not represented by an existing exact file/species credit row are included as pending records on `/credits`; they are not silently credited or promoted.
+- The species catalog has 1,927 species, each with a primary image reference (710 local, 1,217 remote). Thirty-seven references (seven to the shared hills placeholder and thirty to the shared forest placeholder) are generic local illustrations, not registered species photographs.
 - The existing 156 video seeds intentionally overlap with two canonical curated kingfisher reels; these are checked for matching species identity and detail-page links, not treated as broken duplicate media.
 - These counts describe repository metadata, not a fresh rights audit of every file. The live provider pilot and manual visual/license review of pending legacy assets remain release/operations gates. New discovery stays admin-only and nothing auto-publishes while that review is pending.
 

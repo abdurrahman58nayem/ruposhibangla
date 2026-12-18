@@ -33,12 +33,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
           </div>
         )}
         <div className="space-y-2">
-          {visibleItems.map((o) => (
+          {visibleItems.map((o, i) => (
               <div key={o.id} className="card flex gap-3 p-3">
                 {o.photoUrl ? (
                   <SmartImage
                     src={o.photoUrl}
                     alt={o.guessedName || o.speciesSlug || 'পর্যবেক্ষণ'}
+                    width={96}
+                    height={80}
+                    sizes="96px"
+                    priority={i < 2}
                     className="h-20 w-24 shrink-0 rounded-lg"
                   />
                 ) : (

@@ -1,0 +1,11 @@
+posts 234 rows 4749 unique names 4744 duplicate names 5
+families 233 genera 1666 species-rank 4619 infraspecific 130
+with vernacular 4044 with synonyms 1153 with voucher 3011 with habit 4735
+vernacular in Bangla script 0; vernacular that looks like a scientific name 0
+habits: Herb=1949, Tree=870, Climber=629, Shrub=592, Shrub, Tree=206, Epiphyte=175, Aquatic herb=88, Geophyte=39, Palm=35, Bamboo=25, Herb.=15, (none)=14, Epiphyte, Lithophyte=11, Rhizomatous geophyte=9, Shrub or tree=9, Creeper=7, Palm, Tree=7, Palm tree=7, Shrub.=5, Tree.=5, Epiphyte.=4, Lithophyte=4, Lithophyte, Epiphyte=3, Palm, Shrub=3, Helophyte=2, Geophyte, Lithophyte=2, Epiphyte or lithophyte=2, Epiphyte, lithophyte=2, Geophyte, Epiphyte=2, Scrambling shrub=2, Epiphytic shrub=2, Shrub,Tree=2, Herb, Epiphyte=1, Tuberous geophytes=1, Rhizomatous geophytes=1, Hydrosubshrub=1, : Epiphytic medium-sized herb=1, Pseudobulbous geophyte=1, Palm, Climber=1, Palm, shrub or tree=1
+anomalies 0
+dup: Dactyloctenium aegyptium x2
+dup: Paspalum scrobiculatum x2
+dup: Platostoma palustre x2
+dup: Vitex peduncularis x2
+dup: Telosma cordata x2

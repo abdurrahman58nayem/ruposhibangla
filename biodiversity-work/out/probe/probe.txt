@@ -1,0 +1,271 @@
+## CVPB categories
+categories: 241
+  cat 67|ACANTHACEAE|acanthaceae|parent=66|count=1
+  cat 68|ACHARIACEAE|achariaceae|parent=66|count=1
+  cat 254|ACORACEAE|acoraceae|parent=253|count=1
+  cat 69|ACTINIDIACEAE|actinidiaceae|parent=66|count=1
+  cat 70|AIZOACEAE|aizoaceae|parent=66|count=1
+  cat 255|ALISMATACEAE|alismataceae|parent=253|count=1
+  cat 71|AMARANTHACEAE|amaranthaceae|parent=66|count=1
+  cat 256|AMARYLLIDACEAE|amaryllidaceae|parent=253|count=1
+  cat 93|ANACARDIACEAE|anacardiaceae|parent=66|count=1
+  cat 94|ANCISTROCLADACEAE|ancistrocladaceae|parent=66|count=1
+  cat 328|ANGIOSPERMS|angiosperms|parent=0|count=1
+  cat 95|ANNONACEAE|annonaceae|parent=66|count=1
+  cat 96|APIACEAE|apiaceae|parent=66|count=1
+  cat 97|APOCYANACEAE|apocyanaceae|parent=66|count=1
+  cat 257|APONOGETONACEAE|aponogetonaceae-liliospsida-monocots|parent=253|count=1
+  cat 98|APONOGETONACEAE|aponogetonaceae|parent=66|count=0
+  cat 99|AQUIFOLIACEAE|aquifoliaceae|parent=66|count=1
+  cat 258|ARACEAE|araceae|parent=253|count=1
+  cat 100|ARALIACEAE|araliaceae|parent=66|count=1
+  cat 296|ARAUCARIACEAE|araucariaceae|parent=295|count=1
+  cat 259|ARECACEAE|arecaceae|parent=253|count=1
+  cat 101|ARISTOLOCHIACEAE|aristolochiaceae|parent=66|count=1
+  cat 260|ASPARAGACEAE|asparagaceae|parent=253|count=1
+  cat 261|ASPHODELACEAE|asphodelaceae|parent=253|count=1
+  cat 305|ASPLENIACEAE|aspleniaceae|parent=304|count=1
+  cat 102|ASTERACEAE|asteraceae|parent=66|count=1
+  cat 103|BALSAMINACEAE|balsaminaceae|parent=66|count=1
+  cat 104|BASELLACEAE|basellaceae|parent=66|count=1
+  cat 105|BEGONIACEAE|begoniaceae|parent=66|count=1
+  cat 106|BETULACEAE|betulaceae|parent=66|count=1
+  cat 107|BIGNONIACEAE|bignoniaceae|parent=66|count=1
+  cat 108|BIXACEAE|bixaceae|parent=66|count=1
+  cat 109|BORAGINACEAE|boraginaceae|parent=66|count=1
+  cat 110|BRASSICACEAE|brassicaceae|parent=66|count=1
+  cat 262|BROMELIACEAE|bromeliaceae|parent=253|count=1
+  cat 263|BURMANNIACEAE|burmanniaceae|parent=253|count=1
+  cat 111|BURSERACEAE|burseraceae|parent=66|count=1
+  cat 112|CACTACEAE|cactaceae|parent=66|count=1
+  cat 113|CALOPHYLLACEAE|calophyllaceae|parent=66|count=1
+  cat 114|CAMPANULACEAE|campanulaceae|parent=66|count=1
+  cat 115|CANNABACEAE|cannabaceae|parent=66|count=1
+  cat 264|CANNACEAE|cannaceae|parent=253|count=1
+  cat 116|CAPPARACEAE|capparaceae|parent=66|count=1
+  cat 117|CAPRIFOLIACEAE|caprifoliaceae|parent=66|count=1
+  cat 118|CARDIOPTERIDACEAE|cardiopteridaceae|parent=66|count=1
+  cat 119|CARICACEAE|caricaceae|parent=66|count=1
+  cat 120|CARLEMANNIACEAE|carlemanniaceae|parent=66|count=1
+  cat 121|CARYOPHYLLACEAE|caryophyllaceae|parent=66|count=1
+  cat 297|CASUARINACEAE|casuarinaceae|parent=295|count=1
+  cat 122|CELASTRACEAE|celastraceae|parent=66|count=1
+  cat 123|CERATOPHYLLACEAE|ceratophyllaceae|parent=66|count=1
+  cat 124|CHLORANTHACEAE|chloranthaceae|parent=66|count=1
+  cat 125|CLEOMACEAE|cleomaceae|parent=66|count=1
+  cat 126|CLUSIACEAE|clusiaceae|parent=66|count=1
+  cat 265|COLCHICACEAE|colchicaceae|parent=253|count=1
+  cat 127|COMBRETACEAE|combretaceae|parent=66|count=1
+  cat 266|COMMELINACEAE|commelinaceae|parent=253|count=1
+  cat 128|CONNARACEAE|connaraceae|parent=66|count=1
+  cat 129|CONVOLUVLACEAE|convoluvlaceae|parent=66|count=1
+  cat 130|CORNACEAE|cornaceae|parent=66|count=1
+  cat 267|COSTACEAE|costaceae|parent=253|count=1
+  cat 131|CRASSULACEAE|crassulaceae|parent=66|count=1
+  cat 132|CRYPTERONIACEAE|crypteroniaceae|parent=66|count=1
+  cat 133|CUCURBITACEAE|cucurbitaceae|parent=66|count=1
+  cat 298|CUPRESSACEAE|cupressaceae|parent=295|count=1
+  cat 306|CYATHEACEAE|cyatheaceae|parent=304|count=1
+  cat 299|CYCADACEAE|cycadaceae|parent=295|count=1
+  cat 268|CYMODOCEACEAE|cymodoceaceae|parent=253|count=1
+  cat 269|CYPERACEAE|cyperaceae|parent=253|count=1
+  cat 307|DENNSTAEDTIACEAE|dennstaedtiaceae|parent=304|count=1
+  cat 134|DICHAPETALACEAE|dichapetalaceae|parent=66|count=1
+  cat 135|DILLENIACEAE|dilleniaceae|parent=66|count=1
+  cat 270|DIOSCOREACEAE|dioscoreaceae|parent=253|count=1
+  cat 308|DIPTERIDACEAE|dipteridaceae|parent=304|count=1
+  cat 136|DIPTEROCARPACEAE|dipterocarpaceae|parent=66|count=1
+  cat 137|DROSERACEAE|droseraceae|parent=66|count=1
+  cat 139|EBENACEAE|ebenaceae|parent=66|count=1
+  cat 140|ELAEAGNACEAE|elaeagnaceae|parent=66|count=1
+  cat 141|ELAEOCARPACEAE|elaeocarpaceae|parent=66|count=1
+  cat 142|ELATINACEAE|elatinaceae|parent=66|count=1
+  cat 309|EQUISETACEAE|equisetaceae|parent=304|count=1
+  cat 143|ERICACEAE|ericaceae|parent=66|count=1
+  cat 271|ERIOCAULACEAE|eriocaulaceae|parent=253|count=1
+  cat 146|ERYTHROXYLACEAE|erythroxylaceae|parent=66|count=1
+  cat 147|EUPHORBIACEAE|euphorbiaceae|parent=66|count=1
+  cat 148|EUPTELEACEAE|eupteleaceae|parent=66|count=1
+  cat 149|FABACEAE|fabaceae|parent=66|count=1
+  cat 150|FAGACEAE|fagaceae|parent=66|count=1
+  cat 329|Featured|featured|parent=0|count=0
+  cat 272|FLAGELLARIACEAE|flagellariaceae|parent=253|count=1
+  cat 151|GENTIANACEAE|gentianaceae|parent=66|count=1
+  cat 152|GESNERIACEAE|gesneriaceae|parent=66|count=1
+  cat 310|GLEICHENIACEAE|gleicheniaceae|parent=304|count=1
+  cat 300|GNETACEAE|gnetaceae|parent=295|count=1
+  cat 295|GYMNOSPERMS|gymnosperms|parent=0|count=8
+  cat 153|HALORAGACEAE|haloragaceae|parent=66|count=1
+  cat 273|HELICONIACEAE|heliconiaceae|parent=253|count=1
+  cat 154|HERNANDIACEAE|hernandiaceae|parent=66|count=1
+  cat 155|HYDRANGEACEAE|hydrangeaceae|parent=66|count=1
+  cat 274|HYDROCHARITACEAE|hydrocharitaceae|parent=253|count=1
+  cat 156|HYDROLEACEAE|hydroleaceae|parent=66|count=1
+  cat 311|HYMENOPHYLLACEAE|hymenophyllaceae|parent=304|count=1
+  cat 157|HYPERICACEAE|hypericaceae|parent=66|count=1
+  cat 275|HYPOXIDACEAE|hypoxidaceae|parent=253|count=1
+  cat 158|ICACINACEAE|icacinaceae|parent=66|count=1
+  cat 276|IRIDACEAE|iridaceae|parent=253|count=1
+  cat 312|ISOETACEAE|isoetaceae|parent=304|count=1
+  cat 159|IXONANTHACEAE|ixonanthaceae|parent=66|count=1
+  cat 160|JUGLANDACEAE|juglandaceae|parent=66|count=1
+  cat 277|JUNCACEAE|juncaceae|parent=253|count=1
+  cat 161|LAMIACEAE|lamiaceae|parent=66|count=1
+  cat 162|LARDIZABALACEAE|lardizabalaceae|parent=66|count=1
+  cat 163|LAURACEAE|lauraceae|parent=66|count=1
+  cat 164|LECYTHIDACEAE|lecythidaceae|parent=66|count=1
+  cat 165|LENTIBULARIACEAE|lentibulariaceae|parent=66|count=1
+  cat 253|LILIOSPSIDA (MONOCOTS)|liliospsida-monocots|parent=328|count=41
+  cat 166|LINACEAE|linaceae|parent=66|count=1
+  cat 167|LINDERNIACEAE|linderniaceae|parent=66|count=1
+  cat 313|LINDSAEACEAE|lindsaeaceae|parent=304|count=1
+  cat 168|LOGANIACEAE|loganiaceae|parent=66|count=1
+  cat 169|LORANTHACEAE|loranthaceae|parent=66|count=1
+  cat 314|LYCOPODIACEAE|lycopodiaceae|parent=304|count=1
+  cat 315|LYGODIACEAE|lygodiaceae|parent=304|count=1
+  cat 170|LYTHRACEAE|lythraceae|parent=66|count=1
+  cat 171|MAGNOLIACEAE|magnoliaceae|parent=66|count=1
+  cat 66|MAGNOLIOPSIDA (DICOTS)|magnoliopsida-dicots|parent=328|count=161
+  cat 172|MALPIGHIACEAE|malpighiaceae|parent=66|count=1
+  cat 173|MALVACEAE|malvaceae|parent=66|count=1
+  cat 278|MARANTACEAE|marantaceae|parent=253|count=1
+  cat 316|MARATTIACEAE|marattiaceae|parent=304|count=1
+  cat 317|MARSILEACEAE|marsileaceae|parent=304|count=1
+  cat 174|MARTYNIACEAE|martyniaceae|parent=66|count=1
+  cat 175|MAZACEAE|mazaceae|parent=66|count=1
+  cat 279|MELANTHIACEAE|melanthiaceae|parent=253|count=1
+  cat 176|MELASTOMATACEAE|melastomataceae|parent=66|count=1
+  cat 177|MELIACEAE|meliaceae|parent=66|count=1
+  cat 178|MENISPERMACEAE|menispermaceae|parent=66|count=1
+  cat 179|MENYANTHACEAE|menyanthaceae|parent=66|count=1
+  cat 180|METTENIUSACEAE|metteniusaceae|parent=66|count=1
+  cat 181|MOLLUGINACEAE|molluginaceae|parent=66|count=1
+  cat 182|MORACEAE|moraceae|parent=66|count=1
+  cat 183|MORINGACEAE|moringaceae|parent=66|count=1
+  cat 184|MUNTINGIACEAE|muntingiaceae|parent=66|count=1
+  cat 280|MUSACEAE|musaceae|parent=253|count=1
+  cat 185|MYRISTICACEAE|myristicaceae|parent=66|count=1
+  cat 186|MYRTACEAE|myrtaceae|parent=66|count=1
+  cat 281|NARTHECIACEAE|nartheciaceae|parent=253|count=1
+  cat 187|NELUMBONACEAE|nelumbonaceae|parent=66|count=1
+  cat 188|NEPENTHACEAE|nepenthaceae|parent=66|count=1
+  cat 318|NEPHROLEPIDACEAE|nephrolepidaceae|parent=304|count=1
+  cat 189|NYCTAGINACEAE|nyctaginaceae|parent=66|count=1
+  cat 190|NYMPHAEACEAE|nymphaeaceae|parent=66|count=1
+  cat 191|NYSSACEAE|nyssaceae|parent=66|count=1
+  cat 192|OCHNACEAE|ochnaceae|parent=66|count=1
+  cat 193|OLACACEAE|olacaceae|parent=66|count=1
+  cat 194|OLEACEAE|oleaceae|parent=66|count=1
+  cat 195|ONAGRACEAE|onagraceae|parent=66|count=1
+  cat 319|OPHIOGLOSSACEAE|ophioglossaceae|parent=304|count=1
+  cat 196|OPILIACEAE|opiliaceae|parent=66|count=1
+  cat 282|ORCHIDACEAE|orchidaceae|parent=253|count=1
+  cat 197|OROBANCHACEAE|orobanchaceae|parent=66|count=1
+  cat 198|OXALIDACEAE|oxalidaceae|parent=66|count=1
+  cat 283|PANDANACEAE|pandanaceae|parent=253|count=1
+  cat 199|PAPAVERACEAE|papaveraceae|parent=66|count=1
+  cat 200|PASSIFLORACEAE|passifloraceae|parent=66|count=1
+  cat 201|PEDALIACEAE|pedaliaceae|parent=66|count=1
+  cat 202|PENTAPHYLACACEAE|pentaphylacaceae|parent=66|count=1
+  cat 203|PERACEAE|peraceae|parent=66|count=1
+  cat 204|PETIVERIACEAE|petiveriaceae|parent=66|count=1
+  cat 205|PHRYMACEAE|phrymaceae|parent=66|count=1
+  cat 206|PHYLLANTHACEAE|phyllanthaceae|parent=66|count=1
+  cat 301|PINACEAE|pinaceae|parent=295|count=1
+  cat 207|PIPERACEAE|piperaceae|parent=66|count=1
+  cat 208|PLANTAGINACEAE|plantaginaceae|parent=66|count=1
+  cat 209|PLUMBAGINACEAE|plumbaginaceae|parent=66|count=1
+  cat 284|POACEAE|poaceae|parent=253|count=1
+  cat 302|PODOCARPACEAE|podocarpaceae|parent=295|count=1
+  cat 210|POLEMONIACEAE|polemoniaceae|parent=66|count=1
+  cat 211|POLYGALACEAE|polygalaceae|parent=66|count=1
+  cat 212|POLYGONACEAE|polygonaceae|parent=66|count=1
+  cat 320|POLYPODIACEAE|polypodiaceae|parent=304|count=1
+  cat 285|PONTEDERIACEAE|pontederiaceae|parent=253|count=1
+  cat 213|PORTULACACEAE|portulacaceae|parent=66|count=1
+  cat 286|POTAMOGETONACEAE|potamogetonaceae|parent=253|count=1
+  cat 214|PRIMULACEAE|primulaceae|parent=66|count=1
+  cat 215|PROTEACEAE|proteaceae|parent=66|count=1
+  cat 321|PSILOTACEAE|psilotaceae|parent=304|count=1
+  cat 322|PTERIDACEAE|pteridaceae|parent=304|count=1
+  cat 304|PTERIDOPHYTES|pteridophytes|parent=0|count=23
+  cat 216|PUTRANJIVACEAE|putranjivaceae|parent=66|count=1
+  cat 217|RANUNCULACEAE|ranunculaceae|parent=66|count=1
+  cat 218|RESEDACEAE|resedaceae|parent=66|count=1
+  cat 219|RHAMNACEAE|rhamnaceae|parent=66|count=1
+  cat 220|RHIZOPHORACEAE|rhizophoraceae|parent=66|count=1
+  cat 221|ROSACEAE|rosaceae|parent=66|count=1
+  cat 222|RUBIACEAE|rubiaceae|parent=66|count=1
+  cat 287|RUPPIACEAE|ruppiaceae|parent=253|count=1
+  cat 223|RUTACEAE|rutaceae|parent=66|count=1
+  cat 224|SABIACEAE|sabiaceae|parent=66|count=1
+  cat 225|SALICACEAE|salicaceae|parent=66|count=1
+  cat 323|SALVINIACEAE|salviniaceae|parent=304|count=1
+  cat 226|SANTALACEAE|santalaceae|parent=66|count=1
+  cat 227|SAPINDACEAE|sapindaceae|parent=66|count=1
+  cat 228|SAPOTACEAE|sapotaceae|parent=66|count=1
+  cat 229|SAURURACEAE|saururaceae|parent=66|count=1
+  cat 230|SAXIFRAGACEAE|saxifragaceae|parent=66|count=1
+  cat 231|SCHISANDRACEAE|schisandraceae|parent=66|count=1
+  cat 324|SCHIZAEACEAE|schizaeaceae|parent=304|count=1
+  cat 232|SCHOEPFIACEAE|schoepfiaceae|parent=66|count=1
+  cat 233|SCROPHULARIACEAE|scrophulariaceae|parent=66|count=1
+  cat 325|SELAGINELLACEAE|selaginellaceae|parent=304|count=1
+  cat 234|SIMAROUBACEAE|simaroubaceae|parent=66|count=1
+  cat 288|SMILACACEAE|smilacaceae|parent=253|count=1
+  cat 235|SOLANACEAE|solanaceae|parent=66|count=1
+  cat 236|SPHENOCLEACEAE|sphenocleaceae|parent=66|count=1
+  cat 237|STAPHYLEACEAE|staphyleaceae|parent=66|count=1
+  cat 289|STEMONACEAE|stemonaceae|parent=253|count=1
+  cat 238|STEMONURACEAE|stemonuraceae|parent=66|count=1
+  cat 290|STRELITZIACEAE|strelitziaceae|parent=253|count=1
+  cat 239|STYLIDIACEAE|stylidiaceae|parent=66|count=1
+  cat 240|STYRACACEAE|styracaceae|parent=66|count=1
+  cat 241|SYMPLOCACEAE|symplocaceae|parent=66|count=1
+  cat 326|TECTARIACEAE|tectariaceae|parent=304|count=1
+  cat 242|TETRAMELACEAE|tetramelaceae|parent=66|count=1
+  cat 243|THEACEAE|theaceae|parent=66|count=1
+  cat 327|THELYPTERIDACEAE|thelypteridaceae|parent=304|count=1
+  cat 244|THYMELAEACEAE|thymelaeaceae|parent=66|count=1
+  cat 291|TRIURIDACEAE|triuridaceae|parent=253|count=1
+  cat 245|TROPAEOLACEAE|tropaeolaceae|parent=66|count=1
+  cat 292|TYPHACEAE|typhaceae|parent=253|count=1
+  cat 246|ULMACEAE|ulmaceae|parent=66|count=1
+  cat 1|Uncategorized|uncategorized|parent=0|count=1
+  cat 247|URTICACEAE|urticaceae|parent=66|count=1
+  cat 248|VERBENACEAE|verbenaceae|parent=66|count=1
+  cat 249|VIBURNACEAE|viburnaceae|parent=66|count=1
+  cat 250|VIOLACEAE|violaceae|parent=66|count=1
+  cat 251|VITACEAE|vitaceae|parent=66|count=1
+  cat 293|XYRIDACEAE|xyridaceae|parent=253|count=1
+  cat 303|ZAMIACEAE|zamiaceae|parent=295|count=1
+  cat 294|ZINGIBERACEAE|zingiberaceae|parent=253|count=1
+  cat 252|ZYGOPHYLLACEAE|zygophyllaceae|parent=66|count=1
+## CVPB posts
+status 200 total 234 pages 3
+## ERROR in probe_cvpb RuntimeError('GET failed after 5 attempts: https://eflorabd.natureinfo.com.bd/wp-json/wp/v2/posts?per_page=100&page=3&_fields=id%2Cslug%2Ctitle%2Ccategories%2Cdate%2Cmodified (HTTP Error 429: Too Many Requests)')
+## GBIF
+match Insecta 200 216 EXACT CLASS
+match Malacostraca 200 229 EXACT CLASS
+match Actinopterygii 200 None NONE None
+match Plantae 200 6 EXACT KINGDOM
+insects status 200 occurrences 152598 species buckets 1000 top [{'name': '1451780', 'count': 1952}, {'name': '7930834', 'count': 1666}, {'name': '8070510', 'count': 1509}, {'name': '1524825', 'count': 1339}, {'name': '8278972', 'count': 1198}]
+plants status 200 occurrences 52347 species buckets 1000 top [{'name': '2703459', 'count': 20723}, {'name': '5356488', 'count': 3354}, {'name': '2930617', 'count': 1233}, {'name': '2947311', 'count': 696}, {'name': '2952236', 'count': 526}]
+malacostraca status 200 occurrences 23617 species buckets 146 top [{'name': '4647390', 'count': 148}, {'name': '8406925', 'count': 127}, {'name': '2224546', 'count': 105}, {'name': '2223416', 'count': 92}, {'name': '2223719', 'count': 65}]
+fish status 200 occurrences 0 species buckets 0 top []
+## iNaturalist
+taxon Papilionoidea 47224 Papilionoidea superfamily Butterflies
+taxon Actinopterygii 47178 Actinopterygii class Ray-finned Fishes
+taxon Malacostraca 47187 Malacostraca class Malacostracans
+taxon Insecta 47158 Insecta class Insects
+taxon Plantae 47126 Plantae kingdom Plants
+species_counts Insecta qg research status 200 total 1342
+species_counts Insecta qg None status 200 total 2638
+species_counts Plantae qg research status 200 total 808
+species_counts Plantae qg None status 200 total 1563
+species_counts Arachnida qg research status 200 total 93
+species_counts Arachnida qg None status 200 total 205
+## Wikidata
+sparql status 200
+   Acorus calamus http://www.wikidata.org/entity/Q158008 বচ
+   Abrus precatorius http://www.wikidata.org/entity/Q190887 কুঁচ

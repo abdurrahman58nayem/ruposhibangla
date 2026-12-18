@@ -3,6 +3,7 @@ import { getRepo } from '@/lib/repo'
 import { getGuestKey, getSession } from '@/lib/auth'
 import { uid } from '@/lib/utils'
 import type { AiQuestion } from '@/lib/types'
+import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,6 +12,8 @@ export const dynamic = 'force-dynamic'
  * এবং অ্যাডমিন প্যানেলের “এআই প্রশ্ন পর্যালোচনা” বিভাগে দেখা যায়।
  */
 export async function POST(req: Request) {
+  const _rl = await rateGuard(req, RULES.ai, 'ai-questions')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const body = (await req.json().catch(() => null)) as Partial<AiQuestion> | null
   const question = (body?.question || '').trim()
   if (!question) return NextResponse.json({ error: 'প্রশ্ন লিখুন' }, { status: 400 })
@@ -35,7 +38,9 @@ export async function POST(req: Request) {
   return NextResponse.json({ ok: true, trackCode: q.trackCode, id: q.id })
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const _rl = await rateGuard(req, RULES.read, 'ai-questions')
+  if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
   const key = session ? `u:${session.id}` : `g:${await getGuestKey()}`
   const all = (await getRepo().listAiQuestions?.()) || []

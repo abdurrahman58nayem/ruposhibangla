@@ -1,0 +1,46 @@
+{
+ "checked": "2026-12-18",
+ "scope": "GBIF / iNaturalist / Wikimedia Commons image candidates that pass the licence and reachability tests but must not be used, because the photo may show another species or another kind of picture",
+ "rejected": [
+  {
+   "name": "Acacia suma",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/754484610/large.jpg",
+   "reason": "GBIF treats Acacia suma as a synonym of Senegalia polyacantha (the photo, from Zambia, is identified as S. polyacantha), while POWO treats Acacia suma Buch.-Ham. ex Wall. as a synonym of Senegalia catechu; the project has separate records for both accepted names, so the photo may show a different species than the checklist's Acacia suma"
+  },
+  {
+   "name": "Acacia suma",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/754484618/large.jpg",
+   "reason": "GBIF treats Acacia suma as a synonym of Senegalia polyacantha (the photo, from Zambia, is identified as S. polyacantha), while POWO treats Acacia suma Buch.-Ham. ex Wall. as a synonym of Senegalia catechu; the project has separate records for both accepted names, so the photo may show a different species than the checklist's Acacia suma"
+  },
+  {
+   "name": "Acacia suma",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/754484626/large.jpg",
+   "reason": "GBIF treats Acacia suma as a synonym of Senegalia polyacantha (the photo, from Zambia, is identified as S. polyacantha), while POWO treats Acacia suma Buch.-Ham. ex Wall. as a synonym of Senegalia catechu; the project has separate records for both accepted names, so the photo may show a different species than the checklist's Acacia suma"
+  },
+  {
+   "name": "Erianthus longisetosus",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Erianthus_longisetosus%2C_Mishmi_Hills%2C_December_2012%2C_AJTJohnsingh._DSCN3906.JPG/960px-Erianthus_longisetosus%2C_Mishmi_Hills%2C_December_2012%2C_AJTJohnsingh._DSCN3906.JPG",
+   "reason": "the file shows a pink-flowered broad-leaved plant, not this grass (online check 2026-12-18)"
+  },
+  {
+   "name": "Philodendron scandens",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Philodendron_Scandens_Pictus_-_Micka%C3%ABl_Schauli_-_1.jpg/960px-Philodendron_Scandens_Pictus_-_Micka%C3%ABl_Schauli_-_1.jpg",
+   "reason": "the files show the cultivated variety 'Pictus' in a pot (online check 2026-12-18)"
+  },
+  {
+   "name": "Philodendron scandens",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Philodendron_Scandens_Pictus_-_Micka%C3%ABl_Schauli_-_3.jpg/960px-Philodendron_Scandens_Pictus_-_Micka%C3%ABl_Schauli_-_3.jpg",
+   "reason": "the files show the cultivated variety 'Pictus' in a pot (online check 2026-12-18)"
+  },
+  {
+   "name": "Philodendron scandens",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Philodendron_Scandens_Pictus_-_Micka%C3%ABl_Schauli_-_4.jpg/960px-Philodendron_Scandens_Pictus_-_Micka%C3%ABl_Schauli_-_4.jpg",
+   "reason": "the files show the cultivated variety 'Pictus' in a pot (online check 2026-12-18)"
+  },
+  {
+   "name": "Philodendron scandens",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Philodendron_scandens_oxycardium-BSI-yercaud-salem-India.JPG/960px-Philodendron_scandens_oxycardium-BSI-yercaud-salem-India.JPG",
+   "reason": "the files show the cultivated variety 'Pictus' in a pot (online check 2026-12-18)"
+  }
+ ]
+}

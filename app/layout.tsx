@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
+import './fonts.css'
 import './globals.css'
 import SiteHeader from '@/components/SiteHeader'
 import BottomNav from '@/components/BottomNav'
@@ -77,11 +79,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     notice = null
   }
 
+  // CSP ননস — মিডলওয়্যার প্রতি রিকোয়েস্টে `x-nonce` হেডারে পাঠায় (CSP বন্ধ থাকলে null)
+  const nonce = (await headers()).get('x-nonce') || undefined
+
   return (
     <html lang="bn-BD" dir="ltr" suppressHydrationWarning>
       <head>
         {/* থিম ফ্ল্যাশ এড়াতে — প্রথম পেইন্টের আগেই ক্লাস বসে যায় */}
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('pb_theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var c=document.documentElement.classList;d?c.add('dark'):c.remove('dark');c.style.colorScheme=d?'dark':'light';if(localStorage.getItem('pb_reduce_motion')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('reduce-motion');var l=localStorage.getItem('pb_lang');if(l)document.documentElement.lang=l==='bn'?'bn-BD':'en';}catch(e){}})()`,
           }}

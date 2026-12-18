@@ -3,16 +3,16 @@ import { resolveSpeciesImage, resolveSpeciesMedia } from '@/lib/species-image'
 import path from 'node:path'
 import type {
   Species, Post, Comment, UserRecord, News, Jeno, SiteSettings, Stats,
-  AiQuestion, Notification, SavedItem, Report, Observation, AuditLog, CoverageRow,
+  AiQuestion, Notification, SavedItem, Report, Observation, AuditLog, CoverageRow, PasswordReset,
 } from '@/lib/types'
 import { normalizeCategoryName } from '@/lib/categories'
 import { buildCoverageRows } from '@/lib/coverage'
 import { iucnInfo, normalizeConservationBn } from '@/lib/utils'
-import { ensureAdminUser } from '@/lib/bootstrap'
 import { DEFAULT_SETTINGS, SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } from '@/data/seed'
 import { verifySpeciesRecord } from '@/data/seed/verification'
 import type { Repo, SpeciesQuery, PostQuery, PostPage } from './types'
 import { pendingSeedSpecies, makeSyncResult } from './seed-sync'
+import { toLiteSpecies } from './lite'
 import type { SpeciesSyncOptions } from './seed-sync'
 
 type DB = {
@@ -34,6 +34,7 @@ type DB = {
   observations: Observation[]
   auditLogs: AuditLog[]
   blocks: { blockerKey: string; userId: string; createdAt: string }[]
+  passwordResets?: PasswordReset[]
 }
 
 /** “প্রাণীজগৎ” একটি ছাতা-ক্যাটাগরি — সব প্রাণীকেই বোঝায় */
@@ -186,6 +187,7 @@ function migrate(db: DB): DB {
   db.observations ||= []
   db.auditLogs ||= []
   db.blocks ||= []
+  db.passwordResets ||= []
   db.settings = { ...DEFAULT_SETTINGS, ...(db.settings || {}) }
   db.secrets = { ...(db.secrets || {}) }
   return db
@@ -198,6 +200,46 @@ function migrate(db: DB): DB {
  * ১৮MB+ লেখা ধীর ছিল এবং লেখার মাঝপথে প্রসেস মরে গেলে db.json অর্ধেক লেখা হয়ে
  * নষ্ট হওয়ার ঝুঁকি ছিল। এখন টেম্প ফাইলে লিখে `rename` করা হয় (একই ডিস্কে অ্যাটমিক)।
  */
+/** ভিউ-কাউন্টার কয়েক সেকেন্ড পরপর একবার ফাইলে লেখা হয় (ডিবাউন্স) */
+const VIEWS_FLUSH_MS = 5000
+let viewsFlushTimer: ReturnType<typeof setTimeout> | null = null
+let viewsExitHooked = false
+
+function flushViewsNow() {
+  if (!viewsFlushTimer) return
+  clearTimeout(viewsFlushTimer)
+  viewsFlushTimer = null
+  if (!globalAny.__pb_db) return
+  try {
+    write(globalAny.__pb_db)
+  } catch {
+    /* ignore */
+  }
+}
+
+function scheduleViewsFlush() {
+  if (!viewsExitHooked) {
+    viewsExitHooked = true
+    // স্বাভাবিক শাটডাউনে বাকি ভিউগুলো লিখে রাখে (সিঙ্ক I/O, তাই exit হ্যান্ডলারে নিরাপদ)
+    process.once('exit', flushViewsNow)
+  }
+  if (viewsFlushTimer) return
+  viewsFlushTimer = setTimeout(() => {
+    viewsFlushTimer = null
+    flushPendingViews()
+  }, VIEWS_FLUSH_MS)
+  viewsFlushTimer.unref?.()
+}
+
+function flushPendingViews() {
+  if (!globalAny.__pb_db) return
+  try {
+    write(globalAny.__pb_db)
+  } catch {
+    /* ignore */
+  }
+}
+
 function write(db: DB) {
   globalAny.__pb_db = db
   const tmp = `${DATA_FILE}.tmp`
@@ -259,7 +301,6 @@ export const jsonRepo: Repo = {
 
   async init() {
     read()
-    await ensureAdminUser(jsonRepo)
   },
 
   // ---------- species ----------
@@ -290,7 +331,7 @@ export const jsonRepo: Repo = {
     })
     if (q.offset) rows = rows.slice(q.offset)
     if (q.limit) rows = rows.slice(0, q.limit)
-    return rows
+    return q.fields === 'lite' ? rows.map(toLiteSpecies) : rows
   },
 
   async countSpecies(q: SpeciesQuery): Promise<number> {
@@ -349,7 +390,10 @@ export const jsonRepo: Repo = {
     const s = db.species.find((x) => x.slug === slug)
     if (s) {
       s.views = (s.views || 0) + 1
-      write(db)
+      // আগে প্রতিটি পাতা-ভিউতে পুরো db.json (~২২ MB) লেখা হতো — প্রতি ভিউতে
+      // ~১০০+ ms সিঙ্ক ব্লকিং I/O (একটি পাতায় ৪টি সম্পর্কিত লিংক প্রিফেচ করলেই
+      // ৪ বার)। এখন কাউন্টার মেমোরিতে বাড়ে এবং কয়েক সেকেন্ড পরপর একবার লেখা হয়।
+      scheduleViewsFlush()
     }
   },
 
@@ -495,6 +539,10 @@ export const jsonRepo: Repo = {
   async getUserById(id) {
     return read().users.find((x) => x.id === id) || null
   },
+  async getUserByEmail(email) {
+    const e = email.trim().toLowerCase()
+    return read().users.find((x) => (x.email || '').toLowerCase() === e) || null
+  },
   async listUsers() {
     return [...read().users].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
   },
@@ -510,6 +558,31 @@ export const jsonRepo: Repo = {
     const db = read()
     db.users = db.users.filter((u) => u.id !== id)
     db.follows = db.follows.filter((f) => f.userId !== id)
+    db.passwordResets = (db.passwordResets || []).filter((r) => r.userId !== id)
+    write(db)
+  },
+
+  // ---------- password reset ----------
+  async createPasswordReset(r) {
+    const db = read()
+    db.passwordResets ||= []
+    db.passwordResets.push(r)
+    write(db)
+  },
+  async getPasswordResetByHash(tokenHash) {
+    return (read().passwordResets || []).find((r) => r.tokenHash === tokenHash) || null
+  },
+  async consumePasswordReset(id) {
+    const db = read()
+    const r = (db.passwordResets || []).find((x) => x.id === id)
+    if (!r || r.usedAt) return false
+    r.usedAt = new Date().toISOString()
+    write(db)
+    return true
+  },
+  async deletePasswordResetsForUser(userId) {
+    const db = read()
+    db.passwordResets = (db.passwordResets || []).filter((r) => r.userId !== userId)
     write(db)
   },
 
