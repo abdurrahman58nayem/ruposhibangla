@@ -1,0 +1,11 @@
+species 212 already done 0 to do 212
+25/212 done; with photo 14; requests 72, throttled 0
+50/212 done; with photo 27; requests 143, throttled 0
+75/212 done; with photo 38; requests 216, throttled 0
+100/212 done; with photo 49; requests 291, throttled 0
+125/212 done; with photo 58; requests 352, throttled 0
+150/212 done; with photo 65; requests 422, throttled 0
+175/212 done; with photo 69; requests 495, throttled 0
+200/212 done; with photo 76; requests 566, throttled 0
+212/212 done; with photo 79; requests 589, throttled 0
+saved 212 species; Bangladesh photo 5 ; photo from elsewhere 74 ; none 133 ; requests 589 throttled 0
