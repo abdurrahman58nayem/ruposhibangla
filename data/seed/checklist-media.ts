@@ -12,7 +12,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Abelmoschus_manihot_05.jpg/960px-Abelmoschus_manihot_05.jpg",
-    subject: "বাঁকারপাস", slug: "cv-abelmoschus-manihot", kind: 'image',
+    subject: "বনকারপাস", slug: "cv-abelmoschus-manihot", kind: 'image',
     credit: "Michael Wolf",
     source: "https://commons.wikimedia.org/wiki/File:Abelmoschus_manihot_05.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -107,6 +107,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/610076220/large.jpg",
+    subject: "আকাসিয়া সিরিসা", slug: "cv-acacia-sirissa", kind: 'image',
+    credit: "趙珮珽",
+    source: "https://www.inaturalist.org/observations/335787166",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (পর্যবেক্ষণ, Chinese Taipei, Tainan) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
+  },
+  {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/d8/Acalypha_indica_W_IMG_4050.jpg",
     subject: "পাসমিসুর", slug: "cv-acalypha-ciliata", kind: 'image',
     credit: "J.M.Garg",
@@ -155,6 +163,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://oxalis.br.fgov.be/images/BR0/000/032/790/856/BR0000032790856.jpg",
+    subject: "সিলেটি পিয়ুম", slug: "cv-acanthephippium-sylhetense", kind: 'image',
+    credit: "Meise Botanic Garden",
+    source: "https://www.gbif.org/occurrence/4876252260",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (সংরক্ষিত নমুনা, বাংলাদেশের বাইরে, cult. Hort. Brux) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Acanthocalycium_violaceum.jpg/960px-Acanthocalycium_violaceum.jpg",
     subject: "ক্যাকটাস", slug: "cv-acanthocalycium-spiniflorum", kind: 'image',
     credit: "Michael Wolf",
@@ -177,6 +193,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Acanthus_ilicifolius_flower.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://object.jacq.org/europeana/GZU/387572.jpg",
+    subject: "কাস্তাচা", slug: "cv-acanthus-leucostachyus", kind: 'image',
+    credit: "Herbarium GZU (সংগ্রাহক: W. Gomez)",
+    source: "https://www.gbif.org/occurrence/1638371558",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF (হার্বেরিয়াম নমুনার আলোকচিত্র, বাংলাদেশ, M. Sillet, 1830) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Achyranthes_aspera_kz1.jpg/960px-Achyranthes_aspera_kz1.jpg",
@@ -324,7 +348,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Actinodaphne_angustifolia_%285360941764%29.jpg/960px-Actinodaphne_angustifolia_%285360941764%29.jpg",
-    subject: "মদন মস্তা ট্রি", slug: "cv-actinodaphne-angustifolia", kind: 'image',
+    subject: "মদন মস্তা", slug: "cv-actinodaphne-angustifolia", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Actinodaphne_angustifolia_(5360941764).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -388,7 +412,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://web.corral.tacc.utexas.edu/brit/BRIT/BRIT0614000/BRIT614478.jpg",
-    subject: "আকাঁদাফাল", slug: "cv-adenia-trilobata", kind: 'image',
+    subject: "আকন্দফাল", slug: "cv-adenia-trilobata", kind: 'image',
     credit: "Botanical Research Institute of Texas",
     source: "https://portal.torcherbaria.org/portal/collections/individual/index.php?occid=27922091",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -596,7 +620,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/%E8%8A%92%E6%AF%9B%E8%8B%A3%E8%8B%94_20190417212144.jpg/960px-%E8%8A%92%E6%AF%9B%E8%8B%A3%E8%8B%94_20190417212144.jpg",
-    subject: "ইস্কিনান্তুস আকুমিনাটুস", slug: "cv-aeschynanthus-acuminatus", kind: 'image',
+    subject: "এস্কিন্যান্থাস আকুমিনাটুস", slug: "cv-aeschynanthus-acuminatus", kind: 'image',
     credit: "Ping an Chang",
     source: "https://commons.wikimedia.org/wiki/File:%E8%8A%92%E6%AF%9B%E8%8B%A3%E8%8B%94_20190417212144.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -604,7 +628,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Illustrations_of_Himalayan_plants_%28Plate_XVII%29_BHL620719.jpg/960px-Illustrations_of_Himalayan_plants_%28Plate_XVII%29_BHL620719.jpg",
-    subject: "ইস্কিনান্তুস ব্রাক্টেয়াটুস", slug: "cv-aeschynanthus-bracteatus", kind: 'image',
+    subject: "এস্কিন্যান্থাস ব্রাক্টেয়াটুস", slug: "cv-aeschynanthus-bracteatus", kind: 'image',
     credit: "Cathcart, John Fergusson; Fitch, W. H.; Hooker, Joseph Dalton",
     source: "https://commons.wikimedia.org/wiki/File:Illustrations_of_Himalayan_plants_(Plate_XVII)_BHL620719.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -620,7 +644,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Naturalis_Biodiversity_Center_-_L.2096461_-_Aeschyanthus_longiflora_-_Artwork.jpeg/960px-Naturalis_Biodiversity_Center_-_L.2096461_-_Aeschyanthus_longiflora_-_Artwork.jpeg",
-    subject: "ইস্কিনান্তুস লোঙ্গিফ্লোরুস", slug: "cv-aeschynanthus-longiflorus", kind: 'image',
+    subject: "এস্কিন্যান্থাস লোঙ্গিফ্লোরুস", slug: "cv-aeschynanthus-longiflorus", kind: 'image',
     credit: "Unknown artist Unknown artist",
     source: "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_L.2096461_-_Aeschyanthus_longiflora_-_Artwork.jpeg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -748,7 +772,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Ageratum_houstonianum_%28alverson%29.jpg/960px-Ageratum_houstonianum_%28alverson%29.jpg",
-    subject: "দচুঁতি", slug: "cv-ageratum-houstonianum", kind: 'image',
+    subject: "দচুন্তি", slug: "cv-ageratum-houstonianum", kind: 'image',
     credit: "Harry Alverson",
     source: "https://commons.wikimedia.org/wiki/File:Ageratum_houstonianum_(alverson).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -1156,7 +1180,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Alocasia_odora1.jpg/960px-Alocasia_odora1.jpg",
-    subject: "গাঁধকাচু", slug: "cv-alocasia-odora", kind: 'image',
+    subject: "গন্ধকাচু", slug: "cv-alocasia-odora", kind: 'image',
     credit: "KENPEI",
     source: "https://commons.wikimedia.org/wiki/File:Alocasia_odora1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -1268,7 +1292,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00068718/full/1600,/0/default.jpg",
-    subject: "আল্সেওডাফ্নে ওওয়্ডেনি", slug: "cv-alseodaphne-owdenii", kind: 'image',
+    subject: "আল্সেওডাফ্নে ওয়ডেনি", slug: "cv-alseodaphne-owdenii", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/575175781",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -1396,7 +1420,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Amaranthus_lividus_%286896677687%29.jpg/960px-Amaranthus_lividus_%286896677687%29.jpg",
-    subject: "গব্রানতেয় নাতিয়াশাক", slug: "cv-amaranthus-blitum", kind: 'image',
+    subject: "গব্রানতেয়", slug: "cv-amaranthus-blitum", kind: 'image',
     credit: "Ton Rulkens from Mozambique",
     source: "https://commons.wikimedia.org/wiki/File:Amaranthus_lividus_(6896677687).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -1772,7 +1796,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Les_plantes_a_feuillage_color%C3%A9_%28plate_044_PL._XLIV%29_%288716475801%29.jpg/960px-Les_plantes_a_feuillage_color%C3%A9_%28plate_044_PL._XLIV%29_%288716475801%29.jpg",
-    subject: "আনিক্টোকিলুস রোক্স্বুর্গি", slug: "cv-anoectochilus-roxburghii", kind: 'image',
+    subject: "আনিক্টোকিলুস রক্সবার্গি", slug: "cv-anoectochilus-roxburghii", kind: 'image',
     credit: "Howard, W.; Lowe, E. J.",
     source: "https://commons.wikimedia.org/wiki/File:Les_plantes_a_feuillage_color%C3%A9_(plate_044_PL._XLIV)_(8716475801).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -1796,7 +1820,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/6/61/Alismatales_-_Anthurium_crystallinum_2.jpg",
-    subject: "আঁথুরিয়ুম", slug: "cv-anthurium-crystallinum", kind: 'image',
+    subject: "আন্থুরিয়ুম", slug: "cv-anthurium-crystallinum", kind: 'image',
     credit: "Emőke Dénes",
     source: "https://commons.wikimedia.org/wiki/File:Alismatales_-_Anthurium_crystallinum_2.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -1852,7 +1876,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://oxalis.br.fgov.be/images/BR0/000/006/994/068/BR0000006994068.jpg",
-    subject: "আন্টিডেস্মা রোক্স্বুর্গি", slug: "cv-antidesma-roxburghii", kind: 'image',
+    subject: "আন্টিডেস্মা রক্সবার্গি", slug: "cv-antidesma-roxburghii", kind: 'image',
     credit: "Meise Botanic Garden",
     source: "https://www.gbif.org/occurrence/1839479557",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -1884,7 +1908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00855183/full/1600,/0/default.jpg",
-    subject: "ওক্স্যনাঁতা", slug: "cv-antistrophe-oxyantha", kind: 'image',
+    subject: "অক্সিন্যান্থা", slug: "cv-antistrophe-oxyantha", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/1622339974",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -1980,7 +2004,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/182827641/large.jpg",
-    subject: "আপোরোসা রোক্স্বুর্গি", slug: "cv-aporosa-roxburghii", kind: 'image',
+    subject: "আপোরোসা রক্সবার্গি", slug: "cv-aporosa-roxburghii", kind: 'image',
     credit: "Toby Y",
     source: "https://www.inaturalist.org/observations/108572808",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -2116,7 +2140,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/629113546/large.jpg",
-    subject: "আরেঙ্গা ওয়েস্টের্হোউটি", slug: "cv-arenga-westerhoutii", kind: 'image',
+    subject: "আরেঙ্গা ওয়েস্টেরোউটি", slug: "cv-arenga-westerhoutii", kind: 'image',
     credit: "Zac Peterson",
     source: "https://www.inaturalist.org/observations/345224989",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -2132,7 +2156,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/08/Argemone_subfusiformis_of_the_Papaveraceae_%288407287532%29.jpg",
-    subject: "শিয়ালকাঁতা", slug: "cv-argemone-subfusiformis", kind: 'image',
+    subject: "শিয়ালকাঁটা (আরজেমোনে)", slug: "cv-argemone-subfusiformis", kind: 'image',
     credit: "Dick Culbert from Gibsons, B.C., Canada",
     source: "https://commons.wikimedia.org/wiki/File:Argemone_subfusiformis_of_the_Papaveraceae_(8407287532).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -2244,7 +2268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Artabotrys_suaveolens-2-JNTBGRI-palode-kerala-India.jpg/960px-Artabotrys_suaveolens-2-JNTBGRI-palode-kerala-India.jpg",
-    subject: "গাঁধচাপা", slug: "cv-artabotrys-suaveolens", kind: 'image',
+    subject: "গন্ধচাপা", slug: "cv-artabotrys-suaveolens", kind: 'image',
     credit: "Yercaud-elango",
     source: "https://commons.wikimedia.org/wiki/File:Artabotrys_suaveolens-2-JNTBGRI-palode-kerala-India.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -2404,7 +2428,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://id.digitarium.fi/api/EIG.7548/CombinedPreview_001-002.jpg",
-    subject: "ফিঁলেসনি অ্যাসপ্লিন", slug: "cv-asplenium-finlaysonianum", kind: 'image',
+    subject: "ফিনলেসনি অ্যাসপ্লিন", slug: "cv-asplenium-finlaysonianum", kind: 'image',
     credit: "উল্লেখ নেই",
     source: "https://www.gbif.org/occurrence/3439727534",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -2449,6 +2473,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Aster_des_Pyr%C3%A9n%C3%A9es.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/605315285/large.jpg",
+    subject: "আস্টিল্বে খাসিয়ানা", slug: "cv-astilbe-khasiana", kind: 'image',
+    credit: "Philip Precey",
+    source: "https://www.inaturalist.org/observations/333418539",
+    license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (পর্যবেক্ষণ, Bhutan, Monggar) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/a/a7/Astraea_lobata_%28L.%29_Klotzsch_-_Flickr_-_Alex_Popovkin%2C_Bahia%2C_Brazil_%282%29.jpg",
@@ -2748,7 +2780,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Basilicum_polystachyon.jpg/960px-Basilicum_polystachyon.jpg",
-    subject: "ধাঁফুলিতুলসি", slug: "cv-basilicum-polystachyon", kind: 'image',
+    subject: "ধানফুলিতুলসি", slug: "cv-basilicum-polystachyon", kind: 'image',
     credit: "Mark Marathon",
     source: "https://commons.wikimedia.org/wiki/File:Basilicum_polystachyon.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -2884,7 +2916,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/762341382/large.jpg",
-    subject: "বেগোনিয়া সিনুআটা", slug: "cv-begonia-sinuata", kind: 'image',
+    subject: "বেগোনিয়া সিনুয়াটা", slug: "cv-begonia-sinuata", kind: 'image',
     credit: "Aubin NORMAND",
     source: "https://www.inaturalist.org/observations/414139187",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -2892,7 +2924,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00684306/full/1600,/0/default.jpg",
-    subject: "বেগোনিয়া (বেগোনিয়া তোম্সোনি)", slug: "cv-begonia-thomsonii", kind: 'image',
+    subject: "বেগোনিয়া (বেগোনিয়া থমসনি)", slug: "cv-begonia-thomsonii", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/912728828",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -2900,7 +2932,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Sapling_Beilschmiedia_assamica_P1130778.jpg/960px-Sapling_Beilschmiedia_assamica_P1130778.jpg",
-    subject: "নাগা-সুত্র", slug: "cv-beilschmiedia-assamica", kind: 'image',
+    subject: "নাগা-সুত্রং", slug: "cv-beilschmiedia-assamica", kind: 'image',
     credit: "Rohit Naniwadekar",
     source: "https://commons.wikimedia.org/wiki/File:Sapling_Beilschmiedia_assamica_P1130778.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -3252,7 +3284,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://web.corral.tacc.utexas.edu/brit/BRIT/BRIT1062000/BRIT1062004.jpg",
-    subject: "বিহ্মেরিয়া আস্পেরা", slug: "cv-boehmeria-aspera", kind: 'image',
+    subject: "বোহেমেরিয়া আস্পেরা", slug: "cv-boehmeria-aspera", kind: 'image',
     credit: "Botanical Research Institute of Texas",
     source: "https://portal.torcherbaria.org/portal/collections/individual/index.php?occid=32840714",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -3268,7 +3300,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Boehmeria_japonica_%28Boehmeria_longispica%29_-_VanDusen_Botanical_Garden_-_Vancouver%2C_BC_-_DSC07111.jpg/960px-Boehmeria_japonica_%28Boehmeria_longispica%29_-_VanDusen_Botanical_Garden_-_Vancouver%2C_BC_-_DSC07111.jpg",
-    subject: "বিহ্মেরিয়া জাপোনিকা", slug: "cv-boehmeria-japonica", kind: 'image',
+    subject: "বোহেমেরিয়া জাপোনিকা", slug: "cv-boehmeria-japonica", kind: 'image',
     credit: "Daderot",
     source: "https://commons.wikimedia.org/wiki/File:Boehmeria_japonica_(Boehmeria_longispica)_-_VanDusen_Botanical_Garden_-_Vancouver,_BC_-_DSC07111.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -3284,7 +3316,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Boehmeria_penduliflora.JPG/960px-Boehmeria_penduliflora.JPG",
-    subject: "মারিয়াপাঁদু", slug: "cv-boehmeria-penduliflora", kind: 'image',
+    subject: "মারিয়াপাণ্ডু", slug: "cv-boehmeria-penduliflora", kind: 'image',
     credit: "B.navez",
     source: "https://commons.wikimedia.org/wiki/File:Boehmeria_penduliflora.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -3388,7 +3420,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00702279/full/1600,/0/default.jpg",
-    subject: "গাঁদাভাদি", slug: "cv-bonamia-semidigyna", kind: 'image',
+    subject: "গন্ধভাদি", slug: "cv-bonamia-semidigyna", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/1088883950",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -3428,7 +3460,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Bothriochloa_bladhii.jpg",
-    subject: "গাঁধাগৌরনি", slug: "cv-bothriochloa-bladhii", kind: 'image',
+    subject: "গন্ধাগৌরনি", slug: "cv-bothriochloa-bladhii", kind: 'image',
     credit: "USDA NRCS National Plant Materials Center Beltsville, MD",
     source: "https://commons.wikimedia.org/wiki/File:Bothriochloa_bladhii.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -3436,11 +3468,19 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Starr_031210-0141_Bothriochloa_pertusa.jpg/960px-Starr_031210-0141_Bothriochloa_pertusa.jpg",
-    subject: "বোত্রিয়োক্লোআ পের্টুসা", slug: "cv-bothriochloa-pertusa", kind: 'image',
+    subject: "বোত্রিয়োক্লোয়া পের্টুসা", slug: "cv-bothriochloa-pertusa", kind: 'image',
     credit: "Forest & Kim Starr",
     source: "https://commons.wikimedia.org/wiki/File:Starr_031210-0141_Bothriochloa_pertusa.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/610902023/large.jpg",
+    subject: "লেচরা", slug: "cv-bothriospermum-zeylanicum", kind: 'image',
+    credit: "John Baur",
+    source: "https://www.inaturalist.org/observations/336202003",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (পর্যবেক্ষণ, Chinese Taipei) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
   },
   {
     file: "https://collections.nmnh.si.edu/media/?i=13675558&h=2000",
@@ -3460,7 +3500,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Blue_Sage.jpg/960px-Blue_Sage.jpg",
-    subject: "সাদা বাগাঁবিলাস", slug: "cv-bougainvillea-peruviana", kind: 'image',
+    subject: "সাদা বাগানবিলাস", slug: "cv-bougainvillea-peruviana", kind: 'image',
     credit: "Tiragreene",
     source: "https://commons.wikimedia.org/wiki/File:Blue_Sage.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -3468,7 +3508,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Starr_030418-0058_Bougainvillea_spectabilis.jpg/960px-Starr_030418-0058_Bougainvillea_spectabilis.jpg",
-    subject: "বাগানবিলাস", slug: "cv-bougainvillea-spectabilis", kind: 'image',
+    subject: "বাগানবিলাস (বোউগাইন্ভিলেয়া)", slug: "cv-bougainvillea-spectabilis", kind: 'image',
     credit: "Forest & Kim Starr",
     source: "https://commons.wikimedia.org/wiki/File:Starr_030418-0058_Bougainvillea_spectabilis.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -3500,7 +3540,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://bellatlas-images.s3.msi.umn.edu/UMD_DUL/DUL-V-16/DUL-V-16817_lg.jpg",
-    subject: "কালিয়ালতা মহাজনিলতা", slug: "cv-brachypterum-scandens", kind: 'image',
+    subject: "কালিয়ালতা", slug: "cv-brachypterum-scandens", kind: 'image',
     credit: "Olga Lakela Herbarium, University of Minnesota Duluth",
     source: "https://bellatlas.umn.edu/collections/individual/index.php?occid=1332374",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -3556,7 +3596,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00314331/full/1600,/0/default.jpg",
-    subject: "তিঁশিরা সরুপ", slug: "cv-breynia-trinervia", kind: 'image',
+    subject: "তিনশিরা সরুপ", slug: "cv-breynia-trinervia", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/575136765",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -3596,7 +3636,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Bridelia_retusa.jpg/960px-Bridelia_retusa.jpg",
-    subject: "কাঁতকুশি", slug: "cv-bridelia-retusa", kind: 'image',
+    subject: "কাঁটকুশি", slug: "cv-bridelia-retusa", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Bridelia_retusa.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -3700,7 +3740,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Brunfelsia_americana_flos.jpg/960px-Brunfelsia_americana_flos.jpg",
-    subject: "হলুদ ব্রুঁফেলসিয়া", slug: "cv-brunfelsia-americana", kind: 'image',
+    subject: "হলুদ ব্রুনফেলসিয়া", slug: "cv-brunfelsia-americana", kind: 'image',
     credit: "Andel Früh",
     source: "https://commons.wikimedia.org/wiki/File:Brunfelsia_americana_flos.jpg",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -3708,7 +3748,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Brunfelsia_latifolia_%28Flower%29_2.jpg/960px-Brunfelsia_latifolia_%28Flower%29_2.jpg",
-    subject: "শুগাঁধি ব্রুঁফেলসিয়া", slug: "cv-brunfelsia-latifolia", kind: 'image',
+    subject: "শুগন্ধি ব্রুনফেলসিয়া", slug: "cv-brunfelsia-latifolia", kind: 'image',
     credit: "Christian Hummert ( Ixitixel )",
     source: "https://commons.wikimedia.org/wiki/File:Brunfelsia_latifolia_(Flower)_2.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -3716,7 +3756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Brunfelsia_pauciflora_%28carllewis%29.jpg/960px-Brunfelsia_pauciflora_%28carllewis%29.jpg",
-    subject: "ব্রুঁফেলসিয়া", slug: "cv-brunfelsia-pauciflora", kind: 'image',
+    subject: "ব্রুনফেলসিয়া", slug: "cv-brunfelsia-pauciflora", kind: 'image',
     credit: "Carl E Lewis",
     source: "https://commons.wikimedia.org/wiki/File:Brunfelsia_pauciflora_(carllewis).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -3772,7 +3812,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Plantae_Asiaticae_rariores%2C_or%2C_Descriptions_and_figures_of_a_select_number_of_unpublished_East_Indian_plants_%28Tab._69%29_BHL449567.jpg/960px-Plantae_Asiaticae_rariores%2C_or%2C_Descriptions_and_figures_of_a_select_number_of_unpublished_East_Indian_plants_%28Tab._69%29_BHL449567.jpg",
-    subject: "বুল্বোফিলুম সিলিন্ড্রাসিউম", slug: "cv-bulbophyllum-cylindraceum", kind: 'image',
+    subject: "বুল্বোফিলুম সিলিন্ড্রেসিয়ুম", slug: "cv-bulbophyllum-cylindraceum", kind: 'image',
     credit: "Curtis, Charles M.; Drake, S. A.; Gorachaud.; Treuttel and Würtz.; Vishnupersaud.; Wallich, N.",
     source: "https://commons.wikimedia.org/wiki/File:Plantae_Asiaticae_rariores,_or,_Descriptions_and_figures_of_a_select_number_of_unpublished_East_Indian_plants_(Tab._69)_BHL449567.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -3956,7 +3996,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/CaladiumLindenii.jpg/960px-CaladiumLindenii.jpg",
-    subject: "লিঁদা কচু", slug: "cv-caladium-lindenii", kind: 'image',
+    subject: "লিন্ডা কচু", slug: "cv-caladium-lindenii", kind: 'image',
     credit: "Chhe ( talk )",
     source: "https://commons.wikimedia.org/wiki/File:CaladiumLindenii.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -3979,6 +4019,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/638013953/large.jpg",
+    subject: "উদুম্বেত", slug: "cv-calamus-longisetus", kind: 'image',
+    credit: "P Jeganathan",
+    source: "https://www.inaturalist.org/observations/349727767",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Great Andaman Trunk Rd, Andaman and Nicobar Islands, India, 2026-04-02) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Daemonorops_melanochaetes_%283769279912%29.jpg/960px-Daemonorops_melanochaetes_%283769279912%29.jpg",
     subject: "গলকবেত (কালামুস)", slug: "cv-calamus-melanochaetes", kind: 'image',
     credit: "Paul K from Sydney, Australia",
@@ -3988,7 +4036,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Styloglossum_densiflora_%E7%AB%B9%E8%91%89%E6%A0%B9%E7%AF%80%E8%98%AD_%2829050287780%29.jpg/960px-Styloglossum_densiflora_%E7%AB%B9%E8%91%89%E6%A0%B9%E7%AF%80%E8%98%AD_%2829050287780%29.jpg",
-    subject: "ঘানফুলি কালাঁথে", slug: "cv-calanthe-densiflora", kind: 'image',
+    subject: "ঘানফুলি কালান্থে", slug: "cv-calanthe-densiflora", kind: 'image',
     credit: "Kuo-Chu Yueh",
     source: "https://commons.wikimedia.org/wiki/File:Styloglossum_densiflora_%E7%AB%B9%E8%91%89%E6%A0%B9%E7%AF%80%E8%98%AD_(29050287780).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -4004,11 +4052,27 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Calanthe_reflexa_%28flower_s4%29.JPG/960px-Calanthe_reflexa_%28flower_s4%29.JPG",
-    subject: "রমশ কালাঁথে", slug: "cv-calanthe-puberula", kind: 'image',
+    subject: "রমশ কালান্থে", slug: "cv-calanthe-puberula", kind: 'image',
     credit: "Alpsdake",
     source: "https://commons.wikimedia.org/wiki/File:Calanthe_reflexa_(flower_s4).JPG",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Starr_070405-6795_Phaius_tankervilleae.jpg/960px-Starr_070405-6795_Phaius_tankervilleae.jpg",
+    subject: "তাঙ্কাফাই অর্কিড", slug: "cv-calanthe-tankervilleae", kind: 'image',
+    credit: "Forest & Kim Starr",
+    source: "https://commons.wikimedia.org/wiki/File:Starr_070405-6795_Phaius_tankervilleae.jpg",
+    license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
+    note: "Wikimedia Commons (আলোকচিত্র, Lanai, Hawaii, USA, 2007-04-05) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত; ছবির শনাক্তকরণ: Phaius tankervilleae",
+  },
+  {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Phaius_wallichii.jpg/960px-Phaius_wallichii.jpg",
+    subject: "কালান্তে ওয়ালিচি", slug: "cv-calanthe-wallichii", kind: 'image',
+    credit: "Dinkum",
+    source: "https://commons.wikimedia.org/wiki/File:Phaius_wallichii.jpg",
+    license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
+    note: "Wikimedia Commons (আলোকচিত্র, Jardin des Plantes, Paris, France (greenhouse), 2013-03-09) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত; ছবির শনাক্তকরণ: Phaius wallichii",
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Caldesia_parnassifolia_flower.JPG/960px-Caldesia_parnassifolia_flower.JPG",
@@ -4036,7 +4100,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Calliandra_surinamensis_%287%29.jpg/960px-Calliandra_surinamensis_%287%29.jpg",
-    subject: "সুরিনামি কালিয়াঁদ্রা", slug: "cv-calliandra-surinamensis", kind: 'image',
+    subject: "সুরিনামি কালিয়ান্দ্রা", slug: "cv-calliandra-surinamensis", kind: 'image',
     credit: "Philipp Weigell",
     source: "https://commons.wikimedia.org/wiki/File:Calliandra_surinamensis_(7).jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -4065,6 +4129,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Callicarpa_macrophylla.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/%E8%A3%B8%E8%8A%B1%E7%B4%AB%E7%8F%A0_Callicarpa_nudiflora_-%E9%A6%99%E6%B8%AF%E5%98%89%E9%81%93%E7%90%86%E8%BE%B2%E5%A0%B4_Kadoorie_Farm%2C_Hong_Kong-_%289200947514%29.jpg/960px-%E8%A3%B8%E8%8A%B1%E7%B4%AB%E7%8F%A0_Callicarpa_nudiflora_-%E9%A6%99%E6%B8%AF%E5%98%89%E9%81%93%E7%90%86%E8%BE%B2%E5%A0%B4_Kadoorie_Farm%2C_Hong_Kong-_%289200947514%29.jpg",
+    subject: "ক্যালিকার্পা নিউডিফ্লোরা", slug: "cv-callicarpa-nudiflora", kind: 'image',
+    credit: "阿橋 HQ",
+    source: "https://commons.wikimedia.org/wiki/File:%E8%A3%B8%E8%8A%B1%E7%B4%AB%E7%8F%A0_Callicarpa_nudiflora_-%E9%A6%99%E6%B8%AF%E5%98%89%E9%81%93%E7%90%86%E8%BE%B2%E5%A0%B4_Kadoorie_Farm,_Hong_Kong-_(9200947514).jpg",
+    license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
+    note: "Wikimedia Commons (আলোকচিত্র, Kadoorie Farm, Hong Kong, 2004-05-23) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Callicarpa_rubella_Lindl._%28AM_AK361278-3%29.jpg/960px-Callicarpa_rubella_Lindl._%28AM_AK361278-3%29.jpg",
@@ -4268,7 +4340,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Canscora_alata.jpg/960px-Canscora_alata.jpg",
-    subject: "ধাঁকুনি", slug: "cv-canscora-alata", kind: 'image',
+    subject: "ধনকুনি", slug: "cv-canscora-alata", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Canscora_alata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -4292,7 +4364,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Canthium_angustifolium_18.JPG/960px-Canthium_angustifolium_18.JPG",
-    subject: "কাঁতানালি", slug: "cv-canthium-angustifolium", kind: 'image',
+    subject: "কাঁটানালি", slug: "cv-canthium-angustifolium", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Canthium_angustifolium_18.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -4508,7 +4580,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Cassia_renigera_%282094762011%29.jpg",
-    subject: "বুরমেসে পিঁক সোনালু", slug: "cv-cassia-renigera", kind: 'image',
+    subject: "বুরমেসে পিঙ্ক সোনালু", slug: "cv-cassia-renigera", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Cassia_renigera_(2094762011).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -4628,7 +4700,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Celastrus_hindsii.jpg/960px-Celastrus_hindsii.jpg",
-    subject: "সেলাস্ট্রুস হিন্ড্সি", slug: "cv-celastrus-hindsii", kind: 'image',
+    subject: "সেলাস্ট্রুস হাইন্ডসি", slug: "cv-celastrus-hindsii", kind: 'image',
     credit: "Janakiraman janaki",
     source: "https://commons.wikimedia.org/wiki/File:Celastrus_hindsii.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -4716,7 +4788,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/CentaureaCyanus-bloem-kl.jpg/960px-CentaureaCyanus-bloem-kl.jpg",
-    subject: "সেন্টৌরেয়া সিআনুস", slug: "cv-centaurea-cyanus", kind: 'image',
+    subject: "সেন্টৌরেয়া সায়ানুস", slug: "cv-centaurea-cyanus", kind: 'image',
     credit: "TeunSpaans",
     source: "https://commons.wikimedia.org/wiki/File:CentaureaCyanus-bloem-kl.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -5140,7 +5212,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Cichorium_intybus1.jpg",
-    subject: "হিঁদুবা", slug: "cv-cichorium-intybus", kind: 'image',
+    subject: "হিন্দুবা", slug: "cv-cichorium-intybus", kind: 'image',
     credit: "J.F. Gaffard Jeffdelonge at fr.wikipedia",
     source: "https://commons.wikimedia.org/wiki/File:Cichorium_intybus1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -5220,7 +5292,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/f8/Cissampelos_pareira_Blanco2.432-cropped.jpg",
-    subject: "আম্পিলোলতা আকানাদি", slug: "cv-cissampelos-pareira", kind: 'image',
+    subject: "আম্পিলোলতা", slug: "cv-cissampelos-pareira", kind: 'image',
     credit: "Francisco Manuel Blanco (O.S.A.)",
     source: "https://commons.wikimedia.org/wiki/File:Cissampelos_pareira_Blanco2.432-cropped.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -5380,7 +5452,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Cleisostoma_williamsonii_%28Rchb.f.%29_Garay-_Bot._Mus._Leafl._23-_176_%281972%29._20211221_233047.jpg/960px-Cleisostoma_williamsonii_%28Rchb.f.%29_Garay-_Bot._Mus._Leafl._23-_176_%281972%29._20211221_233047.jpg",
-    subject: "ক্লেইসোস্টোমা ওয়িলিয়াম্সোনি", slug: "cv-cleisostoma-williamsonii", kind: 'image',
+    subject: "ক্লেইসোস্টোমা উইলিয়াম্সোনি", slug: "cv-cleisostoma-williamsonii", kind: 'image',
     credit: "Motohiro Sunouchi",
     source: "https://commons.wikimedia.org/wiki/File:Cleisostoma_williamsonii_(Rchb.f.)_Garay-_Bot._Mus._Leafl._23-_176_(1972)._20211221_233047.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -5500,7 +5572,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Clerodendrum_indicum_fruits_0.jpg/960px-Clerodendrum_indicum_fruits_0.jpg",
-    subject: "বামুঁহাতি", slug: "cv-clerodendrum-indicum", kind: 'image',
+    subject: "বামুনহাতি", slug: "cv-clerodendrum-indicum", kind: 'image',
     credit: "Alex Abair",
     source: "https://commons.wikimedia.org/wiki/File:Clerodendrum_indicum_fruits_0.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -5716,7 +5788,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Coelogyne_schultesii_S.K.Jain_%26_S.Das_in_Proc._Indian_Acad._Sci.-_B_87%285%29-_121_%281978%29_20250302_141413.jpg/960px-Coelogyne_schultesii_S.K.Jain_%26_S.Das_in_Proc._Indian_Acad._Sci.-_B_87%285%29-_121_%281978%29_20250302_141413.jpg",
-    subject: "সেলোগিনে স্কুল্টেসি", slug: "cv-coelogyne-schultesii", kind: 'image',
+    subject: "সেলোগিনে শুল্টেসি", slug: "cv-coelogyne-schultesii", kind: 'image',
     credit: "Motohiro Sunouchi",
     source: "https://commons.wikimedia.org/wiki/File:Coelogyne_schultesii_S.K.Jain_%26_S.Das_in_Proc._Indian_Acad._Sci.-_B_87(5)-_121_(1978)_20250302_141413.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -5724,7 +5796,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Coelogyne_suaveolens.jpg/960px-Coelogyne_suaveolens.jpg",
-    subject: "সেলোগিনে সুআভেওলেন্স", slug: "cv-coelogyne-suaveolens", kind: 'image',
+    subject: "সেলোগিনে সুয়াভেওলেন্স", slug: "cv-coelogyne-suaveolens", kind: 'image',
     credit: "Dalton Holland Baptista",
     source: "https://commons.wikimedia.org/wiki/File:Coelogyne_suaveolens.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -5812,7 +5884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Colocasia_fallax_1zz.jpg/960px-Colocasia_fallax_1zz.jpg",
-    subject: "বন কচু ফালকাচু", slug: "cv-colocasia-fallax", kind: 'image',
+    subject: "বন কচু", slug: "cv-colocasia-fallax", kind: 'image',
     credit: "Photo by David J. Stang",
     source: "https://commons.wikimedia.org/wiki/File:Colocasia_fallax_1zz.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -5956,7 +6028,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Connarus_wightii_15.JPG/960px-Connarus_wightii_15.JPG",
-    subject: "কোনারুস ওয়িগ্টি", slug: "cv-connarus-wightii", kind: 'image',
+    subject: "কোনারুস উইগ্টি", slug: "cv-connarus-wightii", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Connarus_wightii_15.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -6300,7 +6372,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Crotalaria_burhia_%28Sania%29.JPG/960px-Crotalaria_burhia_%28Sania%29.JPG",
-    subject: "ক্রোটালারিয়া বুর্হিয়া", slug: "cv-crotalaria-burhia", kind: 'image',
+    subject: "ক্রোটালারিয়া বুরিয়া", slug: "cv-crotalaria-burhia", kind: 'image',
     credit: "LRBurdak",
     source: "https://commons.wikimedia.org/wiki/File:Crotalaria_burhia_(Sania).JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -6348,7 +6420,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Crotalaria_%C2%BF_mysorensis_%3F_%288090353641%29.jpg/960px-Crotalaria_%C2%BF_mysorensis_%3F_%288090353641%29.jpg",
-    subject: "মিসরি ঝঞ্জহনি", slug: "cv-crotalaria-mysorensis", kind: 'image',
+    subject: "মিসরি ঝঁঝনি", slug: "cv-crotalaria-mysorensis", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Crotalaria_%C2%BF_mysorensis_%3F_(8090353641).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -6500,7 +6572,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E01073683/full/1600,/0/default.jpg",
-    subject: "আঁদামান বাদাম", slug: "cv-cryptocarya-andamanica", kind: 'image',
+    subject: "আন্দামান বাদাম", slug: "cv-cryptocarya-andamanica", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/3497566219",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -6756,7 +6828,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Cyanotis_barbata_104126676.jpg/960px-Cyanotis_barbata_104126676.jpg",
-    subject: "সিআনোটিস ভাগা", slug: "cv-cyanotis-vaga", kind: 'image',
+    subject: "সায়ানোটিস ভাগা", slug: "cv-cyanotis-vaga", kind: 'image',
     credit: "Oleg Kosterin",
     source: "https://commons.wikimedia.org/wiki/File:Cyanotis_barbata_104126676.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -6868,7 +6940,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Cymbopogon_flexuosus%2C_Phipps_Conservatory%2C_2015-10-10%2C_01.jpg/960px-Cymbopogon_flexuosus%2C_Phipps_Conservatory%2C_2015-10-10%2C_01.jpg",
-    subject: "গাঁধাত্রিনা", slug: "cv-cymbopogon-flexuosus", kind: 'image',
+    subject: "গন্ধাত্রিনা", slug: "cv-cymbopogon-flexuosus", kind: 'image',
     credit: "Cbaile19",
     source: "https://commons.wikimedia.org/wiki/File:Cymbopogon_flexuosus,_Phipps_Conservatory,_2015-10-10,_01.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -6884,7 +6956,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Cymbopogon_nardus_%28DITSL%29.JPG/960px-Cymbopogon_nardus_%28DITSL%29.JPG",
-    subject: "জ বম্বায় নাত হিস্ত সক ৫১ ৯০৫ ১৯৫৩ কামাখের", slug: "cv-cymbopogon-nardus", kind: 'image',
+    subject: "কামাখের", slug: "cv-cymbopogon-nardus", kind: 'image',
     credit: "James Steakley",
     source: "https://commons.wikimedia.org/wiki/File:Cymbopogon_nardus_(DITSL).JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -6932,7 +7004,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Edwards%27_botanical_register%2C_or%2C_Ornamental_flower-garden_and_shrubbery_.._%281829-1847%29_%2820986506970%29.jpg/960px-Edwards%27_botanical_register%2C_or%2C_Ornamental_flower-garden_and_shrubbery_.._%281829-1847%29_%2820986506970%29.jpg",
-    subject: "সিনোগ্লোসুম ওয়ালিকি", slug: "cv-cynoglossum-wallichii", kind: 'image',
+    subject: "সিনোগ্লোসুম ওয়ালিচি", slug: "cv-cynoglossum-wallichii", kind: 'image',
     credit: "Edwards, Sydenham, 1769?-1819; Lindley, John, 1799-1865",
     source: "https://commons.wikimedia.org/wiki/File:Edwards%27_botanical_register,_or,_Ornamental_flower-garden_and_shrubbery_.._(1829-1847)_(20986506970).jpg",
     license: "No restrictions", licenseUrl: "https://www.flickr.com/commons/usage/", verified: true,
@@ -7276,7 +7348,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Courtoisina_cyperoides_%28Roxb.%29_Soj%C3%A1k.jpg/960px-Courtoisina_cyperoides_%28Roxb.%29_Soj%C3%A1k.jpg",
-    subject: "সিপেরুস প্সিউডোকিলিঙ্গিয়োইডেস", slug: "cv-cyperus-pseudokyllingioides", kind: 'image',
+    subject: "সিপেরুস সিউডোকিলিঙ্গিয়োইডেস", slug: "cv-cyperus-pseudokyllingioides", kind: 'image',
     credit: "Voahangy ANDRIANAVALONA",
     source: "https://commons.wikimedia.org/wiki/File:Courtoisina_cyperoides_(Roxb.)_Soj%C3%A1k.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -7508,7 +7580,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Dalbergia_volubilis_Roxb._%2813057940535%29.jpg/960px-Dalbergia_volubilis_Roxb._%2813057940535%29.jpg",
-    subject: "আঁকিলতা", slug: "cv-dalbergia-volubilis", kind: 'image',
+    subject: "আঙ্কিলতা", slug: "cv-dalbergia-volubilis", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Dalbergia_volubilis_Roxb._(13057940535).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -7732,7 +7804,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Dendrobium_palpebrae_Phonglan02.JPG/960px-Dendrobium_palpebrae_Phonglan02.JPG",
-    subject: "ডেন্ড্রোবিয়ুম পাল্পেব্রি", slug: "cv-dendrobium-palpebrae", kind: 'image',
+    subject: "ডেন্ড্রোবিয়ুম পাল্পেব্রাই", slug: "cv-dendrobium-palpebrae", kind: 'image',
     credit: "Dotuanhungdaklak at Vietnamese Wikipedia",
     source: "https://commons.wikimedia.org/wiki/File:Dendrobium_palpebrae_Phonglan02.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -7836,7 +7908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Bamboo_leaves1.JPG/960px-Bamboo_leaves1.JPG",
-    subject: "কড়াইল | লাঠি বাঁশ", slug: "cv-dendrocalamus-strictus", kind: 'image',
+    subject: "কড়াইল", slug: "cv-dendrocalamus-strictus", kind: 'image',
     credit: "LRBurdak",
     source: "https://commons.wikimedia.org/wiki/File:Bamboo_leaves1.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -7924,7 +7996,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Derris_trifoliata.jpg/960px-Derris_trifoliata.jpg",
-    subject: "কালিয়ালতা", slug: "cv-derris-trifoliata", kind: 'image',
+    subject: "কালিয়ালতা (ডেরিস)", slug: "cv-derris-trifoliata", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Derris_trifoliata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -7980,7 +8052,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Dianthus_pinifolius_1.jpg",
-    subject: "দিয়াঁথুস", slug: "cv-dianthus-pinifolius", kind: 'image',
+    subject: "দিয়ান্থুস", slug: "cv-dianthus-pinifolius", kind: 'image',
     credit: "Ghislain118 (AD) http://www.fleurs-des-montagnes.net",
     source: "https://commons.wikimedia.org/wiki/File:Dianthus_pinifolius_1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -8083,6 +8155,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/338841292/large.jpeg",
+    subject: "ফুসচে ঘাস", slug: "cv-digitaria-fuscescens", kind: 'image',
+    credit: "scallions",
+    source: "https://www.inaturalist.org/observations/192949710",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Bedok, Singapore, 2023-12-03) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Digitaria_ischaemum_syis_001_pvd.jpg/960px-Digitaria_ischaemum_syis_001_pvd.jpg",
     subject: "খুদে অঙ্গুলি ঘাস", slug: "cv-digitaria-ischaemum", kind: 'image',
     credit: "Britton, N.L., and A. Brown. 1913. An illustrated flora of the northern United States, Canada and the British Possessions. Vol. 1: 123.",
@@ -8140,7 +8220,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Dillenia_pentagyna_leaves-_at_Jayanti%2C_Duars%2C_West_Bengal_W_IMG_5367.jpg",
-    subject: "হার্গাজা বন চালতা", slug: "cv-dillenia-pentagyna", kind: 'image',
+    subject: "হার্গাজা", slug: "cv-dillenia-pentagyna", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:Dillenia_pentagyna_leaves-_at_Jayanti,_Duars,_West_Bengal_W_IMG_5367.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -8308,7 +8388,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Dioscorea_wallichii_Hook.f._%2850527916397%29.jpg/960px-Dioscorea_wallichii_Hook.f._%2850527916397%29.jpg",
-    subject: "ডিয়োস্কোরেয়া ওয়ালিকি", slug: "cv-dioscorea-wallichii", kind: 'image',
+    subject: "ডিয়োস্কোরেয়া ওয়ালিচি", slug: "cv-dioscorea-wallichii", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Dioscorea_wallichii_Hook.f._(50527916397).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -9044,7 +9124,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Eleusine_indica%2C_closeup.jpg/960px-Eleusine_indica%2C_closeup.jpg",
-    subject: "মালাঁকুরি", slug: "cv-eleusine-indica", kind: 'image',
+    subject: "মালাঙ্কুরি", slug: "cv-eleusine-indica", kind: 'image',
     credit: "Tauʻolunga",
     source: "https://commons.wikimedia.org/wiki/File:Eleusine_indica,_closeup.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -9060,7 +9140,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Curtis%27s_botanical_magazine_%28Plate_3091%29_%288411501256%29.jpg/960px-Curtis%27s_botanical_magazine_%28Plate_3091%29_%288411501256%29.jpg",
-    subject: "আঁদয়েসকলজ", slug: "cv-elsholtzia-blanda", kind: 'image',
+    subject: "আন্দয়েসকলজ", slug: "cv-elsholtzia-blanda", kind: 'image',
     credit: "Bentham-Moxon Trust.; Curtis, William; Curtis's botanical magazine dedications, 1827-1927 : portraits and biographical notes.; Royal Botanic Gardens, Kew.; Stanley Smith Horticultural Trust.",
     source: "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_(Plate_3091)_(8411501256).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -9084,7 +9164,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://collections.nmnh.si.edu/media/?i=13276989&h=2000",
-    subject: "বন্মিরিচাবেলা", slug: "cv-embelia-nutans", kind: 'image',
+    subject: "বনমিরিচাবেলা", slug: "cv-embelia-nutans", kind: 'image',
     credit: "Conveyor Belt",
     source: "https://www.gbif.org/occurrence/2236130949",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -9132,7 +9212,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Engelhardia_roxburghiana_103329481.jpg/960px-Engelhardia_roxburghiana_103329481.jpg",
-    subject: "এঙ্গেল্হার্ডিয়া রোক্স্বুর্গিয়ানা", slug: "cv-engelhardia-roxburghiana", kind: 'image',
+    subject: "এঙ্গেল্হার্ডিয়া রক্সবার্গিয়ানা", slug: "cv-engelhardia-roxburghiana", kind: 'image',
     credit: "呂一起(Lyu yi-chi)",
     source: "https://commons.wikimedia.org/wiki/File:Engelhardia_roxburghiana_103329481.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -9252,7 +9332,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Eragrostis_lehmanniana.jpg/960px-Eragrostis_lehmanniana.jpg",
-    subject: "লেমাঁকনি", slug: "cv-eragrostis-lehmanniana", kind: 'image',
+    subject: "লেমাঙ্কনি", slug: "cv-eragrostis-lehmanniana", kind: 'image',
     credit: "SaguaroNPS",
     source: "https://commons.wikimedia.org/wiki/File:Eragrostis_lehmanniana.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -9468,7 +9548,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Venamurikk_%28Malayalam-_%E0%B4%B5%E0%B5%86%E0%B4%A3%E0%B5%8D%E0%B4%AE%E0%B5%81%E0%B4%B0%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%8D%29_%285509063880%29.jpg/960px-Venamurikk_%28Malayalam-_%E0%B4%B5%E0%B5%86%E0%B4%A3%E0%B5%8D%E0%B4%AE%E0%B5%81%E0%B4%B0%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%8D%29_%285509063880%29.jpg",
-    subject: "তেলিয়ামাঁদার", slug: "cv-erythrina-stricta", kind: 'image',
+    subject: "তেলিয়ামান্দার", slug: "cv-erythrina-stricta", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Venamurikk_(Malayalam-_%E0%B4%B5%E0%B5%86%E0%B4%A3%E0%B5%8D%E0%B4%AE%E0%B5%81%E0%B4%B0%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%8D)_(5509063880).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -9580,7 +9660,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Eugenia_bracteata_%28Willd%29_Roxb_ex_DC.jpg/960px-Eugenia_bracteata_%28Willd%29_Roxb_ex_DC.jpg",
-    subject: "ইউজেনিয়া রোক্স্বুর্গি", slug: "cv-eugenia-roxburghii", kind: 'image',
+    subject: "ইউজেনিয়া রক্সবার্গি", slug: "cv-eugenia-roxburghii", kind: 'image',
     credit: "Lalithamba from India",
     source: "https://commons.wikimedia.org/wiki/File:Eugenia_bracteata_(Willd)_Roxb_ex_DC.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -9828,7 +9908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/T%C3%ADas-Yaiza_-_LZ-2-LZ-706_-_Euphorbia_trigona_02_ies.jpg/960px-T%C3%ADas-Yaiza_-_LZ-2-LZ-706_-_Euphorbia_trigona_02_ies.jpg",
-    subject: "তিঁকনা সাজে", slug: "cv-euphorbia-trigona", kind: 'image',
+    subject: "তিনকনা সাজে", slug: "cv-euphorbia-trigona", kind: 'image',
     credit: "Frank Vincentz",
     source: "https://commons.wikimedia.org/wiki/File:T%C3%ADas-Yaiza_-_LZ-2-LZ-706_-_Euphorbia_trigona_02_ies.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -9852,7 +9932,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Euptelea_pleiosperma_Olszanka_chi%C5%84ska_2011-09-11_01.jpg/960px-Euptelea_pleiosperma_Olszanka_chi%C5%84ska_2011-09-11_01.jpg",
-    subject: "ইউপ্টেলেয়া প্লেইওস্পের্মা", slug: "cv-euptelea-pleiosperma", kind: 'image',
+    subject: "ইউপ্টেলেয়া প্লেয়োস্পের্মা", slug: "cv-euptelea-pleiosperma", kind: 'image',
     credit: "Agnieszka Kwiecień, Nova",
     source: "https://commons.wikimedia.org/wiki/File:Euptelea_pleiosperma_Olszanka_chi%C5%84ska_2011-09-11_01.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -9876,7 +9956,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/7/70/Dwarf_Morning-glory_%28Evolvulus_alsinoides%29_in_Hyderabad_W_IMG_7978.jpg",
-    subject: "বিশনুগাঁধি", slug: "cv-evolvulus-alsinoides", kind: 'image',
+    subject: "বিষ্ণুগন্ধি", slug: "cv-evolvulus-alsinoides", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:Dwarf_Morning-glory_(Evolvulus_alsinoides)_in_Hyderabad_W_IMG_7978.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -9964,7 +10044,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Flora_Atlantica%2C_sive%2C_Historia_plantarum_quae_in_Atlante%2C_agro_Tunetano_et_Algeriensi_crescunt_%28Plate_160%29_%289298176483%29.jpg/960px-Flora_Atlantica%2C_sive%2C_Historia_plantarum_quae_in_Atlante%2C_agro_Tunetano_et_Algeriensi_crescunt_%28Plate_160%29_%289298176483%29.jpg",
-    subject: "ফার্সেটিয়া ইগিপ্টিয়া", slug: "cv-farsetia-aegyptia", kind: 'image',
+    subject: "ফার্সেটিয়া ইজিপ্টিয়া", slug: "cv-farsetia-aegyptia", kind: 'image',
     credit: "Desfontaines, René; Redouté, Henri Joseph; Redouté, Pierre Joseph",
     source: "https://commons.wikimedia.org/wiki/File:Flora_Atlantica,_sive,_Historia_plantarum_quae_in_Atlante,_agro_Tunetano_et_Algeriensi_crescunt_(Plate_160)_(9298176483).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -10395,6 +10475,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Fimbristylis_leptoclada_Benth_nmnhbotany_2152929_NMNH-00086915-000001.jpg/960px-Fimbristylis_leptoclada_Benth_nmnhbotany_2152929_NMNH-00086915-000001.jpg",
+    subject: "লেপ্তো ফিম্ব্রি", slug: "cv-fimbristylis-leptoclada", kind: 'image',
+    credit: "National Museum of Natural History (Smithsonian Institution)",
+    source: "https://commons.wikimedia.org/wiki/File:Fimbristylis_leptoclada_Benth_nmnhbotany_2152929_NMNH-00086915-000001.jpg",
+    license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
+    note: "Wikimedia Commons (হার্বেরিয়াম নমুনার আলোকচিত্র, Hong Kong (specimen collected 1853–1855), 1853) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/ca/Fimbristylis_miliacea_hideriko.jpg",
     subject: "জয়না", slug: "cv-fimbristylis-miliacea", kind: 'image',
     credit: "No machine-readable author provided. Keisotyo assumed (based on copyright claims).",
@@ -10636,7 +10724,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Furcraea_foetida_mediopicta.jpg/960px-Furcraea_foetida_mediopicta.jpg",
-    subject: "গাঁধহেম্প", slug: "cv-furcraea-foetida", kind: 'image',
+    subject: "গন্ধহেম্প", slug: "cv-furcraea-foetida", kind: 'image',
     credit: "Tortie tude",
     source: "https://commons.wikimedia.org/wiki/File:Furcraea_foetida_mediopicta.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -10660,7 +10748,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Galinsoga_quadriradiata_03.JPG/960px-Galinsoga_quadriradiata_03.JPG",
-    subject: "চার্কনা গ্লিঁসো", slug: "cv-galinsoga-quadriradiata", kind: 'image',
+    subject: "চার্কনা গ্লিনসো", slug: "cv-galinsoga-quadriradiata", kind: 'image',
     credit: "Dalgial",
     source: "https://commons.wikimedia.org/wiki/File:Galinsoga_quadriradiata_03.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -10940,7 +11028,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Glinus_lotoides_fruit.jpg/960px-Glinus_lotoides_fruit.jpg",
-    subject: "আলুঘাস | দশেরা শাক", slug: "cv-glinus-lotoides", kind: 'image',
+    subject: "আলুঘাস", slug: "cv-glinus-lotoides", kind: 'image',
     credit: "Mark Marathon",
     source: "https://commons.wikimedia.org/wiki/File:Glinus_lotoides_fruit.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -11068,7 +11156,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://collections.nmnh.si.edu/media/?i=13619709&h=2000",
-    subject: "গ্লিকোস্মিস সিআনোকার্পা", slug: "cv-glycosmis-cyanocarpa", kind: 'image',
+    subject: "গ্লিকোস্মিস সায়ানোকার্পা", slug: "cv-glycosmis-cyanocarpa", kind: 'image',
     credit: "Conveyor Belt",
     source: "https://www.gbif.org/occurrence/2284350217",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -11228,7 +11316,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Die_Orchideen_von_Java_-_fig._086-090_%281909%29.jpg/960px-Die_Orchideen_von_Java_-_fig._086-090_%281909%29.jpg",
-    subject: "গোডিএরা ভিরিডিফ্লোরা", slug: "cv-goodyera-viridiflora", kind: 'image',
+    subject: "গোডিয়েরা ভিরিডিফ্লোরা", slug: "cv-goodyera-viridiflora", kind: 'image',
     credit: "Smith, J. J.",
     source: "https://commons.wikimedia.org/wiki/File:Die_Orchideen_von_Java_-_fig._086-090_(1909).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -11316,7 +11404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Grewia_flavescens_%28G_pilosa%29-_Khatkhati_in_Hyderabad%2C_AP_W_IMG_9130.jpg",
-    subject: "গ্রেওয়িয়া ফ্লাভেসেন্স", slug: "cv-grewia-flavescens", kind: 'image',
+    subject: "গ্রেভিয়া ফ্লাভেসেন্স", slug: "cv-grewia-flavescens", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:Grewia_flavescens_(G_pilosa)-_Khatkhati_in_Hyderabad,_AP_W_IMG_9130.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -11364,7 +11452,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Indian_medicinal_plants_%28Plate_157%29_%287824451494%29.jpg/960px-Indian_medicinal_plants_%28Plate_157%29_%287824451494%29.jpg",
-    subject: "ফালসা (গ্রেওয়িয়া)", slug: "cv-grewia-sclerophylla", kind: 'image',
+    subject: "ফালসা (গ্রেভিয়া)", slug: "cv-grewia-sclerophylla", kind: 'image',
     credit: "Basu, Baman Das; Kirtikar, Kanhoba Ranchoddas",
     source: "https://commons.wikimedia.org/wiki/File:Indian_medicinal_plants_(Plate_157)_(7824451494).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -11516,7 +11604,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://web.corral.tacc.utexas.edu/brit/BRIT/BRIT0002000/BRIT02726.jpg",
-    subject: "বড় ব্রিখা ফার্ন", slug: "cv-gymnosphaera-gigantea", kind: 'image',
+    subject: "বড় বৃক্ষ ফার্ন", slug: "cv-gymnosphaera-gigantea", kind: 'image',
     credit: "Botanical Research Institute of Texas",
     source: "https://portal.torcherbaria.org/portal/collections/individual/index.php?occid=22148042",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -11699,6 +11787,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://iiif.rbge.org.uk/herb/iiif/E00507944/full/1600,/0/default.jpg",
+    subject: "সাদা চাঁপা", slug: "cv-hedychium-glaucum", kind: 'image',
+    credit: "Royal Botanic Garden Edinburgh",
+    source: "https://www.gbif.org/occurrence/575069307",
+    license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (সংরক্ষিত নমুনা, বাংলাদেশ, Sylhet) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Hedychium_thyrsiforme_in_Fata_Morgana_2012.jpg/960px-Hedychium_thyrsiforme_in_Fata_Morgana_2012.jpg",
     subject: "পালা আদা", slug: "cv-hedychium-thyrsiforme", kind: 'image',
     credit: "Chmee2",
@@ -11772,7 +11868,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Gardenology.org-IMG_7638_qsbg11mar.jpg/960px-Gardenology.org-IMG_7638_qsbg11mar.jpg",
-    subject: "জাঁকাগতা", slug: "cv-helicteres-elongata", kind: 'image',
+    subject: "জাঙ্কাগতা", slug: "cv-helicteres-elongata", kind: 'image',
     credit: "Raffi Kojian",
     source: "https://commons.wikimedia.org/wiki/File:Gardenology.org-IMG_7638_qsbg11mar.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -11780,7 +11876,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Malvaceae_sp_Blanco1.91-cropped.jpg/960px-Malvaceae_sp_Blanco1.91-cropped.jpg",
-    subject: "জাঁকাশুতা", slug: "cv-helicteres-hirsuta", kind: 'image',
+    subject: "জাঙ্কাশুতা", slug: "cv-helicteres-hirsuta", kind: 'image',
     credit: "Francisco Manuel Blanco (O.S.A.)",
     source: "https://commons.wikimedia.org/wiki/File:Malvaceae_sp_Blanco1.91-cropped.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -11812,7 +11908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://web.corral.tacc.utexas.edu/brit/BRIT/BRIT0621000/BRIT621401.jpg",
-    subject: "ক্সাঁথরিক", slug: "cv-helixanthera-parasitica", kind: 'image',
+    subject: "জ্যান্থরিক", slug: "cv-helixanthera-parasitica", kind: 'image',
     credit: "Botanical Research Institute of Texas",
     source: "https://portal.torcherbaria.org/portal/collections/individual/index.php?occid=30203571",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -12140,7 +12236,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/7/7f/Homalomena_aromatica.jpg",
-    subject: "গাঁধবি কচু", slug: "cv-homalomena-aromatica", kind: 'image',
+    subject: "গন্ধবি কচু", slug: "cv-homalomena-aromatica", kind: 'image',
     credit: "S.T. Edwards",
     source: "https://commons.wikimedia.org/wiki/File:Homalomena_aromatica.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -12156,7 +12252,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Homalomena_rubescens_%28Philippines%29_01.jpg/960px-Homalomena_rubescens_%28Philippines%29_01.jpg",
-    subject: "গাঁধারুপ কচু", slug: "cv-homalomena-rubescens", kind: 'image',
+    subject: "গন্ধারুপ কচু", slug: "cv-homalomena-rubescens", kind: 'image',
     credit: "Obsidian Soul",
     source: "https://commons.wikimedia.org/wiki/File:Homalomena_rubescens_(Philippines)_01.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -12532,7 +12628,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Hymenodictyon_orixense.jpg",
-    subject: "হিমেনোডিক্টিওন ওরিক্সেন্সে", slug: "cv-hymenodictyon-orixense", kind: 'image',
+    subject: "হিমেনোডিক্টিয়োন ওরিক্সেন্সে", slug: "cv-hymenodictyon-orixense", kind: 'image',
     credit: "jayeshp912",
     source: "https://commons.wikimedia.org/wiki/File:Hymenodictyon_orixense.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -12564,7 +12660,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/%28MHNT%29_Hypoestes_phyllostachya_-_leaves.jpg/960px-%28MHNT%29_Hypoestes_phyllostachya_-_leaves.jpg",
-    subject: "হিপিস্টেস ফিলোস্টাকিআ", slug: "cv-hypoestes-phyllostachya", kind: 'image',
+    subject: "হিপিস্টেস ফিলোস্টাকিয়া", slug: "cv-hypoestes-phyllostachya", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:(MHNT)_Hypoestes_phyllostachya_-_leaves.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -12644,7 +12740,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Ilex_triflora_kz02.jpg/960px-Ilex_triflora_kz02.jpg",
-    subject: "তিঁফলাগজা", slug: "cv-ilex-triflora", kind: 'image',
+    subject: "তিনফলাগজা", slug: "cv-ilex-triflora", kind: 'image',
     credit: "Krzysztof Ziarnek, Kenraiz",
     source: "https://commons.wikimedia.org/wiki/File:Ilex_triflora_kz02.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -12660,7 +12756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Indian_Medicinal_Plants_-_Plate_25_-_Illicium_griffithii.png/960px-Indian_Medicinal_Plants_-_Plate_25_-_Illicium_griffithii.png",
-    subject: "ইলিসিয়ুম গ্রিফিতি", slug: "cv-illicium-griffithii", kind: 'image',
+    subject: "ইলিসিয়ুম গ্রিফিথি", slug: "cv-illicium-griffithii", kind: 'image',
     credit: "Kanhoba Ranchoddas Kirtikar and Baman Das Basu",
     source: "https://commons.wikimedia.org/wiki/File:Indian_Medicinal_Plants_-_Plate_25_-_Illicium_griffithii.png",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -12708,7 +12804,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Indigofera_atropurpurea_Edwards%27s_21.1744.1836.jpg/960px-Indigofera_atropurpurea_Edwards%27s_21.1744.1836.jpg",
-    subject: "বাঁকাতি", slug: "cv-indigofera-atropurpurea", kind: 'image',
+    subject: "বনকাতি", slug: "cv-indigofera-atropurpurea", kind: 'image',
     credit: "Botanical Register",
     source: "https://commons.wikimedia.org/wiki/File:Indigofera_atropurpurea_Edwards%27s_21.1744.1836.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -12716,7 +12812,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Indigofera_colutea_habitus.jpg/960px-Indigofera_colutea_habitus.jpg",
-    subject: "আঁতু কগে", slug: "cv-indigofera-colutea", kind: 'image',
+    subject: "আন্তু কগে", slug: "cv-indigofera-colutea", kind: 'image',
     credit: "Mark Marathon",
     source: "https://commons.wikimedia.org/wiki/File:Indigofera_colutea_habitus.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -12732,7 +12828,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Indigofera_hirsuta_%287076938123%29.jpg/960px-Indigofera_hirsuta_%287076938123%29.jpg",
-    subject: "চতা সিরফাঁকা", slug: "cv-indigofera-hirsuta", kind: 'image',
+    subject: "চতা সিরফাঙ্কা", slug: "cv-indigofera-hirsuta", kind: 'image',
     credit: "Alex Popovkin, Bahia, Brazil from Brazil",
     source: "https://commons.wikimedia.org/wiki/File:Indigofera_hirsuta_(7076938123).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -12812,7 +12908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ipomoea_asarifolia.jpg/960px-Ipomoea_asarifolia.jpg",
-    subject: "ইপোমিআ আসারিফোলিয়া", slug: "cv-ipomoea-asarifolia", kind: 'image',
+    subject: "ইপোমিয়া আসারিফোলিয়া", slug: "cv-ipomoea-asarifolia", kind: 'image',
     credit: "Letícia Gondim Lambert Moreira",
     source: "https://commons.wikimedia.org/wiki/File:Ipomoea_asarifolia.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -12828,7 +12924,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ipomoea_campanulata_%286780434587%29.jpg/960px-Ipomoea_campanulata_%286780434587%29.jpg",
-    subject: "ইপোমিআ কাম্পানুলাটা", slug: "cv-ipomoea-campanulata", kind: 'image',
+    subject: "ইপোমিয়া কাম্পানুলাটা", slug: "cv-ipomoea-campanulata", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Ipomoea_campanulata_(6780434587).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -12852,7 +12948,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Batatilla_-_Campanita_%28Ipomoea_indica%29_%2814673960710%29.jpg/960px-Batatilla_-_Campanita_%28Ipomoea_indica%29_%2814673960710%29.jpg",
-    subject: "কলমি (ইপোমিআ)", slug: "cv-ipomoea-indica", kind: 'image',
+    subject: "কলমি (ইপোমিয়া)", slug: "cv-ipomoea-indica", kind: 'image',
     credit: "Alejandro Bayer Tamayo from Armenia, Colombia",
     source: "https://commons.wikimedia.org/wiki/File:Batatilla_-_Campanita_(Ipomoea_indica)_(14673960710).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -12948,7 +13044,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ipomoea_sagittifolia_Burm.f._%2851290659382%29.jpg/960px-Ipomoea_sagittifolia_Burm.f._%2851290659382%29.jpg",
-    subject: "বাঁকালমি", slug: "cv-ipomoea-sagittifolia", kind: 'image',
+    subject: "বনকালমি", slug: "cv-ipomoea-sagittifolia", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Ipomoea_sagittifolia_Burm.f._(51290659382).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -12956,7 +13052,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/1/14/Ipomoea_tricolor-1.jpg",
-    subject: "মর্নিং গ্লোরি (ইপোমিআ)", slug: "cv-ipomoea-tricolor", kind: 'image',
+    subject: "মর্নিং গ্লোরি (ইপোমিয়া)", slug: "cv-ipomoea-tricolor", kind: 'image',
     credit: "Russell E (Photograph of Ipomoea violacea, taken by rkundalini.)",
     source: "https://commons.wikimedia.org/wiki/File:Ipomoea_tricolor-1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -12972,7 +13068,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ipomoea_macrantha.jpg/960px-Ipomoea_macrantha.jpg",
-    subject: "বেগুনি কলমি (ইপোমিআ)", slug: "cv-ipomoea-violacea", kind: 'image',
+    subject: "বেগুনি কলমি (ইপোমিয়া)", slug: "cv-ipomoea-violacea", kind: 'image',
     credit: "Tauʻolunga",
     source: "https://commons.wikimedia.org/wiki/File:Ipomoea_macrantha.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -13036,7 +13132,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E01266548/full/1600,/0/default.jpg",
-    subject: "ইঁচিং", slug: "cv-isodon-ternifolius", kind: 'image',
+    subject: "ইঞ্চিং", slug: "cv-isodon-ternifolius", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/4420607582",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -13196,7 +13292,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Jasminum_grandiflorum_%28Oleaceae%29.jpg/960px-Jasminum_grandiflorum_%28Oleaceae%29.jpg",
-    subject: "চামেলী (ফুল)", slug: "cv-jasminum-grandiflorum", kind: 'image',
+    subject: "চামেলী", slug: "cv-jasminum-grandiflorum", kind: 'image',
     credit: "Juan Carlos Fonseca Mata",
     source: "https://commons.wikimedia.org/wiki/File:Jasminum_grandiflorum_(Oleaceae).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -13308,7 +13404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E01357214/full/1600,/0/default.jpg",
-    subject: "আঁদ্রু বাসক", slug: "cv-justicia-andrographioides", kind: 'image',
+    subject: "আন্দ্রু বাসক", slug: "cv-justicia-andrographioides", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/4428526555",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -13492,7 +13588,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Knema_attenuata.jpg/960px-Knema_attenuata.jpg",
-    subject: "ক্নেমা আটেনুআটা", slug: "cv-knema-attenuata", kind: 'image',
+    subject: "ক্নেমা আটেনুয়াটা", slug: "cv-knema-attenuata", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Knema_attenuata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -13540,7 +13636,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kyllinga_Nemoralls.jpg/960px-Kyllinga_Nemoralls.jpg",
-    subject: "গাঁধনিরবিসা", slug: "cv-kyllinga-odorata", kind: 'image',
+    subject: "গন্ধনিরবিসা", slug: "cv-kyllinga-odorata", kind: 'image',
     credit: "Madhu mala Selvam",
     source: "https://commons.wikimedia.org/wiki/File:Kyllinga_Nemoralls.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -13628,7 +13724,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Lantana_trifolia.jpg",
-    subject: "তিঁপাতা ল্যান্টানা", slug: "cv-lantana-trifolia", kind: 'image',
+    subject: "তিনপাতা ল্যান্টানা", slug: "cv-lantana-trifolia", kind: 'image',
     credit: "João Medeiros",
     source: "https://commons.wikimedia.org/wiki/File:Lantana_trifolia.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -13676,7 +13772,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00163570/full/1600,/0/default.jpg",
-    subject: "কালো ল", slug: "cv-lasianthus-hirsutus", kind: 'image',
+    subject: "কালো লং", slug: "cv-lasianthus-hirsutus", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/575179178",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -13748,7 +13844,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Starr_980529-4261_Leea_guineensis.jpg/960px-Starr_980529-4261_Leea_guineensis.jpg",
-    subject: "লেয়া গুইনেন্সিস", slug: "cv-leea-guineensis", kind: 'image',
+    subject: "লিয়া গুইনেন্সিস", slug: "cv-leea-guineensis", kind: 'image',
     credit: "Forest & Kim Starr",
     source: "https://commons.wikimedia.org/wiki/File:Starr_980529-4261_Leea_guineensis.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -13812,7 +13908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leonotis_nepetifolia_in_Ecuador.jpg/960px-Leonotis_nepetifolia_in_Ecuador.jpg",
-    subject: "ভুতভৈরব | গ্রন্থিকা | খেজুরছড়ি |  মধুচুষি", slug: "cv-leonotis-nepetifolia", kind: 'image',
+    subject: "ভুতভৈরব", slug: "cv-leonotis-nepetifolia", kind: 'image',
     credit: "Burkhard Mücke",
     source: "https://commons.wikimedia.org/wiki/File:Leonotis_nepetifolia_in_Ecuador.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -13940,7 +14036,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Leptochloa_chinensis_azegaya01.jpg/960px-Leptochloa_chinensis_azegaya01.jpg",
-    subject: "ফুলকা ঘাস (লেপ্টোক্লোআ)", slug: "cv-leptochloa-chinensis", kind: 'image',
+    subject: "ফুলকা ঘাস (লেপ্টোক্লোয়া)", slug: "cv-leptochloa-chinensis", kind: 'image',
     credit: "No machine-readable author provided. Keisotyo assumed (based on copyright claims).",
     source: "https://commons.wikimedia.org/wiki/File:Leptochloa_chinensis_azegaya01.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -14009,6 +14105,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Leucas_martinicensis--_whitewort_(26317613112).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/%E7%99%BD%E7%B5%A8%E8%8D%89_Leucas_mollissima_-%E9%A6%99%E6%B8%AF%E8%A5%BF%E8%B2%A2%E7%8D%85%E5%AD%90%E6%9C%83%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83_Saikung%2C_Hong_Kong-_%289237375541%29.jpg/960px-%E7%99%BD%E7%B5%A8%E8%8D%89_Leucas_mollissima_-%E9%A6%99%E6%B8%AF%E8%A5%BF%E8%B2%A2%E7%8D%85%E5%AD%90%E6%9C%83%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83_Saikung%2C_Hong_Kong-_%289237375541%29.jpg",
+    subject: "সাঁতালি", slug: "cv-leucas-mollissima", kind: 'image',
+    credit: "阿橋 HQ",
+    source: "https://commons.wikimedia.org/wiki/File:%E7%99%BD%E7%B5%A8%E8%8D%89_Leucas_mollissima_-%E9%A6%99%E6%B8%AF%E8%A5%BF%E8%B2%A2%E7%8D%85%E5%AD%90%E6%9C%83%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83_Saikung,_Hong_Kong-_(9237375541).jpg",
+    license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
+    note: "Wikimedia Commons (আলোকচিত্র, Saikung, Hong Kong, 2011-07-23) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Leucas_Zeylanica.jpg/960px-Leucas_Zeylanica.jpg",
@@ -14164,7 +14268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Lindenbergia_indica_-_Indian_Pout-Flower_%282%29.jpg/960px-Lindenbergia_indica_-_Indian_Pout-Flower_%282%29.jpg",
-    subject: "বাসাঁতি", slug: "cv-lindenbergia-indica", kind: 'image',
+    subject: "বাসন্তি", slug: "cv-lindenbergia-indica", kind: 'image',
     credit: "In Transit",
     source: "https://commons.wikimedia.org/wiki/File:Lindenbergia_indica_-_Indian_Pout-Flower_(2).jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -14172,7 +14276,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Lindenbergia_muraria_%288071349732%29.jpg/960px-Lindenbergia_muraria_%288071349732%29.jpg",
-    subject: "বাসন্তি", slug: "cv-lindenbergia-muraria", kind: 'image',
+    subject: "বাসন্তি (লিন্ডেন্বের্গিয়া)", slug: "cv-lindenbergia-muraria", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Lindenbergia_muraria_(8071349732).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -14252,7 +14356,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://collections.nmnh.si.edu/media/?i=11191520&h=2000",
-    subject: "লিঁদলি ঢেকি", slug: "cv-lindsaea-ensifolia", kind: 'image',
+    subject: "লিন্ডলি ঢেকি", slug: "cv-lindsaea-ensifolia", kind: 'image',
     credit: "Conveyor Belt",
     source: "https://www.gbif.org/occurrence/1319875172",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -14260,7 +14364,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://collections.nmnh.si.edu/media/?i=11184589&h=2000",
-    subject: "লিঁদসিদা ঢেকি", slug: "cv-lindsaea-lucida", kind: 'image',
+    subject: "লিন্ডসিদা ঢেকি", slug: "cv-lindsaea-lucida", kind: 'image',
     credit: "Conveyor Belt",
     source: "https://www.gbif.org/occurrence/1322577001",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -14425,6 +14529,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Litsea_monopetala.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://iiif.rbge.org.uk/herb/iiif/E00393189/full/1600,/0/default.jpg",
+    subject: "নাসাচিতা", slug: "cv-litsea-nitida", kind: 'image',
+    credit: "Royal Botanic Garden Edinburgh",
+    source: "https://www.gbif.org/occurrence/575353185",
+    license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (সংরক্ষিত নমুনা, বাংলাদেশ, Sylhet) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
   },
   {
     file: "https://web.corral.tacc.utexas.edu/brit/BRIT/BRIT0613000/BRIT613818.jpg",
@@ -14596,7 +14708,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ludwigia_prostrata.JPG/960px-Ludwigia_prostrata.JPG",
-    subject: "শায়াঁকুরা", slug: "cv-ludwigia-prostrata", kind: 'image',
+    subject: "শায়ঙ্কুরা", slug: "cv-ludwigia-prostrata", kind: 'image',
     credit: "Dalgial",
     source: "https://commons.wikimedia.org/wiki/File:Ludwigia_prostrata.JPG",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -14620,7 +14732,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Daivadaali_%28Kannada-_%E0%B2%A6%E0%B3%88%E0%B2%B5%E0%B2%A6%E0%B2%BE%E0%B2%B3%E0%B2%BF%29_%283911595971%29.jpg/960px-Daivadaali_%28Kannada-_%E0%B2%A6%E0%B3%88%E0%B2%B5%E0%B2%A6%E0%B2%BE%E0%B2%B3%E0%B2%BF%29_%283911595971%29.jpg",
-    subject: "বিঁদাল", slug: "cv-luffa-echinata", kind: 'image',
+    subject: "বিন্দাল", slug: "cv-luffa-echinata", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Daivadaali_(Kannada-_%E0%B2%A6%E0%B3%88%E0%B2%B5%E0%B2%A6%E0%B2%BE%E0%B2%B3%E0%B2%BF)_(3911595971).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -14628,7 +14740,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/996cc555-f97b-46ad-a06a-491a3bf08dd9",
-    subject: "গাঁধাপরুল", slug: "cv-luffa-graveolens", kind: 'image',
+    subject: "গন্ধাপরুল", slug: "cv-luffa-graveolens", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1057591418",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -14836,7 +14948,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://object.jacq.org/europeana/GZU/120604.jpg",
-    subject: "গাঁধমাজিল", slug: "cv-machilus-odoratissimus", kind: 'image',
+    subject: "গন্ধমাজিল", slug: "cv-machilus-odoratissimus", kind: 'image',
     credit: "উল্লেখ নেই",
     source: "https://www.gbif.org/occurrence/1638409072",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -15252,7 +15364,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Callistemon_citrinus-0878.jpg/960px-Callistemon_citrinus-0878.jpg",
-    subject: "গাঢ় লাল বোতল ব্রাশ", slug: "cv-melaleuca-citrina", kind: 'image',
+    subject: "বতলেব্রুশ", slug: "cv-melaleuca-citrina", kind: 'image',
     credit: "DirkHoffmann",
     source: "https://commons.wikimedia.org/wiki/File:Callistemon_citrinus-0878.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -15337,6 +15449,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Meliosma_pinnata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/499011488/large.jpg",
+    subject: "মেলিয়োস্মা রোইফোলিয়া", slug: "cv-meliosma-rhoifolia", kind: 'image',
+    credit: "呂一起 (Lyu yi-chi)",
+    source: "https://www.inaturalist.org/observations/277910081",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Wugu District, New Taipei City, Taiwan, 2025-05-03) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Meliosma_simplicifolia_ssp._simplicifolia%281%29.jpg/960px-Meliosma_simplicifolia_ssp._simplicifolia%281%29.jpg",
@@ -15620,7 +15740,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Miliusa_velutina_Bra2.png/960px-Miliusa_velutina_Bra2.png",
-    subject: "গাঁধি গাজারি", slug: "cv-miliusa-velutina", kind: 'image',
+    subject: "গন্ধি গাজারি", slug: "cv-miliusa-velutina", kind: 'image',
     credit: "Wikimedia Commons (লেখক উল্লেখ নেই)",
     source: "https://commons.wikimedia.org/wiki/File:Miliusa_velutina_Bra2.png",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -15764,7 +15884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Mitrephora_maingayi.jpg/960px-Mitrephora_maingayi.jpg",
-    subject: "মিট্রেফোরা মাইঙ্গাইই", slug: "cv-mitrephora-maingayi", kind: 'image',
+    subject: "মিট্রেফোরা মেইঙ্গে", slug: "cv-mitrephora-maingayi", kind: 'image',
     credit: "The image is from a book: King, George (1893). The Anonaceae of British India. Annals of the Royal Botanic Garden, Calcutta. 4. Calcutta: Bengal Secretariat Book Depot. p. plate 154. The image was drawn by G.C. Dass and the lithographer was K.D. Chandra",
     source: "https://commons.wikimedia.org/wiki/File:Mitrephora_maingayi.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -16068,7 +16188,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/White_Rag_Plant_%287544787908%29.jpg/960px-White_Rag_Plant_%287544787908%29.jpg",
-    subject: "মুসিন্ডা গ্লাব্রাটা", slug: "cv-mussaenda-glabrata", kind: 'image',
+    subject: "মুসায়েন্ডা গ্লাব্রাটা", slug: "cv-mussaenda-glabrata", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:White_Rag_Plant_(7544787908).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -16076,7 +16196,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/f9/Mussaenda_incana.JPG",
-    subject: "মুসিন্ডা ইন্কানা", slug: "cv-mussaenda-incana", kind: 'image',
+    subject: "মুসায়েন্ডা ইন্কানা", slug: "cv-mussaenda-incana", kind: 'image',
     credit: "Oeropium",
     source: "https://commons.wikimedia.org/wiki/File:Mussaenda_incana.JPG",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -16148,7 +16268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Myrsine_wightiana_%2814346725800%29.jpg/960px-Myrsine_wightiana_%2814346725800%29.jpg",
-    subject: "মির্সিনে ওয়িগ্টিয়ানা", slug: "cv-myrsine-wightiana", kind: 'image',
+    subject: "মির্সিনে উইগ্টিয়ানা", slug: "cv-myrsine-wightiana", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Myrsine_wightiana_(14346725800).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -16308,7 +16428,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/dd/Litsea_zeylanica_by_H._de_Alwis.jpg",
-    subject: "লাঁকান নায়াচিতা", slug: "cv-neolitsea-zeylanica", kind: 'image',
+    subject: "লাঙ্কান নায়াচিতা", slug: "cv-neolitsea-zeylanica", kind: 'image',
     credit: "Harmanis de Alwis",
     source: "https://commons.wikimedia.org/wiki/File:Litsea_zeylanica_by_H._de_Alwis.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -16436,7 +16556,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Neuracanthus_tetragonostachyus_subsp._trinervius_%282059268649%29.jpg/960px-Neuracanthus_tetragonostachyus_subsp._trinervius_%282059268649%29.jpg",
-    subject: "নিউরাকান্তুস টেট্রাগোনোস্টাকিউস", slug: "cv-neuracanthus-tetragonostachyus", kind: 'image',
+    subject: "নিউরাকান্তুস টেট্রাগোনোস্টাকিয়ুস", slug: "cv-neuracanthus-tetragonostachyus", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Neuracanthus_tetragonostachyus_subsp._trinervius_(2059268649).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -16692,7 +16812,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Olax_imbricata_Roxb._%2812909705165%29.jpg/960px-Olax_imbricata_Roxb._%2812909705165%29.jpg",
-    subject: "ওলাকাঁতা", slug: "cv-olax-imbricata", kind: 'image',
+    subject: "ওলাকাঁটা", slug: "cv-olax-imbricata", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Olax_imbricata_Roxb._(12909705165).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -16788,7 +16908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://oxalis.br.fgov.be/images/BR0/000/005/755/967/BR0000005755967.jpg",
-    subject: "ওফিয়োর্হিজা বিফিডা", slug: "cv-ophiorrhiza-bifida", kind: 'image',
+    subject: "ওফিওরাইজা বিফিডা", slug: "cv-ophiorrhiza-bifida", kind: 'image',
     credit: "Meise Botanic Garden",
     source: "https://www.gbif.org/occurrence/1839421067",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -16804,7 +16924,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Ophiorrhiza_mungos.jpg/960px-Ophiorrhiza_mungos.jpg",
-    subject: "গাঁধালি", slug: "cv-ophiorrhiza-mungos", kind: 'image',
+    subject: "গন্ধালি", slug: "cv-ophiorrhiza-mungos", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Ophiorrhiza_mungos.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -16908,7 +17028,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Cats_Whiskers_%282074039768%29.jpg/960px-Cats_Whiskers_%282074039768%29.jpg",
-    subject: "হুলাবাঁকিকের", slug: "cv-orthosiphon-aristatus", kind: 'image',
+    subject: "হুলাবনকিকের", slug: "cv-orthosiphon-aristatus", kind: 'image',
     credit: "Nonie from Melbourne, Australia",
     source: "https://commons.wikimedia.org/wiki/File:Cats_Whiskers_(2074039768).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -16924,7 +17044,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Orthosiphon_rubicindus_%282952330880%29.jpg/960px-Orthosiphon_rubicindus_%282952330880%29.jpg",
-    subject: "বাঁকিকের", slug: "cv-orthosiphon-rubicundus", kind: 'image',
+    subject: "বনকিকের", slug: "cv-orthosiphon-rubicundus", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Orthosiphon_rubicindus_(2952330880).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -16964,7 +17084,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Osbeckia_muralis_01.JPG/960px-Osbeckia_muralis_01.JPG",
-    subject: "কাঁতাগাইচি", slug: "cv-osbeckia-muralis", kind: 'image',
+    subject: "কাঁটাগাইচি", slug: "cv-osbeckia-muralis", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Osbeckia_muralis_01.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -16996,7 +17116,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Lindsaea_odorata_honguusd02.jpg",
-    subject: "লিঁদরা", slug: "cv-osmolindsaea-odorata", kind: 'image',
+    subject: "লিন্ডরা", slug: "cv-osmolindsaea-odorata", kind: 'image',
     credit: "Keisotyo",
     source: "https://commons.wikimedia.org/wiki/File:Lindsaea_odorata_honguusd02.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -17017,6 +17137,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Ottelia_alismoides_-_flower_view.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/376920894/large.jpg",
+    subject: "ভয়াল ঘাস", slug: "cv-ottochloa-nodosa", kind: 'image',
+    credit: "brandon_hewitt",
+    source: "https://www.inaturalist.org/observations/213282103",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Queensland, Australia, 2024-05-04) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
   },
   {
     file: "https://collections.nmnh.si.edu/media/?i=13938894&h=2000",
@@ -17092,7 +17220,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Oxystelma_esculentumRHu2.JPG/960px-Oxystelma_esculentumRHu2.JPG",
-    subject: "দুধী | দুধিয়ালতা | ক্ষীরাই", slug: "cv-oxystelma-esculentum", kind: 'image',
+    subject: "দুধী", slug: "cv-oxystelma-esculentum", kind: 'image',
     credit: "Meneerke bloem",
     source: "https://commons.wikimedia.org/wiki/File:Oxystelma_esculentumRHu2.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -17148,7 +17276,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pancratium_triflorum.jpg/960px-Pancratium_triflorum.jpg",
-    subject: "বন পেঁয়াজ | পানকুসুম | শাদাকানুর", slug: "cv-pancratium-triflorum", kind: 'image',
+    subject: "বন পেঁয়াজ (পান্ক্রাটিয়ুম)", slug: "cv-pancratium-triflorum", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Pancratium_triflorum.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -17284,7 +17412,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/9/91/Paramignya_citrifolia.jpg",
-    subject: "পারামিগ্নিআ সিট্রিফোলিয়া", slug: "cv-paramignya-citrifolia", kind: 'image',
+    subject: "পারামিগ্নিয়া সিট্রিফোলিয়া", slug: "cv-paramignya-citrifolia", kind: 'image',
     credit: "Royal Botanic Gardens, Kew",
     source: "https://commons.wikimedia.org/wiki/File:Paramignya_citrifolia.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -17596,7 +17724,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Pergularia_daemia_var_daemia%2C_habitus%2C_Springbokvlakte.jpg/960px-Pergularia_daemia_var_daemia%2C_habitus%2C_Springbokvlakte.jpg",
-    subject: "অজশৃঙ্গী | ছাগলবটি |  দুধিলতা", slug: "cv-pergularia-daemia", kind: 'image',
+    subject: "অজশৃঙ্গী", slug: "cv-pergularia-daemia", kind: 'image',
     credit: "JMK",
     source: "https://commons.wikimedia.org/wiki/File:Pergularia_daemia_var_daemia,_habitus,_Springbokvlakte.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -17892,7 +18020,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Phaulopsis_imbricata.jpg/960px-Phaulopsis_imbricata.jpg",
-    subject: "কাঁতাসি", slug: "cv-phaulopsis-imbricata", kind: 'image',
+    subject: "কাঁটাসি", slug: "cv-phaulopsis-imbricata", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Phaulopsis_imbricata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -18300,7 +18428,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Piper_attenuatum_Buch.-Ham._ex_Miq._%2816176193326%29.jpg/960px-Piper_attenuatum_Buch.-Ham._ex_Miq._%2816176193326%29.jpg",
-    subject: "বাঁমরিচ", slug: "cv-piper-attenuatum", kind: 'image',
+    subject: "বনমরিচ", slug: "cv-piper-attenuatum", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Piper_attenuatum_Buch.-Ham._ex_Miq._(16176193326).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -18580,7 +18708,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00301430/full/1600,/0/default.jpg",
-    subject: "যুঁই-লতা (পোগোস্টেমোন)", slug: "cv-pogostemon-crassicaulis", kind: 'image',
+    subject: "যুঁই-লতা (পোগোস্টেমন)", slug: "cv-pogostemon-crassicaulis", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/574968612",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -18588,7 +18716,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Pogostemon_heyneanus-2-yercaud-salem-India.JPG/960px-Pogostemon_heyneanus-2-yercaud-salem-India.JPG",
-    subject: "পোগোস্টেমোন হেইনেয়ানুস", slug: "cv-pogostemon-heyneanus", kind: 'image',
+    subject: "পোগোস্টেমন হেইনেয়ানুস", slug: "cv-pogostemon-heyneanus", kind: 'image',
     credit: "Yercaud-elango",
     source: "https://commons.wikimedia.org/wiki/File:Pogostemon_heyneanus-2-yercaud-salem-India.JPG",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -18612,7 +18740,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Collectio_plantarum_tam_exoticarum%2C_quam_indigenarum%2C_cum_delineatione%2C_descriptione_culturaque_earum_%2820350535795%29.jpg/960px-Collectio_plantarum_tam_exoticarum%2C_quam_indigenarum%2C_cum_delineatione%2C_descriptione_culturaque_earum_%2820350535795%29.jpg",
-    subject: "ত্রাঁপাচুলি", slug: "cv-pogostemon-plectrantoides", kind: 'image',
+    subject: "ত্রানপাচুলি", slug: "cv-pogostemon-plectrantoides", kind: 'image',
     credit: "Gebrüder Hahn.; Wendland, Johann Christoph",
     source: "https://commons.wikimedia.org/wiki/File:Collectio_plantarum_tam_exoticarum,_quam_indigenarum,_cum_delineatione,_descriptione_culturaque_earum_(20350535795).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -18740,7 +18868,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Polygonum_plebeium_W_IMG_0462.jpg/960px-Polygonum_plebeium_W_IMG_0462.jpg",
-    subject: "চিমটি শাক | খুদি বিষকাঁটালি | মেছুয়া শাক |  রাণীফুল", slug: "cv-polygonum-plebeium", kind: 'image',
+    subject: "চিমটি শাক", slug: "cv-polygonum-plebeium", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:Polygonum_plebeium_W_IMG_0462.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -18892,7 +19020,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/7/77/Potamogeton_wrightii.jpg",
-    subject: "পোটামোজেটোন ওয়্রিগ্টি", slug: "cv-potamogeton-wrightii", kind: 'image',
+    subject: "পোটামোজেটোন রাইটি", slug: "cv-potamogeton-wrightii", kind: 'image',
     credit: "Hspe",
     source: "https://commons.wikimedia.org/wiki/File:Potamogeton_wrightii.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -19068,7 +19196,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Curtis%27s_botanical_magazine_%28Plate_1423%29_%288247985298%29.jpg/960px-Curtis%27s_botanical_magazine_%28Plate_1423%29_%288247985298%29.jpg",
-    subject: "ভুয়িজাম (প্সিউডেরান্তেমুম)", slug: "cv-pseuderanthemum-bicolor", kind: 'image',
+    subject: "ভুয়িজাম (সিউডেরান্তেমুম)", slug: "cv-pseuderanthemum-bicolor", kind: 'image',
     credit: "Bentham-Moxon Trust.; Curtis, William; Curtis's botanical magazine dedications, 1827-1927 : portraits and biographical notes.; Royal Botanic Gardens, Kew.; Stanley Smith Horticultural Trust.",
     source: "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_(Plate_1423)_(8247985298).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -19076,7 +19204,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/1/12/Pseuderanthemum_crenulatum_2.jpg",
-    subject: "প্সিউডেরান্তেমুম ক্রেনুলাটুম", slug: "cv-pseuderanthemum-crenulatum", kind: 'image',
+    subject: "সিউডেরান্তেমুম ক্রেনুলাটুম", slug: "cv-pseuderanthemum-crenulatum", kind: 'image',
     credit: "Franz Xaver",
     source: "https://commons.wikimedia.org/wiki/File:Pseuderanthemum_crenulatum_2.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -19092,7 +19220,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/5/57/Pseuderanthemum_laxiflorum_-Purple_Dazzler-.JPG",
-    subject: "প্সিউডেরান্তেমুম লাক্সিফ্লোরুম", slug: "cv-pseuderanthemum-laxiflorum", kind: 'image',
+    subject: "সিউডেরান্তেমুম লাক্সিফ্লোরুম", slug: "cv-pseuderanthemum-laxiflorum", kind: 'image',
     credit: "Oeropium",
     source: "https://commons.wikimedia.org/wiki/File:Pseuderanthemum_laxiflorum_-Purple_Dazzler-.JPG",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -19100,7 +19228,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Curtis%27s_botanical_magazine_%28Tab_7839%29_%288346199091%29.jpg/960px-Curtis%27s_botanical_magazine_%28Tab_7839%29_%288346199091%29.jpg",
-    subject: "প্সিউডেরান্তেমুম মাকুলাটুম", slug: "cv-pseuderanthemum-maculatum", kind: 'image',
+    subject: "সিউডেরান্তেমুম মাকুলাটুম", slug: "cv-pseuderanthemum-maculatum", kind: 'image',
     credit: "Bentham-Moxon Trust.; Curtis, William; Curtis's botanical magazine dedications, 1827-1927 : portraits and biographical notes.; Royal Botanic Gardens, Kew.; Stanley Smith Horticultural Trust.",
     source: "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_(Tab_7839)_(8346199091).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -19116,7 +19244,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/118233932/large.jpeg",
-    subject: "কনিজা (প্সিউডোকোনিজা)", slug: "cv-pseudoconyza-viscosa", kind: 'image',
+    subject: "কনিজা (সিউডোকোনিজা)", slug: "cv-pseudoconyza-viscosa", kind: 'image',
     credit: "Sabarni Sarker",
     source: "https://www.inaturalist.org/observations/72510061",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -19124,7 +19252,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/fe/Pseudognaphalium_luteoalbum01.jpg",
-    subject: "বড় কামরা (প্সিউডোগ্নাফালিয়ুম)", slug: "cv-pseudognaphalium-luteoalbum", kind: 'image',
+    subject: "বড় কামরা (সিউডোগ্নাফালিয়ুম)", slug: "cv-pseudognaphalium-luteoalbum", kind: 'image',
     credit: "Wikimedia Commons (লেখক উল্লেখ নেই)",
     source: "https://commons.wikimedia.org/wiki/File:Pseudognaphalium_luteoalbum01.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -19140,7 +19268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Pseudoraphis_spinescens.jpg/960px-Pseudoraphis_spinescens.jpg",
-    subject: "কাঁতারাফি ঘাস", slug: "cv-pseudoraphis-spinescens", kind: 'image',
+    subject: "কাঁটারাফি ঘাস", slug: "cv-pseudoraphis-spinescens", kind: 'image',
     credit: "Macleay Grass Man",
     source: "https://commons.wikimedia.org/wiki/File:Pseudoraphis_spinescens.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -19148,7 +19276,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Starr_031002-0033_Psidium_cattleianum.jpg/960px-Starr_031002-0033_Psidium_cattleianum.jpg",
-    subject: "প্সিডিয়ুম কাট্লেইআনুম", slug: "cv-psidium-cattleyanum", kind: 'image',
+    subject: "সিডিয়ুম কাট্লেয়ানুম", slug: "cv-psidium-cattleyanum", kind: 'image',
     credit: "Forest & Kim Starr",
     source: "https://commons.wikimedia.org/wiki/File:Starr_031002-0033_Psidium_cattleianum.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -19164,7 +19292,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Psilotrichum_ferrugineum_as_Leiospermum_ferrugineum.jpg/960px-Psilotrichum_ferrugineum_as_Leiospermum_ferrugineum.jpg",
-    subject: "রক্তো সরিঁচি", slug: "cv-psilotrichum-ferrugineum", kind: 'image',
+    subject: "রক্তো সরিঞ্চি", slug: "cv-psilotrichum-ferrugineum", kind: 'image',
     credit: "Robert Wight",
     source: "https://commons.wikimedia.org/wiki/File:Psilotrichum_ferrugineum_as_Leiospermum_ferrugineum.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -19260,7 +19388,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Gardenology.org-IMG_2463_rbgs11jan.jpg/960px-Gardenology.org-IMG_2463_rbgs11jan.jpg",
-    subject: "চারকাঁটাতেরি (প্টেরিস)", slug: "cv-pteris-quadriaurita", kind: 'image',
+    subject: "চারকাঁটাতেরি (টেরিস)", slug: "cv-pteris-quadriaurita", kind: 'image',
     credit: "Raffi Kojian",
     source: "https://commons.wikimedia.org/wiki/File:Gardenology.org-IMG_2463_rbgs11jan.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -19308,7 +19436,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Pterocarpus_santalinus_in_Talakona_forest%2C_AP_W_IMG_8145.jpg",
-    subject: "রাক্তাচাঁদান", slug: "cv-pterocarpus-santalinus", kind: 'image',
+    subject: "রক্তচন্দন", slug: "cv-pterocarpus-santalinus", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:Pterocarpus_santalinus_in_Talakona_forest,_AP_W_IMG_8145.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -19444,7 +19572,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Quercus_griffithii_kz01.jpg/960px-Quercus_griffithii_kz01.jpg",
-    subject: "কোয়ের্কুস গ্রিফিতি", slug: "cv-quercus-griffithii", kind: 'image',
+    subject: "কোয়ের্কুস গ্রিফিথি", slug: "cv-quercus-griffithii", kind: 'image',
     credit: "Krzysztof Ziarnek, Kenraiz",
     source: "https://commons.wikimedia.org/wiki/File:Quercus_griffithii_kz01.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -19460,7 +19588,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/E_mei_zhi_wu_tu_zhi_%281945%29_%2821287834695%29.jpg/960px-E_mei_zhi_wu_tu_zhi_%281945%29_%2821287834695%29.jpg",
-    subject: "বাতনা (কোয়ের্কুস ওক্সিওডোন)", slug: "cv-quercus-oxyodon", kind: 'image',
+    subject: "বাতনা (কোয়ের্কুস ওক্সিয়োডোন)", slug: "cv-quercus-oxyodon", kind: 'image',
     credit: "fang wen pei",
     source: "https://commons.wikimedia.org/wiki/File:E_mei_zhi_wu_tu_zhi_(1945)_(21287834695).jpg",
     license: "No restrictions", licenseUrl: "https://www.flickr.com/commons/usage/", verified: true,
@@ -19492,7 +19620,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Rauvolfia_vomitoria-Jardin_botanique_Meise_%284%29.jpg/960px-Rauvolfia_vomitoria-Jardin_botanique_Meise_%284%29.jpg",
-    subject: "বম স্বারপাগাঁধা", slug: "cv-rauvolfia-vomitoria", kind: 'image',
+    subject: "বম স্বারপাগন্ধা", slug: "cv-rauvolfia-vomitoria", kind: 'image',
     credit: "Ji-Elle",
     source: "https://commons.wikimedia.org/wiki/File:Rauvolfia_vomitoria-Jardin_botanique_Meise_(4).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -19508,7 +19636,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00346359/full/1600,/0/default.jpg",
-    subject: "রেইন্ওয়ার্ড্টিয়া সিকানোবা", slug: "cv-reinwardtia-cicanoba", kind: 'image',
+    subject: "রেইনোয়ার্ড্টিয়া সিকানোবা", slug: "cv-reinwardtia-cicanoba", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/575170836",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -19516,7 +19644,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Reinwardtia_indica%2C_blom_en_loof%2C_Manie_van_der_Schijff_BT%2C_a.jpg/960px-Reinwardtia_indica%2C_blom_en_loof%2C_Manie_van_der_Schijff_BT%2C_a.jpg",
-    subject: "বাসাঁতি (রেইন্ওয়ার্ড্টিয়া)", slug: "cv-reinwardtia-indica", kind: 'image',
+    subject: "বাসন্তি (রেইনোয়ার্ড্টিয়া)", slug: "cv-reinwardtia-indica", kind: 'image',
     credit: "JMK",
     source: "https://commons.wikimedia.org/wiki/File:Reinwardtia_indica,_blom_en_loof,_Manie_van_der_Schijff_BT,_a.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -19604,7 +19732,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Thakafathi.JPG",
-    subject: "গর্জন (র্হিজোফোরা)", slug: "cv-rhizophora-apiculata", kind: 'image',
+    subject: "গর্জন (রিজোফোরা)", slug: "cv-rhizophora-apiculata", kind: 'image',
     credit: "އަޙްމަދު ޝަރީސް",
     source: "https://commons.wikimedia.org/wiki/File:Thakafathi.JPG",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -19620,7 +19748,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Melinis_repens_flower_spike.jpg/960px-Melinis_repens_flower_spike.jpg",
-    subject: "র্হিন্কেলিট্রুম রেপেন্স", slug: "cv-rhynchelytrum-repens", kind: 'image',
+    subject: "রিন্কেলিট্রুম রেপেন্স", slug: "cv-rhynchelytrum-repens", kind: 'image',
     credit: "Mark Marathon",
     source: "https://commons.wikimedia.org/wiki/File:Melinis_repens_flower_spike.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -19628,7 +19756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Rhynchoglossum_obliquum_03.JPG/960px-Rhynchoglossum_obliquum_03.JPG",
-    subject: "র্হিন্কোগ্লোসুম ওব্লিকোয়্ম", slug: "cv-rhynchoglossum-obliquum", kind: 'image',
+    subject: "রিন্কোগ্লোসুম ওব্লিকোয়্ম", slug: "cv-rhynchoglossum-obliquum", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Rhynchoglossum_obliquum_03.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -19740,7 +19868,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Rorippa_indica_%288384525636%29.jpg/960px-Rorippa_indica_%288384525636%29.jpg",
-    subject: "বাঁসারিশা", slug: "cv-rorippa-indica", kind: 'image',
+    subject: "বনসরিষা", slug: "cv-rorippa-indica", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Rorippa_indica_(8384525636).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -19844,7 +19972,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Rotheca_serrata_08.JPG/960px-Rotheca_serrata_08.JPG",
-    subject: "বামাঁহাতি বারাঙি", slug: "cv-rotheca-serrata", kind: 'image',
+    subject: "বামানহাতি", slug: "cv-rotheca-serrata", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Rotheca_serrata_08.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -19860,7 +19988,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Rotula_aquatica_plant.jpg/960px-Rotula_aquatica_plant.jpg",
-    subject: "পাশাঁবেদা", slug: "cv-rotula-aquatica", kind: 'image',
+    subject: "পাষাণবেদা", slug: "cv-rotula-aquatica", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Rotula_aquatica_plant.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -19932,7 +20060,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Oohangousou.JPG/960px-Oohangousou.JPG",
-    subject: "কাঁতাপাতাফুল", slug: "cv-rudbeckia-laciniata", kind: 'image',
+    subject: "কাঁটাপাতাফুল", slug: "cv-rudbeckia-laciniata", kind: 'image',
     credit: "Σ64",
     source: "https://commons.wikimedia.org/wiki/File:Oohangousou.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -20012,7 +20140,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://object.jacq.org/europeana/GZU/46275.jpg",
-    subject: "পাঁদু বাসক", slug: "cv-rungia-punduana", kind: 'image',
+    subject: "পাণ্ডু বাসক", slug: "cv-rungia-punduana", kind: 'image',
     credit: "উল্লেখ নেই",
     source: "https://www.gbif.org/occurrence/1638423963",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -20180,7 +20308,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Salvia_aegyptiaca_kz05.jpg/960px-Salvia_aegyptiaca_kz05.jpg",
-    subject: "সাল্ভিয়া ইগিপ্টিয়াকা", slug: "cv-salvia-aegyptiaca", kind: 'image',
+    subject: "সাল্ভিয়া ইজিপ্টিয়াকা", slug: "cv-salvia-aegyptiaca", kind: 'image',
     credit: "Krzysztof Ziarnek, Kenraiz",
     source: "https://commons.wikimedia.org/wiki/File:Salvia_aegyptiaca_kz05.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -20380,7 +20508,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/6/69/Saurauia_punduana_380908760.jpg",
-    subject: "সৌরৌইআ পুন্ডুআনা", slug: "cv-saurauia-punduana", kind: 'image',
+    subject: "সৌরৌয়া পুন্ডুয়ানা", slug: "cv-saurauia-punduana", kind: 'image',
     credit: "Subhadra Devi",
     source: "https://commons.wikimedia.org/wiki/File:Saurauia_punduana_380908760.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -20436,7 +20564,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Description_de_l%27%C3%89gypte_%28Pl._6%29_%289301601178%29.jpg/960px-Description_de_l%27%C3%89gypte_%28Pl._6%29_%289301601178%29.jpg",
-    subject: "স্কিনোপ্লেক্টিয়েলা এরেক্টা", slug: "cv-schoenoplectiella-erecta", kind: 'image',
+    subject: "শোয়েনোপ্লেক্টিয়েলা এরেক্টা", slug: "cv-schoenoplectiella-erecta", kind: 'image',
     credit: "Blondeau, Alexandre; Fourier, Jean Baptiste Joseph; France.; France.; France.; Institut d'Egypte (1798-1801); Jacotin, Pierre; Jollois, Jean Baptiste Prosper; Jomard, Edme-François; Monge, Gaspard; Napoleon; Tresca, Salvadore; Villoteau, Guillaume André",
     source: "https://commons.wikimedia.org/wiki/File:Description_de_l%27%C3%89gypte_(Pl._6)_(9301601178).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -20468,7 +20596,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/7/75/Cyperaceae_spp_Sturm9.jpg",
-    subject: "সুপিপতপতি (স্কিনোপ্লেক্টিয়েলা)", slug: "cv-schoenoplectiella-supina", kind: 'image',
+    subject: "সুপিপতপতি (শোয়েনোপ্লেক্টিয়েলা)", slug: "cv-schoenoplectiella-supina", kind: 'image',
     credit: "Johann Georg Sturm (Painter: Jacob Sturm )",
     source: "https://commons.wikimedia.org/wiki/File:Cyperaceae_spp_Sturm9.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -20476,7 +20604,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/%E8%B1%AC%E6%AF%9B%E8%8D%89.JPG/960px-%E8%B1%AC%E6%AF%9B%E8%8D%89.JPG",
-    subject: "স্কিনোপ্লেক্টিয়েলা ওয়ালিকি", slug: "cv-schoenoplectiella-wallichii", kind: 'image',
+    subject: "শোয়েনোপ্লেক্টিয়েলা ওয়ালিচি", slug: "cv-schoenoplectiella-wallichii", kind: 'image',
     credit: "Honmingjun",
     source: "https://commons.wikimedia.org/wiki/File:%E8%B1%AC%E6%AF%9B%E8%8D%89.JPG",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -20484,7 +20612,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Schoenoplectus_acutus_var_occidentalis.jpg",
-    subject: "স্কিনোপ্লেক্টুস লাকুস্ট্রিস", slug: "cv-schoenoplectus-lacustris", kind: 'image',
+    subject: "শোয়েনোপ্লেক্টাস লাকুস্ট্রিস", slug: "cv-schoenoplectus-lacustris", kind: 'image',
     credit: "Wikimedia Commons (লেখক উল্লেখ নেই)",
     source: "https://commons.wikimedia.org/wiki/File:Schoenoplectus_acutus_var_occidentalis.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -20492,7 +20620,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/3/30/Tengermell%C3%A9ki_k%C3%A1ka.jpg",
-    subject: "স্কিনোপ্লেক্টুস লিটোরালিস", slug: "cv-schoenoplectus-litoralis", kind: 'image',
+    subject: "শোয়েনোপ্লেক্টাস লিটোরালিস", slug: "cv-schoenoplectus-litoralis", kind: 'image',
     credit: "Pellinger Attila at Hungarian Wikipedia",
     source: "https://commons.wikimedia.org/wiki/File:Tengermell%C3%A9ki_k%C3%A1ka.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -20500,7 +20628,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Schoeno_subul_210527-094549_cks.jpg/960px-Schoeno_subul_210527-094549_cks.jpg",
-    subject: "স্কিনোপ্লেক্টুস সুবুলাটুস", slug: "cv-schoenoplectus-subulatus", kind: 'image',
+    subject: "শোয়েনোপ্লেক্টাস সুবুলাটুস", slug: "cv-schoenoplectus-subulatus", kind: 'image',
     credit: "Wibowo Djatmiko ( Wie146 )",
     source: "https://commons.wikimedia.org/wiki/File:Schoeno_subul_210527-094549_cks.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -20516,7 +20644,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Schoenoplectus_triqueter3.jpg/960px-Schoenoplectus_triqueter3.jpg",
-    subject: "স্কিনোপ্লেক্টুস ট্রিকোয়েটের", slug: "cv-schoenoplectus-triqueter", kind: 'image',
+    subject: "শোয়েনোপ্লেক্টাস ট্রিকোয়েটের", slug: "cv-schoenoplectus-triqueter", kind: 'image',
     credit: "KENPEI",
     source: "https://commons.wikimedia.org/wiki/File:Schoenoplectus_triqueter3.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -21020,7 +21148,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Sechium_edule_dsc07767.jpg/960px-Sechium_edule_dsc07767.jpg",
-    subject: "স্কোয়াশ (সবজি)", slug: "cv-sicyos-edulis", kind: 'image',
+    subject: "স্কোয়াশ", slug: "cv-sicyos-edulis", kind: 'image',
     credit: "Wikimedia Commons (লেখক উল্লেখ নেই)",
     source: "https://commons.wikimedia.org/wiki/File:Sechium_edule_dsc07767.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -21172,7 +21300,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://object.jacq.org/europeana/GZU/193078.jpg",
-    subject: "কুমারীলতা (স্মিলাক্স রোক্স্বুর্গিয়ানা)", slug: "cv-smilax-roxburghiana", kind: 'image',
+    subject: "কুমারীলতা (স্মিলাক্স রক্সবার্গিয়ানা)", slug: "cv-smilax-roxburghiana", kind: 'image',
     credit: "উল্লেখ নেই",
     source: "https://www.gbif.org/occurrence/1638429503",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -21404,7 +21532,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%28MHNT%29_Sonchus_asper_-_Plant_habit.jpg/960px-%28MHNT%29_Sonchus_asper_-_Plant_habit.jpg",
-    subject: "সনপাল", slug: "cv-sonchus-asper", kind: 'image',
+    subject: "সনপালং", slug: "cv-sonchus-asper", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:(MHNT)_Sonchus_asper_-_Plant_habit.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -21484,7 +21612,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/SpathiphyllumWallisii.jpg/960px-SpathiphyllumWallisii.jpg",
-    subject: "শাঁতো লিলি", slug: "cv-spathiphyllum-wallisii", kind: 'image',
+    subject: "শান্তো লিলি", slug: "cv-spathiphyllum-wallisii", kind: 'image',
     credit: "Peter Fiskerstrand",
     source: "https://commons.wikimedia.org/wiki/File:SpathiphyllumWallisii.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -21628,7 +21756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/WEDELIA-Sphagneticola_trilobata_%286%29.jpg/960px-WEDELIA-Sphagneticola_trilobata_%286%29.jpg",
-    subject: "সিঙ্গাপুর ডেইজি বা বুনো ডেইজি", slug: "cv-sphagneticola-trilobata", kind: 'image',
+    subject: "লাতাদেজি", slug: "cv-sphagneticola-trilobata", kind: 'image',
     credit: "Aris riyanto",
     source: "https://commons.wikimedia.org/wiki/File:WEDELIA-Sphagneticola_trilobata_(6).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -21649,6 +21777,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Sphenodesme_involucrata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://iiif.rbge.org.uk/herb/iiif/E00273671/full/1600,/0/default.jpg",
+    subject: "আন্দ্রদেসমি", slug: "cv-sphenodesme-pentandra", kind: 'image',
+    credit: "Royal Botanic Garden Edinburgh",
+    source: "https://www.gbif.org/occurrence/575262318",
+    license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (সংরক্ষিত নমুনা, বাংলাদেশ, Bangladesh:Pundua) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Spiraea_bella_%287832612878%29.jpg/960px-Spiraea_bella_%287832612878%29.jpg",
@@ -21772,7 +21908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Stachyphrynium_spicatum_%28Roxb.%29_K.Schum._%2820760042914%29.jpg/960px-Stachyphrynium_spicatum_%28Roxb.%29_K.Schum._%2820760042914%29.jpg",
-    subject: "মার্শ মারাঁতা", slug: "cv-stachyphrynium-spicatum", kind: 'image',
+    subject: "মার্শ মারান্তা", slug: "cv-stachyphrynium-spicatum", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Stachyphrynium_spicatum_(Roxb.)_K.Schum._(20760042914).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -22084,7 +22220,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Gartenflora_%2816058006502%29.jpg/960px-Gartenflora_%2816058006502%29.jpg",
-    subject: "স্ট্রোবিলান্তেস আটেনুআটা", slug: "cv-strobilanthes-attenuata", kind: 'image',
+    subject: "স্ট্রোবিলান্তেস আটেনুয়াটা", slug: "cv-strobilanthes-attenuata", kind: 'image',
     credit: "Deutsche Gartenbau-Gesellschaft.; Kaiserliche Russischer Gartenbau-Verein in St. Petersburg.; Russischer Gartenbau-Verein in St. Petersburg.; Verein zur Beförderung des Gartenbaues in den Königlich Preussischen Staaten.",
     source: "https://commons.wikimedia.org/wiki/File:Gartenflora_(16058006502).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -22140,7 +22276,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Pokok_Pecah_Beling_%28Strobilanthes_crispa%29.jpg/960px-Pokok_Pecah_Beling_%28Strobilanthes_crispa%29.jpg",
-    subject: "স্ট্রোবিলান্তেস ফিলোস্টাকিআ", slug: "cv-strobilanthes-phyllostachya", kind: 'image',
+    subject: "স্ট্রোবিলান্তেস ফিলোস্টাকিয়া", slug: "cv-strobilanthes-phyllostachya", kind: 'image',
     credit: "Mokkie",
     source: "https://commons.wikimedia.org/wiki/File:Pokok_Pecah_Beling_(Strobilanthes_crispa).jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -22164,7 +22300,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Plantae_Asiaticae_rariores%2C_or%2C_Descriptions_and_figures_of_a_select_number_of_unpublished_East_Indian_plants_%28Tab._42%29_BHL449524.jpg/960px-Plantae_Asiaticae_rariores%2C_or%2C_Descriptions_and_figures_of_a_select_number_of_unpublished_East_Indian_plants_%28Tab._42%29_BHL449524.jpg",
-    subject: "মাঁতসা", slug: "cv-strobilanthes-tomentosa", kind: 'image',
+    subject: "মান্তসা", slug: "cv-strobilanthes-tomentosa", kind: 'image',
     credit: "Curtis, Charles M.; Drake, S. A.; Gorachaud.; Treuttel and Würtz.; Vishnupersaud.; Wallich, N.",
     source: "https://commons.wikimedia.org/wiki/File:Plantae_Asiaticae_rariores,_or,_Descriptions_and_figures_of_a_select_number_of_unpublished_East_Indian_plants_(Tab._42)_BHL449524.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -22252,7 +22388,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Stylosanthes_guianensis_at_Grafton_Tac_%2810619811023%29.jpg/960px-Stylosanthes_guianensis_at_Grafton_Tac_%2810619811023%29.jpg",
-    subject: "স্টিলোসান্তেস গুইআনেন্সিস", slug: "cv-stylosanthes-guianensis", kind: 'image',
+    subject: "স্টিলোসান্তেস গুয়ানেন্সিস", slug: "cv-stylosanthes-guianensis", kind: 'image',
     credit: "Harry Rose from South West Rocks, Australia",
     source: "https://commons.wikimedia.org/wiki/File:Stylosanthes_guianensis_at_Grafton_Tac_(10619811023).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -22580,7 +22716,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Roblemorado.jpg/960px-Roblemorado.jpg",
-    subject: "তবেবিয়া (টাবেবুইআ)", slug: "cv-tabebuia-rosea", kind: 'image',
+    subject: "তবেবিয়া (টাবেবুয়া)", slug: "cv-tabebuia-rosea", kind: 'image',
     credit: "José David Villalobos Robles",
     source: "https://commons.wikimedia.org/wiki/File:Roblemorado.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -22700,7 +22836,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Atlas_der_baumarten_von_Java_%28Figur_535%29_BHL47163444.jpg/960px-Atlas_der_baumarten_von_Java_%28Figur_535%29_BHL47163444.jpg",
-    subject: "টারেনোইডেয়া ওয়ালিকি", slug: "cv-tarennoidea-wallichii", kind: 'image',
+    subject: "টারেনোইডেয়া ওয়ালিচি", slug: "cv-tarennoidea-wallichii", kind: 'image',
     credit: "Koorders, S. H.; Valeton, Theodoric",
     source: "https://commons.wikimedia.org/wiki/File:Atlas_der_baumarten_von_Java_(Figur_535)_BHL47163444.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -22971,6 +23107,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "GBIF উপস্থিতি রেকর্ড (সংরক্ষিত নমুনা, বাংলাদেশ, Cox's Bazar) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/755855876/large.jpg",
+    subject: "টেট্রাস্টিগ্মা হুকেরি", slug: "cv-tetrastigma-hookeri", kind: 'image',
+    credit: "Ooi Qie",
+    source: "https://www.inaturalist.org/observations/410925399",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Hulu Langat, Selangor, Malaysia, 2026-10-23) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Tetrastigma_leucostaphylum_06.JPG/960px-Tetrastigma_leucostaphylum_06.JPG",
     subject: "টেট্রাস্টিগ্মা লিউকোস্টাফিলুম", slug: "cv-tetrastigma-leucostaphylum", kind: 'image',
     credit: "Vinayaraj",
@@ -23076,7 +23220,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://iiif.rbge.org.uk/herb/iiif/E00413521/full/1600,/0/default.jpg",
-    subject: "ভারিকাঁতা", slug: "cv-thespis-divaricata", kind: 'image',
+    subject: "ভারিকাঁটা", slug: "cv-thespis-divaricata", kind: 'image',
     credit: "Royal Botanic Garden Edinburgh",
     source: "https://www.gbif.org/occurrence/574930725",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -23108,7 +23252,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Thuarea_involuta_kuroiwazasa01.jpg/960px-Thuarea_involuta_kuroiwazasa01.jpg",
-    subject: "তুআরেয়া ইন্ভোলুটা", slug: "cv-thuarea-involuta", kind: 'image',
+    subject: "তুয়ারেয়া ইন্ভোলুটা", slug: "cv-thuarea-involuta", kind: 'image',
     credit: "No machine-readable author provided. Keisotyo assumed (based on copyright claims).",
     source: "https://commons.wikimedia.org/wiki/File:Thuarea_involuta_kuroiwazasa01.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -23148,7 +23292,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/da/Thunbergia_fragrans_in_Talakona%2C_AP_W_IMG_8506.jpg",
-    subject: "গাঁধিঘন্তো", slug: "cv-thunbergia-fragrans", kind: 'image',
+    subject: "গন্ধিঘন্তো", slug: "cv-thunbergia-fragrans", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:Thunbergia_fragrans_in_Talakona,_AP_W_IMG_8506.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -23220,7 +23364,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Toona-ciliata-SF23302-01.jpg/960px-Toona-ciliata-SF23302-01.jpg",
-    subject: "কুজিয়া তূন", slug: "cv-toona-ciliata", kind: 'image',
+    subject: "কুজিয়া", slug: "cv-toona-ciliata", kind: 'image',
     credit: "Steve Fitzgerald",
     source: "https://commons.wikimedia.org/wiki/File:Toona-ciliata-SF23302-01.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -23468,7 +23612,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://collections.nmnh.si.edu/media/?i=12295745&h=2000",
-    subject: "বাঁপাতল", slug: "cv-trichosanthes-costata", kind: 'image',
+    subject: "বনপাতল", slug: "cv-trichosanthes-costata", kind: 'image',
     credit: "Conveyor Belt",
     source: "https://www.gbif.org/occurrence/1802572892",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -23492,7 +23636,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Trichuriella_monsoniae_as_Aerva_monsoniae.jpg/960px-Trichuriella_monsoniae_as_Aerva_monsoniae.jpg",
-    subject: "ট্রিকুরিয়েলা মোন্সোনিয়াএ", slug: "cv-trichuriella-monsoniae", kind: 'image',
+    subject: "ট্রিকুরিয়েলা মোন্সোনিয়াই", slug: "cv-trichuriella-monsoniae", kind: 'image',
     credit: "Robert Wight",
     source: "https://commons.wikimedia.org/wiki/File:Trichuriella_monsoniae_as_Aerva_monsoniae.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -23516,7 +23660,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Trigonella_corniculata%E2%80%94Flora_Batava._Volume_3_%281814%29_%28Clean%29.jpg",
-    subject: "বন্মেথি", slug: "cv-trigonella-balansae", kind: 'image',
+    subject: "বনমেথি", slug: "cv-trigonella-balansae", kind: 'image',
     credit: "Trigonella_corniculata—Flora_Batava._Volume_3_(1814).jpg : Jan Kops et al . derivative work: Ninjatacoshell ( talk )",
     source: "https://commons.wikimedia.org/wiki/File:Trigonella_corniculata%E2%80%94Flora_Batava._Volume_3_(1814)_(Clean).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -23564,7 +23708,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Triumfetta_pentandra_%282852866677%29.jpg/960px-Triumfetta_pentandra_%282852866677%29.jpg",
-    subject: "আঁদাফেতা", slug: "cv-triumfetta-pentandra", kind: 'image',
+    subject: "আন্দাফেতা", slug: "cv-triumfetta-pentandra", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
     source: "https://commons.wikimedia.org/wiki/File:Triumfetta_pentandra_(2852866677).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -23740,7 +23884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/278_of_%27Expedi%C3%A7%C3%A3o_Portugueza_ao_Muata-Ianvo._Os_climas_e_as_Produc%C3%A7%C3%B5es_das_terras_de_Malange_%C3%A1_Lunda%2C_etc._pt._I%27_%2811198853583%29.jpg/960px-278_of_%27Expedi%C3%A7%C3%A3o_Portugueza_ao_Muata-Ianvo._Os_climas_e_as_Produc%C3%A7%C3%B5es_das_terras_de_Malange_%C3%A1_Lunda%2C_etc._pt._I%27_%2811198853583%29.jpg",
-    subject: "শাঁকার জাতা", slug: "cv-uraria-picta", kind: 'image',
+    subject: "শঙ্কর জাতা", slug: "cv-uraria-picta", kind: 'image',
     credit: "The British Library",
     source: "https://commons.wikimedia.org/wiki/File:278_of_%27Expedi%C3%A7%C3%A3o_Portugueza_ao_Muata-Ianvo._Os_climas_e_as_Produc%C3%A7%C3%B5es_das_terras_de_Malange_%C3%A1_Lunda,_etc._pt._I%27_(11198853583).jpg",
     license: "No restrictions", licenseUrl: "https://www.flickr.com/commons/usage/", verified: true,
@@ -23939,6 +24083,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/366301794/large.jpg",
+    subject: "লমরাঙা", slug: "cv-uvaria-hirsuta", kind: 'image',
+    credit: "Cheongweei Gan",
+    source: "https://www.inaturalist.org/observations/207106668",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Lornie PCN, Sime Road, Singapore, 2024-04-13) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Acacia-aroma.jpg/960px-Acacia-aroma.jpg",
     subject: "ভাকেলিয়া আরোমা", slug: "cv-vachellia-aroma", kind: 'image',
     credit: "Valerio Pillar",
@@ -24092,7 +24244,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Viburnum_foetidum_var._ceanothoides_-_Quarryhill_Botanical_Garden_-_DSC03351.JPG/960px-Viburnum_foetidum_var._ceanothoides_-_Quarryhill_Botanical_Garden_-_DSC03351.JPG",
-    subject: "গাঁধব-ভাইবুর", slug: "cv-viburnum-foetidum", kind: 'image',
+    subject: "গন্ধব-ভাইবুর", slug: "cv-viburnum-foetidum", kind: 'image',
     credit: "Daderot",
     source: "https://commons.wikimedia.org/wiki/File:Viburnum_foetidum_var._ceanothoides_-_Quarryhill_Botanical_Garden_-_DSC03351.JPG",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -24164,7 +24316,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Vigna_trilobata_01.JPG/960px-Vigna_trilobata_01.JPG",
-    subject: "মুগানি জঙ্গলি মুগ", slug: "cv-vigna-trilobata", kind: 'image',
+    subject: "মুগানি", slug: "cv-vigna-trilobata", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Vigna_trilobata_01.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -24212,7 +24364,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/7/77/Indian_ipecac_or_Anntmool_%28Tylophora_indica%29_in_Talakona_forest%2C_AP_W_IMG_8310.jpg",
-    subject: "আঁতামুল", slug: "cv-vincetoxicum-indicum", kind: 'image',
+    subject: "অনন্তমূল (ভিনসেটোক্সিকুম)", slug: "cv-vincetoxicum-indicum", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:Indian_ipecac_or_Anntmool_(Tylophora_indica)_in_Talakona_forest,_AP_W_IMG_8310.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -24292,7 +24444,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vitex_trifolia_597881103.jpg/960px-Vitex_trifolia_597881103.jpg",
-    subject: "চতনিসিঁদা", slug: "cv-vitex-trifolia", kind: 'image',
+    subject: "চতনিসিন্দা", slug: "cv-vitex-trifolia", kind: 'image',
     credit: "Matthew Borella",
     source: "https://commons.wikimedia.org/wiki/File:Vitex_trifolia_597881103.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -24356,7 +24508,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Starr_050815-3471_Wahlenbergia_gracilis.jpg/960px-Starr_050815-3471_Wahlenbergia_gracilis.jpg",
-    subject: "ওয়াহ্লেন্বের্গিয়া গ্রাসিলিস", slug: "cv-wahlenbergia-gracilis", kind: 'image',
+    subject: "ওয়ালেনবার্গিয়া গ্রাসিলিস", slug: "cv-wahlenbergia-gracilis", kind: 'image',
     credit: "Forest & Kim Starr",
     source: "https://commons.wikimedia.org/wiki/File:Starr_050815-3471_Wahlenbergia_gracilis.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -24444,7 +24596,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Whitfieldia_elongata-IMG_9423.jpg/960px-Whitfieldia_elongata-IMG_9423.jpg",
-    subject: "ওয়্হিট্ফিয়েল্ডিয়া এলোঙ্গাটা", slug: "cv-whitfieldia-elongata", kind: 'image',
+    subject: "হুইটফিল্ডিয়া এলোঙ্গাটা", slug: "cv-whitfieldia-elongata", kind: 'image',
     credit: "C T Johansson",
     source: "https://commons.wikimedia.org/wiki/File:Whitfieldia_elongata-IMG_9423.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -24548,7 +24700,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Xanthosoma_undipes%2C_the_Tall_Elephant%27s_Ear_%289163044254%29.jpg/960px-Xanthosoma_undipes%2C_the_Tall_Elephant%27s_Ear_%289163044254%29.jpg",
-    subject: "ক্সান্তোসোমা উন্ডিপেস", slug: "cv-xanthosoma-undipes", kind: 'image',
+    subject: "জান্তোসোমা উন্ডিপেস", slug: "cv-xanthosoma-undipes", kind: 'image',
     credit: "Dick Culbert from Gibsons, B.C., Canada",
     source: "https://commons.wikimedia.org/wiki/File:Xanthosoma_undipes,_the_Tall_Elephant%27s_Ear_(9163044254).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -24580,7 +24732,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Xylocarpus-moluccensis-SF22020-02.jpg/960px-Xylocarpus-moluccensis-SF22020-02.jpg",
-    subject: "পশুর (ক্সিলোকার্পুস)", slug: "cv-xylocarpus-moluccensis", kind: 'image',
+    subject: "পশুর (জাইলোকার্পুস)", slug: "cv-xylocarpus-moluccensis", kind: 'image',
     credit: "Steve Fitzgerald",
     source: "https://commons.wikimedia.org/wiki/File:Xylocarpus-moluccensis-SF22020-02.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -24692,7 +24844,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Gardenology.org-IMG_9371_rbgm10dec.jpg/960px-Gardenology.org-IMG_9371_rbgm10dec.jpg",
-    subject: "সাদা কালিয়াঁদ্রা", slug: "cv-zapoteca-portoricensis", kind: 'image',
+    subject: "সাদা কালিয়ান্দ্রা", slug: "cv-zapoteca-portoricensis", kind: 'image',
     credit: "Raffi Kojian",
     source: "https://commons.wikimedia.org/wiki/File:Gardenology.org-IMG_9371_rbgm10dec.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -24707,6 +24859,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/519656905/large.jpg",
+    subject: "গন্ধা মেলথ", slug: "cv-zehneria-odorata", kind: 'image',
+    credit: "Nguyen-Khanh-Trinh Tram",
+    source: "https://www.inaturalist.org/observations/288937880",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, An Minh Bắc, U Minh Thượng, Kiên Giang, Vietnam, 2023-03-16) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Zehneria_scabra_Sond._%282902331606%29.jpg/960px-Zehneria_scabra_Sond._%282902331606%29.jpg",
     subject: "খসখসাজেনেরি", slug: "cv-zehneria-scabra", kind: 'image',
     credit: "Dinesh Valke from Thane, India",
@@ -24716,7 +24876,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Wild_Cucumber_%28Zehneria_thwaitesii%29_fruits_%2816423330050%29.jpg/960px-Wild_Cucumber_%28Zehneria_thwaitesii%29_fruits_%2816423330050%29.jpg",
-    subject: "জেহ্নেরিয়া ত্ওয়াইটেসি", slug: "cv-zehneria-thwaitesii", kind: 'image',
+    subject: "জেহ্নেরিয়া তোয়াইটেসি", slug: "cv-zehneria-thwaitesii", kind: 'image',
     credit: "Bernard DUPONT from FRANCE",
     source: "https://commons.wikimedia.org/wiki/File:Wild_Cucumber_(Zehneria_thwaitesii)_fruits_(16423330050).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -24940,7 +25100,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Achaea_catella_64739730.jpg/960px-Achaea_catella_64739730.jpg",
-    subject: "ব্যান্ডেড অ্যাচাই", slug: "ci-achaea-catella", kind: 'image',
+    subject: "ব্যান্ডেড অ্যাকিয়া", slug: "ci-achaea-catella", kind: 'image',
     credit: "Tony Rebelo",
     source: "https://commons.wikimedia.org/wiki/File:Achaea_catella_64739730.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -24964,7 +25124,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Acherontia_lachesis_341421764.jpg/960px-Acherontia_lachesis_341421764.jpg",
-    subject: "গ্রিটার ডিথ্স হিড হ্যাওয়্ক্মথ", slug: "ci-acherontia-lachesis", kind: 'image',
+    subject: "গ্রেটার ডেথস হেড হকমথ", slug: "ci-acherontia-lachesis", kind: 'image',
     credit: "Ganjar Cahyadi",
     source: "https://commons.wikimedia.org/wiki/File:Acherontia_lachesis_341421764.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -25036,7 +25196,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Acrida_cinerea1.jpg/960px-Acrida_cinerea1.jpg",
-    subject: "অরিএন্ট্যাল লং্হিডেড লোকাস্ট", slug: "ci-acrida-cinerea", kind: 'image',
+    subject: "ওরিয়েন্টাল লংহেডেড লোকাস্ট", slug: "ci-acrida-cinerea", kind: 'image',
     credit: "KENPEI",
     source: "https://commons.wikimedia.org/wiki/File:Acrida_cinerea1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -25164,7 +25324,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Agapanthia_cynarae.png",
-    subject: "আগাপান্তিয়া সিনারি", slug: "ci-agapanthia-cynarae", kind: 'image',
+    subject: "আগাপান্তিয়া সিনারাই", slug: "ci-agapanthia-cynarae", kind: 'image',
     credit: "G.G. Yakobson",
     source: "https://commons.wikimedia.org/wiki/File:Agapanthia_cynarae.png",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -25220,7 +25380,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Agathia_lycaenaria_288554262.jpg/960px-Agathia_lycaenaria_288554262.jpg",
-    subject: "আগাতিয়া লিসেনারিয়া", slug: "ci-agathia-lycaenaria", kind: 'image',
+    subject: "আগাতিয়া লায়সেনারিয়া", slug: "ci-agathia-lycaenaria", kind: 'image',
     credit: "sk2",
     source: "https://commons.wikimedia.org/wiki/File:Agathia_lycaenaria_288554262.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -25244,7 +25404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/121139459/large.jpeg",
-    subject: "আগ্রাফোপুস লেতিয়েরিই", slug: "ci-agraphopus-lethierryi", kind: 'image',
+    subject: "আগ্রাফোপুস লেথিয়েরি", slug: "ci-agraphopus-lethierryi", kind: 'image',
     credit: "Sabarni Sarker",
     source: "https://www.inaturalist.org/observations/74140891",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -25257,6 +25417,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Agriocnemis_clauseni.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/63895629/large.jpg",
+    subject: "হুডেড ডার্টলেট", slug: "ci-agriocnemis-kalinga", kind: 'image',
+    credit: "Rejoice Gassah",
+    source: "https://www.inaturalist.org/observations/40223189",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Dosdewa Forest trail, Assam, India, 2019-10-19) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Agriocnemis_lacteola_113078172.jpg/960px-Agriocnemis_lacteola_113078172.jpg",
@@ -25276,7 +25444,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Agrius_convolvuli_-_MHNT_CUT_2010_0_470_-_Gironde_France_-_Female.jpg/960px-Agrius_convolvuli_-_MHNT_CUT_2010_0_470_-_Gironde_France_-_Female.jpg",
-    subject: "কন্ভল্ভুলাস হ্যাওয়্ক্মথ", slug: "ci-agrius-convolvuli", kind: 'image',
+    subject: "কনভলভুলাস হকমথ", slug: "ci-agrius-convolvuli", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Agrius_convolvuli_-_MHNT_CUT_2010_0_470_-_Gironde_France_-_Female.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -25300,7 +25468,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/1/13/Agrotis_ipsilon_%28ento-csiro-au%29.jpg",
-    subject: "ইপ্সিলন ডার্ট মথ", slug: "ci-agrotis-ipsilon", kind: 'image',
+    subject: "ইপসিলন ডার্ট মথ", slug: "ci-agrotis-ipsilon", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Agrotis_ipsilon_(ento-csiro-au).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -25348,7 +25516,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Aleurocanthus_woglumi_5194004.jpg/960px-Aleurocanthus_woglumi_5194004.jpg",
-    subject: "আলিউরোকান্তুস ওয়োগ্লুমি", slug: "ci-aleurocanthus-woglumi", kind: 'image',
+    subject: "আলিউরোকান্তুস উগ্লুমি", slug: "ci-aleurocanthus-woglumi", kind: 'image',
     credit: "Division of Plant Industry Archive, Florida Department of Agriculture and Consumer Services",
     source: "https://commons.wikimedia.org/wiki/File:Aleurocanthus_woglumi_5194004.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -25356,7 +25524,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/04430a36-1812-47bf-89e7-88612048bd8f",
-    subject: "আলিউরোক্লাভা প্সিডি", slug: "ci-aleuroclava-psidii", kind: 'image',
+    subject: "আলিউরোক্লাভা সিডি", slug: "ci-aleuroclava-psidii", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1944437095",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -25396,7 +25564,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/DucapaFasciata_363_3.jpg/960px-DucapaFasciata_363_3.jpg",
-    subject: "লিট্টল ব্যান্ডেড ইয়োম্যান", slug: "ci-algia-fasciata", kind: 'image',
+    subject: "লিটল ব্যান্ডেড ইয়োম্যান", slug: "ci-algia-fasciata", kind: 'image',
     credit: "Frederic Moore (text); J N Fitch / F C Moore (art)",
     source: "https://commons.wikimedia.org/wiki/File:DucapaFasciata_363_3.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -25412,7 +25580,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/AllotinusUnicolorUnicolorMFUpUnAC1.jpg/960px-AllotinusUnicolorUnicolorMFUpUnAC1.jpg",
-    subject: "আনিকলরেড ড্যার্ক্ওয়িং", slug: "ci-allotinus-unicolor", kind: 'image',
+    subject: "ইউনিকালার্ড ডার্কউইং", slug: "ci-allotinus-unicolor", kind: 'image',
     credit: "Accassidy",
     source: "https://commons.wikimedia.org/wiki/File:AllotinusUnicolorUnicolorMFUpUnAC1.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -25428,7 +25596,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0a/Alphitobius.diaperinus.-.calwer.47.01.jpg",
-    subject: "লেসার মিল্ওয়র্ম", slug: "ci-alphitobius-diaperinus", kind: 'image',
+    subject: "লেসার মিলওয়ার্ম", slug: "ci-alphitobius-diaperinus", kind: 'image',
     credit: "Emil Hochdanz",
     source: "https://commons.wikimedia.org/wiki/File:Alphitobius.diaperinus.-.calwer.47.01.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -25436,7 +25604,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Amata_moth_%40_Thrippunithura_01.jpg/960px-Amata_moth_%40_Thrippunithura_01.jpg",
-    subject: "সেভেন-স্পটেড হ্যান্ড্মেইডেন মথ", slug: "ci-amata-cyssea", kind: 'image',
+    subject: "সেভেন-স্পটেড হ্যান্ডমেইডেন মথ", slug: "ci-amata-cyssea", kind: 'image',
     credit: "Praveenp",
     source: "https://commons.wikimedia.org/wiki/File:Amata_moth_@_Thrippunithura_01.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -25444,7 +25612,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Amata_passalis-wasp_moth.jpg/960px-Amata_passalis-wasp_moth.jpg",
-    subject: "স্যান্ড্যাল্ওয়ুড ডেফলিঅ্যাটর", slug: "ci-amata-passalis", kind: 'image',
+    subject: "স্যান্ডালউড ডিফোলিয়েটর", slug: "ci-amata-passalis", kind: 'image',
     credit: "Chinmayisk",
     source: "https://commons.wikimedia.org/wiki/File:Amata_passalis-wasp_moth.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -25500,7 +25668,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/RamaMFUpUn_551_AC1.jpg/960px-RamaMFUpUn_551_AC1.jpg",
-    subject: "ডার্ক হিমালেঅ্যান ওকব্লু", slug: "ci-amblypodia-rama", kind: 'image',
+    subject: "ডার্ক হিমালয়ান ওকব্লু", slug: "ci-amblypodia-rama", kind: 'image',
     credit: "Accassidy",
     source: "https://commons.wikimedia.org/wiki/File:RamaMFUpUn_551_AC1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -25516,7 +25684,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Ambulyx_moorei_MHNT_CUT_2010_0_47_Dawna_Range_Thailand.jpg/960px-Ambulyx_moorei_MHNT_CUT_2010_0_47_Dawna_Range_Thailand.jpg",
-    subject: "সিনামন গ্লিডিং হ্যাওয়্ক্মথ", slug: "ci-ambulyx-moorei", kind: 'image',
+    subject: "সিনামন গ্লাইডিং হকমথ", slug: "ci-ambulyx-moorei", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Ambulyx_moorei_MHNT_CUT_2010_0_47_Dawna_Range_Thailand.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -25524,7 +25692,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Ambulyx_substrigilis_substrigilis_MHNT_CUT_2010_0_158_Cambodia_male.jpg/960px-Ambulyx_substrigilis_substrigilis_MHNT_CUT_2010_0_158_Cambodia_male.jpg",
-    subject: "ডার্ক-বাসেড গ্লিডিং হ্যাওয়্ক্মথ", slug: "ci-ambulyx-substrigilis", kind: 'image',
+    subject: "ডার্ক-বেসড গ্লাইডিং হকমথ", slug: "ci-ambulyx-substrigilis", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Ambulyx_substrigilis_substrigilis_MHNT_CUT_2010_0_158_Cambodia_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -25564,7 +25732,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Emerald_Cockroach_Wasp.JPG/960px-Emerald_Cockroach_Wasp.JPG",
-    subject: "এমের্যাল্ড ককরোচ ওয়াস্প", slug: "ci-ampulex-compressa", kind: 'image',
+    subject: "এমেরাল্ড ককরোচ ওয়াস্প", slug: "ci-ampulex-compressa", kind: 'image',
     credit: "Sharadpunita",
     source: "https://commons.wikimedia.org/wiki/File:Emerald_Cockroach_Wasp.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -25580,7 +25748,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/4/44/Amyna_axis_larvae2.JPG",
-    subject: "অরিএন্ট্যাল এইট-স্পট", slug: "ci-amyna-axis", kind: 'image',
+    subject: "ওরিয়েন্টাল এইট-স্পট", slug: "ci-amyna-axis", kind: 'image',
     credit: "Wagner DL, Binns S",
     source: "https://commons.wikimedia.org/wiki/File:Amyna_axis_larvae2.JPG",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -25588,7 +25756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Anaciaeschna_jaspidea_by_Manoj_V_Nair.jpg/960px-Anaciaeschna_jaspidea_by_Manoj_V_Nair.jpg",
-    subject: "রাস্টি ড্যার্নার", slug: "ci-anaciaeschna-jaspidea", kind: 'image',
+    subject: "রাস্টি ডার্নার", slug: "ci-anaciaeschna-jaspidea", kind: 'image',
     credit: "Manoj. V. Nair",
     source: "https://commons.wikimedia.org/wiki/File:Anaciaeschna_jaspidea_by_Manoj_V_Nair.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -25652,7 +25820,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Anax_indicus_by_Arun_V.jpg/960px-Anax_indicus_by_Arun_V.jpg",
-    subject: "এলেফ্যান্ট এম্পেরর", slug: "ci-anax-indicus", kind: 'image',
+    subject: "এলিফ্যান্ট এম্পেরর", slug: "ci-anax-indicus", kind: 'image',
     credit: "Arun V",
     source: "https://commons.wikimedia.org/wiki/File:Anax_indicus_by_Arun_V.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -25739,6 +25907,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/644782717/large.jpg",
+    subject: "আনোমালা রুব্রিপেস", slug: "ci-anomala-rubripes", kind: 'image',
+    credit: "高峰",
+    source: "https://www.inaturalist.org/observations/353368052",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (পর্যবেক্ষণ, Macao, Ilhas) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
+  },
+  {
     file: "https://data.nhm.ac.uk/media/1dcd8b39-e898-4a99-ae49-ce089f088db8",
     subject: "আনোমালোকোকুস ইন্ডিকুস", slug: "ci-anomalococcus-indicus", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
@@ -25780,7 +25956,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Anoplolepis_gracilipes_458690499.jpg/960px-Anoplolepis_gracilipes_458690499.jpg",
-    subject: "ইয়েলো ক্র্যাজি অ্যান্ট", slug: "ci-anoplolepis-gracilipes", kind: 'image',
+    subject: "ইয়েলো ক্রেজি অ্যান্ট", slug: "ci-anoplolepis-gracilipes", kind: 'image',
     credit: "Philipp Hoenle",
     source: "https://commons.wikimedia.org/wiki/File:Anoplolepis_gracilipes_458690499.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -25796,7 +25972,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/543769484/large.jpg",
-    subject: "আন্টের্হিন্কিয়ুম আব্ডোমিনালে", slug: "ci-anterhynchium-abdominale", kind: 'image',
+    subject: "আন্টেরিন্কিয়ুম আব্ডোমিনালে", slug: "ci-anterhynchium-abdominale", kind: 'image',
     credit: "Sunny Joseph",
     source: "https://www.inaturalist.org/observations/301749690",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -25828,7 +26004,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/CramerAndStoll-uitlandsche_kapellen_vol._2-_plate_146.jpg/960px-CramerAndStoll-uitlandsche_kapellen_vol._2-_plate_146.jpg",
-    subject: "ট্যাসার সিল্ক মথ", slug: "ci-antheraea-paphia", kind: 'image',
+    subject: "তসর সিল্ক মথ", slug: "ci-antheraea-paphia", kind: 'image',
     credit: "Pieter Cramer (1721 - 1776) and Caspar Stoll (between 1725 and 1730 - 1791)",
     source: "https://commons.wikimedia.org/wiki/File:CramerAndStoll-uitlandsche_kapellen_vol._2-_plate_146.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -25836,7 +26012,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Anthomyia_illocata_%2818779134029%29.jpg/960px-Anthomyia_illocata_%2818779134029%29.jpg",
-    subject: "রুট ম্যাগ্গট ফ্লাই", slug: "ci-anthomyia-illocata", kind: 'image',
+    subject: "রুট ম্যাগট ফ্লাই", slug: "ci-anthomyia-illocata", kind: 'image',
     credit: "Andrew C",
     source: "https://commons.wikimedia.org/wiki/File:Anthomyia_illocata_(18779134029).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -25852,7 +26028,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anthrenus_coloratus_-_iNaturalist_28884759.jpeg/960px-Anthrenus_coloratus_-_iNaturalist_28884759.jpeg",
-    subject: "এশিয়ান ক্যার্পেট বিটল", slug: "ci-anthrenus-coloratus", kind: 'image',
+    subject: "এশিয়ান কার্পেট বিটল", slug: "ci-anthrenus-coloratus", kind: 'image',
     credit: "Even Dankowicz",
     source: "https://commons.wikimedia.org/wiki/File:Anthrenus_coloratus_-_iNaturalist_28884759.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -25956,7 +26132,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/9/90/Aphids_May_2010-3.jpg",
-    subject: "আফিস ফাবি", slug: "ci-aphis-fabae", kind: 'image',
+    subject: "আফিস ফাবাই", slug: "ci-aphis-fabae", kind: 'image',
     credit: "Alvesgaspar",
     source: "https://commons.wikimedia.org/wiki/File:Aphids_May_2010-3.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -26004,7 +26180,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Aphis_spiraecola.3.jpg/960px-Aphis_spiraecola.3.jpg",
-    subject: "স্পিরাই অ্যাফিড", slug: "ci-aphis-spiraecola", kind: 'image',
+    subject: "স্পাইরিয়া অ্যাফিড", slug: "ci-aphis-spiraecola", kind: 'image',
     credit: "Marco de Haas",
     source: "https://commons.wikimedia.org/wiki/File:Aphis_spiraecola.3.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -26020,7 +26196,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Apis_andreniformis_%28dorsal_view%29_BNHM%28E%29013384181_%28cropped_version%29.jpg",
-    subject: "ব্ল্যাক ডোয়ার্ফ হনেি বি", slug: "ci-apis-andreniformis", kind: 'image',
+    subject: "ব্ল্যাক ডোয়ার্ফ হানি বি", slug: "ci-apis-andreniformis", kind: 'image',
     credit: "British Natural History Museum",
     source: "https://commons.wikimedia.org/wiki/File:Apis_andreniformis_(dorsal_view)_BNHM(E)013384181_(cropped_version).jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -26028,7 +26204,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28MHNT%29_Apis_mellifera_%28female%29_-_on_viburnum_tinus_flowers.jpg/960px-%28MHNT%29_Apis_mellifera_%28female%29_-_on_viburnum_tinus_flowers.jpg",
-    subject: "ওয়েস্টের্ন হনেি বি", slug: "ci-apis-mellifera", kind: 'image',
+    subject: "ওয়েস্টার্ন হানি বি", slug: "ci-apis-mellifera", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:(MHNT)_Apis_mellifera_(female)_-_on_viburnum_tinus_flowers.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -26036,7 +26212,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Apomecyna_saltator_saltator_%28Fabricius%2C_1781%29_%283838714829%29.jpg/960px-Apomecyna_saltator_saltator_%28Fabricius%2C_1781%29_%283838714829%29.jpg",
-    subject: "কুকার্বিট লংিকর্ন", slug: "ci-apomecyna-saltator", kind: 'image',
+    subject: "কিউকার্বিট লংগিকর্ন", slug: "ci-apomecyna-saltator", kind: 'image',
     credit: "Udo Schmidt from Deutschland",
     source: "https://commons.wikimedia.org/wiki/File:Apomecyna_saltator_saltator_(Fabricius,_1781)_(3838714829).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -26092,7 +26268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Close_wing_Basking_of_Appias_olferna_Swinhoe%2C_1890_%E2%80%93_Eastern_Striped_Albatross_%28Female%29_DSC_1154.jpg/960px-Close_wing_Basking_of_Appias_olferna_Swinhoe%2C_1890_%E2%80%93_Eastern_Striped_Albatross_%28Female%29_DSC_1154.jpg",
-    subject: "ইস্টের্ন স্ট্রাইপড অ্যালবাট্রস", slug: "ci-appias-olferna", kind: 'image',
+    subject: "ইস্টার্ন স্ট্রাইপড অ্যালবাট্রস", slug: "ci-appias-olferna", kind: 'image',
     credit: "Rahulbiswas29",
     source: "https://commons.wikimedia.org/wiki/File:Close_wing_Basking_of_Appias_olferna_Swinhoe,_1890_%E2%80%93_Eastern_Striped_Albatross_(Female)_DSC_1154.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -26172,7 +26348,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Argina_astrea-20-22mm.jpg",
-    subject: "ক্রটালারিঅ্যা পড বোরার", slug: "ci-argina-astrea", kind: 'image',
+    subject: "ক্রোটালারিয়া পড বোরার", slug: "ci-argina-astrea", kind: 'image',
     credit: "Tonton Bernardo",
     source: "https://commons.wikimedia.org/wiki/File:Argina_astrea-20-22mm.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -26196,7 +26372,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/ArhopalaAgabaMUpUnAC1.jpg/960px-ArhopalaAgabaMUpUnAC1.jpg",
-    subject: "পার্পল-গ্লাজেড ওকব্লু", slug: "ci-arhopala-agaba", kind: 'image',
+    subject: "পার্পল-গ্লেজড ওকব্লু", slug: "ci-arhopala-agaba", kind: 'image',
     credit: "Accassidy",
     source: "https://commons.wikimedia.org/wiki/File:ArhopalaAgabaMUpUnAC1.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -26212,7 +26388,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/da/ArhopalaAthadaAphaBB1895AC1.jpg",
-    subject: "ভিনাউস ওকব্লু", slug: "ci-arhopala-athada", kind: 'image',
+    subject: "ভিনাস ওকব্লু", slug: "ci-arhopala-athada", kind: 'image',
     credit: "Lionel de Niceville",
     source: "https://commons.wikimedia.org/wiki/File:ArhopalaAthadaAphaBB1895AC1.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -26228,7 +26404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Arhopala_bazaloides.jpg",
-    subject: "টামিল ওকব্লু", slug: "ci-arhopala-bazaloides", kind: 'image',
+    subject: "তামিল ওকব্লু", slug: "ci-arhopala-bazaloides", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Arhopala_bazaloides.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -26276,7 +26452,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/ArhopalaHellenore_676_3_Fitch.png/960px-ArhopalaHellenore_676_3_Fitch.png",
-    subject: "ডহের্টিস গ্রিন ওকব্লু", slug: "ci-arhopala-hellenore", kind: 'image',
+    subject: "ডহার্টিস গ্রিন ওকব্লু", slug: "ci-arhopala-hellenore", kind: 'image',
     credit: "C. Swinhoe (text); J N Fitch (art)",
     source: "https://commons.wikimedia.org/wiki/File:ArhopalaHellenore_676_3_Fitch.png",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -26292,7 +26468,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Arhopalus_rusticus_side.jpg/960px-Arhopalus_rusticus_side.jpg",
-    subject: "আর্হোপালুস রুস্টিকুস", slug: "ci-arhopalus-rusticus", kind: 'image',
+    subject: "আরোপালুস রুস্টিকুস", slug: "ci-arhopalus-rusticus", kind: 'image',
     credit: "Siga",
     source: "https://commons.wikimedia.org/wiki/File:Arhopalus_rusticus_side.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -26372,7 +26548,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Artena_dotata3.jpg/960px-Artena_dotata3.jpg",
-    subject: "হোয়াইট-আন্ডের্ওয়িং অ্যার্টেনা", slug: "ci-artena-dotata", kind: 'image',
+    subject: "হোয়াইট-আন্ডারউইং আর্টেনা", slug: "ci-artena-dotata", kind: 'image',
     credit: "Hsu Hong Lin",
     source: "https://commons.wikimedia.org/wiki/File:Artena_dotata3.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -26452,7 +26628,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Asota_egens_indica1.jpg/960px-Asota_egens_indica1.jpg",
-    subject: "পোর টাইগার মথ", slug: "ci-asota-egens", kind: 'image',
+    subject: "পুওর টাইগার মথ", slug: "ci-asota-egens", kind: 'image',
     credit: "Hsu Hong Lin",
     source: "https://commons.wikimedia.org/wiki/File:Asota_egens_indica1.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -26508,7 +26684,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aspidimorpha_furcata_2.jpg/960px-Aspidimorpha_furcata_2.jpg",
-    subject: "ফার্কাটেড টর্টইস বিটল", slug: "ci-aspidomorpha-furcata", kind: 'image',
+    subject: "ফারকেটেড টর্টয়েস বিটল", slug: "ci-aspidomorpha-furcata", kind: 'image',
     credit: "Renjusplace",
     source: "https://commons.wikimedia.org/wiki/File:Aspidimorpha_furcata_2.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -26516,7 +26692,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Spotted_Tortoise_Beetle_%28Aspidomorpha_miliaris%29_4458.jpg/960px-Spotted_Tortoise_Beetle_%28Aspidomorpha_miliaris%29_4458.jpg",
-    subject: "স্ওয়ীট্পটাটো লিফ বিটল", slug: "ci-aspidomorpha-miliaris", kind: 'image',
+    subject: "সুইটপটেটো লিফ বিটল", slug: "ci-aspidomorpha-miliaris", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Spotted_Tortoise_Beetle_(Aspidomorpha_miliaris)_4458.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -26524,7 +26700,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/611599240/large.jpg",
-    subject: "গল্ডেন টর্টইস বিটল", slug: "ci-aspidomorpha-sanctaecrucis", kind: 'image',
+    subject: "গোল্ডেন টর্টয়েস বিটল", slug: "ci-aspidomorpha-sanctaecrucis", kind: 'image',
     credit: "Russ Namitz",
     source: "https://www.inaturalist.org/observations/336547192",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -26540,7 +26716,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Europ%C3%A4ischenZweifl%C3%BCgeligen1790TafCCLXX.jpg/960px-Europ%C3%A4ischenZweifl%C3%BCgeligen1790TafCCLXX.jpg",
-    subject: "আস্টেইআ আমিনা", slug: "ci-asteia-amoena", kind: 'image',
+    subject: "আস্টেয়া আমিনা", slug: "ci-asteia-amoena", kind: 'image',
     credit: "Johann Wilhelm Meigen 1790",
     source: "https://commons.wikimedia.org/wiki/File:Europ%C3%A4ischenZweifl%C3%BCgeligen1790TafCCLXX.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -26572,7 +26748,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/b1/Athalia.lugens.-.lindsey.jpg",
-    subject: "শ্যাডি টিগ্রেস", slug: "ci-athalia-lugens", kind: 'image',
+    subject: "শেডি টাইগ্রেস", slug: "ci-athalia-lugens", kind: 'image',
     credit: "James K. Lindsey",
     source: "https://commons.wikimedia.org/wiki/File:Athalia.lugens.-.lindsey.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -26628,7 +26804,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Long_nosed_grasshopper_%28Atractomorpha_similis%29.jpg/960px-Long_nosed_grasshopper_%28Atractomorpha_similis%29.jpg",
-    subject: "নর্থের্ন গ্রাস পির্গমর্ফ", slug: "ci-atractomorpha-similis", kind: 'image',
+    subject: "নর্দার্ন গ্রাস পিরগোমর্ফ", slug: "ci-atractomorpha-similis", kind: 'image',
     credit: "Charles J. Sharp",
     source: "https://commons.wikimedia.org/wiki/File:Long_nosed_grasshopper_(Atractomorpha_similis).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -26636,7 +26812,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/NHMUK014092472_Attagenus_fasciatus_Wollaston_Whole_dorsal_X_2.5.jpg/960px-NHMUK014092472_Attagenus_fasciatus_Wollaston_Whole_dorsal_X_2.5.jpg",
-    subject: "ব্যান্ডেড ব্ল্যাক ক্যার্পেট বিটল", slug: "ci-attagenus-fasciatus", kind: 'image',
+    subject: "ব্যান্ডেড ব্ল্যাক কার্পেট বিটল", slug: "ci-attagenus-fasciatus", kind: 'image',
     credit: "NHM Beetles and Bugs",
     source: "https://commons.wikimedia.org/wiki/File:NHMUK014092472_Attagenus_fasciatus_Wollaston_Whole_dorsal_X_2.5.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -26660,7 +26836,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22%2Barya%2B%22_Aulacophora_indica_-_kumbang_daun_kurkubis_-_oteng_-_Pilangsari_2020_-_00.jpg/960px-%22%2Barya%2B%22_Aulacophora_indica_-_kumbang_daun_kurkubis_-_oteng_-_Pilangsari_2020_-_00.jpg",
-    subject: "পাম্প্কিন বিটল", slug: "ci-aulacophora-indica", kind: 'image',
+    subject: "পাম্পকিন বিটল", slug: "ci-aulacophora-indica", kind: 'image',
     credit: "Aris riyanto",
     source: "https://commons.wikimedia.org/wiki/File:%22%2Barya%2B%22_Aulacophora_indica_-_kumbang_daun_kurkubis_-_oteng_-_Pilangsari_2020_-_00.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -26676,7 +26852,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Avatha_noctuoides_-_Ian_Dugdale_-_419903496.jpeg/960px-Avatha_noctuoides_-_Ian_Dugdale_-_419903496.jpeg",
-    subject: "আভাতা নোক্টুওইডেস", slug: "ci-avatha-noctuoides", kind: 'image',
+    subject: "আভাতা নোক্টুয়েডেস", slug: "ci-avatha-noctuoides", kind: 'image',
     credit: "Ian Dugdale",
     source: "https://commons.wikimedia.org/wiki/File:Avatha_noctuoides_-_Ian_Dugdale_-_419903496.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -26684,7 +26860,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/2/20/Ayyaria_chaetophora.jpg",
-    subject: "আইআরিয়া কিটোফোরা", slug: "ci-ayyaria-chaetophora", kind: 'image',
+    subject: "আয়ারিয়া কিটোফোরা", slug: "ci-ayyaria-chaetophora", kind: 'image',
     credit: "CBG Photography Group, Centre for Biodiversity Genomics",
     source: "https://commons.wikimedia.org/wiki/File:Ayyaria_chaetophora.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -26708,7 +26884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/0321f65a-c096-4d38-9bc3-8e11b8c146ea",
-    subject: "বাক্ট্রোসেরা ব্হুটানিয়াএ", slug: "ci-bactrocera-bhutaniae", kind: 'image',
+    subject: "বাক্ট্রোসেরা ভুটানিয়াই", slug: "ci-bactrocera-bhutaniae", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1270015657",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -26716,7 +26892,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Bactrocera_carambolae_%2806410583%29_%286776791114%29.jpg/960px-Bactrocera_carambolae_%2806410583%29_%286776791114%29.jpg",
-    subject: "বাক্ট্রোসেরা কারাম্বোলি", slug: "ci-bactrocera-carambolae", kind: 'image',
+    subject: "বাক্ট্রোসেরা কারাম্বোলাই", slug: "ci-bactrocera-carambolae", kind: 'image',
     credit: "IAEA Imagebank",
     source: "https://commons.wikimedia.org/wiki/File:Bactrocera_carambolae_(06410583)_(6776791114).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -26764,7 +26940,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/609872912/large.jpg",
-    subject: "বাক্ট্রোসেরা মুসি", slug: "ci-bactrocera-musae", kind: 'image',
+    subject: "বাক্ট্রোসেরা মুসাই", slug: "ci-bactrocera-musae", kind: 'image',
     credit: "Kai Squires",
     source: "https://www.inaturalist.org/observations/335686843",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -26780,7 +26956,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Bactrocera_%28Hemigymnodacus%29_pendleburyi_%2810.3897-zookeys.797.29138%29_Figure_10.jpg/960px-Bactrocera_%28Hemigymnodacus%29_pendleburyi_%2810.3897-zookeys.797.29138%29_Figure_10.jpg",
-    subject: "বাক্ট্রোসেরা পেন্ড্লেবুরিই", slug: "ci-bactrocera-pendleburyi", kind: 'image',
+    subject: "বাক্ট্রোসেরা পেন্ডেলবেরি", slug: "ci-bactrocera-pendleburyi", kind: 'image',
     credit: "Leblanc L, Doorenweerd C, Jose MS, Pham HT, Rubinoff D (2018) Descriptions of four new species of Bactrocera and new country records highlight the high biodiversity of fruit flies in Vietnam (Diptera, Tephritidae, Dacinae). ZooKeys 797: 87-115. https://doi.org/10.3897/zookeys.797.29138",
     source: "https://commons.wikimedia.org/wiki/File:Bactrocera_(Hemigymnodacus)_pendleburyi_(10.3897-zookeys.797.29138)_Figure_10.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -26828,7 +27004,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/c1/BagradaHilaris_3988.JPG",
-    subject: "ব্যাগ্রাডা বাগ", slug: "ci-bagrada-hilaris", kind: 'image',
+    subject: "বাগ্রাডা বাগ", slug: "ci-bagrada-hilaris", kind: 'image',
     credit: "Davefoc",
     source: "https://commons.wikimedia.org/wiki/File:BagradaHilaris_3988.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -26868,7 +27044,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Pl.5-16-Banisia_myrsusalis_%28Walker%2C_1859%29_%28syn.Durdara_lobata%29.JPG",
-    subject: "সাপডিলা বোরার মথ", slug: "ci-banisia-myrsusalis", kind: 'image',
+    subject: "স্যাপোডিলা বোরার মথ", slug: "ci-banisia-myrsusalis", kind: 'image',
     credit: "Frederic Moore (1830–1907) - published in 1882",
     source: "https://commons.wikimedia.org/wiki/File:Pl.5-16-Banisia_myrsusalis_(Walker,_1859)_(syn.Durdara_lobata).JPG",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -26916,7 +27092,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Dysgonia_arcuata.jpg/960px-Dysgonia_arcuata.jpg",
-    subject: "অ্যার্কুঅ্যাট প্যাসেংার মথ", slug: "ci-bastilla-arcuata", kind: 'image',
+    subject: "আর্কুয়েট প্যাসেঞ্জার মথ", slug: "ci-bastilla-arcuata", kind: 'image',
     credit: "Hsu Hong Lin",
     source: "https://commons.wikimedia.org/wiki/File:Dysgonia_arcuata.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -26940,7 +27116,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Longhorn_Beetle_%28Batocera_numitor_ferruginea%29_%288757710380%29.jpg/960px-Longhorn_Beetle_%28Batocera_numitor_ferruginea%29_%288757710380%29.jpg",
-    subject: "ম্যাঙ্গো-ট্রি লংিকর্ন বোরার", slug: "ci-batocera-numitor", kind: 'image',
+    subject: "ম্যাঙ্গো-ট্রি লংগিকর্ন বোরার", slug: "ci-batocera-numitor", kind: 'image',
     credit: "Bernard DUPONT from FRANCE",
     source: "https://commons.wikimedia.org/wiki/File:Longhorn_Beetle_(Batocera_numitor_ferruginea)_(8757710380).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -27012,7 +27188,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Blasticorhinus_rivulosa.jpg/960px-Blasticorhinus_rivulosa.jpg",
-    subject: "ব্লাস্টিকোর্হিনুস রিভুলোসা", slug: "ci-blasticorhinus-rivulosa", kind: 'image',
+    subject: "ব্লাস্টিকোরিনুস রিভুলোসা", slug: "ci-blasticorhinus-rivulosa", kind: 'image',
     credit: "Hsu Hong Lin",
     source: "https://commons.wikimedia.org/wiki/File:Blasticorhinus_rivulosa.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -27052,7 +27228,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/07597d23-a457-4435-b392-0658c4a8155b",
-    subject: "বোরেইওগ্লিকাস্পিস ফোরসিপাটা", slug: "ci-boreioglycaspis-forcipata", kind: 'image',
+    subject: "বোরেয়োগ্লিকাস্পিস ফোরসিপাটা", slug: "ci-boreioglycaspis-forcipata", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1919881001",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -27068,7 +27244,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Botyodes_asialis_%28Crambidae_Spilomelinae%29.jpg/960px-Botyodes_asialis_%28Crambidae_Spilomelinae%29.jpg",
-    subject: "এশিয়ান টোর সাকার", slug: "ci-botyodes-asialis", kind: 'image',
+    subject: "এশিয়ান টিয়ার সাকার", slug: "ci-botyodes-asialis", kind: 'image',
     credit: "Alexey",
     source: "https://commons.wikimedia.org/wiki/File:Botyodes_asialis_(Crambidae_Spilomelinae).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -27084,7 +27260,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Davidraju_Brachydiplax_farinosa.jpg/960px-Davidraju_Brachydiplax_farinosa.jpg",
-    subject: "এমের্যাল্ড-ফ্ল্যান্কেড মার্শ হক", slug: "ci-brachydiplax-farinosa", kind: 'image',
+    subject: "এমেরাল্ড-ফ্ল্যাঙ্কড মার্শ হক", slug: "ci-brachydiplax-farinosa", kind: 'image',
     credit: "Davidvraju",
     source: "https://commons.wikimedia.org/wiki/File:Davidraju_Brachydiplax_farinosa.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -27204,7 +27380,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/321801480/large.jpg",
-    subject: "বুর্মাক্রিস কার্লোটি", slug: "ci-burmacris-charlottae", kind: 'image',
+    subject: "বুর্মাক্রিস কার্লোটাই", slug: "ci-burmacris-charlottae", kind: 'image',
     credit: "WATANABE Hitoshi 渡辺仁",
     source: "https://www.inaturalist.org/observations/184362711",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -27275,8 +27451,16 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/341087421/large.jpeg",
+    subject: "কালিস্টোমিয়া পাভোনিনা", slug: "ci-callistomyia-pavonina", kind: 'image',
+    credit: "Sunny Joseph",
+    source: "https://www.inaturalist.org/observations/194096942",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Aluva, Chengamanad, Kerala, India, 2023-12-16) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Callitettix_versicolor.jpg/960px-Callitettix_versicolor.jpg",
-    subject: "সুগ্যার্ক্যান স্পিট্ট্লেবাগ", slug: "ci-callitettix-versicolor", kind: 'image',
+    subject: "সুগারকেন স্পিটলবাগ", slug: "ci-callitettix-versicolor", kind: 'image',
     credit: "Soumya Patra",
     source: "https://commons.wikimedia.org/wiki/File:Callitettix_versicolor.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -27292,7 +27476,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Callopistria_maillardi.jpg/960px-Callopistria_maillardi.jpg",
-    subject: "হোয়াইট ট্যাংল", slug: "ci-callopistria-maillardi", kind: 'image',
+    subject: "হোয়াইট ট্যাঙ্গল", slug: "ci-callopistria-maillardi", kind: 'image',
     credit: "CharlesLam",
     source: "https://commons.wikimedia.org/wiki/File:Callopistria_maillardi.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -27332,7 +27516,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Brazilian_Skipper_%28Calpodes_ethlius_--_Family-_Hesperiidae%29._Corkscrew_Swamp_Sanctuary.jpg",
-    subject: "ব্রাজিলিঅ্যান স্কিপার", slug: "ci-calpodes-ethlius", kind: 'image',
+    subject: "ব্রাজিলিয়ান স্কিপার", slug: "ci-calpodes-ethlius", kind: 'image',
     credit: "leppyone",
     source: "https://commons.wikimedia.org/wiki/File:Brazilian_Skipper_(Calpodes_ethlius_--_Family-_Hesperiidae)._Corkscrew_Swamp_Sanctuary.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -27340,7 +27524,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/CaltorisCahira_828_1_Fitch.png/960px-CaltorisCahira_828_1_Fitch.png",
-    subject: "কলন সুইফট", slug: "ci-caltoris-cahira", kind: 'image',
+    subject: "কোলন সুইফট", slug: "ci-caltoris-cahira", kind: 'image',
     credit: "C. Swinhoe (text); J N Fitch (art)",
     source: "https://commons.wikimedia.org/wiki/File:CaltorisCahira_828_1_Fitch.png",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -27348,7 +27532,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cormasa.jpg/960px-Cormasa.jpg",
-    subject: "ফাল স্টপ সুইফট", slug: "ci-caltoris-cormasa", kind: 'image',
+    subject: "ফুল স্টপ সুইফট", slug: "ci-caltoris-cormasa", kind: 'image',
     credit: "Notafly",
     source: "https://commons.wikimedia.org/wiki/File:Cormasa.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -27372,7 +27556,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Calycomyza_lantanae_-_iNaturalist_343648815.jpeg/960px-Calycomyza_lantanae_-_iNaturalist_343648815.jpeg",
-    subject: "ল্যান্টানা লিফ ব্লচ মিনার", slug: "ci-calycomyza-lantanae", kind: 'image',
+    subject: "ল্যান্টানা লিফ ব্লচ মাইনার", slug: "ci-calycomyza-lantanae", kind: 'image',
     credit: "kbkash",
     source: "https://commons.wikimedia.org/wiki/File:Calycomyza_lantanae_-_iNaturalist_343648815.jpeg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -27388,7 +27572,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Camacinia_gigantea_macho%2C_Angkor%2C_Camboya%2C_2013-08-16%2C_DD_04.jpg/960px-Camacinia_gigantea_macho%2C_Angkor%2C_Camboya%2C_2013-08-16%2C_DD_04.jpg",
-    subject: "সাল্ট্যান", slug: "ci-camacinia-gigantea", kind: 'image',
+    subject: "সুলতান", slug: "ci-camacinia-gigantea", kind: 'image',
     credit: "Diego Delso",
     source: "https://commons.wikimedia.org/wiki/File:Camacinia_gigantea_macho,_Angkor,_Camboya,_2013-08-16,_DD_04.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -27444,7 +27628,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/PentatomidWynaad.jpg/960px-PentatomidWynaad.jpg",
-    subject: "অসেলাটেড শিল্ড বাগ", slug: "ci-cantao-ocellatus", kind: 'image',
+    subject: "অসেলেটেড শিল্ড বাগ", slug: "ci-cantao-ocellatus", kind: 'image',
     credit: "L. Shyamal",
     source: "https://commons.wikimedia.org/wiki/File:PentatomidWynaad.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -27452,7 +27636,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cardiocondyla_wroughtonii_casent0009246_profile_1.jpg/960px-Cardiocondyla_wroughtonii_casent0009246_profile_1.jpg",
-    subject: "কার্ডিয়োকোন্ডিলা ওয়্রোউগ্টোনি", slug: "ci-cardiocondyla-wroughtonii", kind: 'image',
+    subject: "কার্ডিয়োকোন্ডিলা রটনি", slug: "ci-cardiocondyla-wroughtonii", kind: 'image',
     credit: "Wikimedia Commons (লেখক উল্লেখ নেই)",
     source: "https://commons.wikimedia.org/wiki/File:Cardiocondyla_wroughtonii_casent0009246_profile_1.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -27492,7 +27676,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%E7%94%98%E8%97%B7%E9%BE%9C%E9%87%91%E8%8A%B1%E8%9F%B2_Cassida_circumdata_Herbst_%2814639361457%29.jpg/960px-%E7%94%98%E8%97%B7%E9%BE%9C%E9%87%91%E8%8A%B1%E8%9F%B2_Cassida_circumdata_Herbst_%2814639361457%29.jpg",
-    subject: "গ্রিন টর্টইস বিটল", slug: "ci-cassida-circumdata", kind: 'image',
+    subject: "গ্রিন টর্টয়েস বিটল", slug: "ci-cassida-circumdata", kind: 'image',
     credit: "孫鋒 林",
     source: "https://commons.wikimedia.org/wiki/File:%E7%94%98%E8%97%B7%E9%BE%9C%E9%87%91%E8%8A%B1%E8%9F%B2_Cassida_circumdata_Herbst_(14639361457).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -27508,7 +27692,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Catacanthus_incarnatus_04.jpg/960px-Catacanthus_incarnatus_04.jpg",
-    subject: "ম্যান-ফাসেড স্টিঙ্ক বাগ", slug: "ci-catacanthus-incarnatus", kind: 'image',
+    subject: "ম্যান-ফেসড স্টিঙ্ক বাগ", slug: "ci-catacanthus-incarnatus", kind: 'image',
     credit: "Vinayaraj",
     source: "https://commons.wikimedia.org/wiki/File:Catacanthus_incarnatus_04.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -27524,7 +27708,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Scarabaeidae_-_Catharsius_molossus.JPG/960px-Scarabaeidae_-_Catharsius_molossus.JPG",
-    subject: "মলসাস ডাং বিটল", slug: "ci-catharsius-molossus", kind: 'image',
+    subject: "মোলোসাস ডাং বিটল", slug: "ci-catharsius-molossus", kind: 'image',
     credit: "Hectonichus",
     source: "https://commons.wikimedia.org/wiki/File:Scarabaeidae_-_Catharsius_molossus.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -27580,7 +27764,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Cephonodes_hylas_2011-11-06.jpg/960px-Cephonodes_hylas_2011-11-06.jpg",
-    subject: "পেলুসিড হ্যাওয়্ক্মথ", slug: "ci-cephonodes-hylas", kind: 'image',
+    subject: "পেলুসিড হকমথ", slug: "ci-cephonodes-hylas", kind: 'image',
     credit: "Alpsdake",
     source: "https://commons.wikimedia.org/wiki/File:Cephonodes_hylas_2011-11-06.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -27652,7 +27836,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Ceratina_smaragdula.jpg/960px-Ceratina_smaragdula.jpg",
-    subject: "এমের্যাল্ড স্মল ক্যার্পেন্টার", slug: "ci-ceratina-smaragdula", kind: 'image',
+    subject: "এমেরাল্ড স্মল কার্পেন্টার", slug: "ci-ceratina-smaragdula", kind: 'image',
     credit: "USGS Native Bee Inventory and Monitoring Laboratory",
     source: "https://commons.wikimedia.org/wiki/File:Ceratina_smaragdula.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -27684,7 +27868,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/4e56a14e-a1e9-408f-90b0-2c6024a04116",
-    subject: "সেরোপ্লাস্টেস প্সিউডোসেরিফেরুস", slug: "ci-ceroplastes-pseudoceriferus", kind: 'image',
+    subject: "সেরোপ্লাস্টেস সিউডোসেরিফেরুস", slug: "ci-ceroplastes-pseudoceriferus", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/2446351086",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -27724,7 +27908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Triangular_striped_moth_%28Chalciope_mygdon%29.jpg/960px-Triangular_striped_moth_%28Chalciope_mygdon%29.jpg",
-    subject: "ট্রিঅ্যাংালার-স্ট্রাইপড মথ", slug: "ci-chalciope-mygdon", kind: 'image',
+    subject: "ট্রায়াঙ্গুলার-স্ট্রাইপড মথ", slug: "ci-chalciope-mygdon", kind: 'image',
     credit: "Charles J. Sharp",
     source: "https://commons.wikimedia.org/wiki/File:Triangular_striped_moth_(Chalciope_mygdon).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -27732,7 +27916,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Chalybion_bengalense_on_a_leaf.jpg/960px-Chalybion_bengalense_on_a_leaf.jpg",
-    subject: "অরিএন্ট্যাল মাড-ডাউবার ওয়াস্প", slug: "ci-chalybion-bengalense", kind: 'image',
+    subject: "ওরিয়েন্টাল মাড-ডবার ওয়াস্প", slug: "ci-chalybion-bengalense", kind: 'image',
     credit: "Sunny Joseph",
     source: "https://commons.wikimedia.org/wiki/File:Chalybion_bengalense_on_a_leaf.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -27780,7 +27964,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Six-spotted_zigzag_ladybird_%2823592417182%29.jpg/960px-Six-spotted_zigzag_ladybird_%2823592417182%29.jpg",
-    subject: "সিক্স-স্পটেড জিগ্জ্যাগ লেডিবার্ড", slug: "ci-cheilomenes-sexmaculata", kind: 'image',
+    subject: "সিক্স-স্পটেড জিগজ্যাগ লেডিবার্ড", slug: "ci-cheilomenes-sexmaculata", kind: 'image',
     credit: "arian.suresh from Chennai, India",
     source: "https://commons.wikimedia.org/wiki/File:Six-spotted_zigzag_ladybird_(23592417182).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -27788,7 +27972,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/8d/Cheirotonus_parryi.jpg",
-    subject: "কেইরোটোনুস পারিই", slug: "ci-cheirotonus-parryi", kind: 'image',
+    subject: "কেইরোটোনুস প্যারি", slug: "ci-cheirotonus-parryi", kind: 'image',
     credit: "Alexander Heyne and Otto Taschenberg",
     source: "https://commons.wikimedia.org/wiki/File:Cheirotonus_parryi.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -27812,7 +27996,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Common_Small_Orange_Mapwing_%28Chersonesia_rahria%29_%2815435503770%29.jpg/960px-Common_Small_Orange_Mapwing_%28Chersonesia_rahria%29_%2815435503770%29.jpg",
-    subject: "ওয়্যাভি ম্যাপ্লেট", slug: "ci-chersonesia-rahria", kind: 'image',
+    subject: "ওয়েভি ম্যাপলেট", slug: "ci-chersonesia-rahria", kind: 'image',
     credit: "Bernard DUPONT from FRANCE",
     source: "https://commons.wikimedia.org/wiki/File:Common_Small_Orange_Mapwing_(Chersonesia_rahria)_(15435503770).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -27852,7 +28036,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Parrhas1.jpg",
-    subject: "স্মল কুপিড", slug: "ci-chilades-parrhasius", kind: 'image',
+    subject: "স্মল কিউপিড", slug: "ci-chilades-parrhasius", kind: 'image',
     credit: "Of plate.Unknown",
     source: "https://commons.wikimedia.org/wiki/File:Parrhas1.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -27881,6 +28065,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Chiridopsis_scalaris.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://data.nhm.ac.uk/media/14e098b8-fa38-41f7-9e0b-365d0aa06fbd",
+    subject: "ক্লিনিয়ুস সির্কুম্ডুক্টুস", slug: "ci-chlaenius-circumductus", kind: 'image',
+    credit: "The Trustees of the Natural History Museum, London",
+    source: "https://www.gbif.org/occurrence/1849056580",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (সংরক্ষিত নমুনা, বাংলাদেশ) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/cb/VB_076_Oechid_Tit.jpg",
@@ -27956,7 +28148,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Casent0903027_p_1_high.jpg/960px-Casent0903027_p_1_high.jpg",
-    subject: "ক্রোনোক্সেনুস মিওপ্স", slug: "ci-chronoxenus-myops", kind: 'image',
+    subject: "ক্রোনোক্সেনুস মায়োপ্স", slug: "ci-chronoxenus-myops", kind: 'image',
     credit: "Will Ericson",
     source: "https://commons.wikimedia.org/wiki/File:Casent0903027_p_1_high.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -27964,7 +28156,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Buprestidae_-_Chrysochroa_ocellata.JPG/960px-Buprestidae_-_Chrysochroa_ocellata.JPG",
-    subject: "ক্রিসোক্রোআ ওসেলাটা", slug: "ci-chrysochroa-ocellata", kind: 'image',
+    subject: "ক্রিসোক্রোয়া ওসেলাটা", slug: "ci-chrysochroa-ocellata", kind: 'image',
     credit: "Hectonichus",
     source: "https://commons.wikimedia.org/wiki/File:Buprestidae_-_Chrysochroa_ocellata.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -27980,7 +28172,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Chrysocoris%2C_Hebbal%2C_Bangalore%2C_India_-_20060806.jpg/960px-Chrysocoris%2C_Hebbal%2C_Bangalore%2C_India_-_20060806.jpg",
-    subject: "লিচী শিল্ড বাগ", slug: "ci-chrysocoris-stollii", kind: 'image',
+    subject: "লিচি শিল্ড বাগ", slug: "ci-chrysocoris-stollii", kind: 'image',
     credit: "Shyamal (L. Shyamal) .",
     source: "https://commons.wikimedia.org/wiki/File:Chrysocoris,_Hebbal,_Bangalore,_India_-_20060806.jpg",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -27988,7 +28180,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Chrysodeixis_eriosoma_female.jpg",
-    subject: "গ্রিন গ্যার্ডেন লুপার", slug: "ci-chrysodeixis-eriosoma", kind: 'image',
+    subject: "গ্রিন গার্ডেন লুপার", slug: "ci-chrysodeixis-eriosoma", kind: 'image',
     credit: "Birgit E. Rhode, Landcare Research New Zealand Ltd.",
     source: "https://commons.wikimedia.org/wiki/File:Chrysodeixis_eriosoma_female.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -27996,7 +28188,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Male_Bluebottle_-_Chrysomya_rufifacies.jpg/960px-Male_Bluebottle_-_Chrysomya_rufifacies.jpg",
-    subject: "হেইরি ম্যাগ্গট ব্লো ফ্লাই", slug: "ci-chrysomya-rufifacies", kind: 'image',
+    subject: "হেয়ারি ম্যাগট ব্লো ফ্লাই", slug: "ci-chrysomya-rufifacies", kind: 'image',
     credit: "James Niland",
     source: "https://commons.wikimedia.org/wiki/File:Male_Bluebottle_-_Chrysomya_rufifacies.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -28020,7 +28212,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/607116612/large.jpg",
-    subject: "গল্ডেন-স্পটেড টাইগার বিটল", slug: "ci-cicindela-aurulenta", kind: 'image',
+    subject: "গোল্ডেন-স্পটেড টাইগার বিটল", slug: "ci-cicindela-aurulenta", kind: 'image',
     credit: "Ben Costamagna",
     source: "https://www.inaturalist.org/observations/334328708",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -28076,7 +28268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/CigaritisElimaUniformisMUpUnAC1.jpg/960px-CigaritisElimaUniformisMUpUnAC1.jpg",
-    subject: "স্ক্যার্ক শট সিলভারলাইন", slug: "ci-cigaritis-elima", kind: 'image',
+    subject: "স্কার্স শট সিলভারলাইন", slug: "ci-cigaritis-elima", kind: 'image',
     credit: "Accassidy",
     source: "https://commons.wikimedia.org/wiki/File:CigaritisElimaUniformisMUpUnAC1.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -28124,7 +28316,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Cirrhochrista_fumipalpis_Crambidae%2C_Spilomelinae_%281057057421%29.jpg/960px-Cirrhochrista_fumipalpis_Crambidae%2C_Spilomelinae_%281057057421%29.jpg",
-    subject: "সির্হোক্রিস্টা ফুমিপাল্পিস", slug: "ci-cirrhochrista-fumipalpis", kind: 'image',
+    subject: "সিরোক্রিস্টা ফুমিপাল্পিস", slug: "ci-cirrhochrista-fumipalpis", kind: 'image',
     credit: "Haneesh K M.",
     source: "https://commons.wikimedia.org/wiki/File:Cirrhochrista_fumipalpis_Crambidae,_Spilomelinae_(1057057421).jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -28164,7 +28356,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Clogmia_albipunctata.jpg/960px-Clogmia_albipunctata.jpg",
-    subject: "ব্যাথ্রুম মথ ফ্লাই", slug: "ci-clogmia-albipunctata", kind: 'image',
+    subject: "বাথরুম মথ ফ্লাই", slug: "ci-clogmia-albipunctata", kind: 'image',
     credit: "Mvuijlst",
     source: "https://commons.wikimedia.org/wiki/File:Clogmia_albipunctata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -28188,7 +28380,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Cerambycidae_-_Clytus_rhamni.JPG/960px-Cerambycidae_-_Clytus_rhamni.JPG",
-    subject: "ক্লিটুস র্হাম্নি", slug: "ci-clytus-rhamni", kind: 'image',
+    subject: "ক্লিটুস রাম্নি", slug: "ci-clytus-rhamni", kind: 'image',
     credit: "Hectonichus",
     source: "https://commons.wikimedia.org/wiki/File:Cerambycidae_-_Clytus_rhamni.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -28196,7 +28388,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/3/38/Rice_Leaf_Roller.JPG",
-    subject: "রাইস লিফ-রলার", slug: "ci-cnaphalocrocis-medinalis", kind: 'image',
+    subject: "রাইস লিফ-রোলার", slug: "ci-cnaphalocrocis-medinalis", kind: 'image',
     credit: "Quartl",
     source: "https://commons.wikimedia.org/wiki/File:Rice_Leaf_Roller.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -28212,7 +28404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/de/Cnaphalocrocis_poeyalis.jpg",
-    subject: "লেসার রাইস-লিফ্রলার", slug: "ci-cnaphalocrocis-poeyalis", kind: 'image',
+    subject: "লেসার রাইস-লিফরোলার", slug: "ci-cnaphalocrocis-poeyalis", kind: 'image',
     credit: "dhobern",
     source: "https://commons.wikimedia.org/wiki/File:Cnaphalocrocis_poeyalis.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -28220,7 +28412,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Transverse_ladybird_%28Coccinella_transversalis%29.jpg/960px-Transverse_ladybird_%28Coccinella_transversalis%29.jpg",
-    subject: "স্মল ট্র্যান্স্ভের্স লেডিবার্ড বিটল", slug: "ci-coccinella-transversalis", kind: 'image',
+    subject: "স্মল ট্রান্সভার্স লেডিবার্ড বিটল", slug: "ci-coccinella-transversalis", kind: 'image',
     credit: "Charles J. Sharp",
     source: "https://commons.wikimedia.org/wiki/File:Transverse_ladybird_(Coccinella_transversalis).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28244,7 +28436,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/2/2c/Muscidae_-_Coenosia_attenuata.jpg",
-    subject: "সেনোসিয়া আটেনুআটা", slug: "ci-coenosia-attenuata", kind: 'image',
+    subject: "সেনোসিয়া আটেনুয়াটা", slug: "ci-coenosia-attenuata", kind: 'image',
     credit: "Hectonichus",
     source: "https://commons.wikimedia.org/wiki/File:Muscidae_-_Coenosia_attenuata.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28268,7 +28460,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Comibaena_attenuata_%28Warren%2C_1896%29_WLB_DSC_0434.jpg/960px-Comibaena_attenuata_%28Warren%2C_1896%29_WLB_DSC_0434.jpg",
-    subject: "কোমিবিনা আটেনুআটা", slug: "ci-comibaena-attenuata", kind: 'image',
+    subject: "কোমিবিনা আটেনুয়াটা", slug: "ci-comibaena-attenuata", kind: 'image',
     credit: "Aniruddha97350",
     source: "https://commons.wikimedia.org/wiki/File:Comibaena_attenuata_(Warren,_1896)_WLB_DSC_0434.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28292,7 +28484,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/607855841/large.jpg",
-    subject: "কোমোস্টোলা পির্হোগোনা", slug: "ci-comostola-pyrrhogona", kind: 'image',
+    subject: "কোমোস্টোলা পিরোগোনা", slug: "ci-comostola-pyrrhogona", kind: 'image',
     credit: "Andreas Manz",
     source: "https://www.inaturalist.org/observations/334693822",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -28316,7 +28508,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Conocephalus_maculatus_-_heikindai_87_-_116701165.jpeg/960px-Conocephalus_maculatus_-_heikindai_87_-_116701165.jpeg",
-    subject: "স্পটেড মিডো ক্যাটিডিড", slug: "ci-conocephalus-maculatus", kind: 'image',
+    subject: "স্পটেড মেডো ক্যাটিডিড", slug: "ci-conocephalus-maculatus", kind: 'image',
     credit: "heikindai_87",
     source: "https://commons.wikimedia.org/wiki/File:Conocephalus_maculatus_-_heikindai_87_-_116701165.jpeg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -28324,7 +28516,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Conocephalus_melaenus_001_male_from_Japan_20131007.JPG/960px-Conocephalus_melaenus_001_male_from_Japan_20131007.JPG",
-    subject: "ব্ল্যাক-নীড মিডো ক্যাটিডিড", slug: "ci-conocephalus-melaenus", kind: 'image',
+    subject: "ব্ল্যাক-নিড মেডো ক্যাটিডিড", slug: "ci-conocephalus-melaenus", kind: 'image',
     credit: "PD files",
     source: "https://commons.wikimedia.org/wiki/File:Conocephalus_melaenus_001_male_from_Japan_20131007.JPG",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -28348,7 +28540,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Conosia_irrorata_in_Israel.jpg/960px-Conosia_irrorata_in_Israel.jpg",
-    subject: "স্পাইডার ক্রানেফ্লাই", slug: "ci-conosia-irrorata", kind: 'image',
+    subject: "স্পাইডার ক্রেনফ্লাই", slug: "ci-conosia-irrorata", kind: 'image',
     credit: "Chaym Turak",
     source: "https://commons.wikimedia.org/wiki/File:Conosia_irrorata_in_Israel.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28420,7 +28612,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/A52-20151110-017_%2823616612844%29.jpg/960px-A52-20151110-017_%2823616612844%29.jpg",
-    subject: "কোস্মোফিলা লিওনা", slug: "ci-cosmophila-lyona", kind: 'image',
+    subject: "কোস্মোফিলা লায়োনা", slug: "ci-cosmophila-lyona", kind: 'image',
     credit: "Hsu Hong Lin from 南投縣集集鎮, 中華民國",
     source: "https://commons.wikimedia.org/wiki/File:A52-20151110-017_(23616612844).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -28444,7 +28636,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Creatonotos_gangis_%287171776400%29.jpg/960px-Creatonotos_gangis_%287171776400%29.jpg",
-    subject: "ব্যাফমেট মথ", slug: "ci-creatonotos-gangis", kind: 'image',
+    subject: "ব্যাফোমেট মথ", slug: "ci-creatonotos-gangis", kind: 'image',
     credit: "goldentakin",
     source: "https://commons.wikimedia.org/wiki/File:Creatonotos_gangis_(7171776400).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -28468,7 +28660,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/1/1d/Mantis_wynaad.jpg",
-    subject: "জেওয়েলেড ফ্লাওয়ার ম্যান্টিস", slug: "ci-creobroter-gemmatus", kind: 'image',
+    subject: "জুয়েলড ফ্লাওয়ার ম্যান্টিস", slug: "ci-creobroter-gemmatus", kind: 'image',
     credit: "Sandilya Theuerkauf",
     source: "https://commons.wikimedia.org/wiki/File:Mantis_wynaad.jpg",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -28492,7 +28684,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Cryphalus_mangiferae_%2810.3897-zookeys.995.55981%29_Figure_12.jpg/960px-Cryphalus_mangiferae_%2810.3897-zookeys.995.55981%29_Figure_12.jpg",
-    subject: "ক্রিফালুস মাঙ্গিফেরি", slug: "ci-cryphalus-mangiferae", kind: 'image',
+    subject: "ক্রিফালুস মাঙ্গিফেরাই", slug: "ci-cryphalus-mangiferae", kind: 'image',
     credit: "Johnson AJ, Li Y, Mandelshtam MYu, Park S, Lin C-S, Gao L, Hulcr J (2020) East Asian Cryphalus Erichson (Curculionidae, Scolytinae): new species, new synonymy and redescriptions of species. ZooKeys 995: 15-66.",
     source: "https://commons.wikimedia.org/wiki/File:Cryphalus_mangiferae_(10.3897-zookeys.995.55981)_Figure_12.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -28500,7 +28692,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Crypsiptya_coclesalis_299643356.jpg/960px-Crypsiptya_coclesalis_299643356.jpg",
-    subject: "ক্রিপ্সিপ্টিআ কোক্লেসালিস", slug: "ci-crypsiptya-coclesalis", kind: 'image',
+    subject: "ক্রিপ্সিপ্টিয়া কোক্লেসালিস", slug: "ci-crypsiptya-coclesalis", kind: 'image',
     credit: "sk2",
     source: "https://commons.wikimedia.org/wiki/File:Crypsiptya_coclesalis_299643356.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28508,7 +28700,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Cryptophlebia_sp._%2813442292153%29.jpg/960px-Cryptophlebia_sp._%2813442292153%29.jpg",
-    subject: "মাকাডামিঅ্যা নাট্বরার", slug: "ci-cryptophlebia-ombrodelta", kind: 'image',
+    subject: "ম্যাকাডামিয়া নাটবোরার", slug: "ci-cryptophlebia-ombrodelta", kind: 'image',
     credit: "Donald Hobern from Copenhagen, Denmark",
     source: "https://commons.wikimedia.org/wiki/File:Cryptophlebia_sp._(13442292153).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -28572,7 +28764,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/fd/Culex_Tritaeniorhynchus_%2814854579477%29.jpg",
-    subject: "কুলেক্স ট্রিটিনিয়োর্হিন্কুস", slug: "ci-culex-tritaeniorhynchus", kind: 'image',
+    subject: "কুলেক্স ট্রিটিনিয়োরিন্কুস", slug: "ci-culex-tritaeniorhynchus", kind: 'image',
     credit: "Michael Wunderli",
     source: "https://commons.wikimedia.org/wiki/File:Culex_Tritaeniorhynchus_(14854579477).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -28604,7 +28796,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Angled_Sunbeam_%283076133242%29.jpg",
-    subject: "অ্যাঙ্গেলড সান্বিম", slug: "ci-curetis-acuta", kind: 'image',
+    subject: "অ্যাঙ্গেলড সানবিম", slug: "ci-curetis-acuta", kind: 'image',
     credit: "Balakrishnan Valappil",
     source: "https://commons.wikimedia.org/wiki/File:Angled_Sunbeam_(3076133242).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -28612,7 +28804,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/d9/VB_062_Bright_Sunbeam_UP.jpg",
-    subject: "ব্রিগ্ট সান্বিম", slug: "ci-curetis-bulis", kind: 'image',
+    subject: "ব্রাইট সানবিম", slug: "ci-curetis-bulis", kind: 'image',
     credit: "Vijaybarve",
     source: "https://commons.wikimedia.org/wiki/File:VB_062_Bright_Sunbeam_UP.jpg",
     license: "CC BY 2.5", licenseUrl: "https://creativecommons.org/licenses/by/2.5", verified: true,
@@ -28636,7 +28828,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Cyana_catorhoda_-_Sagnik_Dutta_Roy_-_565747251.jpeg/960px-Cyana_catorhoda_-_Sagnik_Dutta_Roy_-_565747251.jpeg",
-    subject: "সিআনা কাটোর্হোডা", slug: "ci-cyana-catorhoda", kind: 'image',
+    subject: "সায়ানা কাটোরোডা", slug: "ci-cyana-catorhoda", kind: 'image',
     credit: "Sagnik Dutta Roy",
     source: "https://commons.wikimedia.org/wiki/File:Cyana_catorhoda_-_Sagnik_Dutta_Roy_-_565747251.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -28660,7 +28852,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Cyclosia_papilionaris_by_Kadavoor.JPG/960px-Cyclosia_papilionaris_by_Kadavoor.JPG",
-    subject: "ড্রারিস জুয়েল", slug: "ci-cyclosia-papilionaris", kind: 'image',
+    subject: "ড্রুরিস জুয়েল", slug: "ci-cyclosia-papilionaris", kind: 'image',
     credit: "Jeevan Jose, Kerala, India",
     source: "https://commons.wikimedia.org/wiki/File:Cyclosia_papilionaris_by_Kadavoor.JPG",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28692,7 +28884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Open_wing_basking_position_of_Cyrestis_cocles_%28Fabricius%2C1787%29_-_Marbled_Map_form_cocles_Butterfly.jpg/960px-Open_wing_basking_position_of_Cyrestis_cocles_%28Fabricius%2C1787%29_-_Marbled_Map_form_cocles_Butterfly.jpg",
-    subject: "ম্যার্ব্লেড ম্যাপ", slug: "ci-cyrestis-cocles", kind: 'image',
+    subject: "মার্বেলড ম্যাপ", slug: "ci-cyrestis-cocles", kind: 'image',
     credit: "Atanu Bose Photography",
     source: "https://commons.wikimedia.org/wiki/File:Open_wing_basking_position_of_Cyrestis_cocles_(Fabricius,1787)_-_Marbled_Map_form_cocles_Butterfly.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28716,7 +28908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/5/57/Cyrtorhinus_lividipennis.jpg",
-    subject: "সির্টোর্হিনুস লিভিডিপেনিস", slug: "ci-cyrtorhinus-lividipennis", kind: 'image',
+    subject: "সির্টোরিনুস লিভিডিপেনিস", slug: "ci-cyrtorhinus-lividipennis", kind: 'image',
     credit: "Jaya Rakesh",
     source: "https://commons.wikimedia.org/wiki/File:Cyrtorhinus_lividipennis.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -28724,7 +28916,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Close_wing_view_of_Dacalana_penicilligera_%28de_Nic%C3%A9ville%2C_1890%29_%E2%80%93_Double-tufted_Royal.jpg/960px-Close_wing_view_of_Dacalana_penicilligera_%28de_Nic%C3%A9ville%2C_1890%29_%E2%80%93_Double-tufted_Royal.jpg",
-    subject: "ডাউবল-টাফ্টেড রয়অ্যাল", slug: "ci-dacalana-penicilligera", kind: 'image',
+    subject: "ডাবল-টাফটেড রয়্যাল", slug: "ci-dacalana-penicilligera", kind: 'image',
     credit: "Butterflyrajib",
     source: "https://commons.wikimedia.org/wiki/File:Close_wing_view_of_Dacalana_penicilligera_(de_Nic%C3%A9ville,_1890)_%E2%80%93_Double-tufted_Royal.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28748,7 +28940,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Daphnis_hypothous_hypothous_MHNT_CUT_2010_0_291_Ambon_island_Indonesia_female.jpg/960px-Daphnis_hypothous_hypothous_MHNT_CUT_2010_0_291_Ambon_island_Indonesia_female.jpg",
-    subject: "জ্যাড হ্যাওয়্ক্মথ", slug: "ci-daphnis-hypothous", kind: 'image',
+    subject: "জেড হকমথ", slug: "ci-daphnis-hypothous", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Daphnis_hypothous_hypothous_MHNT_CUT_2010_0_291_Ambon_island_Indonesia_female.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28796,7 +28988,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Close_wing_mud_pudding_position_of_Delias_pasithoe_%28Linnaeus%2C_1767%29_-_Red-base_Jezebel_WLB_IMG_1143.jpg/960px-Close_wing_mud_pudding_position_of_Delias_pasithoe_%28Linnaeus%2C_1767%29_-_Red-base_Jezebel_WLB_IMG_1143.jpg",
-    subject: "লোপামুদ্রা (প্রজাপতি)", slug: "ci-delias-pasithoe", kind: 'image',
+    subject: "লোপামুদ্রা", slug: "ci-delias-pasithoe", kind: 'image',
     credit: "Thamblyok",
     source: "https://commons.wikimedia.org/wiki/File:Close_wing_mud_pudding_position_of_Delias_pasithoe_(Linnaeus,_1767)_-_Red-base_Jezebel_WLB_IMG_1143.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -28804,7 +28996,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/608604337/large.jpg",
-    subject: "ইয়েলো-অ্যান্ড-ব্ল্যাক পট্টার ওয়াস্প", slug: "ci-delta-campaniforme", kind: 'image',
+    subject: "ইয়েলো-অ্যান্ড-ব্ল্যাক পটার ওয়াস্প", slug: "ci-delta-campaniforme", kind: 'image',
     credit: "Steven Bodzin",
     source: "https://www.inaturalist.org/observations/335056326",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -28844,7 +29036,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/ca/Dermestes.maculatus.Reitter.jpg",
-    subject: "হিড বিটল", slug: "ci-dermestes-maculatus", kind: 'image',
+    subject: "হাইড বিটল", slug: "ci-dermestes-maculatus", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Dermestes.maculatus.Reitter.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -28884,7 +29076,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/0e2a8948-50b2-4803-bb8e-2428a147d560",
-    subject: "ডিয়ালিউরোডেস কির্কাল্ডিই", slug: "ci-dialeurodes-kirkaldyi", kind: 'image',
+    subject: "ডিয়ালিউরোডেস কার্কাল্ডি", slug: "ci-dialeurodes-kirkaldyi", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1265736209",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -28908,7 +29100,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Asian_Citrus_Psyllid_adult.jpg/960px-Asian_Citrus_Psyllid_adult.jpg",
-    subject: "এশিয়ান সিট্রাস প্সিলিড", slug: "ci-diaphorina-citri", kind: 'image',
+    subject: "এশিয়ান সিট্রাস সিলিড", slug: "ci-diaphorina-citri", kind: 'image',
     credit: "David Hall",
     source: "https://commons.wikimedia.org/wiki/File:Asian_Citrus_Psyllid_adult.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -28916,7 +29108,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Diarrhegma_modestum.jpg/960px-Diarrhegma_modestum.jpg",
-    subject: "ডিয়ার্হেগ্মা মোডেস্টুম", slug: "ci-diarrhegma-modestum", kind: 'image',
+    subject: "ডিয়ারেগ্মা মোডেস্টুম", slug: "ci-diarrhegma-modestum", kind: 'image',
     credit: "Gopakumar V R",
     source: "https://commons.wikimedia.org/wiki/File:Diarrhegma_modestum.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -29052,7 +29244,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Diploptera_punctata_adult.jpg/960px-Diploptera_punctata_adult.jpg",
-    subject: "পাসিফিক বিটল ককরোচ", slug: "ci-diploptera-punctata", kind: 'image',
+    subject: "প্যাসিফিক বিটল ককরোচ", slug: "ci-diploptera-punctata", kind: 'image',
     credit: "Peterwchen",
     source: "https://commons.wikimedia.org/wiki/File:Diploptera_punctata_adult.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -29092,7 +29284,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Red_spot_duke_from_Peruvannamoozhi.jpg/960px-Red_spot_duke_from_Peruvannamoozhi.jpg",
-    subject: "রেড্স্পট ডিউক", slug: "ci-dophla-evelina", kind: 'image',
+    subject: "রেডস্পট ডিউক", slug: "ci-dophla-evelina", kind: 'image',
     credit: "Firos AK",
     source: "https://commons.wikimedia.org/wiki/File:Red_spot_duke_from_Peruvannamoozhi.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -29108,7 +29300,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Drosophila_ananassae_female.png",
-    subject: "ড্রোসোফিলা আনানাসি", slug: "ci-drosophila-ananassae", kind: 'image',
+    subject: "ড্রোসোফিলা আনানাসাই", slug: "ci-drosophila-ananassae", kind: 'image',
     credit: "Mrs. Sarah L. Martin",
     source: "https://commons.wikimedia.org/wiki/File:Drosophila_ananassae_female.png",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -29116,7 +29308,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/154173932/large.jpeg",
-    subject: "ড্রিআডোমোর্ফা পালিডা", slug: "ci-dryadomorpha-pallida", kind: 'image',
+    subject: "ড্রিয়াডোমোর্ফা পালিডা", slug: "ci-dryadomorpha-pallida", kind: 'image',
     credit: "Sabarni Sarker",
     source: "https://www.inaturalist.org/observations/93057316",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -29132,7 +29324,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Dudua_aprobola.jpg",
-    subject: "ম্যাঙ্গো ফ্লাওয়ার ওয়েব্ওয়র্ম", slug: "ci-dudua-aprobola", kind: 'image',
+    subject: "ম্যাঙ্গো ফ্লাওয়ার ওয়েবওয়ার্ম", slug: "ci-dudua-aprobola", kind: 'image',
     credit: "Tonton Bernardo",
     source: "https://commons.wikimedia.org/wiki/File:Dudua_aprobola.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -29252,7 +29444,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Ectropis_bhurmitra_%2834302824696%29_%28cropped%29.jpg/960px-Ectropis_bhurmitra_%2834302824696%29_%28cropped%29.jpg",
-    subject: "বার্মেস এং্রেইলেড মথ", slug: "ci-ectropis-bhurmitra", kind: 'image',
+    subject: "বার্মিজ এনগ্রেইলড মথ", slug: "ci-ectropis-bhurmitra", kind: 'image',
     credit: "LiCheng Shih",
     source: "https://commons.wikimedia.org/wiki/File:Ectropis_bhurmitra_(34302824696)_(cropped).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -29260,7 +29452,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Elasmolomus_pallens_from_CSIRO.jpg",
-    subject: "স্কোয়ালিড ডির্ট-কলরেড সিড বাগ", slug: "ci-elasmolomus-pallens", kind: 'image',
+    subject: "স্কোয়ালিড ডার্ট-কালার্ড সিড বাগ", slug: "ci-elasmolomus-pallens", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Elasmolomus_pallens_from_CSIRO.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -29276,7 +29468,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/a/a6/Elibia_dolichus_%28Sphingidae%29_2.jpg",
-    subject: "লার্জ ব্যান্ডেড হ্যাওয়্ক্মথ", slug: "ci-elibia-dolichus", kind: 'image',
+    subject: "লার্জ ব্যান্ডেড হকমথ", slug: "ci-elibia-dolichus", kind: 'image',
     credit: "Alexey",
     source: "https://commons.wikimedia.org/wiki/File:Elibia_dolichus_(Sphingidae)_2.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -29284,7 +29476,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Elophila_difflualis_-_Aravinth_-_57794371.jpeg/960px-Elophila_difflualis_-_Aravinth_-_57794371.jpeg",
-    subject: "এলোফিলা ডিফ্লুআলিস", slug: "ci-elophila-difflualis", kind: 'image',
+    subject: "এলোফিলা ডিফ্লুয়ালিস", slug: "ci-elophila-difflualis", kind: 'image',
     credit: "Aravinth",
     source: "https://commons.wikimedia.org/wiki/File:Elophila_difflualis_-_Aravinth_-_57794371.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -29396,7 +29588,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Hoverfly_December_2007-8.jpg/960px-Hoverfly_December_2007-8.jpg",
-    subject: "ম্যার্মাল্যাড হভার ফ্লাই", slug: "ci-episyrphus-balteatus", kind: 'image',
+    subject: "মারমালেড হভার ফ্লাই", slug: "ci-episyrphus-balteatus", kind: 'image',
     credit: "Alvesgaspar",
     source: "https://commons.wikimedia.org/wiki/File:Hoverfly_December_2007-8.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -29404,7 +29596,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/2.Epophthalmia_frontalis.jpg/960px-2.Epophthalmia_frontalis.jpg",
-    subject: "স্পটেড টর্রেন্ট হক", slug: "ci-epophthalmia-frontalis", kind: 'image',
+    subject: "স্পটেড টরেন্ট হক", slug: "ci-epophthalmia-frontalis", kind: 'image',
     credit: "Rejichandran",
     source: "https://commons.wikimedia.org/wiki/File:2.Epophthalmia_frontalis.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -29412,7 +29604,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Ercheia_cyllaria.jpg/960px-Ercheia_cyllaria.jpg",
-    subject: "এর্কেইআ সিলারিয়া", slug: "ci-ercheia-cyllaria", kind: 'image',
+    subject: "এর্কেয়া সিলারিয়া", slug: "ci-ercheia-cyllaria", kind: 'image',
     credit: "Hsu Hong Lin",
     source: "https://commons.wikimedia.org/wiki/File:Ercheia_cyllaria.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -29428,7 +29620,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Erebus_hieroglyphica_%28Drury%2C_1773%29%2C_Kerala.jpg/960px-Erebus_hieroglyphica_%28Drury%2C_1773%29%2C_Kerala.jpg",
-    subject: "হোয়াইট-ব্যার্রেড আউল মথ", slug: "ci-erebus-hieroglyphica", kind: 'image',
+    subject: "হোয়াইট-বারড আউল মথ", slug: "ci-erebus-hieroglyphica", kind: 'image',
     credit: "Zuhairali",
     source: "https://commons.wikimedia.org/wiki/File:Erebus_hieroglyphica_(Drury,_1773),_Kerala.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -29468,7 +29660,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/CSIRO_ScienceImage_1490_A_silverleaf_whitefly_Bemisia_tabaci_biotype_B_nymph_which_has_been_parasitised_by_the_tiny_parasitic_wasp_Eretmocerus_hayati.jpg/960px-CSIRO_ScienceImage_1490_A_silverleaf_whitefly_Bemisia_tabaci_biotype_B_nymph_which_has_been_parasitised_by_the_tiny_parasitic_wasp_Eretmocerus_hayati.jpg",
-    subject: "এরেট্মোসেরুস হাইআটি", slug: "ci-eretmocerus-hayati", kind: 'image',
+    subject: "এরেট্মোসেরুস হায়াটি", slug: "ci-eretmocerus-hayati", kind: 'image',
     credit: "division, CSIRO",
     source: "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_1490_A_silverleaf_whitefly_Bemisia_tabaci_biotype_B_nymph_which_has_been_parasitised_by_the_tiny_parasitic_wasp_Eretmocerus_hayati.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -29492,7 +29684,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ericeia_inangulata_female.jpg/960px-Ericeia_inangulata_female.jpg",
-    subject: "সবার ট্যাব্বি", slug: "ci-ericeia-inangulata", kind: 'image',
+    subject: "সোবার ট্যাবি", slug: "ci-ericeia-inangulata", kind: 'image',
     credit: "Hsu Hong Lin",
     source: "https://commons.wikimedia.org/wiki/File:Ericeia_inangulata_female.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -29524,7 +29716,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Eristalinus-megacephalus-kottayam-kerala.jpg/960px-Eristalinus-megacephalus-kottayam-kerala.jpg",
-    subject: "বিগ-হিডেড লাগুন ফ্লাই", slug: "ci-eristalinus-megacephalus", kind: 'image',
+    subject: "বিগ-হেডেড ল্যাগুন ফ্লাই", slug: "ci-eristalinus-megacephalus", kind: 'image',
     credit: "Deepugn",
     source: "https://commons.wikimedia.org/wiki/File:Eristalinus-megacephalus-kottayam-kerala.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -29580,7 +29772,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Eterusiamagnifica.JPG/960px-Eterusiamagnifica.JPG",
-    subject: "রেড স্লাগ কাটের্পিলার", slug: "ci-eterusia-aedea", kind: 'image',
+    subject: "রেড স্লাগ ক্যাটারপিলার", slug: "ci-eterusia-aedea", kind: 'image',
     credit: "Notafly",
     source: "https://commons.wikimedia.org/wiki/File:Eterusiamagnifica.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -29596,7 +29788,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Etiella.zinchenella.mounted.jpg/960px-Etiella.zinchenella.mounted.jpg",
-    subject: "গল্ড-ব্যান্ডেড এটিএলা মথ", slug: "ci-etiella-zinckenella", kind: 'image',
+    subject: "গোল্ড-ব্যান্ডেড এটিয়েলা মথ", slug: "ci-etiella-zinckenella", kind: 'image',
     credit: "Sarefo",
     source: "https://commons.wikimedia.org/wiki/File:Etiella.zinchenella.mounted.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -29604,7 +29796,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Eublemma_accedens_aethiopica_%2810.3897-BDJ.10.e89729%29_Figure_2.jpg/960px-Eublemma_accedens_aethiopica_%2810.3897-BDJ.10.e89729%29_Figure_2.jpg",
-    subject: "অরিএন্ট্যাল ব্যান্নার", slug: "ci-eublemma-accedens", kind: 'image',
+    subject: "ওরিয়েন্টাল ব্যানার", slug: "ci-eublemma-accedens", kind: 'image',
     credit: "Delabye et al. (2022)",
     source: "https://commons.wikimedia.org/wiki/File:Eublemma_accedens_aethiopica_(10.3897-BDJ.10.e89729)_Figure_2.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -29644,7 +29836,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/1/18/Eucorysses_grandis.jpg",
-    subject: "ডিথ হিড বাগ", slug: "ci-eucorysses-grandis", kind: 'image',
+    subject: "ডেথ হেড বাগ", slug: "ci-eucorysses-grandis", kind: 'image',
     credit: "Daiju Azuma",
     source: "https://commons.wikimedia.org/wiki/File:Eucorysses_grandis.jpg",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -29660,7 +29852,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Moth_20220908_20411.jpg/960px-Moth_20220908_20411.jpg",
-    subject: "গ্র্যাপ ফ্রুট পিএর্কার", slug: "ci-eudocima-hypermnestra", kind: 'image',
+    subject: "গ্রেপ ফ্রুট পিয়ার্সার", slug: "ci-eudocima-hypermnestra", kind: 'image',
     credit: "Ramesh Kunnappully",
     source: "https://commons.wikimedia.org/wiki/File:Moth_20220908_20411.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -29668,7 +29860,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/ArgadesaMaterna14-3-m.jpg/960px-ArgadesaMaterna14-3-m.jpg",
-    subject: "ডট-আন্ডের্ওয়িং মথ", slug: "ci-eudocima-materna", kind: 'image',
+    subject: "ডট-আন্ডারউইং মথ", slug: "ci-eudocima-materna", kind: 'image',
     credit: "Moore, Frederic",
     source: "https://commons.wikimedia.org/wiki/File:ArgadesaMaterna14-3-m.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -29676,7 +29868,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/EudocimaPhalonia.jpg/960px-EudocimaPhalonia.jpg",
-    subject: "কমন ফ্রুট-পিএরসিং মথ", slug: "ci-eudocima-phalonia", kind: 'image',
+    subject: "কমন ফ্রুট-পিয়ার্সিং মথ", slug: "ci-eudocima-phalonia", kind: 'image',
     credit: "L. Shyamal",
     source: "https://commons.wikimedia.org/wiki/File:EudocimaPhalonia.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -29684,7 +29876,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/MaenasSalaminia14-2.jpg/960px-MaenasSalaminia14-2.jpg",
-    subject: "গ্রিন ফ্রুট-পিএরসিং মথ", slug: "ci-eudocima-salaminia", kind: 'image',
+    subject: "গ্রিন ফ্রুট-পিয়ার্সিং মথ", slug: "ci-eudocima-salaminia", kind: 'image',
     credit: "Moore, Frederic",
     source: "https://commons.wikimedia.org/wiki/File:MaenasSalaminia14-2.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -29708,7 +29900,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Eupanacra_mydon_MHNT_CUT_2010_0_388_Assam%2C_Indes%2C_male.jpg/960px-Eupanacra_mydon_MHNT_CUT_2010_0_388_Assam%2C_Indes%2C_male.jpg",
-    subject: "কমন রিপ্প্লেড হ্যাওয়্ক্মথ", slug: "ci-eupanacra-mydon", kind: 'image',
+    subject: "কমন রিপলড হকমথ", slug: "ci-eupanacra-mydon", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Eupanacra_mydon_MHNT_CUT_2010_0_388_Assam,_Indes,_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -29828,7 +30020,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/612642934/large.jpg",
-    subject: "অনে-স্পট গ্রাস ইয়েলো", slug: "ci-eurema-andersoni", kind: 'image',
+    subject: "ওয়ান-স্পট গ্রাস ইয়েলো", slug: "ci-eurema-andersoni", kind: 'image',
     credit: "Carlos Otávio Gussoni",
     source: "https://www.inaturalist.org/observations/337058282",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -29844,7 +30036,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/4/4d/Spotless_Grass_Yellow_PRA01.jpg",
-    subject: "স্পট্লেস গ্রাস ইয়েলো", slug: "ci-eurema-laeta", kind: 'image',
+    subject: "স্পটলেস গ্রাস ইয়েলো", slug: "ci-eurema-laeta", kind: 'image',
     credit: "Dr. PR Arun, Mumbai . Prarun . envirorights@gmail.com",
     source: "https://commons.wikimedia.org/wiki/File:Spotless_Grass_Yellow_PRA01.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -29868,7 +30060,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pardomima_distorta_2.jpg/960px-Pardomima_distorta_2.jpg",
-    subject: "ইয়েলো ব্লচেড পির্ল মথ", slug: "ci-eurrhyparodes-bracteolalis", kind: 'image',
+    subject: "ইয়েলো ব্লচেড পার্ল মথ", slug: "ci-eurrhyparodes-bracteolalis", kind: 'image',
     credit: "Vaikoovery",
     source: "https://commons.wikimedia.org/wiki/File:Pardomima_distorta_2.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -29876,7 +30068,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Pyralidae-Eurrhyparodes_tricoloralis-03-15mm.wingspan.jpg",
-    subject: "ইউর্হিপারোডেস ট্রিকোলোরালিস", slug: "ci-eurrhyparodes-tricoloralis", kind: 'image',
+    subject: "ইউরিপারোডেস ট্রিকোলোরালিস", slug: "ci-eurrhyparodes-tricoloralis", kind: 'image',
     credit: "Tonton Bernardo",
     source: "https://commons.wikimedia.org/wiki/File:Pyralidae-Eurrhyparodes_tricoloralis-03-15mm.wingspan.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -29956,7 +30148,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/An_Ensign_Wasp_%28Evania_appendigaster%29_-_Fuerteventura_-_Flickr_-_S._Rae.jpg/960px-An_Ensign_Wasp_%28Evania_appendigaster%29_-_Fuerteventura_-_Flickr_-_S._Rae.jpg",
-    subject: "ব্লু-েএড এন্সিগ্ন ওয়াস্প", slug: "ci-evania-appendigaster", kind: 'image',
+    subject: "ব্লু-আইড এন্সিগ্ন ওয়াস্প", slug: "ci-evania-appendigaster", kind: 'image',
     credit: "S. Rae from Scotland, UK",
     source: "https://commons.wikimedia.org/wiki/File:An_Ensign_Wasp_(Evania_appendigaster)_-_Fuerteventura_-_Flickr_-_S._Rae.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -30020,7 +30212,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Close_wing_position_of_Flos_fulgida_%28Hewitson%2C_%281863%29%29_%E2%80%93_Shining_PlushblueDSC_7562.jpg/960px-Close_wing_position_of_Flos_fulgida_%28Hewitson%2C_%281863%29%29_%E2%80%93_Shining_PlushblueDSC_7562.jpg",
-    subject: "শিনিং প্লাশ্ব্লু", slug: "ci-flos-fulgida", kind: 'image',
+    subject: "শিনিং প্লাশব্লু", slug: "ci-flos-fulgida", kind: 'image',
     credit: "Rahulbiswas29",
     source: "https://commons.wikimedia.org/wiki/File:Close_wing_position_of_Flos_fulgida_(Hewitson,_(1863))_%E2%80%93_Shining_PlushblueDSC_7562.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -30060,7 +30252,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Frankliniella_%2810.3897-zookeys.873.36863%29_Figures_12%E2%80%9319.jpg/960px-Frankliniella_%2810.3897-zookeys.873.36863%29_Figures_12%E2%80%9319.jpg",
-    subject: "ফ্রান্ক্লিনিয়েলা স্কুল্ট্জেই", slug: "ci-frankliniella-schultzei", kind: 'image',
+    subject: "ফ্রান্ক্লিনিয়েলা শুল্ট্জেই", slug: "ci-frankliniella-schultzei", kind: 'image',
     credit: "Wang Z, Mound L, Tong X (2019) Frankliniella species from China, with nomenclatural changes and illustrated key (Thysanoptera, Thripidae). ZooKeys 873: 43-53. https://doi.org/10.3897/zookeys.873.36863",
     source: "https://commons.wikimedia.org/wiki/File:Frankliniella_(10.3897-zookeys.873.36863)_Figures_12%E2%80%9319.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -30092,7 +30284,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Galleria.mellonella.mounted.jpg/960px-Galleria.mellonella.mounted.jpg",
-    subject: "গ্রিটার ওয়্যাক্স মথ", slug: "ci-galleria-mellonella", kind: 'image',
+    subject: "গ্রেটার ওয়াক্স মথ", slug: "ci-galleria-mellonella", kind: 'image',
     credit: "Sarefo",
     source: "https://commons.wikimedia.org/wiki/File:Galleria.mellonella.mounted.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -30124,7 +30316,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/df/Geoica_lucifuga_from_CSIRO.jpg",
-    subject: "জেওইকা লুসিফুগা", slug: "ci-geoica-lucifuga", kind: 'image',
+    subject: "জেয়েকা লুসিফুগা", slug: "ci-geoica-lucifuga", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Geoica_lucifuga_from_CSIRO.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -30292,7 +30484,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Grammodes_geometrica1.jpg",
-    subject: "গিওমেট্রিক্যাল লিনেস", slug: "ci-grammodes-geometrica", kind: 'image',
+    subject: "জিওমেট্রিক্যাল লাইনস", slug: "ci-grammodes-geometrica", kind: 'image',
     credit: "Ravi Vaidyanathan",
     source: "https://commons.wikimedia.org/wiki/File:Grammodes_geometrica1.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -30372,7 +30564,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Greenidea_psidii_-_Jesse_Rorabaugh_-_16789252.jpeg",
-    subject: "গ্রেনিডেয়া প্সিডি", slug: "ci-greenidea-psidii", kind: 'image',
+    subject: "গ্রেনিডেয়া সিডি", slug: "ci-greenidea-psidii", kind: 'image',
     credit: "Jesse Rorabaugh",
     source: "https://commons.wikimedia.org/wiki/File:Greenidea_psidii_-_Jesse_Rorabaugh_-_16789252.jpeg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -30388,7 +30580,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Mole_cricket03.jpg/960px-Mole_cricket03.jpg",
-    subject: "অরিএন্ট্যাল মলে ক্রিকেট", slug: "ci-gryllotalpa-orientalis", kind: 'image',
+    subject: "ওরিয়েন্টাল মোল ক্রিকেট", slug: "ci-gryllotalpa-orientalis", kind: 'image',
     credit: "辻畠",
     source: "https://commons.wikimedia.org/wiki/File:Mole_cricket03.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -30396,7 +30588,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/African.field.cricket.arp.jpg/960px-African.field.cricket.arp.jpg",
-    subject: "সাউথের্ন ফিল্ড ক্রিকেট", slug: "ci-gryllus-bimaculatus", kind: 'image',
+    subject: "সাউদার্ন ফিল্ড ক্রিকেট", slug: "ci-gryllus-bimaculatus", kind: 'image',
     credit: "Arpingstone",
     source: "https://commons.wikimedia.org/wiki/File:African.field.cricket.arp.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -30404,7 +30596,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://collections.nmnh.si.edu/media/?i=16021786&h=2000",
-    subject: "গ্রিওন হোজেনাকালেন্সে", slug: "ci-gryon-hogenakalense", kind: 'image',
+    subject: "গ্রিয়োন হোজেনাকালেন্সে", slug: "ci-gryon-hogenakalense", kind: 'image',
     credit: "Bekah Rogers",
     source: "https://www.gbif.org/occurrence/3827894304",
     license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
@@ -30420,7 +30612,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gynacantha_subinterrupta.jpg/960px-Gynacantha_subinterrupta.jpg",
-    subject: "ডিংি ডাস্ক্হ্যাওয়্কার", slug: "ci-gynacantha-subinterrupta", kind: 'image',
+    subject: "ডিঙ্গি ডাস্কহকার", slug: "ci-gynacantha-subinterrupta", kind: 'image',
     credit: "Charles Lam",
     source: "https://commons.wikimedia.org/wiki/File:Gynacantha_subinterrupta.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -30500,7 +30692,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/319423ad-9eb9-426e-8372-fa998197cd2e",
-    subject: "হাপ্লোত্রিপ্স গোওয়্ডেইই", slug: "ci-haplothrips-gowdeyi", kind: 'image',
+    subject: "হাপ্লোত্রিপ্স গাউডি", slug: "ci-haplothrips-gowdeyi", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/3752314406",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -30508,7 +30700,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Haritalodes_derogata.jpg",
-    subject: "কটন লিফ রলার", slug: "ci-haritalodes-derogata", kind: 'image',
+    subject: "কটন লিফ রোলার", slug: "ci-haritalodes-derogata", kind: 'image',
     credit: "Tonton Bernardo",
     source: "https://commons.wikimedia.org/wiki/File:Haritalodes_derogata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -30516,7 +30708,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/f5/Harmonia_dimidiata_%2810.3897-zookeys.803.22543%29_Figure_9.jpg",
-    subject: "গ্রিটার এশিয়ান ল্যাডি বিটল", slug: "ci-harmonia-dimidiata", kind: 'image',
+    subject: "গ্রেটার এশিয়ান লেডি বিটল", slug: "ci-harmonia-dimidiata", kind: 'image',
     credit: "Ali M, Ahmed K, Ali S, Raza G, Hussain I, Nafees MA, Anjum SI (2018) An annotated checklist of Coccinellidae with four new records from Pakistan (Coleoptera, Coccinellidae). ZooKeys 803: 93-120. https://doi.org/10.3897/zookeys.803.22543",
     source: "https://commons.wikimedia.org/wiki/File:Harmonia_dimidiata_(10.3897-zookeys.803.22543)_Figure_9.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -30524,7 +30716,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Harmonia_octomaculata.jpg/960px-Harmonia_octomaculata.jpg",
-    subject: "মাকুল্যাট লেডিবার্ড", slug: "ci-harmonia-octomaculata", kind: 'image',
+    subject: "ম্যাকুলেট লেডিবার্ড", slug: "ci-harmonia-octomaculata", kind: 'image',
     credit: "Richard001",
     source: "https://commons.wikimedia.org/wiki/File:Harmonia_octomaculata.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -30564,7 +30756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Helicoverpa_armigera_%28RPS_29-06-2025%29_gusano_cogollero.png/960px-Helicoverpa_armigera_%28RPS_29-06-2025%29_gusano_cogollero.png",
-    subject: "কটন বল্ওয়র্ম মথ", slug: "ci-helicoverpa-armigera", kind: 'image',
+    subject: "কটন বলওয়ার্ম মথ", slug: "ci-helicoverpa-armigera", kind: 'image',
     credit: "Raimundo Pastor",
     source: "https://commons.wikimedia.org/wiki/File:Helicoverpa_armigera_(RPS_29-06-2025)_gusano_cogollero.png",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -30580,7 +30772,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/da/Hellula_undalis_%28Fabricius%2C_1781%29.jpg",
-    subject: "অল্ড ওয়র্ল্ড ওয়েব্ওয়র্ম", slug: "ci-hellula-undalis", kind: 'image',
+    subject: "ওল্ড ওয়র্ল্ড ওয়েবওয়ার্ম", slug: "ci-hellula-undalis", kind: 'image',
     credit: "Tonton Bernardo",
     source: "https://commons.wikimedia.org/wiki/File:Hellula_undalis_(Fabricius,_1781).jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -30588,7 +30780,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Helophilus.hybridus.jpg",
-    subject: "ওয়ুলাই-টেইলড মার্শ ফ্লাই", slug: "ci-helophilus-hybridus", kind: 'image',
+    subject: "উলি-টেইলড মার্শ ফ্লাই", slug: "ci-helophilus-hybridus", kind: 'image',
     credit: "James K. Lindsey",
     source: "https://commons.wikimedia.org/wiki/File:Helophilus.hybridus.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -30620,7 +30812,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Hemithyrsocera_palliata_8780.jpg/960px-Hemithyrsocera_palliata_8780.jpg",
-    subject: "প্যালিড সান রঅ্যাচ", slug: "ci-hemithyrsocera-palliata", kind: 'image',
+    subject: "প্যালিড সান রোচ", slug: "ci-hemithyrsocera-palliata", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Hemithyrsocera_palliata_8780.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -30644,7 +30836,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Henosepilachna_vigintioctopunctata_1959.jpg/960px-Henosepilachna_vigintioctopunctata_1959.jpg",
-    subject: "হ্যাড্ডা বিটল", slug: "ci-henosepilachna-vigintioctopunctata", kind: 'image',
+    subject: "হ্যাডা বিটল", slug: "ci-henosepilachna-vigintioctopunctata", kind: 'image',
     credit: "Summerdrought",
     source: "https://commons.wikimedia.org/wiki/File:Henosepilachna_vigintioctopunctata_1959.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -30692,7 +30884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Herpetogramma_licarsisalis.jpg/960px-Herpetogramma_licarsisalis.jpg",
-    subject: "গ্রাস ওয়েব্ওয়র্ম মথ", slug: "ci-herpetogramma-licarsisalis", kind: 'image',
+    subject: "গ্রাস ওয়েবওয়ার্ম মথ", slug: "ci-herpetogramma-licarsisalis", kind: 'image',
     credit: "Donald Hobern",
     source: "https://commons.wikimedia.org/wiki/File:Herpetogramma_licarsisalis.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -30716,7 +30908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Harmonia_sedecimnotata_and_Heteroneda_billardieri_-_SaranganIDN20100818_33.jpg/960px-Harmonia_sedecimnotata_and_Heteroneda_billardieri_-_SaranganIDN20100818_33.jpg",
-    subject: "নেট্টি লেডিবার্ড", slug: "ci-heteroneda-billardieri", kind: 'image',
+    subject: "নেটি লেডিবার্ড", slug: "ci-heteroneda-billardieri", kind: 'image',
     credit: "Pudding4brains",
     source: "https://commons.wikimedia.org/wiki/File:Harmonia_sedecimnotata_and_Heteroneda_billardieri_-_SaranganIDN20100818_33.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -30732,7 +30924,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/GreenScarabeidBangalore1.jpg/960px-GreenScarabeidBangalore1.jpg",
-    subject: "হেটেরোর্হিনা এলেগান্স", slug: "ci-heterorhina-elegans", kind: 'image',
+    subject: "হেটেরোরিনা এলেগান্স", slug: "ci-heterorhina-elegans", kind: 'image',
     credit: "L. Shyamal",
     source: "https://commons.wikimedia.org/wiki/File:GreenScarabeidBangalore1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -30748,7 +30940,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Hierodula_coarctata%2C_Aminjikarai%2C_Chennai%2C_Tamil_Nadu%2C_India_imported_from_iNaturalist_photo_361229964.jpg/960px-Hierodula_coarctata%2C_Aminjikarai%2C_Chennai%2C_Tamil_Nadu%2C_India_imported_from_iNaturalist_photo_361229964.jpg",
-    subject: "হিয়েরোডুলা কোআর্ক্টাটা", slug: "ci-hierodula-coarctata", kind: 'image',
+    subject: "হিয়েরোডুলা কোয়ার্ক্টাটা", slug: "ci-hierodula-coarctata", kind: 'image',
     credit: "(c) Surendra Rajendran, some rights reserved (CC BY)",
     source: "https://commons.wikimedia.org/wiki/File:Hierodula_coarctata,_Aminjikarai,_Chennai,_Tamil_Nadu,_India_imported_from_iNaturalist_photo_361229964.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -30780,7 +30972,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Hippotion_rosetta_MHNT_CUT_2010_0_242_Aurangabad_district%2C_Maharashtra_India_male.jpg/960px-Hippotion_rosetta_MHNT_CUT_2010_0_242_Aurangabad_district%2C_Maharashtra_India_male.jpg",
-    subject: "স্ওয়িন্হএস স্ট্রিঅ্যাটেড হ্যাওয়্ক্মথ", slug: "ci-hippotion-rosetta", kind: 'image',
+    subject: "সুইনহোস স্ট্রায়েটেড হকমথ", slug: "ci-hippotion-rosetta", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Hippotion_rosetta_MHNT_CUT_2010_0_242_Aurangabad_district,_Maharashtra_India_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -30788,7 +30980,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/%E3%82%B5%E3%83%88%E3%82%AF%E3%83%80%E3%83%9E%E3%82%AD%E3%83%A2%E3%83%89%E3%82%AD%E3%81%AE%E7%94%A3%E5%8D%B5_Holochlora_japonica_%2815897243675%29.jpg/960px-%E3%82%B5%E3%83%88%E3%82%AF%E3%83%80%E3%83%9E%E3%82%AD%E3%83%A2%E3%83%89%E3%82%AD%E3%81%AE%E7%94%A3%E5%8D%B5_Holochlora_japonica_%2815897243675%29.jpg",
-    subject: "জাপানিজ ব্রঅ্যাড্ওয়িংেড ক্যাটিডিড", slug: "ci-holochlora-japonica", kind: 'image',
+    subject: "জাপানিজ ব্রডউইংড ক্যাটিডিড", slug: "ci-holochlora-japonica", kind: 'image',
     credit: "urasimaru from Tokyo, Japan",
     source: "https://commons.wikimedia.org/wiki/File:%E3%82%B5%E3%83%88%E3%82%AF%E3%83%80%E3%83%9E%E3%82%AD%E3%83%A2%E3%83%89%E3%82%AD%E3%81%AE%E7%94%A3%E5%8D%B5_Holochlora_japonica_(15897243675).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -30820,7 +31012,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Homoeoxipha_lycoides.jpg/960px-Homoeoxipha_lycoides.jpg",
-    subject: "হোমিওক্সিফা লিকোইডেস", slug: "ci-homoeoxipha-lycoides", kind: 'image',
+    subject: "হোমিওক্সিফা লায়কোইডেস", slug: "ci-homoeoxipha-lycoides", kind: 'image',
     credit: "Fyoudfoof1",
     source: "https://commons.wikimedia.org/wiki/File:Homoeoxipha_lycoides.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -30876,7 +31068,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Huechys_sanguinea_%2827294051007%29.jpg/960px-Huechys_sanguinea_%2827294051007%29.jpg",
-    subject: "ব্ল্যাক অ্যান্ড স্ক্যার্লেট সিকাডা", slug: "ci-huechys-sanguinea", kind: 'image',
+    subject: "ব্ল্যাক অ্যান্ড স্কার্লেট সিকাডা", slug: "ci-huechys-sanguinea", kind: 'image',
     credit: "孫鋒 林",
     source: "https://commons.wikimedia.org/wiki/File:Huechys_sanguinea_(27294051007).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -30892,7 +31084,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Hyalobathra_phoenicozona_%2822009622773%29.jpg/960px-Hyalobathra_phoenicozona_%2822009622773%29.jpg",
-    subject: "হিআলোবাত্রা ফিনিকোজোনা", slug: "ci-hyalobathra-phoenicozona", kind: 'image',
+    subject: "হায়ালোবাত্রা ফিনিকোজোনা", slug: "ci-hyalobathra-phoenicozona", kind: 'image',
     credit: "Pavel Kirillov from St.Petersburg, Russia",
     source: "https://commons.wikimedia.org/wiki/File:Hyalobathra_phoenicozona_(22009622773).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -30900,7 +31092,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/5/51/Hyalopterus.pruni.jpg",
-    subject: "হিআলোপ্টেরুস প্রুনি", slug: "ci-hyalopterus-pruni", kind: 'image',
+    subject: "হায়ালোপ্টেরুস প্রুনি", slug: "ci-hyalopterus-pruni", kind: 'image',
     credit: "James K. Lindsey",
     source: "https://commons.wikimedia.org/wiki/File:Hyalopterus.pruni.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -30924,7 +31116,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/c6/Hyblaea_moth.jpg",
-    subject: "টিক ডেফলিঅ্যাটর", slug: "ci-hyblaea-puera", kind: 'image',
+    subject: "টিক ডিফোলিয়েটর", slug: "ci-hyblaea-puera", kind: 'image',
     credit: "Doctrs",
     source: "https://commons.wikimedia.org/wiki/File:Hyblaea_moth.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -30948,7 +31140,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Pyralidae-Hydriris_ornatalis-17mm-06.jpg",
-    subject: "অর্ন্যাট হিড্রিরিস মথ", slug: "ci-hydriris-ornatalis", kind: 'image',
+    subject: "অর্নেট হিড্রিরিস মথ", slug: "ci-hydriris-ornatalis", kind: 'image',
     credit: "Tonton Bernardo",
     source: "https://commons.wikimedia.org/wiki/File:Pyralidae-Hydriris_ornatalis-17mm-06.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -30956,7 +31148,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hydrobasileus_croceus_00379.JPG/960px-Hydrobasileus_croceus_00379.JPG",
-    subject: "অ্যাম্বার-উইংড গ্লিডার", slug: "ci-hydrobasileus-croceus", kind: 'image',
+    subject: "অ্যাম্বার-উইংড গ্লাইডার", slug: "ci-hydrobasileus-croceus", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Hydrobasileus_croceus_00379.JPG",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -30972,7 +31164,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/-_5169-Hymenia_perspectalis-SpottedBeetWebwormMoth_%2829457313607%29.jpg/960px--_5169-Hymenia_perspectalis-SpottedBeetWebwormMoth_%2829457313607%29.jpg",
-    subject: "স্পটেড বীট ওয়েব্ওয়র্ম মথ", slug: "ci-hymenia-perspectalis", kind: 'image',
+    subject: "স্পটেড বিট ওয়েবওয়ার্ম মথ", slug: "ci-hymenia-perspectalis", kind: 'image',
     credit: "Andy Reago & Chrissy McClarren",
     source: "https://commons.wikimedia.org/wiki/File:-_5169-Hymenia_perspectalis-SpottedBeetWebwormMoth_(29457313607).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -31084,7 +31276,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/86/Icerya_aegyptiaca_from_CSIRO.jpg",
-    subject: "ইসেরিআ ইগিপ্টিয়াকা", slug: "ci-icerya-aegyptiaca", kind: 'image',
+    subject: "ইসেরিয়া ইজিপ্টিয়াকা", slug: "ci-icerya-aegyptiaca", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Icerya_aegyptiaca_from_CSIRO.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -31092,7 +31284,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/3a52879f-2c54-44c1-8001-94b60da5a148",
-    subject: "ইসেরিআ মিনোর", slug: "ci-icerya-minor", kind: 'image',
+    subject: "ইসেরিয়া মিনোর", slug: "ci-icerya-minor", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/2446331984",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -31100,7 +31292,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Ictinogomphus_pertinax_s2.JPG/960px-Ictinogomphus_pertinax_s2.JPG",
-    subject: "কমন ফ্ল্যাংেটেইল", slug: "ci-ictinogomphus-pertinax", kind: 'image',
+    subject: "কমন ফ্ল্যাংটেইল", slug: "ci-ictinogomphus-pertinax", kind: 'image',
     credit: "Alpsdake",
     source: "https://commons.wikimedia.org/wiki/File:Ictinogomphus_pertinax_s2.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -31132,7 +31324,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/663736297/large.jpg",
-    subject: "ইডিয়েলোপ্সিস ক্সান্তোগাস্টের", slug: "ci-idiellopsis-xanthogaster", kind: 'image',
+    subject: "ইডিয়েলোপ্সিস জান্তোগাস্টের", slug: "ci-idiellopsis-xanthogaster", kind: 'image',
     credit: "Philwarb",
     source: "https://www.inaturalist.org/observations/363604268",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -31156,7 +31348,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/616074034/large.jpg",
-    subject: "ইমা মাক্ওয়োডি", slug: "ci-imma-mackwoodii", kind: 'image',
+    subject: "ইমা ম্যাকউডি", slug: "ci-imma-mackwoodii", kind: 'image',
     credit: "Cheryl Stinchcomb",
     source: "https://www.inaturalist.org/observations/338737571",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -31204,7 +31396,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Ischiodon_scutellaris_%2810.3897-afrinvertebr.59.24461%29_Figure_6.jpg/960px-Ischiodon_scutellaris_%2810.3897-afrinvertebr.59.24461%29_Figure_6.jpg",
-    subject: "ইয়েলো-শাউল্ডেরেড হভার ফ্লাই", slug: "ci-ischiodon-scutellaris", kind: 'image',
+    subject: "ইয়েলো-শোল্ডার্ড হভার ফ্লাই", slug: "ci-ischiodon-scutellaris", kind: 'image',
     credit: "Mengual X (2018) A new species of Ischiodon Sack (Diptera, Syrphidae) from Madagascar. African Invertebrates 59(1): 55-73. https://doi.org/10.3897/afrinvertebr.59.24461",
     source: "https://commons.wikimedia.org/wiki/File:Ischiodon_scutellaris_(10.3897-afrinvertebr.59.24461)_Figure_6.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -31228,7 +31420,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Ischnura_rubilio-Kadavoor-2016-07-09-001.jpg/960px-Ischnura_rubilio-Kadavoor-2016-07-09-001.jpg",
-    subject: "ওয়েস্টের্ন গল্ডেন ডার্টলেট", slug: "ci-ischnura-rubilio", kind: 'image',
+    subject: "ওয়েস্টার্ন গোল্ডেন ডার্টলেট", slug: "ci-ischnura-rubilio", kind: 'image',
     credit: "Jeevan Jose, Kerala, India",
     source: "https://commons.wikimedia.org/wiki/File:Ischnura_rubilio-Kadavoor-2016-07-09-001.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -31379,6 +31571,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "GBIF উপস্থিতি রেকর্ড (সংরক্ষিত নমুনা, বাংলাদেশ) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/615999466/large.jpg",
+    subject: "কোলা পৌলুলা", slug: "ci-kolla-paulula", kind: 'image',
+    credit: "Suhas Saya",
+    source: "https://www.inaturalist.org/observations/338699071",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (পর্যবেক্ষণ, India, Karnataka) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Close_wing_posture_Moister_sucking_of_Koruthaialos_butleri_%28de_Nic%C3%A9ville%2C_%281884%29%29_%E2%80%93_Dark_Velvet_Bob_MG_9755_.jpg/960px-Close_wing_posture_Moister_sucking_of_Koruthaialos_butleri_%28de_Nic%C3%A9ville%2C_%281884%29%29_%E2%80%93_Dark_Velvet_Bob_MG_9755_.jpg",
     subject: "কোরুথাইলোস বাটলেরি", slug: "ci-koruthaialos-butleri", kind: 'image',
     credit: "Sourabh.biswas003",
@@ -31388,7 +31588,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/1/10/KoruthaialosRubecula_790_1_Fitch.png",
-    subject: "ন্যার্রো-ব্যান্ডেড ভেল্ভেট বব", slug: "ci-koruthaialos-rubecula", kind: 'image',
+    subject: "ন্যারো-ব্যান্ডেড ভেলভেট বব", slug: "ci-koruthaialos-rubecula", kind: 'image',
     credit: "C. Swinhoe (text); J N Fitch (art)",
     source: "https://commons.wikimedia.org/wiki/File:KoruthaialosRubecula_790_1_Fitch.png",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -31396,7 +31596,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Koruthaialos_sindu_-_iNaturalist_166594928.jpeg/960px-Koruthaialos_sindu_-_iNaturalist_166594928.jpeg",
-    subject: "ব্রিগ্ট রেড ভেল্ভেট বব", slug: "ci-koruthaialos-sindu", kind: 'image',
+    subject: "ব্রাইট রেড ভেলভেট বব", slug: "ci-koruthaialos-sindu", kind: 'image',
     credit: "Cheryl Stinchcomb",
     source: "https://commons.wikimedia.org/wiki/File:Koruthaialos_sindu_-_iNaturalist_166594928.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -31404,7 +31604,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/6/63/Krananda_semihyalina_%28Geometridae_Annominae_Boarmini%29.jpg",
-    subject: "ক্রানান্ডা সেমিহিআলিনা", slug: "ci-krananda-semihyalina", kind: 'image',
+    subject: "ক্রানান্ডা সেমিহিয়ালিনা", slug: "ci-krananda-semihyalina", kind: 'image',
     credit: "Alexey",
     source: "https://commons.wikimedia.org/wiki/File:Krananda_semihyalina_(Geometridae_Annominae_Boarmini).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -31420,7 +31620,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Labidura_riparia.jpg/960px-Labidura_riparia.jpg",
-    subject: "শর ইয়ারউইগ", slug: "ci-labidura-riparia", kind: 'image',
+    subject: "শোর ইয়ারউইগ", slug: "ci-labidura-riparia", kind: 'image',
     credit: "Hans Hillewaert",
     source: "https://commons.wikimedia.org/wiki/File:Labidura_riparia.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -31428,7 +31628,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Laccoptera_nepalensis_%2810.3897-BDJ.12.e116267%29_Figure_4a.jpg/960px-Laccoptera_nepalensis_%2810.3897-BDJ.12.e116267%29_Figure_4a.jpg",
-    subject: "নেপালেস টার্টল বিটল", slug: "ci-laccoptera-nepalensis", kind: 'image',
+    subject: "নেপালিজ টার্টল বিটল", slug: "ci-laccoptera-nepalensis", kind: 'image',
     credit: "Yang et al. (2024)",
     source: "https://commons.wikimedia.org/wiki/File:Laccoptera_nepalensis_(10.3897-BDJ.12.e116267)_Figure_4a.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -31452,7 +31652,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Poliobotys_ablactalis_borbonica.jpg",
-    subject: "পির্ল গ্রে মথ", slug: "ci-lamprophaia-ablactalis", kind: 'image',
+    subject: "পার্ল গ্রে মথ", slug: "ci-lamprophaia-ablactalis", kind: 'image',
     credit: "Tonton Bernardo",
     source: "https://commons.wikimedia.org/wiki/File:Poliobotys_ablactalis_borbonica.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -31476,7 +31676,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/5-Parascutacarus_on_Lasioglossum_albescens_BMOC_96-0916-175.jpg/960px-5-Parascutacarus_on_Lasioglossum_albescens_BMOC_96-0916-175.jpg",
-    subject: "হোয়াইট কম্বেড-স্ওয়িট বি", slug: "ci-lasioglossum-albescens", kind: 'image',
+    subject: "হোয়াইট কম্বেড-সুইট বি", slug: "ci-lasioglossum-albescens", kind: 'image',
     credit: "Photo or drawing by Pavel Klimov, Bee Mite ID (idtools.org/id/mites/beemites) unless otherwise stated in description on Bee mites website.",
     source: "https://commons.wikimedia.org/wiki/File:5-Parascutacarus_on_Lasioglossum_albescens_BMOC_96-0916-175.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -31508,7 +31708,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/05deeed2-ee0b-4ca8-abff-55d9d3176eb2",
-    subject: "লিউওয়েনিয়া কার্নিইআনা", slug: "ci-leeuwenia-karnyiana", kind: 'image',
+    subject: "লেউয়েনিয়া কার্নিয়ানা", slug: "ci-leeuwenia-karnyiana", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/3710649355",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -31588,7 +31788,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Lestes_dorothea_male.jpg/960px-Lestes_dorothea_male.jpg",
-    subject: "ফরেস্ট স্প্রিড্ওয়িং", slug: "ci-lestes-dorothea", kind: 'image',
+    subject: "ফরেস্ট স্প্রেডউইং", slug: "ci-lestes-dorothea", kind: 'image',
     credit: "Rison Thumboor",
     source: "https://commons.wikimedia.org/wiki/File:Lestes_dorothea_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -31636,7 +31836,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Lethocerus_patruelis_2.JPG/960px-Lethocerus_patruelis_2.JPG",
-    subject: "ইন্ডো-ইস্ট মেডিটের্রানিন জায়ান্ট ওয়াটার বাগ", slug: "ci-lethocerus-patruelis", kind: 'image',
+    subject: "ইন্ডো-ইস্ট মেডিটেরানিয়ান জায়ান্ট ওয়াটার বাগ", slug: "ci-lethocerus-patruelis", kind: 'image',
     credit: "XenoVon",
     source: "https://commons.wikimedia.org/wiki/File:Lethocerus_patruelis_2.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -31684,7 +31884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/a/aa/Damsel_fly_male_amarpur_Tripura_2009_11_20_9_116_1_%284456412603%29.jpg",
-    subject: "গল্ডেন গেম", slug: "ci-libellago-lineata", kind: 'image',
+    subject: "গোল্ডেন জেম", slug: "ci-libellago-lineata", kind: 'image',
     credit: "Balakrishnan Valappil",
     source: "https://commons.wikimedia.org/wiki/File:Damsel_fly_male_amarpur_Tripura_2009_11_20_9_116_1_(4456412603).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -31700,7 +31900,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Lichtwardtia_nodulata_%2810.3897-zookeys.798.28107%29_Figure_6.jpg/960px-Lichtwardtia_nodulata_%2810.3897-zookeys.798.28107%29_Figure_6.jpg",
-    subject: "লিক্ট্ওয়ার্ড্টিয়া নোডুলাটা", slug: "ci-lichtwardtia-nodulata", kind: 'image',
+    subject: "লিক্টোয়ার্ড্টিয়া নোডুলাটা", slug: "ci-lichtwardtia-nodulata", kind: 'image',
     credit: "Tang C, Yang D, Grootaert P (2018) Revision of the genus Lichtwardtia Enderlein in Southeast Asia, a tale of highly diverse male terminalia (Diptera, Dolichopodidae). ZooKeys 798: 63-107. https://doi.org/10.3897/zookeys.798.28107",
     source: "https://commons.wikimedia.org/wiki/File:Lichtwardtia_nodulata_(10.3897-zookeys.798.28107)_Figure_6.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -31708,7 +31908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/3/35/Air_Potato_Leaf_Beetle.jpg",
-    subject: "েইর পটাটো লিফ বিটল", slug: "ci-lilioceris-cheni", kind: 'image',
+    subject: "এয়ার পটাটো লিফ বিটল", slug: "ci-lilioceris-cheni", kind: 'image',
     credit: "Kghongaku",
     source: "https://commons.wikimedia.org/wiki/File:Air_Potato_Leaf_Beetle.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -31716,7 +31916,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/625889544/large.jpg",
-    subject: "স্টাড্ডেড সার্জেন্ট", slug: "ci-limenitis-asura", kind: 'image',
+    subject: "স্টাডেড সার্জেন্ট", slug: "ci-limenitis-asura", kind: 'image',
     credit: "Mark Clarke",
     source: "https://www.inaturalist.org/observations/343582906",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -31740,7 +31940,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Lipaphis_pseudobrassicae.jpg/960px-Lipaphis_pseudobrassicae.jpg",
-    subject: "লিপাফিস প্সিউডোব্রাসিসে", slug: "ci-lipaphis-pseudobrassicae", kind: 'image',
+    subject: "লিপাফিস সিউডোব্রাসিকাই", slug: "ci-lipaphis-pseudobrassicae", kind: 'image',
     credit: "Jesse Rorabaugh",
     source: "https://commons.wikimedia.org/wiki/File:Lipaphis_pseudobrassicae.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -31748,7 +31948,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/2f09ddea-b4f0-432a-82e9-a951fe620881",
-    subject: "পাউল্ট্রি উইং লাউস", slug: "ci-lipeurus-caponis", kind: 'image',
+    subject: "পোল্ট্রি উইং লাউস", slug: "ci-lipeurus-caponis", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1826271563",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -31756,7 +31956,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Liriomyza_sativae_-_Federico_Figueroa_Cabezas_-_156206563.jpeg/960px-Liriomyza_sativae_-_Federico_Figueroa_Cabezas_-_156206563.jpeg",
-    subject: "লিরিয়োমিজা সাটিভি", slug: "ci-liriomyza-sativae", kind: 'image',
+    subject: "লিরিয়োমিজা সাটিভাই", slug: "ci-liriomyza-sativae", kind: 'image',
     credit: "Federico Figueroa Cabezas",
     source: "https://commons.wikimedia.org/wiki/File:Liriomyza_sativae_-_Federico_Figueroa_Cabezas_-_156206563.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -31788,7 +31988,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/676968319/large.jpg",
-    subject: "ট্রিঅ্যাংালার ওয়্যাভ", slug: "ci-lophophleps-triangularis", kind: 'image',
+    subject: "ট্রায়াঙ্গুলার ওয়েভ", slug: "ci-lophophleps-triangularis", kind: 'image',
     credit: "Kai Squires",
     source: "https://www.inaturalist.org/observations/370561937",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -31796,7 +31996,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Losaria_doubledayi_-_iNaturalist_547835566.jpg/960px-Losaria_doubledayi_-_iNaturalist_547835566.jpg",
-    subject: "রেড ম্যার্কেড ক্লাব্টেইল", slug: "ci-losaria-doubledayi", kind: 'image',
+    subject: "রেড মার্কড ক্লাবটেইল", slug: "ci-losaria-doubledayi", kind: 'image',
     credit: "Ian Dugdale",
     source: "https://commons.wikimedia.org/wiki/File:Losaria_doubledayi_-_iNaturalist_547835566.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -31828,7 +32028,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Chilades_pandava_2_by_kadavoor.jpg/960px-Chilades_pandava_2_by_kadavoor.jpg",
-    subject: "প্লেইন্স কুপিড", slug: "ci-luthrodes-pandava", kind: 'image',
+    subject: "প্লেইনস কিউপিড", slug: "ci-luthrodes-pandava", kind: 'image',
     credit: "Jeevan Jose, Kerala, India",
     source: "https://commons.wikimedia.org/wiki/File:Chilades_pandava_2_by_kadavoor.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -31884,7 +32084,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Lymantria_mathura_219675387.jpg/960px-Lymantria_mathura_219675387.jpg",
-    subject: "পিন্ক লিম্যান্ট্রিঅ্যা মথ", slug: "ci-lymantria-mathura", kind: 'image',
+    subject: "পিন্ক লাইম্যান্ট্রিয়া মথ", slug: "ci-lymantria-mathura", kind: 'image',
     credit: "林孫鋒(Lin Sun Fong)",
     source: "https://commons.wikimedia.org/wiki/File:Lymantria_mathura_219675387.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -31900,7 +32100,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Lyriothemis_flava_-_Rejoice_Gassah_-_68326481.jpeg/960px-Lyriothemis_flava_-_Rejoice_Gassah_-_68326481.jpeg",
-    subject: "ট্রিকলাউর ব্লুড্টেইল", slug: "ci-lyriothemis-tricolor", kind: 'image',
+    subject: "ট্রাইকালার ব্লাডটেইল", slug: "ci-lyriothemis-tricolor", kind: 'image',
     credit: "Rejoice Gassah",
     source: "https://commons.wikimedia.org/wiki/File:Lyriothemis_flava_-_Rejoice_Gassah_-_68326481.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -31948,7 +32148,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Giant_Red_Bug_%28Macrocheraia_grandis%29_male_nymph_%2820646705962%29.jpg/960px-Giant_Red_Bug_%28Macrocheraia_grandis%29_male_nymph_%2820646705962%29.jpg",
-    subject: "মাক্রোকেরাইআ গ্রান্ডিস", slug: "ci-macrocheraia-grandis", kind: 'image',
+    subject: "মাক্রোকেরায়া গ্রান্ডিস", slug: "ci-macrocheraia-grandis", kind: 'image',
     credit: "Bernard DUPONT from FRANCE",
     source: "https://commons.wikimedia.org/wiki/File:Giant_Red_Bug_(Macrocheraia_grandis)_male_nymph_(20646705962).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -31972,7 +32172,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Macroglossum_pyrrhosticta_-_WATANABE_Hitoshi_%E6%B8%A1%E8%BE%BA%E4%BB%81_-_238263388.jpeg/960px-Macroglossum_pyrrhosticta_-_WATANABE_Hitoshi_%E6%B8%A1%E8%BE%BA%E4%BB%81_-_238263388.jpeg",
-    subject: "মেইলে পিলাউ হর্ন্ওয়র্ম", slug: "ci-macroglossum-pyrrhosticta", kind: 'image',
+    subject: "মেইলে পিলাউ হর্নওয়ার্ম", slug: "ci-macroglossum-pyrrhosticta", kind: 'image',
     credit: "WATANABE Hitoshi 渡辺仁",
     source: "https://commons.wikimedia.org/wiki/File:Macroglossum_pyrrhosticta_-_WATANABE_Hitoshi_%E6%B8%A1%E8%BE%BA%E4%BB%81_-_238263388.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -31980,7 +32180,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/5/53/Macroglossum_sitiene_%284645209752%29.jpg",
-    subject: "ক্রিস্প-ব্যান্ডেড হাম্মিং্বির্ড হ্যাওয়্ক্মথ", slug: "ci-macroglossum-sitiene", kind: 'image',
+    subject: "ক্রিস্প-ব্যান্ডেড হামিংবার্ড হকমথ", slug: "ci-macroglossum-sitiene", kind: 'image',
     credit: "LC Shih",
     source: "https://commons.wikimedia.org/wiki/File:Macroglossum_sitiene_(4645209752).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -32020,7 +32220,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/580478587/large.jpg",
-    subject: "মাইএস্টাস পোর্টিকুস", slug: "ci-maiestas-porticus", kind: 'image',
+    subject: "মায়েস্টাস পোর্টিকুস", slug: "ci-maiestas-porticus", kind: 'image',
     credit: "Sagnik Dutta Roy",
     source: "https://www.inaturalist.org/observations/321006842",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -32028,7 +32228,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/641678560/large.jpg",
-    subject: "অ্যাসিঅ্যাটিক গ্যার্ডেন বিটল", slug: "ci-maladera-formosae", kind: 'image',
+    subject: "এশিয়াটিক গার্ডেন বিটল", slug: "ci-maladera-formosae", kind: 'image',
     credit: "harrier",
     source: "https://www.inaturalist.org/observations/351617903",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -32068,7 +32268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Maruca_vitrata.jpg/960px-Maruca_vitrata.jpg",
-    subject: "মাং বিন মথ", slug: "ci-maruca-vitrata", kind: 'image',
+    subject: "মুং বিন মথ", slug: "ci-maruca-vitrata", kind: 'image',
     credit: "Ravi Vaidyanathan",
     source: "https://commons.wikimedia.org/wiki/File:Maruca_vitrata.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -32076,7 +32276,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Marumba_dyras_dyras_MHNT_CUT_2010_0_192_Ban_Kheum_Laos_male_dorsal.jpg/960px-Marumba_dyras_dyras_MHNT_CUT_2010_0_192_Ban_Kheum_Laos_male_dorsal.jpg",
-    subject: "ডাল স্ওয়ির্লেড হ্যাওয়্ক্মথ", slug: "ci-marumba-dyras", kind: 'image',
+    subject: "ডাল সোয়ার্লড হকমথ", slug: "ci-marumba-dyras", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Marumba_dyras_dyras_MHNT_CUT_2010_0_192_Ban_Kheum_Laos_male_dorsal.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -32131,8 +32331,16 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/692416162/large.jpg",
+    subject: "মেকোডিনা বিসিগ্নাটা", slug: "ci-mecodina-bisignata", kind: 'image',
+    credit: "Kai Squires",
+    source: "https://www.inaturalist.org/observations/378583900",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "GBIF উপস্থিতি রেকর্ড (পর্যবেক্ষণ, Australia, Queensland) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Mecopoda_elongata1.jpg/960px-Mecopoda_elongata1.jpg",
-    subject: "মালেসিঅ্যান বুশ-ক্রিকেট", slug: "ci-mecopoda-elongata", kind: 'image',
+    subject: "মালেশিয়ান বুশ-ক্রিকেট", slug: "ci-mecopoda-elongata", kind: 'image',
     credit: "KENPEI",
     source: "https://commons.wikimedia.org/wiki/File:Mecopoda_elongata1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -32172,7 +32380,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Megachile_luctuosa_%2810.5852-ejt.2025.1028.3129%29_Figure_10.png/960px-Megachile_luctuosa_%2810.5852-ejt.2025.1028.3129%29_Figure_10.png",
-    subject: "ডিমর্ফিক লিফ্কাট্টার", slug: "ci-megachile-conjuncta", kind: 'image',
+    subject: "ডিমর্ফিক লিফকাটার", slug: "ci-megachile-conjuncta", kind: 'image',
     credit: "Wood et al. (2025)",
     source: "https://commons.wikimedia.org/wiki/File:Megachile_luctuosa_(10.5852-ejt.2025.1028.3129)_Figure_10.png",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -32188,7 +32396,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Megachile_umbripennis_-_October_2020.jpg/960px-Megachile_umbripennis_-_October_2020.jpg",
-    subject: "শাডো-উইংড রেসিন বি", slug: "ci-megachile-umbripennis", kind: 'image',
+    subject: "শ্যাডো-উইংড রেসিন বি", slug: "ci-megachile-umbripennis", kind: 'image',
     credit: "kbkash",
     source: "https://commons.wikimedia.org/wiki/File:Megachile_umbripennis_-_October_2020.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -32196,7 +32404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Kudzu_Bug_-_Megacopta_cribraria%2C_Santee_National_Wildlife_Refuge%2C_Santee%2C_North_Carolina.jpg/960px-Kudzu_Bug_-_Megacopta_cribraria%2C_Santee_National_Wildlife_Refuge%2C_Santee%2C_North_Carolina.jpg",
-    subject: "কাড্জু বাগ", slug: "ci-megacopta-cribraria", kind: 'image',
+    subject: "কুডজু বাগ", slug: "ci-megacopta-cribraria", kind: 'image',
     credit: "Judy Gallagher",
     source: "https://commons.wikimedia.org/wiki/File:Kudzu_Bug_-_Megacopta_cribraria,_Santee_National_Wildlife_Refuge,_Santee,_North_Carolina.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -32348,7 +32556,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/fe8876ee-6581-4d3c-ad50-ab65aadbac42",
-    subject: "মেনোপোন গালিনি", slug: "ci-menopon-gallinae", kind: 'image',
+    subject: "মেনোপোন গালিনাই", slug: "ci-menopon-gallinae", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1826276041",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -32356,7 +32564,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Meranoplus_bicolor.jpg/960px-Meranoplus_bicolor.jpg",
-    subject: "বিকলরেড শিল্ড অ্যান্ট", slug: "ci-meranoplus-bicolor", kind: 'image',
+    subject: "বাইকালার্ড শিল্ড অ্যান্ট", slug: "ci-meranoplus-bicolor", kind: 'image',
     credit: "Thomas Vattakaven (thomas.vee)",
     source: "https://commons.wikimedia.org/wiki/File:Meranoplus_bicolor.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -32428,7 +32636,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Metochus_uniguttatus_%28Thunberg%2C1822%29_Rhyparochromidae_Seed_Bug_20_mm_%2816809375925%29.jpg/960px-Metochus_uniguttatus_%28Thunberg%2C1822%29_Rhyparochromidae_Seed_Bug_20_mm_%2816809375925%29.jpg",
-    subject: "অনে-স্পটেড সিড বাগ", slug: "ci-metochus-uniguttatus", kind: 'image',
+    subject: "ওয়ান-স্পটেড সিড বাগ", slug: "ci-metochus-uniguttatus", kind: 'image',
     credit: "Len Worthington",
     source: "https://commons.wikimedia.org/wiki/File:Metochus_uniguttatus_(Thunberg,1822)_Rhyparochromidae_Seed_Bug_20_mm_(16809375925).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -32444,7 +32652,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Micraloa_lineola_-_Viral_joshi_-_94285244.jpeg/960px-Micraloa_lineola_-_Viral_joshi_-_94285244.jpeg",
-    subject: "মিক্রালোআ লিনেওলা", slug: "ci-micraloa-lineola", kind: 'image',
+    subject: "মিক্রালোয়া লিনেওলা", slug: "ci-micraloa-lineola", kind: 'image',
     credit: "Viral joshi",
     source: "https://commons.wikimedia.org/wiki/File:Micraloa_lineola_-_Viral_joshi_-_94285244.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -32452,7 +32660,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Micraspis_discolor_-_iNaturalist_621701284.jpg/960px-Micraspis_discolor_-_iNaturalist_621701284.jpg",
-    subject: "ডিস্কলরেড ল্যাডি বিটল", slug: "ci-micraspis-discolor", kind: 'image',
+    subject: "ডিসকালার্ড লেডি বিটল", slug: "ci-micraspis-discolor", kind: 'image',
     credit: "Théalie Dhellemmes",
     source: "https://commons.wikimedia.org/wiki/File:Micraspis_discolor_-_iNaturalist_621701284.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -32515,6 +32723,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     note: "GBIF উপস্থিতি রেকর্ড (পর্যবেক্ষণ, Thailand, Chiang Mai) — লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/375639084/large.jpg",
+    subject: "মিল্টোক্রিস্টা কোন্জুন্ক্টানা", slug: "ci-miltochrista-conjunctana", kind: 'image',
+    credit: "Jean-Paul Boerekamps",
+    source: "https://www.inaturalist.org/observations/212564089",
+    license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Zhemgang, Bhutan, 2024-04-16) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/613658354/large.jpg",
     subject: "মিল্টোক্রিস্টা ওব্সোলেটা", slug: "ci-miltochrista-obsoleta", kind: 'image',
     credit: "Cheryl Stinchcomb",
@@ -32540,7 +32756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/f8/Mocis_frugalis_Noctuidae_Erebidae%2C_Catocalinae.jpg",
-    subject: "সুগ্যার্ক্যান লুপার", slug: "ci-mocis-frugalis", kind: 'image',
+    subject: "সুগারকেন লুপার", slug: "ci-mocis-frugalis", kind: 'image',
     credit: "Ravi Vaidyanathan",
     source: "https://commons.wikimedia.org/wiki/File:Mocis_frugalis_Noctuidae_Erebidae,_Catocalinae.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -32588,7 +32804,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/be/Monochamus_saltuarius_%2810.3897-BDJ.12.e114294%29_Figure_5.png",
-    subject: "মোনোকামুস সাল্টুআরিয়ুস", slug: "ci-monochamus-saltuarius", kind: 'image',
+    subject: "মোনোকামুস সাল্টুয়ারিয়ুস", slug: "ci-monochamus-saltuarius", kind: 'image',
     credit: "Yu et al. (2024)",
     source: "https://commons.wikimedia.org/wiki/File:Monochamus_saltuarius_(10.3897-BDJ.12.e114294)_Figure_5.png",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -32644,7 +32860,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Hormiga_fara%C3%B3n_%28Monomorium_pharaonis%29%2C_Hartelholz%2C_M%C3%BAnich%2C_Alemania%2C_2020-06-21%2C_DD_29-45_FS.jpg/960px-Hormiga_fara%C3%B3n_%28Monomorium_pharaonis%29%2C_Hartelholz%2C_M%C3%BAnich%2C_Alemania%2C_2020-06-21%2C_DD_29-45_FS.jpg",
-    subject: "ফারাঅহ অ্যান্ট", slug: "ci-monomorium-pharaonis", kind: 'image',
+    subject: "ফ্যারাও অ্যান্ট", slug: "ci-monomorium-pharaonis", kind: 'image',
     credit: "Diego Delso",
     source: "https://commons.wikimedia.org/wiki/File:Hormiga_fara%C3%B3n_(Monomorium_pharaonis),_Hartelholz,_M%C3%BAnich,_Alemania,_2020-06-21,_DD_29-45_FS.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -32676,7 +32892,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Mortonagrion_aborense_%28Laidlaw%2C_1914%29_%282%29.jpg/960px-Mortonagrion_aborense_%28Laidlaw%2C_1914%29_%282%29.jpg",
-    subject: "ব্লু মিড্গেট", slug: "ci-mortonagrion-aborense", kind: 'image',
+    subject: "ব্লু মিজেট", slug: "ci-mortonagrion-aborense", kind: 'image',
     credit: "Davidvraju",
     source: "https://commons.wikimedia.org/wiki/File:Mortonagrion_aborense_(Laidlaw,_1914)_(2).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -32772,7 +32988,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Nacaduba_berenice_183509959.jpg/960px-Nacaduba_berenice_183509959.jpg",
-    subject: "রাউন্ডেড সিক্স্লিন ব্লু", slug: "ci-nacaduba-berenice", kind: 'image',
+    subject: "রাউন্ডেড সিক্সলাইন ব্লু", slug: "ci-nacaduba-berenice", kind: 'image',
     credit: "CheongWeei Gan",
     source: "https://commons.wikimedia.org/wiki/File:Nacaduba_berenice_183509959.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -32788,7 +33004,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/3/36/PALE_4_LINE_BLUE_Nacaduba_hermus_2010_11_24_99_13_%285363568211%29_%28cropped%29.jpg",
-    subject: "পেইল ফোর-লিন ব্লু", slug: "ci-nacaduba-hermus", kind: 'image',
+    subject: "পেইল ফোর-লাইন ব্লু", slug: "ci-nacaduba-hermus", kind: 'image',
     credit: "Balakrishnan Valappil",
     source: "https://commons.wikimedia.org/wiki/File:PALE_4_LINE_BLUE_Nacaduba_hermus_2010_11_24_99_13_(5363568211)_(cropped).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -32796,7 +33012,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/f1/Nacaduba_kurava_%28ento-csiro-au%29.jpg",
-    subject: "ট্র্যান্স্পারেন্ট ৬-লিন ব্লু", slug: "ci-nacaduba-kurava", kind: 'image',
+    subject: "ট্র্যান্স্পারেন্ট ৬-লাইন ব্লু", slug: "ci-nacaduba-kurava", kind: 'image',
     credit: "Wikimedia Commons (লেখক উল্লেখ নেই)",
     source: "https://commons.wikimedia.org/wiki/File:Nacaduba_kurava_(ento-csiro-au).jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -32804,7 +33020,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/NPactolusPactolidesFemaleMaleUpAC1.jpg/960px-NPactolusPactolidesFemaleMaleUpAC1.jpg",
-    subject: "লার্জ ফাউর্লিন ব্লু", slug: "ci-nacaduba-pactolus", kind: 'image',
+    subject: "লার্জ ফোরলাইন ব্লু", slug: "ci-nacaduba-pactolus", kind: 'image',
     credit: "Accassidy",
     source: "https://commons.wikimedia.org/wiki/File:NPactolusPactolidesFemaleMaleUpAC1.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -32812,7 +33028,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/b6/PavImg0.jpg",
-    subject: "স্মল ফাউর্লিন ব্লু", slug: "ci-nacaduba-pavana", kind: 'image',
+    subject: "স্মল ফোরলাইন ব্লু", slug: "ci-nacaduba-pavana", kind: 'image',
     credit: "Of plate. Unknown",
     source: "https://commons.wikimedia.org/wiki/File:PavImg0.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -32820,7 +33036,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/A37-20130806-101_%289722006982%29.jpg/960px-A37-20130806-101_%289722006982%29.jpg",
-    subject: "নাকোলেইআ কারেসালিস", slug: "ci-nacoleia-charesalis", kind: 'image',
+    subject: "নাকোলেয়া কারেসালিস", slug: "ci-nacoleia-charesalis", kind: 'image',
     credit: "Hsu Hong Lin from 南投縣集集鎮, 中華民國",
     source: "https://commons.wikimedia.org/wiki/File:A37-20130806-101_(9722006982).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -32844,7 +33060,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Naranga_aenescens_%2838104150984%29.jpg/960px-Naranga_aenescens_%2838104150984%29.jpg",
-    subject: "রাইস গ্রিন কাটের্পিলার", slug: "ci-naranga-aenescens", kind: 'image',
+    subject: "রাইস গ্রিন ক্যাটারপিলার", slug: "ci-naranga-aenescens", kind: 'image',
     credit: "Hsu Hong Lin from 南投縣集集鎮, 中華民國",
     source: "https://commons.wikimedia.org/wiki/File:Naranga_aenescens_(38104150984).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -32916,7 +33132,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Neochetina_eichhorniae_-_iNaturalist_406573377.jpeg/960px-Neochetina_eichhorniae_-_iNaturalist_406573377.jpeg",
-    subject: "নেওকেটিনা এইকোর্নিয়াএ", slug: "ci-neochetina-eichhorniae", kind: 'image',
+    subject: "নেওকেটিনা এইকোর্নিয়াই", slug: "ci-neochetina-eichhorniae", kind: 'image',
     credit: "Sean Golden",
     source: "https://commons.wikimedia.org/wiki/File:Neochetina_eichhorniae_-_iNaturalist_406573377.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -32940,7 +33156,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Neogurelca_hyas_MHNT_CUT_2010_0_310_Phrae_Thailand_male.jpg/960px-Neogurelca_hyas_MHNT_CUT_2010_0_310_Phrae_Thailand_male.jpg",
-    subject: "এভেন-ব্যান্ডেড হ্যাওয়্ক্মথ", slug: "ci-neogurelca-hyas", kind: 'image',
+    subject: "এভেন-ব্যান্ডেড হকমথ", slug: "ci-neogurelca-hyas", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Neogurelca_hyas_MHNT_CUT_2010_0_310_Phrae_Thailand_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -33052,7 +33268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/BimbisaraOmeroda_292_1.jpg/960px-BimbisaraOmeroda_292_1.jpg",
-    subject: "ডিংি সেইলর", slug: "ci-neptis-omeroda", kind: 'image',
+    subject: "ডিঙ্গি সেইলর", slug: "ci-neptis-omeroda", kind: 'image',
     credit: "Frederic C. Moore (text); J N Fitch (art)",
     source: "https://commons.wikimedia.org/wiki/File:BimbisaraOmeroda_292_1.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -33084,7 +33300,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Neurobasis_chinensis_-_Hong_Kong.jpg/960px-Neurobasis_chinensis_-_Hong_Kong.jpg",
-    subject: "গ্রিন মেট্যাল্ওয়িং", slug: "ci-neurobasis-chinensis", kind: 'image',
+    subject: "গ্রিন মেটালউইং", slug: "ci-neurobasis-chinensis", kind: 'image',
     credit: "Charles Lam",
     source: "https://commons.wikimedia.org/wiki/File:Neurobasis_chinensis_-_Hong_Kong.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -33100,7 +33316,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Neurothemis_intermedia_male_2525.jpg/960px-Neurothemis_intermedia_male_2525.jpg",
-    subject: "প্যাড্ডিফিএল্ড পারাসল", slug: "ci-neurothemis-intermedia", kind: 'image',
+    subject: "প্যাডিফিল্ড প্যারাসল", slug: "ci-neurothemis-intermedia", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Neurothemis_intermedia_male_2525.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -33172,7 +33388,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Nola_pascua_-_sk2_-_752664533.jpeg/960px-Nola_pascua_-_sk2_-_752664533.jpeg",
-    subject: "নোলা পাস্কুআ", slug: "ci-nola-pascua", kind: 'image',
+    subject: "নোলা পাস্কুয়া", slug: "ci-nola-pascua", kind: 'image',
     credit: "sk2",
     source: "https://commons.wikimedia.org/wiki/File:Nola_pascua_-_sk2_-_752664533.jpeg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -33180,7 +33396,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/A53-20160424-018_%2828443442253%29.jpg/960px-A53-20160424-018_%2828443442253%29.jpg",
-    subject: "হেইরি রাইস কাটের্পিলার", slug: "ci-nola-taeniata", kind: 'image',
+    subject: "হেয়ারি রাইস ক্যাটারপিলার", slug: "ci-nola-taeniata", kind: 'image',
     credit: "Hsu Hong Lin from 南投縣集集鎮, 中華民國",
     source: "https://commons.wikimedia.org/wiki/File:A53-20160424-018_(28443442253).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -33188,7 +33404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/104328315/large.jpeg",
-    subject: "ম্যাং্রভ নমিঅ্যা", slug: "ci-nomia-lusoria", kind: 'image',
+    subject: "ম্যানগ্রোভ নোমিয়া", slug: "ci-nomia-lusoria", kind: 'image',
     credit: "Doreen",
     source: "https://www.inaturalist.org/observations/64852361",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -33196,7 +33412,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/614945525/large.jpg",
-    subject: "স্ট্রাইপড নমিঅ্যা", slug: "ci-nomia-strigata", kind: 'image',
+    subject: "স্ট্রাইপড নোমিয়া", slug: "ci-nomia-strigata", kind: 'image',
     credit: "Rainer Breitling",
     source: "https://www.inaturalist.org/observations/338185666",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -33244,7 +33460,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nyctemera_adversata.jpg/960px-Nyctemera_adversata.jpg",
-    subject: "ম্যার্ব্লেড হোয়াইট মথ", slug: "ci-nyctemera-adversata", kind: 'image',
+    subject: "মার্বেলড হোয়াইট মথ", slug: "ci-nyctemera-adversata", kind: 'image',
     credit: "Charles Lam",
     source: "https://commons.wikimedia.org/wiki/File:Nyctemera_adversata.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -33252,7 +33468,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/b4/Nyctemera_coleta_-_India.jpg",
-    subject: "ম্যার্ব্লেড হোয়াইট মথ (নিক্টেমেরা)", slug: "ci-nyctemera-coleta", kind: 'image',
+    subject: "মার্বেলড হোয়াইট মথ (নিক্টেমেরা)", slug: "ci-nyctemera-coleta", kind: 'image',
     credit: "Peter Smetacek",
     source: "https://commons.wikimedia.org/wiki/File:Nyctemera_coleta_-_India.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -33332,7 +33548,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/b4/OdontolabisCuveraJBNHS.jpg",
-    subject: "গল্ডেন স্ট্যাগ বিটল", slug: "ci-odontolabis-cuvera", kind: 'image',
+    subject: "গোল্ডেন স্ট্যাগ বিটল", slug: "ci-odontolabis-cuvera", kind: 'image',
     credit: "E P Stebbing (text) (1872–1960)",
     source: "https://commons.wikimedia.org/wiki/File:OdontolabisCuveraJBNHS.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -33364,7 +33580,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Inquilines_of_Odontotermes_formosanus.webp/960px-Inquilines_of_Odontotermes_formosanus.webp",
-    subject: "ব্ল্যাক-উইংড সাব্টের্রানিন টারমাইট", slug: "ci-odontotermes-formosanus", kind: 'image',
+    subject: "ব্ল্যাক-উইংড সাবটেরানিয়ান টারমাইট", slug: "ci-odontotermes-formosanus", kind: 'image',
     credit: "Natsumi Kanzaki, Wei-Ren Liang, Chun-I Chiu, Ching-Ting Yang, Yen-Ping Hsueh & Hou-Feng Li",
     source: "https://commons.wikimedia.org/wiki/File:Inquilines_of_Odontotermes_formosanus.webp",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -33388,7 +33604,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/V06-20140820-091_%2815486196877%29.jpg/960px-V06-20140820-091_%2815486196877%29.jpg",
-    subject: "বিন লিফ্রলার", slug: "ci-omiodes-diemenalis", kind: 'image',
+    subject: "বিন লিফরোলার", slug: "ci-omiodes-diemenalis", kind: 'image',
     credit: "Hsu Hong Lin from 南投縣集集鎮, 中華民國",
     source: "https://commons.wikimedia.org/wiki/File:V06-20140820-091_(15486196877).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -33396,7 +33612,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Omiodes_indicata.jpg/960px-Omiodes_indicata.jpg",
-    subject: "বিন-লিফ ওয়েব্ওয়র্ম মথ", slug: "ci-omiodes-indicata", kind: 'image',
+    subject: "বিন-লিফ ওয়েবওয়ার্ম মথ", slug: "ci-omiodes-indicata", kind: 'image',
     credit: "Donald Hobern",
     source: "https://commons.wikimedia.org/wiki/File:Omiodes_indicata.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -33436,7 +33652,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0f/Ophiomyia_lantanae_from_CSIRO.jpg",
-    subject: "ওফিয়োমিইআ লান্টানি", slug: "ci-ophiomyia-lantanae", kind: 'image',
+    subject: "ওফিয়োমিয়া লান্টানাই", slug: "ci-ophiomyia-lantanae", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Ophiomyia_lantanae_from_CSIRO.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -33444,7 +33660,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Ophiomyia_phaseoli_male.jpg",
-    subject: "ওফিয়োমিইআ ফাসেওলি", slug: "ci-ophiomyia-phaseoli", kind: 'image',
+    subject: "ওফিয়োমিয়া ফাসেওলি", slug: "ci-ophiomyia-phaseoli", kind: 'image',
     credit: "Lonsdale O, Murphy ST, Scheffer SJ",
     source: "https://commons.wikimedia.org/wiki/File:Ophiomyia_phaseoli_male.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -33524,7 +33740,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Orgyia_australis.jpg/960px-Orgyia_australis.jpg",
-    subject: "ওর্গিইআ অস্ট্রালিস", slug: "ci-orgyia-australis", kind: 'image',
+    subject: "ওর্গিয়া অস্ট্রালিস", slug: "ci-orgyia-australis", kind: 'image',
     credit: "Richard Fuller",
     source: "https://commons.wikimedia.org/wiki/File:Orgyia_australis.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -33572,7 +33788,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Brown-backed_Red_Marsh_Hawk_Orthetrum_chrysis_in_love_by_Kadavoor.jpg/960px-Brown-backed_Red_Marsh_Hawk_Orthetrum_chrysis_in_love_by_Kadavoor.jpg",
-    subject: "ব্রাউন-ব্যাকেড রেড মার্শ হক", slug: "ci-orthetrum-chrysis", kind: 'image',
+    subject: "ব্রাউন-ব্যাকড রেড মার্শ হক", slug: "ci-orthetrum-chrysis", kind: 'image',
     credit: "Jeevan Jose, Kerala, India",
     source: "https://commons.wikimedia.org/wiki/File:Brown-backed_Red_Marsh_Hawk_Orthetrum_chrysis_in_love_by_Kadavoor.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -33588,7 +33804,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Tri-coloured_Marsh_Hawk_Orthetrum_luzonicum_Female_by_kadavoor.JPG/960px-Tri-coloured_Marsh_Hawk_Orthetrum_luzonicum_Female_by_kadavoor.JPG",
-    subject: "স্লেন্ডার ব্লু স্কিম্মার", slug: "ci-orthetrum-luzonicum", kind: 'image',
+    subject: "স্লেন্ডার ব্লু স্কিমার", slug: "ci-orthetrum-luzonicum", kind: 'image',
     credit: "Jeevan Jose, Kerala, India",
     source: "https://commons.wikimedia.org/wiki/File:Tri-coloured_Marsh_Hawk_Orthetrum_luzonicum_Female_by_kadavoor.JPG",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -33644,7 +33860,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Oryctes_rhinoceros_197671744.jpg/960px-Oryctes_rhinoceros_197671744.jpg",
-    subject: "কোকোনাট র্হিনসেরস বিটল", slug: "ci-oryctes-rhinoceros", kind: 'image',
+    subject: "কোকোনাট রাইনোসেরোস বিটল", slug: "ci-oryctes-rhinoceros", kind: 'image',
     credit: "Philipp Hoenle",
     source: "https://commons.wikimedia.org/wiki/File:Oryctes_rhinoceros_197671744.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -33676,7 +33892,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Oxya_hyla_male.jpg/960px-Oxya_hyla_male.jpg",
-    subject: "স্পিন-নীড গ্রাসহপার", slug: "ci-oxya-hyla", kind: 'image',
+    subject: "স্পিন-নিড গ্রাসহপার", slug: "ci-oxya-hyla", kind: 'image',
     credit: "ChriKo",
     source: "https://commons.wikimedia.org/wiki/File:Oxya_hyla_male.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -33684,7 +33900,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/618837116/large.jpg",
-    subject: "ওক্সিআ ইন্ট্রিকাটা", slug: "ci-oxya-intricata", kind: 'image',
+    subject: "ওক্সিয়া ইন্ট্রিকাটা", slug: "ci-oxya-intricata", kind: 'image',
     credit: "Ong Jyh Seng",
     source: "https://www.inaturalist.org/observations/340104169",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -33692,7 +33908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lygaeidae_-_Oxycarenus_hyalinipennis.JPG/960px-Lygaeidae_-_Oxycarenus_hyalinipennis.JPG",
-    subject: "ওক্সিকারেনুস হিআলিনিপেনিস", slug: "ci-oxycarenus-hyalinipennis", kind: 'image',
+    subject: "ওক্সিকারেনুস হায়ালিনিপেনিস", slug: "ci-oxycarenus-hyalinipennis", kind: 'image',
     credit: "Hectonichus",
     source: "https://commons.wikimedia.org/wiki/File:Lygaeidae_-_Oxycarenus_hyalinipennis.JPG",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -33708,7 +33924,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Cow_bug_%28Oxyrachis_tarandus%29_P_20170605_135109.jpg/960px-Cow_bug_%28Oxyrachis_tarandus%29_P_20170605_135109.jpg",
-    subject: "ওক্সির্হাকিস টারান্ডা", slug: "ci-oxyrhachis-taranda", kind: 'image',
+    subject: "ওক্সিরাকিস টারান্ডা", slug: "ci-oxyrhachis-taranda", kind: 'image',
     credit: "Manojk",
     source: "https://commons.wikimedia.org/wiki/File:Cow_bug_(Oxyrachis_tarandus)_P_20170605_135109.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -33716,7 +33932,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/a/aa/Pachliopta_hector.jpg",
-    subject: "ক্রিম্সন রোজ সোয়ালোটেইল", slug: "ci-pachliopta-hector", kind: 'image',
+    subject: "ক্রিমসন রোজ সোয়ালোটেইল", slug: "ci-pachliopta-hector", kind: 'image',
     credit: "Wikimedia Commons (লেখক উল্লেখ নেই)",
     source: "https://commons.wikimedia.org/wiki/File:Pachliopta_hector.jpg",
     license: "CC BY 2.5", licenseUrl: "https://creativecommons.org/licenses/by/2.5", verified: true,
@@ -33772,7 +33988,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Blue-tailed_Yellow_Skimmer_Palpopleura_sexmaculata.jpg/960px-Blue-tailed_Yellow_Skimmer_Palpopleura_sexmaculata.jpg",
-    subject: "এশিয়ান ওয়িডো", slug: "ci-palpopleura-sexmaculata", kind: 'image',
+    subject: "এশিয়ান উইডো", slug: "ci-palpopleura-sexmaculata", kind: 'image',
     credit: "PJeganathan",
     source: "https://commons.wikimedia.org/wiki/File:Blue-tailed_Yellow_Skimmer_Palpopleura_sexmaculata.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -33820,7 +34036,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/RahindaParaka_302_2.jpg/960px-RahindaParaka_302_2.jpg",
-    subject: "পের্যাক ল্যাস্কার", slug: "ci-pantoporia-paraka", kind: 'image',
+    subject: "পেরাক লাস্কার", slug: "ci-pantoporia-paraka", kind: 'image',
     credit: "Frederic Moore (text); J. N. Fitch (art)",
     source: "https://commons.wikimedia.org/wiki/File:RahindaParaka_302_2.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -33900,7 +34116,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Dusky_Lily_Squatter_%28Paracercion_calamorum%29_male_%2843933236144%29.jpg/960px-Dusky_Lily_Squatter_%28Paracercion_calamorum%29_male_%2843933236144%29.jpg",
-    subject: "ডাস্কি লিলিস্কোয়্যাট্টার", slug: "ci-paracercion-calamorum", kind: 'image',
+    subject: "ডাস্কি লিলিস্কোয়াটার", slug: "ci-paracercion-calamorum", kind: 'image',
     credit: "Rison Thumboor from Thrissur, India",
     source: "https://commons.wikimedia.org/wiki/File:Dusky_Lily_Squatter_(Paracercion_calamorum)_male_(43933236144).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -33908,7 +34124,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Paracercion_malayanum_lateral_view.jpg/960px-Paracercion_malayanum_lateral_view.jpg",
-    subject: "ইস্টের্ন লিলিস্কোয়্যাট্টার", slug: "ci-paracercion-melanotum", kind: 'image',
+    subject: "ইস্টার্ন লিলিস্কোয়াটার", slug: "ci-paracercion-melanotum", kind: 'image',
     credit: "Balanthumbi",
     source: "https://commons.wikimedia.org/wiki/File:Paracercion_malayanum_lateral_view.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -33948,7 +34164,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Paragomphus_lineatus_male_2_by_kadavoor.jpg/960px-Paragomphus_lineatus_male_2_by_kadavoor.jpg",
-    subject: "লিনেড হুক্টেইল", slug: "ci-paragomphus-lineatus", kind: 'image',
+    subject: "লিনেড হুকটেইল", slug: "ci-paragomphus-lineatus", kind: 'image',
     credit: "Jeevan Jose, Kerala, India",
     source: "https://commons.wikimedia.org/wiki/File:Paragomphus_lineatus_male_2_by_kadavoor.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -34004,7 +34220,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Arapoynx_sp_%28Crambidae_Acentropinae%29DSC_6074.jpg/960px-Arapoynx_sp_%28Crambidae_Acentropinae%29DSC_6074.jpg",
-    subject: "হাইড্রিলা লিফ্কাট্টার মথ", slug: "ci-parapoynx-diminutalis", kind: 'image',
+    subject: "হাইড্রিলা লিফকাটার মথ", slug: "ci-parapoynx-diminutalis", kind: 'image',
     credit: "Ravi Vaidyanathan",
     source: "https://commons.wikimedia.org/wiki/File:Arapoynx_sp_(Crambidae_Acentropinae)DSC_6074.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -34012,7 +34228,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Crambid_Moth_%28Parapoynx_fluctuosalis%3F_Acentropinae%29_%288247582696%29.jpg/960px-Crambid_Moth_%28Parapoynx_fluctuosalis%3F_Acentropinae%29_%288247582696%29.jpg",
-    subject: "ওয়াভেড চিনা-ম্যার্ক", slug: "ci-parapoynx-fluctuosalis", kind: 'image',
+    subject: "ওয়াভেড চায়না-মার্ক", slug: "ci-parapoynx-fluctuosalis", kind: 'image',
     credit: "gailhampshire from Cradley, Malvern, U.K",
     source: "https://commons.wikimedia.org/wiki/File:Crambid_Moth_(Parapoynx_fluctuosalis%3F_Acentropinae)_(8247582696).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -34020,7 +34236,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Parapoynx_stagnalis_%28Zeller%2C_1852%29_Crambidae%2C_Acentropinae_%288240305369%29.jpg/960px-Parapoynx_stagnalis_%28Zeller%2C_1852%29_Crambidae%2C_Acentropinae_%288240305369%29.jpg",
-    subject: "রাইস ক্যাস বিরার", slug: "ci-parapoynx-stagnalis", kind: 'image',
+    subject: "রাইস কেস বেয়ারার", slug: "ci-parapoynx-stagnalis", kind: 'image',
     credit: "gailhampshire from Cradley, Malvern, U.K",
     source: "https://commons.wikimedia.org/wiki/File:Parapoynx_stagnalis_(Zeller,_1852)_Crambidae,_Acentropinae_(8240305369).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -34028,7 +34244,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Larva_of_Parasa_lepida.jpg/960px-Larva_of_Parasa_lepida.jpg",
-    subject: "ব্লু-স্ট্রাইপড নেট্টল গ্রাব", slug: "ci-parasa-lepida", kind: 'image',
+    subject: "ব্লু-স্ট্রাইপড নেটল গ্রাব", slug: "ci-parasa-lepida", kind: 'image',
     credit: "池田正樹 Masaki Ikeda",
     source: "https://commons.wikimedia.org/wiki/File:Larva_of_Parasa_lepida.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -34052,7 +34268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/c7/TatisiaKanwa258_2b.jpg",
-    subject: "ডট্-ড্যাশ-সার্জেন্ট", slug: "ci-parathyma-kanwa", kind: 'image',
+    subject: "ডট-ড্যাশ-সার্জেন্ট", slug: "ci-parathyma-kanwa", kind: 'image',
     credit: "Frederic Moore",
     source: "https://commons.wikimedia.org/wiki/File:TatisiaKanwa258_2b.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -34108,7 +34324,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Paratrechina_longicornis_casent0134863_profile_1.jpg/960px-Paratrechina_longicornis_casent0134863_profile_1.jpg",
-    subject: "লংহর্ন ক্র্যাজি অ্যান্ট", slug: "ci-paratrechina-longicornis", kind: 'image',
+    subject: "লংহর্ন ক্রেজি অ্যান্ট", slug: "ci-paratrechina-longicornis", kind: 'image',
     credit: "Erin Prado",
     source: "https://commons.wikimedia.org/wiki/File:Paratrechina_longicornis_casent0134863_profile_1.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -34121,6 +34337,14 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
     source: "https://commons.wikimedia.org/wiki/File:Paratrechina_madagascarensis_casent0075975_dorsal_1.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+  },
+  {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/616108845/large.jpg",
+    subject: "পারাক্সেনোয়াক্রিয়া স্পিনোসা", slug: "ci-paraxenoacria-spinosa", kind: 'image',
+    credit: "Cheryl Stinchcomb",
+    source: "https://www.inaturalist.org/observations/338739725",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, Wiang Kosai National Park, Phrae, Thailand, 2026-02-13) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Pareronia_anais_-_iNaturalist_319789288.jpeg/960px-Pareronia_anais_-_iNaturalist_319789288.jpeg",
@@ -34148,7 +34372,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Closed_wing_bird_dropping_puddling_activity_of_Parnara_apostata_%28Snellen%2C_1880%29_%E2%80%93_Dark_Straight_Swift_WLB_DSC_8896.jpg/960px-Closed_wing_bird_dropping_puddling_activity_of_Parnara_apostata_%28Snellen%2C_1880%29_%E2%80%93_Dark_Straight_Swift_WLB_DSC_8896.jpg",
-    subject: "ডার্ক স্ট্রেইগ্ট সুইফট", slug: "ci-parnara-apostata", kind: 'image',
+    subject: "ডার্ক স্ট্রেইট সুইফট", slug: "ci-parnara-apostata", kind: 'image',
     credit: "Rijuroy89",
     source: "https://commons.wikimedia.org/wiki/File:Closed_wing_bird_dropping_puddling_activity_of_Parnara_apostata_(Snellen,_1880)_%E2%80%93_Dark_Straight_Swift_WLB_DSC_8896.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -34164,7 +34388,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Parnara.guttata.jpg/960px-Parnara.guttata.jpg",
-    subject: "কমন স্ট্রেইগ্ট সুইফট", slug: "ci-parnara-guttata", kind: 'image',
+    subject: "কমন স্ট্রেইট সুইফট", slug: "ci-parnara-guttata", kind: 'image',
     credit: "kumon from unknown",
     source: "https://commons.wikimedia.org/wiki/File:Parnara.guttata.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -34172,7 +34396,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/1/15/African_Straight_Swift_%28Parnara_bada%29_in_Vanasthalipuram%2C_Hyderabad%2C_AP_W_IMG_9229.jpg",
-    subject: "অরিএন্ট্যাল স্ট্রেইগ্ট সুইফট", slug: "ci-parnara-naso", kind: 'image',
+    subject: "ওরিয়েন্টাল স্ট্রেইট সুইফট", slug: "ci-parnara-naso", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:African_Straight_Swift_(Parnara_bada)_in_Vanasthalipuram,_Hyderabad,_AP_W_IMG_9229.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -34220,7 +34444,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Conjoined_Swift_%28Pelopidas_conjuncta%29.jpg",
-    subject: "কন্জইনেড সুইফট", slug: "ci-pelopidas-conjuncta", kind: 'image',
+    subject: "কনজয়েন্ড সুইফট", slug: "ci-pelopidas-conjuncta", kind: 'image',
     credit: "Dr. Raju Kasambe",
     source: "https://commons.wikimedia.org/wiki/File:Conjoined_Swift_(Pelopidas_conjuncta).jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -34292,7 +34516,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Pergesa_acteus_MHNT_CUT_2010_0_358_Padang_Bovenlanden%2C_Sumatra%2C_Indonesie%2C_male.jpg/960px-Pergesa_acteus_MHNT_CUT_2010_0_358_Padang_Bovenlanden%2C_Sumatra%2C_Indonesie%2C_male.jpg",
-    subject: "গ্রিন পের্গেসা হ্যাওয়্ক্মথ", slug: "ci-pergesa-acteus", kind: 'image',
+    subject: "গ্রিন পের্গেসা হকমথ", slug: "ci-pergesa-acteus", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Pergesa_acteus_MHNT_CUT_2010_0_358_Padang_Bovenlanden,_Sumatra,_Indonesie,_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -34300,7 +34524,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Pericyma_cruegeri_%2827878064741%29.jpg/960px-Pericyma_cruegeri_%2827878064741%29.jpg",
-    subject: "পইনসিঅ্যানা লুপার", slug: "ci-pericyma-cruegeri", kind: 'image',
+    subject: "পয়েনসিয়ানা লুপার", slug: "ci-pericyma-cruegeri", kind: 'image',
     credit: "LiCheng Shih",
     source: "https://commons.wikimedia.org/wiki/File:Pericyma_cruegeri_(27878064741).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -34308,7 +34532,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/a/aa/Peridrome_orbicularis%2C_female_%28Noctuidae_Aganainae%29.jpg",
-    subject: "ব্রঅ্যাড-উইংড টাইগার মথ", slug: "ci-peridrome-orbicularis", kind: 'image',
+    subject: "ব্রড-উইংড টাইগার মথ", slug: "ci-peridrome-orbicularis", kind: 'image',
     credit: "Alexey",
     source: "https://commons.wikimedia.org/wiki/File:Peridrome_orbicularis,_female_(Noctuidae_Aganainae).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -34316,7 +34540,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Perina_nuda_%28male%29_%2816761358089%29.jpg/960px-Perina_nuda_%28male%29_%2816761358089%29.jpg",
-    subject: "ব্যানিঅ্যান টাসক মথ", slug: "ci-perina-nuda", kind: 'image',
+    subject: "ব্যানিয়ান টাসক মথ", slug: "ci-perina-nuda", kind: 'image',
     credit: "Pavel Kirillov from St.Petersburg, Russia",
     source: "https://commons.wikimedia.org/wiki/File:Perina_nuda_(male)_(16761358089).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -34324,7 +34548,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Periplaneta_autralasiae_0004_L.D.jpg/960px-Periplaneta_autralasiae_0004_L.D.jpg",
-    subject: "পেরিপ্লানেটা অস্ট্রালাসিয়াএ", slug: "ci-periplaneta-australasiae", kind: 'image',
+    subject: "পেরিপ্লানেটা অস্ট্রালাসিয়াই", slug: "ci-periplaneta-australasiae", kind: 'image',
     credit: "Acrocynus",
     source: "https://commons.wikimedia.org/wiki/File:Periplaneta_autralasiae_0004_L.D.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -34420,7 +34644,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/f9/Phereoeca_uterella.jpg",
-    subject: "হাউসেহল্ড কাসেবিরার", slug: "ci-phereoeca-uterella", kind: 'image',
+    subject: "হাউসহোল্ড কেসবেয়ারার", slug: "ci-phereoeca-uterella", kind: 'image',
     credit: "Dendroica cerulea",
     source: "https://commons.wikimedia.org/wiki/File:Phereoeca_uterella.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -34460,7 +34684,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Phlaeoba_infumata_Brunner_von_Wattenwyl%2C_1893.jpg/960px-Phlaeoba_infumata_Brunner_von_Wattenwyl%2C_1893.jpg",
-    subject: "সিলেন্ট স্ল্যান্ট-ফাসেড গ্রাসহপার", slug: "ci-phlaeoba-infumata", kind: 'image',
+    subject: "সিলেন্ট স্ল্যান্ট-ফেসড গ্রাসহপার", slug: "ci-phlaeoba-infumata", kind: 'image',
     credit: "Trunggrasshopper",
     source: "https://commons.wikimedia.org/wiki/File:Phlaeoba_infumata_Brunner_von_Wattenwyl,_1893.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -34516,7 +34740,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Physiphora.alceae.jpg",
-    subject: "ফিসিফোরা আলসেয়াএ", slug: "ci-physiphora-alceae", kind: 'image',
+    subject: "ফিসিফোরা আলসেয়াই", slug: "ci-physiphora-alceae", kind: 'image',
     credit: "James K. Lindsey",
     source: "https://commons.wikimedia.org/wiki/File:Physiphora.alceae.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -34532,7 +34756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Physopelta_gutta_%285460690315%29.jpg/960px-Physopelta_gutta_%285460690315%29.jpg",
-    subject: "গাট্টা বাগ", slug: "ci-physopelta-gutta", kind: 'image',
+    subject: "গাটা বাগ", slug: "ci-physopelta-gutta", kind: 'image',
     credit: "John Tann from Sydney, Australia",
     source: "https://commons.wikimedia.org/wiki/File:Physopelta_gutta_(5460690315).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -34660,7 +34884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Pirdana_hyela_rudolphii.JPG/960px-Pirdana_hyela_rudolphii.JPG",
-    subject: "গ্রিন-স্ট্রাইপড প্যাল্মার", slug: "ci-pirdana-hyela", kind: 'image',
+    subject: "গ্রিন-স্ট্রাইপড পামার", slug: "ci-pirdana-hyela", kind: 'image',
     credit: "A.S.Kono",
     source: "https://commons.wikimedia.org/wiki/File:Pirdana_hyela_rudolphii.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -34676,7 +34900,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Plagionotus_arcuatus_side2.jpg/960px-Plagionotus_arcuatus_side2.jpg",
-    subject: "প্লাগিয়োনোটুস আর্কুআটুস", slug: "ci-plagionotus-arcuatus", kind: 'image',
+    subject: "প্লাগিয়োনোটুস আর্কুয়াটুস", slug: "ci-plagionotus-arcuatus", kind: 'image',
     credit: "Siga",
     source: "https://commons.wikimedia.org/wiki/File:Plagionotus_arcuatus_side2.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -34740,7 +34964,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Plutella.xylostella.7383.jpg/960px-Plutella.xylostella.7383.jpg",
-    subject: "ডিঅ্যামন্ড্ব্যাক মথ", slug: "ci-plutella-xylostella", kind: 'image',
+    subject: "ডায়মন্ডব্যাক মথ", slug: "ci-plutella-xylostella", kind: 'image',
     credit: "Please report references to olei@despammed.com .",
     source: "https://commons.wikimedia.org/wiki/File:Plutella.xylostella.7383.jpg",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -34756,7 +34980,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Podontia_quatuordecimpunctata_%28Linnaeus%2C_1767%29_Chrysomelidae_%2816098559797%29.jpg",
-    subject: "সিনেগুএল্যাস লিফ বিটল", slug: "ci-podontia-quatuordecimpunctata", kind: 'image',
+    subject: "সিনেগুয়েলাস লিফ বিটল", slug: "ci-podontia-quatuordecimpunctata", kind: 'image',
     credit: "Len Worthington",
     source: "https://commons.wikimedia.org/wiki/File:Podontia_quatuordecimpunctata_(Linnaeus,_1767)_Chrysomelidae_(16098559797).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -34844,7 +35068,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Yellow_paper_wasp_%28Polistes_olivaceus%29_Rarotonga.jpg/960px-Yellow_paper_wasp_%28Polistes_olivaceus%29_Rarotonga.jpg",
-    subject: "ইয়েলো অরিএন্ট্যাল প্যাপার ওয়াস্প", slug: "ci-polistes-olivaceus", kind: 'image',
+    subject: "ইয়েলো ওরিয়েন্টাল পেপার ওয়াস্প", slug: "ci-polistes-olivaceus", kind: 'image',
     credit: "Charles J. Sharp",
     source: "https://commons.wikimedia.org/wiki/File:Yellow_paper_wasp_(Polistes_olivaceus)_Rarotonga.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -34852,7 +35076,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Polistes_sagittarius_129010067.jpg/960px-Polistes_sagittarius_129010067.jpg",
-    subject: "ব্যান্ডেড প্যাপার ওয়াস্প", slug: "ci-polistes-sagittarius", kind: 'image',
+    subject: "ব্যান্ডেড পেপার ওয়াস্প", slug: "ci-polistes-sagittarius", kind: 'image',
     credit: "ian_dugdale",
     source: "https://commons.wikimedia.org/wiki/File:Polistes_sagittarius_129010067.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -34860,7 +35084,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Polistes_stigma_prey_sec.jpg",
-    subject: "ট্রপিক্যাল প্যাপার ওয়াস্প", slug: "ci-polistes-stigma", kind: 'image',
+    subject: "ট্রপিক্যাল পেপার ওয়াস্প", slug: "ci-polistes-stigma", kind: 'image',
     credit: "School of Ecology and Conservation",
     source: "https://commons.wikimedia.org/wiki/File:Polistes_stigma_prey_sec.jpg",
     license: "CC BY 2.5", licenseUrl: "https://creativecommons.org/licenses/by/2.5", verified: true,
@@ -34868,7 +35092,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Polistes_wattii_160452822.jpg/960px-Polistes_wattii_160452822.jpg",
-    subject: "অ্যারাবিঅ্যান প্যাপার ওয়াস্প", slug: "ci-polistes-wattii", kind: 'image',
+    subject: "অ্যারাবিয়ান পেপার ওয়াস্প", slug: "ci-polistes-wattii", kind: 'image',
     credit: "Hopeland",
     source: "https://commons.wikimedia.org/wiki/File:Polistes_wattii_160452822.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -34876,7 +35100,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Polydictya_basalis_TPopp.jpg/960px-Polydictya_basalis_TPopp.jpg",
-    subject: "পোলিডিক্টিআ বাসালিস", slug: "ci-polydictya-basalis", kind: 'image',
+    subject: "পোলিডিক্টিয়া বাসালিস", slug: "ci-polydictya-basalis", kind: 'image',
     credit: "Tanja Popp",
     source: "https://commons.wikimedia.org/wiki/File:Polydictya_basalis_TPopp.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -34892,7 +35116,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Polyrhachis_bicolor.jpg/960px-Polyrhachis_bicolor.jpg",
-    subject: "পোলির্হাকিস বিকোলোর", slug: "ci-polyrhachis-bicolor", kind: 'image',
+    subject: "পোলিরাকিস বিকোলোর", slug: "ci-polyrhachis-bicolor", kind: 'image',
     credit: "Jonghyun Park",
     source: "https://commons.wikimedia.org/wiki/File:Polyrhachis_bicolor.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -34900,7 +35124,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Polyrhachis_laevissima.jpg/960px-Polyrhachis_laevissima.jpg",
-    subject: "পোলির্হাকিস লিভিসিমা", slug: "ci-polyrhachis-laevissima", kind: 'image',
+    subject: "পোলিরাকিস লিভিসিমা", slug: "ci-polyrhachis-laevissima", kind: 'image',
     credit: "portioid",
     source: "https://commons.wikimedia.org/wiki/File:Polyrhachis_laevissima.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -34996,7 +35220,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Tufted_White_Royal_Pratapa_deva_Pelhar_IMG_3821_%286%29.JPG/960px-Tufted_White_Royal_Pratapa_deva_Pelhar_IMG_3821_%286%29.JPG",
-    subject: "হোয়াইট রয়অ্যাল", slug: "ci-pratapa-deva", kind: 'image',
+    subject: "হোয়াইট রয়্যাল", slug: "ci-pratapa-deva", kind: 'image',
     credit: "Dr. Raju Kasambe",
     source: "https://commons.wikimedia.org/wiki/File:Tufted_White_Royal_Pratapa_deva_Pelhar_IMG_3821_(6).JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -35004,7 +35228,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Prioneris_philonome_3.jpg/960px-Prioneris_philonome_3.jpg",
-    subject: "রেড্স্পট স্যাওয়্টুথ", slug: "ci-prioneris-philonome", kind: 'image',
+    subject: "রেডস্পট স-টুথ", slug: "ci-prioneris-philonome", kind: 'image',
     credit: "Zleng",
     source: "https://commons.wikimedia.org/wiki/File:Prioneris_philonome_3.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -35036,7 +35260,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Prodasineura_laidlawii_-_iNaturalist_365618344.jpeg/960px-Prodasineura_laidlawii_-_iNaturalist_365618344.jpeg",
-    subject: "লেইড্লাওয়্স থ্রিড্টেইল", slug: "ci-prodasineura-laidlawii", kind: 'image',
+    subject: "লেইড্ল্যাওয়স থ্রেডটেইল", slug: "ci-prodasineura-laidlawii", kind: 'image',
     credit: "Cheryl Stinchcomb",
     source: "https://commons.wikimedia.org/wiki/File:Prodasineura_laidlawii_-_iNaturalist_365618344.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -35148,7 +35372,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Provespa_barthelemyi_%286799581941%29.jpg",
-    subject: "ব্যার্থেলেমিস নিগ্ট হর্নেট", slug: "ci-provespa-barthelemyi", kind: 'image',
+    subject: "ব্যার্থেলেমিস নাইট হর্নেট", slug: "ci-provespa-barthelemyi", kind: 'image',
     credit: "Len Worthington",
     source: "https://commons.wikimedia.org/wiki/File:Provespa_barthelemyi_(6799581941).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -35156,7 +35380,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/767623694/large.jpg",
-    subject: "প্সেক্ট্রা ইনিকোয়া", slug: "ci-psectra-iniqua", kind: 'image',
+    subject: "সেক্ট্রা ইনিকোয়া", slug: "ci-psectra-iniqua", kind: 'image',
     credit: "Siya ul haque",
     source: "https://www.inaturalist.org/observations/416783612",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -35180,7 +35404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Saffron-faced_Blue_Dart_%28Pseudagrion_rubriceps%29_W_IMG_0876.jpg",
-    subject: "অরেঞ্জ-ফাসেড স্প্রিট", slug: "ci-pseudagrion-rubriceps", kind: 'image',
+    subject: "অরেঞ্জ-ফেসড স্প্রিট", slug: "ci-pseudagrion-rubriceps", kind: 'image',
     credit: "J.M.Garg",
     source: "https://commons.wikimedia.org/wiki/File:Saffron-faced_Blue_Dart_(Pseudagrion_rubriceps)_W_IMG_0876.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -35188,7 +35412,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Pseudapis_Oxybeloides.jpg/960px-Pseudapis_Oxybeloides.jpg",
-    subject: "ইন্ডিয়ান এপাউলেট্ট-নমিঅ্যা", slug: "ci-pseudapis-oxybeloides", kind: 'image',
+    subject: "ইন্ডিয়ান এপাউলেট্ট-নোমিয়া", slug: "ci-pseudapis-oxybeloides", kind: 'image',
     credit: "WandererAmod",
     source: "https://commons.wikimedia.org/wiki/File:Pseudapis_Oxybeloides.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35196,7 +35420,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/463611421/large.jpeg",
-    subject: "প্সিউড্ক্রাস্পেডিয়া পুন্ক্টাটা", slug: "ci-pseudcraspedia-punctata", kind: 'image',
+    subject: "সিউড্ক্রাস্পেডিয়া পুন্ক্টাটা", slug: "ci-pseudcraspedia-punctata", kind: 'image',
     credit: "Matteo Bellucci",
     source: "https://www.inaturalist.org/observations/258406610",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -35212,7 +35436,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Pseudoanthidium_orientale_-_bernhard_hiller_-_608572866.jpeg/960px-Pseudoanthidium_orientale_-_bernhard_hiller_-_608572866.jpeg",
-    subject: "প্সিউডোআন্তিডিয়ুম ওরিয়েন্টালে", slug: "ci-pseudoanthidium-orientale", kind: 'image',
+    subject: "সিউডোয়ান্তিডিয়ুম ওরিয়েন্টালে", slug: "ci-pseudoanthidium-orientale", kind: 'image',
     credit: "bernhard_hiller",
     source: "https://commons.wikimedia.org/wiki/File:Pseudoanthidium_orientale_-_bernhard_hiller_-_608572866.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -35220,7 +35444,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Pseudoblabes_oophora_-_sk2_-_531164433.jpeg/960px-Pseudoblabes_oophora_-_sk2_-_531164433.jpeg",
-    subject: "প্সিউডোব্লাবেস ওফোরা", slug: "ci-pseudoblabes-oophora", kind: 'image',
+    subject: "সিউডোব্লাবেস ওফোরা", slug: "ci-pseudoblabes-oophora", kind: 'image',
     credit: "sk2",
     source: "https://commons.wikimedia.org/wiki/File:Pseudoblabes_oophora_-_sk2_-_531164433.jpeg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35228,7 +35452,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/08280aef-a0be-4d33-ad9c-d9ee62c8712d",
-    subject: "প্সিউডোকোকুস সাকারিকোলা", slug: "ci-pseudococcus-saccharicola", kind: 'image',
+    subject: "সিউডোকোকুস সাকারিকোলা", slug: "ci-pseudococcus-saccharicola", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/2446330042",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -35244,7 +35468,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/8c/Copera_ciliata_%28Selys%2C_1863%29_female_%2823352866393%29.jpg",
-    subject: "ব্ল্যাক-নীড ফিথের্লেগ", slug: "ci-pseudocopera-ciliata", kind: 'image',
+    subject: "ব্ল্যাক-নিড ফেদারলেগ", slug: "ci-pseudocopera-ciliata", kind: 'image',
     credit: "Len Worthington",
     source: "https://commons.wikimedia.org/wiki/File:Copera_ciliata_(Selys,_1863)_female_(23352866393).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -35252,7 +35476,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/3/35/Bhutanant.jpg",
-    subject: "প্সিউডোনেওপোনেরা রুফিপেস", slug: "ci-pseudoneoponera-rufipes", kind: 'image',
+    subject: "সিউডোনেওপোনেরা রুফিপেস", slug: "ci-pseudoneoponera-rufipes", kind: 'image',
     credit: "L. Shyamal",
     source: "https://commons.wikimedia.org/wiki/File:Bhutanant.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -35260,7 +35484,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Pseudopachybrachius_guttus_-_inat_24691695.jpg/960px-Pseudopachybrachius_guttus_-_inat_24691695.jpg",
-    subject: "প্সিউডোপাকিব্রাকিয়ুস গুটুস", slug: "ci-pseudopachybrachius-guttus", kind: 'image',
+    subject: "সিউডোপাকিব্রাকিয়ুস গুটুস", slug: "ci-pseudopachybrachius-guttus", kind: 'image',
     credit: "AnnLazaro Depicted place: Oak Street, Cebu City, Cebu, PH ( 10°24′13″N 123°55′04″E ﻿ / ﻿ 10.4036466667°N 123.9177583333°E ﻿ / 10.4036466667; 123.9177583333 )",
     source: "https://commons.wikimedia.org/wiki/File:Pseudopachybrachius_guttus_-_inat_24691695.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35268,7 +35492,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/0f5210c3-b647-42bb-be01-ae053bb75c5c",
-    subject: "প্সিউডোফাকোপ্টেরোন টুবের্কুলাটুম", slug: "ci-pseudophacopteron-tuberculatum", kind: 'image',
+    subject: "সিউডোফাকোপ্টেরোন টুবের্কুলাটুম", slug: "ci-pseudophacopteron-tuberculatum", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1919891751",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -35276,7 +35500,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Giant_false-leaf_katydid_%28Pseudophyllus_titan%29_female_Pak_Long.jpg/960px-Giant_false-leaf_katydid_%28Pseudophyllus_titan%29_female_Pak_Long.jpg",
-    subject: "জায়ান্ট ফ্যাল্স-লিফ ক্যাটিডিড", slug: "ci-pseudophyllus-titan", kind: 'image',
+    subject: "জায়ান্ট ফলস-লিফ ক্যাটিডিড", slug: "ci-pseudophyllus-titan", kind: 'image',
     credit: "Charles J. Sharp",
     source: "https://commons.wikimedia.org/wiki/File:Giant_false-leaf_katydid_(Pseudophyllus_titan)_female_Pak_Long.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35300,7 +35524,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Psichotoe_duvaucelii_%2810.3897-BDJ.9.e73997%29_Figure_11c.jpg/960px-Psichotoe_duvaucelii_%2810.3897-BDJ.9.e73997%29_Figure_11c.jpg",
-    subject: "প্সিকোটি ডুভৌসেলি", slug: "ci-psichotoe-duvauceli", kind: 'image',
+    subject: "সিকোটি ডুভৌসেলি", slug: "ci-psichotoe-duvauceli", kind: 'image',
     credit: "Komal et al. (2021)",
     source: "https://commons.wikimedia.org/wiki/File:Psichotoe_duvaucelii_(10.3897-BDJ.9.e73997)_Figure_11c.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -35308,7 +35532,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Psilogramma_increta_MHNT_CUT_2010_0_344_Ban_Kheum_Laos_female.jpg/960px-Psilogramma_increta_MHNT_CUT_2010_0_344_Ban_Kheum_Laos_female.jpg",
-    subject: "প্লেইন গ্রে হ্যাওয়্ক্মথ", slug: "ci-psilogramma-increta", kind: 'image',
+    subject: "প্লেইন গ্রে হকমথ", slug: "ci-psilogramma-increta", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Psilogramma_increta_MHNT_CUT_2010_0_344_Ban_Kheum_Laos_female.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35316,7 +35540,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Psimada_quadripennis_%28Noctuidae_Catocalinae%29.jpg/960px-Psimada_quadripennis_%28Noctuidae_Catocalinae%29.jpg",
-    subject: "প্সিমাডা কোয়াড্রিপেনিস", slug: "ci-psimada-quadripennis", kind: 'image',
+    subject: "সিমাডা কোয়াড্রিপেনিস", slug: "ci-psimada-quadripennis", kind: 'image',
     credit: "Alexey",
     source: "https://commons.wikimedia.org/wiki/File:Psimada_quadripennis_(Noctuidae_Catocalinae).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -35340,7 +35564,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/202603_Close-up_of_Ptecticus_aurifer_at_the_indoors.jpg/960px-202603_Close-up_of_Ptecticus_aurifer_at_the_indoors.jpg",
-    subject: "প্টেক্টিকুস অরিফের", slug: "ci-ptecticus-aurifer", kind: 'image',
+    subject: "টেক্টিকুস অরিফের", slug: "ci-ptecticus-aurifer", kind: 'image',
     credit: "Junyu-K",
     source: "https://commons.wikimedia.org/wiki/File:202603_Close-up_of_Ptecticus_aurifer_at_the_indoors.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35348,7 +35572,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Pteronemobius_heydenii.jpg",
-    subject: "প্টেরোনেমোবিয়ুস হেইডেনি", slug: "ci-pteronemobius-heydenii", kind: 'image',
+    subject: "টেরোনেমোবিয়ুস হেইডেনি", slug: "ci-pteronemobius-heydenii", kind: 'image',
     credit: "Lorin Timaeus",
     source: "https://commons.wikimedia.org/wiki/File:Pteronemobius_heydenii.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -35356,7 +35580,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Stratiomyidae_00603.jpg/960px-Stratiomyidae_00603.jpg",
-    subject: "প্টিলোসেরা কোন্টিনুআ", slug: "ci-ptilocera-continua", kind: 'image',
+    subject: "টিলোসেরা কোন্টিনুয়া", slug: "ci-ptilocera-continua", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Stratiomyidae_00603.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35364,7 +35588,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ptisciana_seminivea_%28Noctuidae%29_%287222521030%29.jpg/960px-Ptisciana_seminivea_%28Noctuidae%29_%287222521030%29.jpg",
-    subject: "প্টিসিয়ানা সেমিনিভেয়া", slug: "ci-ptisciana-seminivea", kind: 'image',
+    subject: "টিসিয়ানা সেমিনিভেয়া", slug: "ci-ptisciana-seminivea", kind: 'image',
     credit: "goldentakin",
     source: "https://commons.wikimedia.org/wiki/File:Ptisciana_seminivea_(Noctuidae)_(7222521030).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -35380,7 +35604,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/2/26/Pulvinaria_psidii_from_CSIRO.jpg",
-    subject: "পুল্ভিনারিয়া প্সিডি", slug: "ci-pulvinaria-psidii", kind: 'image',
+    subject: "পুল্ভিনারিয়া সিডি", slug: "ci-pulvinaria-psidii", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Pulvinaria_psidii_from_CSIRO.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -35428,7 +35652,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Pygospila_tyres.JPG/960px-Pygospila_tyres.JPG",
-    subject: "চেকোয়েরেড স্নাউট", slug: "ci-pygospila-tyres", kind: 'image',
+    subject: "চেকার্ড স্নাউট", slug: "ci-pygospila-tyres", kind: 'image',
     credit: "RAvi Vaidyanathan",
     source: "https://commons.wikimedia.org/wiki/File:Pygospila_tyres.JPG",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -35460,7 +35684,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Pyrops_viridirostris_%2816242643382%29.jpg/960px-Pyrops_viridirostris_%2816242643382%29.jpg",
-    subject: "গ্রিন স্নাউট ল্যান্টের্ন্ফ্লাই", slug: "ci-pyrops-viridirostris", kind: 'image',
+    subject: "গ্রিন স্নাউট ল্যান্টার্নফ্লাই", slug: "ci-pyrops-viridirostris", kind: 'image',
     credit: "Len Worthington",
     source: "https://commons.wikimedia.org/wiki/File:Pyrops_viridirostris_(16242643382).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -35476,7 +35700,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Rapala_dieneces.JPG",
-    subject: "স্ক্যার্লেট ফ্ল্যাশ", slug: "ci-rapala-dieneces", kind: 'image',
+    subject: "স্কার্লেট ফ্ল্যাশ", slug: "ci-rapala-dieneces", kind: 'image',
     credit: "William Chapman Hewitson",
     source: "https://commons.wikimedia.org/wiki/File:Rapala_dieneces.JPG",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -35516,7 +35740,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/e/ef/RapalaSuffusa_713_2_Knight.png",
-    subject: "সাফুসেড ফ্ল্যাশ", slug: "ci-rapala-suffusa", kind: 'image',
+    subject: "সাফিউজড ফ্ল্যাশ", slug: "ci-rapala-suffusa", kind: 'image',
     credit: "C. Swinhoe (text); E C Knight (art)",
     source: "https://commons.wikimedia.org/wiki/File:RapalaSuffusa_713_2_Knight.png",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -35532,7 +35756,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/04ffb948-45c9-4490-8c65-f3aa0e91c25b",
-    subject: "রাস্ট্রোকোকুস ইসেরিওইডেস", slug: "ci-rastrococcus-iceryoides", kind: 'image',
+    subject: "রাস্ট্রোকোকুস ইসেরিয়োইডেস", slug: "ci-rastrococcus-iceryoides", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/2446341685",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -35548,7 +35772,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/700985144/large.jpg",
-    subject: "রাভানোআ ক্সিফিয়ালিস", slug: "ci-ravanoa-xiphialis", kind: 'image',
+    subject: "রাভানোয়া জিফিয়ালিস", slug: "ci-ravanoa-xiphialis", kind: 'image',
     credit: "Renjith Jacob Mathews",
     source: "https://www.inaturalist.org/observations/383019523",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -35588,7 +35812,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Rhagastis_acuta_MHNT_CUT_2010_0_204_Khao_Yai_Thailand_Male.jpg/960px-Rhagastis_acuta_MHNT_CUT_2010_0_204_Khao_Yai_Thailand_Male.jpg",
-    subject: "র্হাগাস্টিস আকুটা", slug: "ci-rhagastis-acuta", kind: 'image',
+    subject: "রাগাস্টিস আকুটা", slug: "ci-rhagastis-acuta", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Rhagastis_acuta_MHNT_CUT_2010_0_204_Khao_Yai_Thailand_Male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35596,7 +35820,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Rhagastis_castor_castor_MHNT_CUT_2010_0_233_Diehl_Sumatra_male_dorsal.jpg/960px-Rhagastis_castor_castor_MHNT_CUT_2010_0_233_Diehl_Sumatra_male_dorsal.jpg",
-    subject: "র্হাগাস্টিস কাস্টোর", slug: "ci-rhagastis-castor", kind: 'image',
+    subject: "রাগাস্টিস কাস্টোর", slug: "ci-rhagastis-castor", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Rhagastis_castor_castor_MHNT_CUT_2010_0_233_Diehl_Sumatra_male_dorsal.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35604,7 +35828,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Rhagastis_confusa_MHNT_CUT_2010_0_96_-_Doi_Inthanon_Chiang_Mai_-_male.jpg/960px-Rhagastis_confusa_MHNT_CUT_2010_0_96_-_Doi_Inthanon_Chiang_Mai_-_male.jpg",
-    subject: "র্হাগাস্টিস কোন্ফুসা", slug: "ci-rhagastis-confusa", kind: 'image',
+    subject: "রাগাস্টিস কোন্ফুসা", slug: "ci-rhagastis-confusa", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Rhagastis_confusa_MHNT_CUT_2010_0_96_-_Doi_Inthanon_Chiang_Mai_-_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35612,7 +35836,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rhagium_bifasciatum_1.jpg/960px-Rhagium_bifasciatum_1.jpg",
-    subject: "র্হাগিয়ুম বিফাসিয়াটুম", slug: "ci-rhagium-bifasciatum", kind: 'image',
+    subject: "রাগিয়ুম বিফাসিয়াটুম", slug: "ci-rhagium-bifasciatum", kind: 'image',
     credit: "User:Stemonitis",
     source: "https://commons.wikimedia.org/wiki/File:Rhagium_bifasciatum_1.jpg",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -35620,7 +35844,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Rhagium_mordax_01.JPG/960px-Rhagium_mordax_01.JPG",
-    subject: "র্হাগিয়ুম মোর্ডাক্স", slug: "ci-rhagium-mordax", kind: 'image',
+    subject: "রাগিয়ুম মোর্ডাক্স", slug: "ci-rhagium-mordax", kind: 'image',
     credit: "Sanja565658",
     source: "https://commons.wikimedia.org/wiki/File:Rhagium_mordax_01.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -35628,7 +35852,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Rhagium_sycophanta_%28Schrank%2C_1781%29_%283980152740%29.jpg/960px-Rhagium_sycophanta_%28Schrank%2C_1781%29_%283980152740%29.jpg",
-    subject: "র্হাগিয়ুম সিকোফান্টা", slug: "ci-rhagium-sycophanta", kind: 'image',
+    subject: "রাগিয়ুম সিকোফান্টা", slug: "ci-rhagium-sycophanta", kind: 'image',
     credit: "Udo Schmidt from Deutschland",
     source: "https://commons.wikimedia.org/wiki/File:Rhagium_sycophanta_(Schrank,_1781)_(3980152740).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -35636,7 +35860,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Rhagoba_octomaculalis_Crambidae-Spilomelinae_%287235274038%29_%284%29.jpg/960px-Rhagoba_octomaculalis_Crambidae-Spilomelinae_%287235274038%29_%284%29.jpg",
-    subject: "র্হাগোবা ওক্টোমাকুলালিস", slug: "ci-rhagoba-octomaculalis", kind: 'image',
+    subject: "রাগোবা ওক্টোমাকুলালিস", slug: "ci-rhagoba-octomaculalis", kind: 'image',
     credit: "goldentakin",
     source: "https://commons.wikimedia.org/wiki/File:Rhagoba_octomaculalis_Crambidae-Spilomelinae_(7235274038)_(4).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -35644,7 +35868,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/09/Rhamnusium_bicolor.jpg",
-    subject: "র্হাম্নুসিয়ুম বিকোলোর", slug: "ci-rhamnusium-bicolor", kind: 'image',
+    subject: "রাম্নুসিয়ুম বিকোলোর", slug: "ci-rhamnusium-bicolor", kind: 'image',
     credit: "G.G. Yakobson",
     source: "https://commons.wikimedia.org/wiki/File:Rhamnusium_bicolor.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -35668,7 +35892,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Rhopalosiphum_maidis_from_CSIRO.jpg",
-    subject: "র্হোপালোসিফুম মাইডিস", slug: "ci-rhopalosiphum-maidis", kind: 'image',
+    subject: "রোপালোসিফুম মাইডিস", slug: "ci-rhopalosiphum-maidis", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Rhopalosiphum_maidis_from_CSIRO.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -35676,7 +35900,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Rhopalosiphum_nymphaeae_from_CSIRO.jpg",
-    subject: "র্হোপালোসিফুম নিম্ফিই", slug: "ci-rhopalosiphum-nymphaeae", kind: 'image',
+    subject: "রোপালোসিফুম নিম্ফিআই", slug: "ci-rhopalosiphum-nymphaeae", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Rhopalosiphum_nymphaeae_from_CSIRO.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -35684,7 +35908,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Rhopalosiphum_padi_%2810.3897-BDJ.8.e49102%29_Figure_1_a.jpg/960px-Rhopalosiphum_padi_%2810.3897-BDJ.8.e49102%29_Figure_1_a.jpg",
-    subject: "র্হোপালোসিফুম পাডি", slug: "ci-rhopalosiphum-padi", kind: 'image',
+    subject: "রোপালোসিফুম পাডি", slug: "ci-rhopalosiphum-padi", kind: 'image',
     credit: "Skvarla M, Kramer M, Owen CL, Miller GL (2020) Reexamination of Rhopalosiphum (Hemiptera: Aphididae) using linear discriminant analysis to determine the validity of synonymized species, with some new synonymies and distribution data. Biodiversity Data Journal 8: e49102. https://doi.org/10.3897/BDJ.8.e49102",
     source: "https://commons.wikimedia.org/wiki/File:Rhopalosiphum_padi_(10.3897-BDJ.8.e49102)_Figure_1_a.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -35692,7 +35916,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/86/5481918-PPT.jpg",
-    subject: "র্হোপালোসিফুম রুফিয়াব্ডোমিনালে", slug: "ci-rhopalosiphum-rufiabdominale", kind: 'image',
+    subject: "রোপালোসিফুম রুফিয়াব্ডোমিনালে", slug: "ci-rhopalosiphum-rufiabdominale", kind: 'image',
     credit: "Brendan Wray, AphID, USDA APHIS PPQ, Bugwood.org",
     source: "https://commons.wikimedia.org/wiki/File:5481918-PPT.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -35700,7 +35924,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/3f3b2569-b908-49c1-9ec8-6f02408e1fca",
-    subject: "র্হোপালোসিফুম রুফিয়াব্ডোমিনালিস", slug: "ci-rhopalosiphum-rufiabdominalis", kind: 'image',
+    subject: "রোপালোসিফুম রুফিয়াব্ডোমিনালিস", slug: "ci-rhopalosiphum-rufiabdominalis", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/1265689471",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -35708,7 +35932,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rhynchium_brunneum%2C_Taman_Sari%2C_2014-05-19.jpg/960px-Rhynchium_brunneum%2C_Taman_Sari%2C_2014-05-19.jpg",
-    subject: "র্হিন্কিয়ুম ব্রুনিউম", slug: "ci-rhynchium-brunneum", kind: 'image',
+    subject: "রিন্কিয়ুম ব্রুনিউম", slug: "ci-rhynchium-brunneum", kind: 'image',
     credit: "Crisco 1492",
     source: "https://commons.wikimedia.org/wiki/File:Rhynchium_brunneum,_Taman_Sari,_2014-05-19.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -35724,7 +35948,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Rhyothemis_plutonia.jpg/960px-Rhyothemis_plutonia.jpg",
-    subject: "গ্রিটার ব্লুএওয়িং", slug: "ci-rhyothemis-plutonia", kind: 'image',
+    subject: "গ্রেটার ব্লুউইং", slug: "ci-rhyothemis-plutonia", kind: 'image',
     credit: "Davidvraju",
     source: "https://commons.wikimedia.org/wiki/File:Rhyothemis_plutonia.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35732,7 +35956,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Rhyothemis_triangularis-5822.jpg/960px-Rhyothemis_triangularis-5822.jpg",
-    subject: "এশিয়ান স্যাপ্ফির ফ্লাট্টেরার", slug: "ci-rhyothemis-triangularis", kind: 'image',
+    subject: "এশিয়ান স্যাফায়ার ফ্লাটারার", slug: "ci-rhyothemis-triangularis", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Rhyothemis_triangularis-5822.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -35804,7 +36028,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/103430428/large.jpeg",
-    subject: "রোপালিডিয়া সিআতিফোর্মিস", slug: "ci-ropalidia-cyathiformis", kind: 'image',
+    subject: "রোপালিডিয়া সায়াথিফর্মিস", slug: "ci-ropalidia-cyathiformis", kind: 'image',
     credit: "Sabarni Sarker",
     source: "https://www.inaturalist.org/observations/64343591",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -35844,7 +36068,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Saissetia_coffeae_from_CSIRO.jpg",
-    subject: "হেমিস্ফেরিক্যাল স্কালে", slug: "ci-saissetia-coffeae", kind: 'image',
+    subject: "হেমিস্ফেরিক্যাল স্কেল", slug: "ci-saissetia-coffeae", kind: 'image',
     credit: "Unknown author Unknown author",
     source: "https://commons.wikimedia.org/wiki/File:Saissetia_coffeae_from_CSIRO.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -35860,7 +36084,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Sameodes_cancellalis.jpg/960px-Sameodes_cancellalis.jpg",
-    subject: "ব্যান্ডেড পির্ল", slug: "ci-sameodes-cancellalis", kind: 'image',
+    subject: "ব্যান্ডেড পার্ল", slug: "ci-sameodes-cancellalis", kind: 'image',
     credit: "Donald Hobern",
     source: "https://commons.wikimedia.org/wiki/File:Sameodes_cancellalis.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -36012,15 +36236,23 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Schistophleps_bipuncta_%2833471656136%29.jpg/960px-Schistophleps_bipuncta_%2833471656136%29.jpg",
-    subject: "স্কিস্টোফ্লেপ্স বিপুন্ক্টা", slug: "ci-schistophleps-bipuncta", kind: 'image',
+    subject: "শিস্টোফ্লেপ্স বিপুন্ক্টা", slug: "ci-schistophleps-bipuncta", kind: 'image',
     credit: "LiCheng Shih",
     source: "https://commons.wikimedia.org/wiki/File:Schistophleps_bipuncta_(33471656136).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
     note: "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
   },
   {
+    file: "https://inaturalist-open-data.s3.amazonaws.com/photos/89695904/large.jpg",
+    subject: "শিস্টোফ্লেপ্স কেন্ড্রিকি", slug: "ci-schistophleps-kendricki", kind: 'image',
+    credit: "Sabarni Sarker",
+    source: "https://www.inaturalist.org/observations/56290942",
+    license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
+    note: "iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, বাংলাদেশ, Kazla, Rajshahi, 2020-08-12) — লাইসেন্স, লেখক ও উৎস ২০২৬-১২-১৮ তারিখে API থেকে যাচাইকৃত",
+  },
+  {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Schizaphis_graminum_usda.jpg/960px-Schizaphis_graminum_usda.jpg",
-    subject: "স্কিজাফিস গ্রামিনুম", slug: "ci-schizaphis-graminum", kind: 'image',
+    subject: "শিজাফিস গ্রামিনুম", slug: "ci-schizaphis-graminum", kind: 'image',
     credit: "Kent Loeffler",
     source: "https://commons.wikimedia.org/wiki/File:Schizaphis_graminum_usda.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -36028,7 +36260,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Schizodactylus_monstrosus_Rajasthan.jpg/960px-Schizodactylus_monstrosus_Rajasthan.jpg",
-    subject: "স্কিজোডাক্টিলুস মোন্স্ট্রোসুস", slug: "ci-schizodactylus-monstrosus", kind: 'image',
+    subject: "শিজোড্যাক্টিলাস মোন্স্ট্রোসুস", slug: "ci-schizodactylus-monstrosus", kind: 'image',
     credit: "Bsr.buddy",
     source: "https://commons.wikimedia.org/wiki/File:Schizodactylus_monstrosus_Rajasthan.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -36036,7 +36268,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/2/22/Schrankia_costaestrigalis_female.jpg",
-    subject: "পিনিঅন-স্ট্রিকেড স্নাউট", slug: "ci-schrankia-costaestrigalis", kind: 'image',
+    subject: "পিনিয়ন-স্ট্রিকড স্নাউট", slug: "ci-schrankia-costaestrigalis", kind: 'image',
     credit: "Birgit E. Rhode, Landcare Research New Zealand Ltd.",
     source: "https://commons.wikimedia.org/wiki/File:Schrankia_costaestrigalis_female.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -36068,7 +36300,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/62c66c27-cfde-434e-9904-f0d68a298238",
-    subject: "স্কোলোত্রিপ্স র্হাজেবিয়ানুস", slug: "ci-scolothrips-rhagebianus", kind: 'image',
+    subject: "স্কোলোত্রিপ্স রাজেবিয়ানুস", slug: "ci-scolothrips-rhagebianus", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/3749123469",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -36108,7 +36340,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/272189220/large.jpeg",
-    subject: "টাফ্টেড অ্যাসে", slug: "ci-sebastonyma-pudens", kind: 'image',
+    subject: "টাফটেড এস", slug: "ci-sebastonyma-pudens", kind: 'image',
     credit: "desertnaturalist",
     source: "https://www.inaturalist.org/observations/157420522",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -36132,7 +36364,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Sepedon.sphegea.jpg",
-    subject: "ব্লু লং-হর্নেড স্নেইল্কিলার", slug: "ci-sepedon-sphegea", kind: 'image',
+    subject: "ব্লু লং-হর্নড স্নেইলকিলার", slug: "ci-sepedon-sphegea", kind: 'image',
     credit: "James K. Lindsey",
     source: "https://commons.wikimedia.org/wiki/File:Sepedon.sphegea.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -36140,7 +36372,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Rotbrauner_Laubk%C3%A4fer_%28Serica_brunnea%29_0377.JPG/960px-Rotbrauner_Laubk%C3%A4fer_%28Serica_brunnea%29_0377.JPG",
-    subject: "ব্রাউন চ্যাফার", slug: "ci-serica-brunnea", kind: 'image',
+    subject: "ব্রাউন চেফার", slug: "ci-serica-brunnea", kind: 'image',
     credit: "Hedwig Storch",
     source: "https://commons.wikimedia.org/wiki/File:Rotbrauner_Laubk%C3%A4fer_(Serica_brunnea)_0377.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -36172,7 +36404,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Sitobio_avenae.JPG/960px-Sitobio_avenae.JPG",
-    subject: "সিটোবিয়োন আভেনি", slug: "ci-sitobion-avenae", kind: 'image',
+    subject: "সিটোবিয়োন আভেনাই", slug: "ci-sitobion-avenae", kind: 'image',
     credit: "Bildoj",
     source: "https://commons.wikimedia.org/wiki/File:Sitobio_avenae.JPG",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -36228,7 +36460,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/SpalgisEpius2.jpg/960px-SpalgisEpius2.jpg",
-    subject: "অ্যাপেফ্লাই", slug: "ci-spalgis-epius", kind: 'image',
+    subject: "এপফ্লাই", slug: "ci-spalgis-epius", kind: 'image',
     credit: "L. Shyamal",
     source: "https://commons.wikimedia.org/wiki/File:SpalgisEpius2.jpg",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -36244,7 +36476,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Sphenarches_anisodactylus_-_Geranium_Plume_Moth.jpg/960px-Sphenarches_anisodactylus_-_Geranium_Plume_Moth.jpg",
-    subject: "ফির-ফ্ল্যাগ প্লাম মথ", slug: "ci-sphenarches-anisodactylus", kind: 'image',
+    subject: "ফায়ার-ফ্ল্যাগ প্লিউম মথ", slug: "ci-sphenarches-anisodactylus", kind: 'image',
     credit: "Roger Drake",
     source: "https://commons.wikimedia.org/wiki/File:Sphenarches_anisodactylus_-_Geranium_Plume_Moth.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -36284,7 +36516,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Spodoptera_exigua1.jpg/960px-Spodoptera_exigua1.jpg",
-    subject: "বীট অ্যার্মিওয়র্ম মথ", slug: "ci-spodoptera-exigua", kind: 'image',
+    subject: "বিট আর্মিওয়ার্ম মথ", slug: "ci-spodoptera-exigua", kind: 'image',
     credit: "Dumi",
     source: "https://commons.wikimedia.org/wiki/File:Spodoptera_exigua1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -36292,7 +36524,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/4/44/Spodoptera_frugiperda.jpg",
-    subject: "ফ্যাল অ্যার্মিওয়র্ম মথ", slug: "ci-spodoptera-frugiperda", kind: 'image',
+    subject: "ফ্যাল আর্মিওয়ার্ম মথ", slug: "ci-spodoptera-frugiperda", kind: 'image',
     credit: "Wikimedia Commons (লেখক উল্লেখ নেই)",
     source: "https://commons.wikimedia.org/wiki/File:Spodoptera_frugiperda.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -36300,7 +36532,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Spodoptera_littoralis.JPG/960px-Spodoptera_littoralis.JPG",
-    subject: "মেডিটের্রানিন ব্রক্যাড", slug: "ci-spodoptera-littoralis", kind: 'image',
+    subject: "মেডিটেরানিয়ান ব্রোকেড", slug: "ci-spodoptera-littoralis", kind: 'image',
     credit: "Nir Ofir",
     source: "https://commons.wikimedia.org/wiki/File:Spodoptera_littoralis.JPG",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -36308,7 +36540,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Spodoptera_litura_3.jpg/960px-Spodoptera_litura_3.jpg",
-    subject: "অরিএন্ট্যাল লিফ্ওয়র্ম মথ", slug: "ci-spodoptera-litura", kind: 'image',
+    subject: "ওরিয়েন্টাল লিফওয়ার্ম মথ", slug: "ci-spodoptera-litura", kind: 'image',
     credit: "Donald Hobern from Canberra, Australia",
     source: "https://commons.wikimedia.org/wiki/File:Spodoptera_litura_3.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -36316,7 +36548,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Spodoptera_mauritia_174106032.jpg/960px-Spodoptera_mauritia_174106032.jpg",
-    subject: "ল্যাওয়্ন অ্যার্মিওয়র্ম মথ", slug: "ci-spodoptera-mauritia", kind: 'image',
+    subject: "লন আর্মিওয়ার্ম মথ", slug: "ci-spodoptera-mauritia", kind: 'image',
     credit: "Richard Fuller",
     source: "https://commons.wikimedia.org/wiki/File:Spodoptera_mauritia_174106032.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -36332,7 +36564,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/-_5170_%E2%80%93_Spoladea_recurvalis_%E2%80%93_Hawaiian_Beet_Webworm_Moth_%2843832359815%29.jpg/960px--_5170_%E2%80%93_Spoladea_recurvalis_%E2%80%93_Hawaiian_Beet_Webworm_Moth_%2843832359815%29.jpg",
-    subject: "হাওয়েইইঅ্যান বীট ওয়েব্ওয়র্ম মথ", slug: "ci-spoladea-recurvalis", kind: 'image',
+    subject: "হাওয়াইয়ান বিট ওয়েবওয়ার্ম মথ", slug: "ci-spoladea-recurvalis", kind: 'image',
     credit: "Andy Reago & Chrissy McClarren",
     source: "https://commons.wikimedia.org/wiki/File:-_5170_%E2%80%93_Spoladea_recurvalis_%E2%80%93_Hawaiian_Beet_Webworm_Moth_(43832359815).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -36348,7 +36580,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Statherotis_discana_%2840260666165%29.jpg/960px-Statherotis_discana_%2840260666165%29.jpg",
-    subject: "লিচি লিফ্রলার", slug: "ci-statherotis-discana", kind: 'image',
+    subject: "লিচি লিফরোলার", slug: "ci-statherotis-discana", kind: 'image',
     credit: "Donald Hobern from Copenhagen, Denmark",
     source: "https://commons.wikimedia.org/wiki/File:Statherotis_discana_(40260666165).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -36412,7 +36644,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Stenoptilodes_taprobanes_cropped.jpg/960px-Stenoptilodes_taprobanes_cropped.jpg",
-    subject: "স্রি ল্যান্কা প্লাম মথ", slug: "ci-stenoptilodes-taprobanes", kind: 'image',
+    subject: "শ্রী লঙ্কা প্লিউম মথ", slug: "ci-stenoptilodes-taprobanes", kind: 'image',
     credit: "Kim, Hyun-tae",
     source: "https://commons.wikimedia.org/wiki/File:Stenoptilodes_taprobanes_cropped.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -36476,7 +36708,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Stomorhina_discolor_350798667_%28cropped%29.jpg/960px-Stomorhina_discolor_350798667_%28cropped%29.jpg",
-    subject: "স্টোমোর্হিনা ডিস্কোলোর", slug: "ci-stomorhina-discolor", kind: 'image',
+    subject: "স্টোমোরিনা ডিস্কোলোর", slug: "ci-stomorhina-discolor", kind: 'image',
     credit: "Paul",
     source: "https://commons.wikimedia.org/wiki/File:Stomorhina_discolor_350798667_(cropped).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -36500,7 +36732,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Striglina_scitaria.jpg/960px-Striglina_scitaria.jpg",
-    subject: "ডেইন্চা লিফ ওয়েব্বার", slug: "ci-striglina-scitaria", kind: 'image',
+    subject: "ডেইন্চা লিফ ওয়েবার", slug: "ci-striglina-scitaria", kind: 'image',
     credit: "Hsu Hong Lin",
     source: "https://commons.wikimedia.org/wiki/File:Striglina_scitaria.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -36556,7 +36788,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Suastus_minuta.JPG",
-    subject: "সুআস্টুস মিনুটা", slug: "ci-suastus-minuta", kind: 'image',
+    subject: "সুয়াস্টুস মিনুটা", slug: "ci-suastus-minuta", kind: 'image',
     credit: "Frederic Moore",
     source: "https://commons.wikimedia.org/wiki/File:Suastus_minuta.JPG",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -36636,7 +36868,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Synthesiomyia_nudiseta_dorsal.jpg/960px-Synthesiomyia_nudiseta_dorsal.jpg",
-    subject: "সিন্তেসিয়োমিইআ নুডিসেটা", slug: "ci-synthesiomyia-nudiseta", kind: 'image',
+    subject: "সিন্তেসিয়োমিয়া নুডিসেটা", slug: "ci-synthesiomyia-nudiseta", kind: 'image',
     credit: "Sarefo",
     source: "https://commons.wikimedia.org/wiki/File:Synthesiomyia_nudiseta_dorsal.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -36644,7 +36876,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Syntomoides_imaon.JPG/960px-Syntomoides_imaon.JPG",
-    subject: "হ্যান্ড্মেইডেন মথ", slug: "ci-syntomoides-imaon", kind: 'image',
+    subject: "হ্যান্ডমেইডেন মথ", slug: "ci-syntomoides-imaon", kind: 'image',
     credit: "Ravi Vaidyanathan",
     source: "https://commons.wikimedia.org/wiki/File:Syntomoides_imaon.JPG",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -36740,7 +36972,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Close_wing_basking_position_of_Tajuria_maculatus_%28Hewitson%2C_%281865%29%29_-_Spotted_Royal_WLB.jpg/960px-Close_wing_basking_position_of_Tajuria_maculatus_%28Hewitson%2C_%281865%29%29_-_Spotted_Royal_WLB.jpg",
-    subject: "স্পটেড রয়অ্যাল", slug: "ci-tajuria-maculata", kind: 'image',
+    subject: "স্পটেড রয়্যাল", slug: "ci-tajuria-maculata", kind: 'image',
     credit: "Ruksha Limbu",
     source: "https://commons.wikimedia.org/wiki/File:Close_wing_basking_position_of_Tajuria_maculatus_(Hewitson,_(1865))_-_Spotted_Royal_WLB.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -36780,7 +37012,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tanaorhinus_viridiluteatus.jpg/960px-Tanaorhinus_viridiluteatus.jpg",
-    subject: "টানাওর্হিনুস ভিরিডিলুটেয়াটা", slug: "ci-tanaorhinus-viridiluteata", kind: 'image',
+    subject: "টানাওরিনুস ভিরিডিলুটেয়াটা", slug: "ci-tanaorhinus-viridiluteata", kind: 'image',
     credit: "Hsu Hong Lin",
     source: "https://commons.wikimedia.org/wiki/File:Tanaorhinus_viridiluteatus.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -36788,7 +37020,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Tapinoma_melanocephalum_%2810.3897-zookeys.978.55767%29_Figure_17.jpg/960px-Tapinoma_melanocephalum_%2810.3897-zookeys.978.55767%29_Figure_17.jpg",
-    subject: "গস্ট অ্যান্ট", slug: "ci-tapinoma-melanocephalum", kind: 'image',
+    subject: "ঘোস্ট অ্যান্ট", slug: "ci-tapinoma-melanocephalum", kind: 'image',
     credit: "Liu C, Fischer G, Garcia FH, Yamane S, Liu Q, Peng YQ, Economo EP, Guénard B, Pierce NE (2020) Ants of the Hengduan Mountains: a new altitudinal survey and updated checklist for Yunnan Province highlight an understudied insect biodiversity hotspot. ZooKeys 978: 1-171.",
     source: "https://commons.wikimedia.org/wiki/File:Tapinoma_melanocephalum_(10.3897-zookeys.978.55767)_Figure_17.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -36908,7 +37140,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Katydid_%28Tegra_novaehollandiae_immunis%29_%287840924066%29.jpg/960px-Katydid_%28Tegra_novaehollandiae_immunis%29_%287840924066%29.jpg",
-    subject: "টেগ্রা নোভিহোলান্ডিয়াএ", slug: "ci-tegra-novaehollandiae", kind: 'image',
+    subject: "টেগ্রা নোভিহোলান্ডিয়াই", slug: "ci-tegra-novaehollandiae", kind: 'image',
     credit: "Bernard DUPONT from FRANCE",
     source: "https://commons.wikimedia.org/wiki/File:Katydid_(Tegra_novaehollandiae_immunis)_(7840924066).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -36948,7 +37180,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/8f/Telicota_augias_krefftii.jpg",
-    subject: "ব্রিগ্ট-অরেঞ্জ ড্যার্টার", slug: "ci-telicota-augias", kind: 'image',
+    subject: "ব্রাইট-অরেঞ্জ ড্যার্টার", slug: "ci-telicota-augias", kind: 'image',
     credit: "Commonwealth Scientific and Industrial Research Organisation (CSIRO)",
     source: "https://commons.wikimedia.org/wiki/File:Telicota_augias_krefftii.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -37004,7 +37236,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Tessaratoma_papillosa_adult.jpg/960px-Tessaratoma_papillosa_adult.jpg",
-    subject: "লিচী স্টিঙ্ক বাগ", slug: "ci-tessaratoma-papillosa", kind: 'image',
+    subject: "লিচি স্টিঙ্ক বাগ", slug: "ci-tessaratoma-papillosa", kind: 'image',
     credit: "Charles Lam from Hong Kong , China.",
     source: "https://commons.wikimedia.org/wiki/File:Tessaratoma_papillosa_adult.jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -37020,7 +37252,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Tetramorium_bicarinatum_worker.jpg",
-    subject: "বিকলরেড পেন্ন্যান্ট অ্যান্ট", slug: "ci-tetramorium-bicarinatum", kind: 'image',
+    subject: "বাইকালার্ড পেন্যান্ট অ্যান্ট", slug: "ci-tetramorium-bicarinatum", kind: 'image',
     credit: "S.E. Thorpe",
     source: "https://commons.wikimedia.org/wiki/File:Tetramorium_bicarinatum_worker.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -37052,7 +37284,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Tetraponera_rufonigra_casent0106099_profile_1.jpg/960px-Tetraponera_rufonigra_casent0106099_profile_1.jpg",
-    subject: "অ্যার্বরিল বিকলরেড স্লেন্ডার অ্যান্ট", slug: "ci-tetraponera-rufonigra", kind: 'image',
+    subject: "আর্বোরিয়াল বাইকালার্ড স্লেন্ডার অ্যান্ট", slug: "ci-tetraponera-rufonigra", kind: 'image',
     credit: "Michael Branstetter",
     source: "https://commons.wikimedia.org/wiki/File:Tetraponera_rufonigra_casent0106099_profile_1.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -37060,7 +37292,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Tetrathemis_platyptera_male_2_by_kadavoor.jpg/960px-Tetrathemis_platyptera_male_2_by_kadavoor.jpg",
-    subject: "পিগ্মি স্কিম্মার", slug: "ci-tetrathemis-platyptera", kind: 'image',
+    subject: "পিগমি স্কিমার", slug: "ci-tetrathemis-platyptera", kind: 'image',
     credit: "Jeevan Jose, Kerala, India",
     source: "https://commons.wikimedia.org/wiki/File:Tetrathemis_platyptera_male_2_by_kadavoor.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37092,7 +37324,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/2/22/Theretra_alecto.jpg",
-    subject: "লেভ্যান্ট হ্যাওয়্ক্মথ", slug: "ci-theretra-alecto", kind: 'image',
+    subject: "লেভ্যান্ট হকমথ", slug: "ci-theretra-alecto", kind: 'image',
     credit: "Eran Finkle from Israel",
     source: "https://commons.wikimedia.org/wiki/File:Theretra_alecto.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -37100,7 +37332,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Theretra_clotho_MHNT_CUT_2010_0_18_Thailande_Khao_Yai_National_Park_female.jpg/960px-Theretra_clotho_MHNT_CUT_2010_0_18_Thailande_Khao_Yai_National_Park_female.jpg",
-    subject: "কমন হান্টার হ্যাওয়্ক্মথ", slug: "ci-theretra-clotho", kind: 'image',
+    subject: "কমন হান্টার হকমথ", slug: "ci-theretra-clotho", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Theretra_clotho_MHNT_CUT_2010_0_18_Thailande_Khao_Yai_National_Park_female.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37108,7 +37340,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Theretra_nessus_MHNT_CUT_2010_0_102_Mudumalai_National_Park%2C_Tamil_Nadu_female.jpg/960px-Theretra_nessus_MHNT_CUT_2010_0_102_Mudumalai_National_Park%2C_Tamil_Nadu_female.jpg",
-    subject: "ইয়াম হ্যাওয়্ক্মথ", slug: "ci-theretra-nessus", kind: 'image',
+    subject: "ইয়াম হকমথ", slug: "ci-theretra-nessus", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Theretra_nessus_MHNT_CUT_2010_0_102_Mudumalai_National_Park,_Tamil_Nadu_female.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37116,7 +37348,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Theretra_oldenlandiae.jpg",
-    subject: "হোয়াইট-ব্যান্ডেড হান্টার হ্যাওয়্ক্মথ", slug: "ci-theretra-oldenlandiae", kind: 'image',
+    subject: "হোয়াইট-ব্যান্ডেড হান্টার হকমথ", slug: "ci-theretra-oldenlandiae", kind: 'image',
     credit: "User:OpenCage",
     source: "https://commons.wikimedia.org/wiki/File:Theretra_oldenlandiae.jpg",
     license: "CC BY-SA 2.5", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5", verified: true,
@@ -37124,7 +37356,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Theretra_pallicosta_MHNT_CUT_2010_0_238_Ban_Kheum_Laos_male.jpg/960px-Theretra_pallicosta_MHNT_CUT_2010_0_238_Ban_Kheum_Laos_male.jpg",
-    subject: "হোয়াইট-এড্গেড হান্টার হ্যাওয়্ক্মথ", slug: "ci-theretra-pallicosta", kind: 'image',
+    subject: "হোয়াইট-এজড হান্টার হকমথ", slug: "ci-theretra-pallicosta", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Theretra_pallicosta_MHNT_CUT_2010_0_238_Ban_Kheum_Laos_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37132,7 +37364,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Theretra_lucasii_-_iNaturalist_412124456.jpeg/960px-Theretra_lucasii_-_iNaturalist_412124456.jpeg",
-    subject: "লুকাস্স হ্যাওয়্ক্মথ", slug: "ci-theretra-rhesus", kind: 'image',
+    subject: "লুকাসস হকমথ", slug: "ci-theretra-rhesus", kind: 'image',
     credit: "Cheryl Stinchcomb",
     source: "https://commons.wikimedia.org/wiki/File:Theretra_lucasii_-_iNaturalist_412124456.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -37140,7 +37372,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Theretra_silhetensis_MHNT_CUT_2010_0_305_Phu_Phan_National_Park_Thailand_male.jpg/960px-Theretra_silhetensis_MHNT_CUT_2010_0_305_Phu_Phan_National_Park_Thailand_male.jpg",
-    subject: "ব্রাউন-ব্যান্ডেড হান্টার হ্যাওয়্ক্মথ", slug: "ci-theretra-silhetensis", kind: 'image',
+    subject: "ব্রাউন-ব্যান্ডেড হান্টার হকমথ", slug: "ci-theretra-silhetensis", kind: 'image',
     credit: "Didier Descouens",
     source: "https://commons.wikimedia.org/wiki/File:Theretra_silhetensis_MHNT_CUT_2010_0_305_Phu_Phan_National_Park_Thailand_male.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37180,7 +37412,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/6/6c/Thrips_hawaiiensis.jpg",
-    subject: "ত্রিপ্স হাওয়াইএন্সিস", slug: "ci-thrips-hawaiiensis", kind: 'image',
+    subject: "ত্রিপ্স হাওয়াইয়েন্সিস", slug: "ci-thrips-hawaiiensis", kind: 'image',
     credit: "Ng YF, Zaimi JS (2018) The economically important thrips from Malaysia, with a key to species (Thysanoptera, Thripinae). ZooKeys 810: 113–126. https://doi.org/10.3897/zookeys.810.28457",
     source: "https://commons.wikimedia.org/wiki/File:Thrips_hawaiiensis.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -37204,7 +37436,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Thyas_coronata_%40_Kanjirappally_02.jpg/960px-Thyas_coronata_%40_Kanjirappally_02.jpg",
-    subject: "ইয়েলো আন্ডের্ওয়িং", slug: "ci-thyas-coronata", kind: 'image',
+    subject: "ইয়েলো আন্ডারউইং", slug: "ci-thyas-coronata", kind: 'image',
     credit: "Praveenp",
     source: "https://commons.wikimedia.org/wiki/File:Thyas_coronata_@_Kanjirappally_02.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37212,7 +37444,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Thyas_honesta.jpg/960px-Thyas_honesta.jpg",
-    subject: "তিআস হোনেস্টা", slug: "ci-thyas-honesta", kind: 'image',
+    subject: "তিয়াস হোনেস্টা", slug: "ci-thyas-honesta", kind: 'image',
     credit: "Alexey Yakovlev",
     source: "https://commons.wikimedia.org/wiki/File:Thyas_honesta.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -37228,7 +37460,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Thyrassia_penangae.jpg/960px-Thyrassia_penangae.jpg",
-    subject: "তিরাসিয়া পেনাঙ্গে", slug: "ci-thyrassia-penangae", kind: 'image',
+    subject: "তিরাসিয়া পেনাঙ্গাই", slug: "ci-thyrassia-penangae", kind: 'image',
     credit: "John Tann",
     source: "https://commons.wikimedia.org/wiki/File:Thyrassia_penangae.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -37236,7 +37468,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Cerambycidae_beetle_%28cropped%29.jpg/960px-Cerambycidae_beetle_%28cropped%29.jpg",
-    subject: "তিসিয়া ওয়ালিকি", slug: "ci-thysia-wallichii", kind: 'image',
+    subject: "তিসিয়া ওয়ালিচি", slug: "ci-thysia-wallichii", kind: 'image',
     credit: "Bheinskitang",
     source: "https://commons.wikimedia.org/wiki/File:Cerambycidae_beetle_(cropped).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37268,7 +37500,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://data.nhm.ac.uk/media/3878cea9-5ce1-4df8-a41f-17228f2d2765",
-    subject: "টিনোকালিস হিমালাইএন্সিস", slug: "ci-tinocallis-himalayensis", kind: 'image',
+    subject: "টিনোকালিস হিমালায়েন্সিস", slug: "ci-tinocallis-himalayensis", kind: 'image',
     credit: "The Trustees of the Natural History Museum, London",
     source: "https://www.gbif.org/occurrence/4413198265",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -37308,7 +37540,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/A41-20170921-308_%2837755369342%29.jpg/960px-A41-20170921-308_%2837755369342%29.jpg",
-    subject: "রোজ মির্টল ল্যাপ্পেট মথ", slug: "ci-trabala-vishnou", kind: 'image',
+    subject: "রোজ মির্টল ল্যাপেট মথ", slug: "ci-trabala-vishnou", kind: 'image',
     credit: "Hsu Hong Lin from 南投縣集集鎮, 中華民國",
     source: "https://commons.wikimedia.org/wiki/File:A41-20170921-308_(37755369342).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -37364,7 +37596,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Traminda_aventiaria_%2815873238942%29.jpg/960px-Traminda_aventiaria_%2815873238942%29.jpg",
-    subject: "এশিয়ান ক্রস-লিনেড ওয়্যাভ মথ", slug: "ci-traminda-aventiaria", kind: 'image',
+    subject: "এশিয়ান ক্রস-লিনেড ওয়েভ মথ", slug: "ci-traminda-aventiaria", kind: 'image',
     credit: "Donald Hobern from Copenhagen, Denmark",
     source: "https://commons.wikimedia.org/wiki/File:Traminda_aventiaria_(15873238942).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -37372,7 +37604,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Traminda_mundissima.jpg/960px-Traminda_mundissima.jpg",
-    subject: "অ্যাকাসিঅ্যা ব্লুড ভেইন মথ", slug: "ci-traminda-mundissima", kind: 'image',
+    subject: "অ্যাকেসিয়া ব্লাড ভেইন মথ", slug: "ci-traminda-mundissima", kind: 'image',
     credit: "jnbhushan014",
     source: "https://commons.wikimedia.org/wiki/File:Traminda_mundissima.jpg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -37436,7 +37668,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Trigonodes_hyppasia_2.jpg/960px-Trigonodes_hyppasia_2.jpg",
-    subject: "ট্রিঅ্যাং্লেস", slug: "ci-trigonodes-hyppasia", kind: 'image',
+    subject: "ট্রায়াঙ্গেলস", slug: "ci-trigonodes-hyppasia", kind: 'image',
     credit: "Arthur Chapman",
     source: "https://commons.wikimedia.org/wiki/File:Trigonodes_hyppasia_2.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -37452,7 +37684,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Trilophidia_annulata.JPG/960px-Trilophidia_annulata.JPG",
-    subject: "কারিন্যাট লোকাস্ট", slug: "ci-trilophidia-annulata", kind: 'image',
+    subject: "ক্যারিনেট লোকাস্ট", slug: "ci-trilophidia-annulata", kind: 'image',
     credit: "Tomomarusan",
     source: "https://commons.wikimedia.org/wiki/File:Trilophidia_annulata.JPG",
     license: "CC BY 2.5", licenseUrl: "https://creativecommons.org/licenses/by/2.5", verified: true,
@@ -37468,7 +37700,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Crimson_marsh_glider_%28Trithemis_aurora%29_female_Rajasthan.jpg/960px-Crimson_marsh_glider_%28Trithemis_aurora%29_female_Rajasthan.jpg",
-    subject: "ক্রিম্সন মার্শ গ্লিডার", slug: "ci-trithemis-aurora", kind: 'image',
+    subject: "ক্রিমসন মার্শ গ্লাইডার", slug: "ci-trithemis-aurora", kind: 'image',
     credit: "Charles J. Sharp",
     source: "https://commons.wikimedia.org/wiki/File:Crimson_marsh_glider_(Trithemis_aurora)_female_Rajasthan.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37476,7 +37708,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Indigo_dropwing_%28Trithemis_festiva%29_male_Cyprus_3.jpg/960px-Indigo_dropwing_%28Trithemis_festiva%29_male_Cyprus_3.jpg",
-    subject: "ইন্ডিগো ড্রপ্ওয়িং", slug: "ci-trithemis-festiva", kind: 'image',
+    subject: "ইন্ডিগো ড্রপউইং", slug: "ci-trithemis-festiva", kind: 'image',
     credit: "Charles J. Sharp",
     source: "https://commons.wikimedia.org/wiki/File:Indigo_dropwing_(Trithemis_festiva)_male_Cyprus_3.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37492,7 +37724,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Troides_aeacus_formosanus_female_back.jpg/960px-Troides_aeacus_formosanus_female_back.jpg",
-    subject: "গল্ডেন বার্ডউইং", slug: "ci-troides-aeacus", kind: 'image',
+    subject: "গোল্ডেন বার্ডউইং", slug: "ci-troides-aeacus", kind: 'image',
     credit: "Peellden",
     source: "https://commons.wikimedia.org/wiki/File:Troides_aeacus_formosanus_female_back.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37516,7 +37748,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Trypanophora_semihyalina_female.jpg/960px-Trypanophora_semihyalina_female.jpg",
-    subject: "সেমি-হিঅ্যালিন জিগাএনিড মথ", slug: "ci-trypanophora-semihyalina", kind: 'image',
+    subject: "সেমি-হায়ালিন জিগেনিড মথ", slug: "ci-trypanophora-semihyalina", kind: 'image',
     credit: "John Tann",
     source: "https://commons.wikimedia.org/wiki/File:Trypanophora_semihyalina_female.jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -37532,7 +37764,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/f/f7/Typhaea.stercorea.-.calwer.15.37.jpg",
-    subject: "টিফিআ স্টের্কোরেয়া", slug: "ci-typhaea-stercorea", kind: 'image',
+    subject: "টাইফিয়া স্টের্কোরেয়া", slug: "ci-typhaea-stercorea", kind: 'image',
     credit: "Emil Hochdanz",
     source: "https://commons.wikimedia.org/wiki/File:Typhaea.stercorea.-.calwer.15.37.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -37548,7 +37780,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/UnaUstaMUpUnAC1.jpg/960px-UnaUstaMUpUnAC1.jpg",
-    subject: "সিং্লেটন", slug: "ci-una-usta", kind: 'image',
+    subject: "সিঙ্গলটন", slug: "ci-una-usta", kind: 'image',
     credit: "Accassidy",
     source: "https://commons.wikimedia.org/wiki/File:UnaUstaMUpUnAC1.jpg",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -37556,7 +37788,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Female_Hoary_Palmer_on_its_favourite_flower_%28Ixora_sp.%29_%285262384092%29.jpg/960px-Female_Hoary_Palmer_on_its_favourite_flower_%28Ixora_sp.%29_%285262384092%29.jpg",
-    subject: "হঅ্যারি প্যাল্মার", slug: "ci-unkana-ambasa", kind: 'image',
+    subject: "হোরি পামার", slug: "ci-unkana-ambasa", kind: 'image',
     credit: "gbohne from Berlin, Germany",
     source: "https://commons.wikimedia.org/wiki/File:Female_Hoary_Palmer_on_its_favourite_flower_(Ixora_sp.)_(5262384092).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -37596,7 +37828,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Heliotrope_Moth_%28Utetheisa_pulchelloides%29-Pastels_Of_Nature.jpg/960px-Heliotrope_Moth_%28Utetheisa_pulchelloides%29-Pastels_Of_Nature.jpg",
-    subject: "হেলিঅট্রপ মথ", slug: "ci-utetheisa-pulchelloides", kind: 'image',
+    subject: "হেলিওট্রপ মথ", slug: "ci-utetheisa-pulchelloides", kind: 'image',
     credit: "Siddhesh Sawant",
     source: "https://commons.wikimedia.org/wiki/File:Heliotrope_Moth_(Utetheisa_pulchelloides)-Pastels_Of_Nature.jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37652,7 +37884,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/6/66/Vespa_tropica_sec.jpg",
-    subject: "গ্রিটার ব্যান্ডেড হর্নেট", slug: "ci-vespa-tropica", kind: 'image',
+    subject: "গ্রেটার ব্যান্ডেড হর্নেট", slug: "ci-vespa-tropica", kind: 'image',
     credit: "School of Ecology and Conservation",
     source: "https://commons.wikimedia.org/wiki/File:Vespa_tropica_sec.jpg",
     license: "CC BY 2.5", licenseUrl: "https://creativecommons.org/licenses/by/2.5", verified: true,
@@ -37660,7 +37892,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Clear_winged_forest_glory.jpg/960px-Clear_winged_forest_glory.jpg",
-    subject: "প্লেইন ফ্ল্যাশ্ওয়িং", slug: "ci-vestalis-gracilis", kind: 'image',
+    subject: "প্লেইন ফ্ল্যাশউইং", slug: "ci-vestalis-gracilis", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Clear_winged_forest_glory.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -37708,7 +37940,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Xanthodes_intersepta_%2828308542404%29.jpg/960px-Xanthodes_intersepta_%2828308542404%29.jpg",
-    subject: "ক্সান্তোডেস ইন্টের্সেপ্টা", slug: "ci-xanthodes-intersepta", kind: 'image',
+    subject: "জান্তোডেস ইন্টের্সেপ্টা", slug: "ci-xanthodes-intersepta", kind: 'image',
     credit: "Hsu Hong Lin from 南投縣集集鎮, 中華民國",
     source: "https://commons.wikimedia.org/wiki/File:Xanthodes_intersepta_(28308542404).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -37716,7 +37948,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Short-horned_grasshopper_%28Xenocatantops_humilis%29.jpg/960px-Short-horned_grasshopper_%28Xenocatantops_humilis%29.jpg",
-    subject: "রুফাউস-লেগ্গেড গ্রাসহপার", slug: "ci-xenocatantops-humilis", kind: 'image',
+    subject: "রুফাউস-লেগড গ্রাসহপার", slug: "ci-xenocatantops-humilis", kind: 'image',
     credit: "Charles J. Sharp",
     source: "https://commons.wikimedia.org/wiki/File:Short-horned_grasshopper_(Xenocatantops_humilis).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37724,7 +37956,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/312298992/large.jpeg",
-    subject: "ক্সেনোর্হিন্কিয়ুম নিটিডুলুম", slug: "ci-xenorhynchium-nitidulum", kind: 'image',
+    subject: "জেনোরিন্কিয়ুম নিটিডুলুম", slug: "ci-xenorhynchium-nitidulum", kind: 'image',
     credit: "Sabarni Sarker",
     source: "https://www.inaturalist.org/observations/179389492",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -37732,7 +37964,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Xyleborus_perforans_-_Philipp_Hoenle_-_220045583.jpeg/960px-Xyleborus_perforans_-_Philipp_Hoenle_-_220045583.jpeg",
-    subject: "ক্সিলেবোরুস পের্ফোরান্স", slug: "ci-xyleborus-perforans", kind: 'image',
+    subject: "জাইলেবোরুস পের্ফোরান্স", slug: "ci-xyleborus-perforans", kind: 'image',
     credit: "Philipp Hoenle",
     source: "https://commons.wikimedia.org/wiki/File:Xyleborus_perforans_-_Philipp_Hoenle_-_220045583.jpeg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -37740,7 +37972,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Xylocopa_aestuans_03074.JPG/960px-Xylocopa_aestuans_03074.JPG",
-    subject: "হোয়াইট-চীকেড ক্যার্পেন্টার", slug: "ci-xylocopa-aestuans", kind: 'image',
+    subject: "হোয়াইট-চিকড কার্পেন্টার", slug: "ci-xylocopa-aestuans", kind: 'image',
     credit: "Vengolis",
     source: "https://commons.wikimedia.org/wiki/File:Xylocopa_aestuans_03074.JPG",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37748,7 +37980,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Japanese_carpenter_bee_-_Xylocopa_-_%E7%86%8A%E8%9C%82%28%E3%82%AF%E3%83%9E%E3%83%90%E3%83%81%29_%286432451543%29.jpg/960px-Japanese_carpenter_bee_-_Xylocopa_-_%E7%86%8A%E8%9C%82%28%E3%82%AF%E3%83%9E%E3%83%90%E3%83%81%29_%286432451543%29.jpg",
-    subject: "গল্ডেন-উইংড ব্যাম্বু-ক্যার্পেন্টার", slug: "ci-xylocopa-auripennis", kind: 'image',
+    subject: "গোল্ডেন-উইংড ব্যাম্বু-কার্পেন্টার", slug: "ci-xylocopa-auripennis", kind: 'image',
     credit: "TANAKA Juuyoh (田中十洋)",
     source: "https://commons.wikimedia.org/wiki/File:Japanese_carpenter_bee_-_Xylocopa_-_%E7%86%8A%E8%9C%82(%E3%82%AF%E3%83%9E%E3%83%90%E3%83%81)_(6432451543).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,
@@ -37756,7 +37988,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/224532337/large.jpeg",
-    subject: "ওয়িন্ডাউএড ক্যার্পেন্টার", slug: "ci-xylocopa-fenestrata", kind: 'image',
+    subject: "উইন্ডোড কার্পেন্টার", slug: "ci-xylocopa-fenestrata", kind: 'image',
     credit: "Sabarni Sarker",
     source: "https://www.inaturalist.org/observations/131899299",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -37764,7 +37996,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Xylocopa_latipes_perched_in_urban_setting%2C_Kuala_Lumpur_2011.jpg/960px-Xylocopa_latipes_perched_in_urban_setting%2C_Kuala_Lumpur_2011.jpg",
-    subject: "ব্রঅ্যাড-হ্যান্ডেড ক্যার্পেন্টার বি", slug: "ci-xylocopa-latipes", kind: 'image',
+    subject: "ব্রড-হ্যান্ডেড কার্পেন্টার বি", slug: "ci-xylocopa-latipes", kind: 'image',
     credit: "Daflukes",
     source: "https://commons.wikimedia.org/wiki/File:Xylocopa_latipes_perched_in_urban_setting,_Kuala_Lumpur_2011.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -37772,7 +38004,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Singapore_rhododendron_with_carpenter_bee_1.jpg/960px-Singapore_rhododendron_with_carpenter_bee_1.jpg",
-    subject: "ক্সিলোকোপা নাসালিস", slug: "ci-xylocopa-nasalis", kind: 'image',
+    subject: "জাইলোকোপা নাসালিস", slug: "ci-xylocopa-nasalis", kind: 'image',
     credit: "Francisco G. Gonzálvez (one of researchers in Flowers attract weaver ants that deter less effective pollinators )",
     source: "https://commons.wikimedia.org/wiki/File:Singapore_rhododendron_with_carpenter_bee_1.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", verified: true,
@@ -37780,7 +38012,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Xylocopa_ruficornis_-_saydelah_-_57438766.jpeg/960px-Xylocopa_ruficornis_-_saydelah_-_57438766.jpeg",
-    subject: "ইয়েলো-হিডেড ক্যার্পেন্টার", slug: "ci-xylocopa-ruficornis", kind: 'image',
+    subject: "ইয়েলো-হেডেড কার্পেন্টার", slug: "ci-xylocopa-ruficornis", kind: 'image',
     credit: "saydelah",
     source: "https://commons.wikimedia.org/wiki/File:Xylocopa_ruficornis_-_saydelah_-_57438766.jpeg",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", verified: true,
@@ -37788,7 +38020,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Xylocopa_tenuiscapa_176108070.jpg/960px-Xylocopa_tenuiscapa_176108070.jpg",
-    subject: "স্লেন্ডার-স্কাপেড ক্যার্পেন্টার বি", slug: "ci-xylocopa-tenuiscapa", kind: 'image',
+    subject: "স্লেন্ডার-স্কাপেড কার্পেন্টার বি", slug: "ci-xylocopa-tenuiscapa", kind: 'image',
     credit: "Haneesh K M",
     source: "https://commons.wikimedia.org/wiki/File:Xylocopa_tenuiscapa_176108070.jpg",
     license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", verified: true,
@@ -37796,7 +38028,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Xylorhiza_adusta_%28Wiedemann%2C_1819%29_%285327379500%29.jpg/960px-Xylorhiza_adusta_%28Wiedemann%2C_1819%29_%285327379500%29.jpg",
-    subject: "ক্সিলোর্হিজা আডুস্টা", slug: "ci-xylorhiza-adusta", kind: 'image',
+    subject: "জাইলোরিজা আডুস্টা", slug: "ci-xylorhiza-adusta", kind: 'image',
     credit: "Udo Schmidt from Deutschland",
     source: "https://commons.wikimedia.org/wiki/File:Xylorhiza_adusta_(Wiedemann,_1819)_(5327379500).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", verified: true,
@@ -37804,7 +38036,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/7/76/Xylosandrus_crassiusculus_galleryR.jpg",
-    subject: "ক্সিলোসান্ড্রুস ক্রাসিয়ুস্কুলুস", slug: "ci-xylosandrus-crassiusculus", kind: 'image',
+    subject: "জাইলোসান্ড্রুস ক্রাসিয়ুস্কুলুস", slug: "ci-xylosandrus-crassiusculus", kind: 'image',
     credit: "Hulcr",
     source: "https://commons.wikimedia.org/wiki/File:Xylosandrus_crassiusculus_galleryR.jpg",
     license: "CC BY-SA 3.0", licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/", verified: true,
@@ -37812,7 +38044,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://upload.wikimedia.org/wikipedia/commons/c/cf/Xylotrechus_rusticus8.jpg",
-    subject: "ক্সিলোট্রেকুস রুস্টিকুস", slug: "ci-xylotrechus-rusticus", kind: 'image',
+    subject: "জাইলোট্রেকুস রুস্টিকুস", slug: "ci-xylotrechus-rusticus", kind: 'image',
     credit: "Laisverobotams",
     source: "https://commons.wikimedia.org/wiki/File:Xylotrechus_rusticus8.jpg",
     license: "Public domain", licenseUrl: "", verified: true,
@@ -37820,7 +38052,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Xylotrupes_socrates_%28Siamese_rhinoceros_beetle%29.jpg/960px-Xylotrupes_socrates_%28Siamese_rhinoceros_beetle%29.jpg",
-    subject: "সিঅ্যামেস র্হিনসেরস বিটল", slug: "ci-xylotrupes-socrates", kind: 'image',
+    subject: "সিয়ামিজ রাইনোসেরোস বিটল", slug: "ci-xylotrupes-socrates", kind: 'image',
     credit: "Basile Morin",
     source: "https://commons.wikimedia.org/wiki/File:Xylotrupes_socrates_(Siamese_rhinoceros_beetle).jpg",
     license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", verified: true,
@@ -37836,7 +38068,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://inaturalist-open-data.s3.amazonaws.com/photos/676929955/large.jpg",
-    subject: "ইআমাটোটেটিক্স পাসিফিকুস", slug: "ci-yamatotettix-pacificus", kind: 'image',
+    subject: "ইয়ামাটোটেটিক্স পাসিফিকুস", slug: "ci-yamatotettix-pacificus", kind: 'image',
     credit: "Mark Bulahao",
     source: "https://www.inaturalist.org/observations/370541388",
     license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", verified: true,
@@ -37844,7 +38076,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Yepcalphis_dilectissima.JPG/960px-Yepcalphis_dilectissima.JPG",
-    subject: "ইএপ্কাল্ফিস ডিলেক্টিসিমা", slug: "ci-yepcalphis-dilectissima", kind: 'image',
+    subject: "ইয়েপক্যালফিস ডিলেক্টিসিমা", slug: "ci-yepcalphis-dilectissima", kind: 'image',
     credit: "Alexey Yakovlev",
     source: "https://commons.wikimedia.org/wiki/File:Yepcalphis_dilectissima.JPG",
     license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", verified: true,
@@ -37884,7 +38116,7 @@ export const CHECKLIST_MEDIA_LICENSES: MediaLicense[] = [
   },
   {
     file: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/P001_JAVA_West_Tea_Estate_Ypthima_Pandocus_Pandocus_%286410046489%29.jpg/960px-P001_JAVA_West_Tea_Estate_Ypthima_Pandocus_Pandocus_%286410046489%29.jpg",
-    subject: "ইপ্তিমা পান্ডোকুস", slug: "ci-ypthima-pandocus", kind: 'image',
+    subject: "ইপথিমা পান্ডোকুস", slug: "ci-ypthima-pandocus", kind: 'image',
     credit: "DANIEL JULIE from Paris, France",
     source: "https://commons.wikimedia.org/wiki/File:P001_JAVA_West_Tea_Estate_Ypthima_Pandocus_Pandocus_(6410046489).jpg",
     license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", verified: true,

@@ -18,10 +18,12 @@ Nothing is invented, and no field is padded with text that only looks species-sp
 from __future__ import annotations
 
 import collections
+import difflib
 import glob
 import json
 import os
 import re
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -813,12 +815,43 @@ def wrong_organism(bn: str, en: str, plant: bool) -> bool:
     return (en_plant and not en_animal) or (bn_plant and not bn_animal)
 
 
+_DISAMBIG = re.compile(r"\bis the name of a\b[^.]*\bmay refer to\b|\bmay refer to\s*:", re.I)
+_BN_SCI_RE = re.compile(r"বৈজ্ঞানিক নাম\s*:?\s*([A-Z][a-z]{2,}\s+[a-z]{2,})")
+
+
+def _close(a: str, b: str) -> bool:
+    return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8
+
+
+def lead_name_mismatch(bn: str, sci: str, synonyms: list[str]) -> str:
+    """The scientific name stated in the Bangla Wikipedia lead when it is neither this species' name
+    (or a near spelling of it) nor one of its synonyms — e.g. "Pseudergolis wedah" for Dichorragia
+    nesimachus, "Athyma asura" for Parathyma pravara (checked 2026-12-17)."""
+    m = _BN_SCI_RE.search(bn or "")
+    if not m:
+        return ""
+    g, e = (x.lower() for x in m.group(1).split()[:2])
+    for name in [sci] + list(synonyms or []):
+        parts = re.findall(r"[A-Za-z]+", name or "")
+        if len(parts) < 2:
+            continue
+        rg, re_ = parts[0].lower(), parts[1].lower()
+        if (rg == g and _close(e, re_)) or (re_ == e and _close(g, rg)):
+            return ""
+    return f"{g.capitalize()} {e}"
+
+
+def name_mismatch_note(other: str, sci: str) -> str:
+    return (f"বাংলা উইকিপিডিয়ার ভূমিকাংশে বৈজ্ঞানিক নাম {other} লেখা আছে; এটি এই রেকর্ডের নাম "
+            f"({sci}) থেকে ভিন্ন (সমার্থক নাম হতে পারে)।")
+
+
 def describe(bn: str, en: str, base: str) -> str:
     bits = [base.strip()]
     if bn:
-        bits.append(f"বাংলা উইকিপিডিয়ার ভূমিকাংশ (যাচাইকৃত নয়): {bn}")
+        bits.append(f"বাংলা উইকিপিডিয়ার ভূমিকাংশ (যাচাইকৃত নয়): {_end_stop(bn, True)}")
     if en:
-        bits.append(f"ইংরেজি উইকিপিডিয়ার ভূমিকাংশ (অনূদিত নয়): “{en}”")
+        bits.append(f"ইংরেজি উইকিপিডিয়ার ভূমিকাংশ (অনূদিত নয়): “{_end_stop(en, False)}”")
     bits.append("উপরের বিবরণটি মাঠপর্যায়ে যাচাই করা হয়নি।" if (bn or en)
                 else "বিস্তারিত মাঠপর্যায়ের বিবরণ এখনো সংযোজিত হয়নি।")
     return " ".join(bits)
@@ -859,10 +892,87 @@ def join_bn(items, limit: int | None = None) -> str:
     return ", ".join(items[:-1]) + " ও " + items[-1]
 
 
+# The REST API leaves rendered templates in the plain-text extract: "([Assam Cycas] ত্রুটি: {{Lang-xx}}:
+# text has italic markup (সাহায্য))", emptied parentheses "ylang-ylang ()", reference markers "[1]".
+_MARKUP = [
+    (re.compile(r"\s*\(?\s*\[[^\]]*\]\s*ত্রুটি:[^()]*\([^()]*\)\)?\)?\s*"), " "),
+    (re.compile(r"\s*\(\s*(?:সাহায্য|help)\s*\)\s*"), " "),
+    (re.compile(r"\s*\(\s*\)"), ""),
+    (re.compile(r"\[\d+\]"), ""),
+    (re.compile(r"\{\{|\}\}|\[\[|\]\]"), ""),
+    (re.compile(r"\s*Media related to [^.]*? at Wikimedia Commons\.?"), ""),
+    (re.compile(r"(?<=[A-Za-z])[\u2018\u2019](?=[A-Za-z])"), "'"),
+]
+# ওষুধের মাত্রা বা সেবন-বিধি বাংলা উইকিপিডিয়ার ভূমিকাংশে থাকলে তা বাদ দেওয়া হয় (যাচাইহীন চিকিৎসা-পরামর্শ)।
+_DOSE = re.compile(r"সেবন|খেতে পারেন|পান করা|ডোজ")
+
+
+def _balance(t: str) -> str:
+    """Drop parentheses that lost their pair while markup was removed."""
+    out: list[str] = []
+    open_at: list[int] = []
+    for ch in t:
+        if ch == "(":
+            open_at.append(len(out))
+            out.append(ch)
+        elif ch == ")":
+            if open_at:
+                open_at.pop()
+                out.append(ch)
+        else:
+            out.append(ch)
+    for i in open_at:
+        out[i] = " "
+    return "".join(out)
+
+
+def _strip_markup(t: str) -> str:
+    for rx, rep in _MARKUP:
+        t = rx.sub(rep, t)
+    if _DOSE.search(t):
+        t = " ".join(part for part in re.split(r"(?<=[।!?])\s+", t) if not _DOSE.search(part))
+    t = _balance(t)
+    t = re.sub(r"\s+([,;।])", r"\1", t)
+    t = re.sub(r"।{2,}", "।", t)          # "… পারে।। এই উদ্ভিদ" / "… জলস্রোত। ।" in the Wikipedia source
+    t = re.sub(r"\(\s+", "(", t)
+    t = re.sub(r"\s+\)", ")", t)
+    t = re.sub(r"(,\s*){2,}", ", ", t)
+    t = re.sub(r"\s{2,}", " ", t)
+    t = re.sub(r"\(\s*\)", "", t)
+    return t.strip(" ,;")
+
+
+_CLOSERS = "”\"')]"
+_ABBREV_IN_BRACKET = re.compile(r"\b(?:sp|spp|var|subsp|cf|aff)\.\s*\)\s*[”\"'\]]*$")
+_COMBINING = {"Mn", "Mc", "Me"}
+
+
+def _end_stop(t: str, bangla: bool) -> str:
+    """A lead that ends without punctuation gets its full stop — after the last letter together with
+    its vowel signs (ফোটে -> ফোটে।, never ফোট।ে) and outside a closing bracket or quote
+    ("… (turnip)" -> "… (turnip)."; "… Malaya.)" is left as it is)."""
+    i = len(t) - 1
+    while i >= 0 and t[i] in _CLOSERS:
+        i -= 1
+    j = i
+    while j >= 0 and unicodedata.category(t[j]) in _COMBINING:
+        j -= 1
+    # "৷" (U+0977) counts as alphanumeric for str.isalnum(), but it is a full stop already
+    if j < 0 or not (t[j].isalnum() or t[j] in ".!?।") or t[j] in ".!?।৷":
+        # "… Marsileaceae (Marsilea sp.)" ends with the dot of an abbreviation inside a
+        # bracket, which is not the end of the sentence
+        if not bangla and _ABBREV_IN_BRACKET.search(t):
+            return t + "."
+        return t
+    return t + ("।" if bangla else ".")
+
+
 def clean_text(text: str | None, limit: int = 1600) -> str:
     """Wikipedia extracts: drop markup leftovers, collapse whitespace, cut at a sentence end."""
     t = re.sub(r"<[^>]+>", " ", text or "")
     t = re.sub(r"\s+", " ", t).strip()
+    t = _strip_markup(t)
+    t = t.replace("৷", "।")        # some Bangla Wikipedia pages end sentences with U+0977
     if len(t) <= limit:
         return t
     cut = t[:limit]
@@ -937,9 +1047,29 @@ class Sources:
                         b[fld] = fn(b[fld], a[fld]) if fld in b else a[fld]
                 b["media"] += a.get("media") or []
         self.bulk_by_name = {v["name"]: k for k, v in self.bulk.items() if v.get("name")}
+        # Trial jobs (media-sample, media-smoke) are merged first, so a real job always wins for a species
+        # both cover; and a later job that found no candidate never drops the candidates of an earlier one.
         self.media: dict[str, dict] = {}
-        for f in sorted(glob.glob(os.path.join(OUT, "media-*", "media.json"))):
-            self.media.update(load(f))
+        for f in sorted(glob.glob(os.path.join(OUT, "media-*", "media.json")),
+                        key=lambda p: (not os.path.basename(os.path.dirname(p)).endswith(("-sample", "-smoke")), p)):
+            for key, row in load(f).items():
+                old = self.media.get(key)
+                if old and (old.get("candidates") or []) and not (row.get("candidates") or []):
+                    continue
+                self.media[key] = row
+        # candidates rejected by hand (biodiversity-work/in/media-rejects.json): (species name, image URL)
+        self.media_rejected: set[tuple[str, str]] = set()
+        rejects = os.path.join(ROOT, "biodiversity-work", "in", "media-rejects.json")
+        if os.path.isfile(rejects):
+            self.media_rejected = {(r["name"], r["url"]) for r in load(rejects).get("rejected", [])}
+        # the Wikimedia Commons title / category search and the iNaturalist search
+        # (fetch_commons_search.py, fetch_inat_images.py; one JSON file per job)
+        self.commons_search: dict[str, dict] = {}
+        for f in sorted(glob.glob(os.path.join(OUT, "commons-*", "commons.json"))):
+            self.commons_search.update(load(f))
+        self.inat_images: dict[str, dict] = {}
+        for f in sorted(glob.glob(os.path.join(OUT, "inat-*", "inat.json"))):
+            self.inat_images.update(load(f))
 
     # -- lookups -------------------------------------------------------------------------------
     def evidence(self, key: str, name: str) -> dict | None:
@@ -1209,6 +1339,11 @@ def plant_fields(src: Sources, *, key: str, sci: str, habit: str, habit_bn: str,
         out["conflictingInfo"] = WRONG_ORGANISM_NOTE
     else:
         out["conflictingInfo"] = family_conflict(bn, en, family)
+    if _DISAMBIG.search(en):          # a disambiguation page ("… is the name of a plant species and may refer to:")
+        en = ""
+    other = lead_name_mismatch(bn, sci, cvpb_synonyms + src.detail_synonyms(key) + src.fact_synonyms(key))
+    if other:
+        out["conflictingInfo"] = " ".join(filter(None, [out.get("conflictingInfo"), name_mismatch_note(other, sci)]))
     out["description"] = describe(bn, en, base_description)
     out["sources"] = ["CVPB", "POWO", "GBIF"] + (["WIKIPEDIA"] if (bn or en) else []) + \
                      (["WIKIDATA"] if claims else [])
@@ -1329,6 +1464,11 @@ def insect_fields(src: Sources, *, key: str, sci: str, family: str, order: str, 
         out["conflictingInfo"] = WRONG_ORGANISM_NOTE
     else:
         out["conflictingInfo"] = family_conflict(bn, en, family)
+    if _DISAMBIG.search(en):
+        en = ""
+    other = lead_name_mismatch(bn, sci, extra_synonyms + src.detail_synonyms(key) + src.fact_synonyms(key))
+    if other:
+        out["conflictingInfo"] = " ".join(filter(None, [out.get("conflictingInfo"), name_mismatch_note(other, sci)]))
     out["description"] = describe(bn, en, base_description)
     out["sources"] = (sources or ["GBIF", "INAT", "IUCN"]) + (["WIKIPEDIA"] if (bn or en) else []) + \
                      (["WIKIDATA"] if claims else [])
@@ -1411,28 +1551,67 @@ def _free_licence(c: dict) -> bool:
 _BASIS_RANK = {"HUMAN_OBSERVATION": 0, "LIVING_SPECIMEN": 1, "PRESERVED_SPECIMEN": 2}
 
 
-def gbif_image_status(src: Sources, key: str) -> str:
-    """Why a species has no GBIF image: ok | sa_only | broken | none."""
-    cands = (src.media.get(key) or {}).get("candidates") or []
-    if any(c.get("ok") and _free_licence(c) for c in cands):
-        return "ok"
-    if any(c.get("ok") for c in cands):
-        return "sa_only"
-    return "broken" if cands else "none"
+_SOURCE_RANK = {"hand": 0, "commons": 1, "inat": 2, "gbif": 3}
+_COMMONS_LICENCE = re.compile(r"^(?:cc0|public domain|pd|cc by(?:-sa)?\b)", re.I)
+_COMMONS_NO = re.compile(r"\b(?:nc|nd)\b|non-?commercial|no ?deriv", re.I)
+MEDIA_CHECKED = "২০২৬-১২-১৮"      # the day of the iNaturalist / Commons searches
 
 
-def gbif_image(src: Sources, key: str) -> dict | None:
-    """Best freely licensed image found for a species that has no Commons photo.
+def _usable(src: Sources, key: str, c: dict) -> bool:
+    """A GBIF / iNaturalist candidate that can be shown: reachable, freely licensed, not rejected by hand."""
+    return bool(c.get("ok")) and _free_licence(c) and (key, c.get("url")) not in src.media_rejected
 
-    A Bangladesh record comes first, then a living organism over a preserved specimen.
+
+def _commons_usable(src: Sources, key: str, c: dict) -> bool:
+    """A Commons file found by title / category search: a freely licensed raster on a Wikimedia host."""
+    url = c.get("url") or ""
+    lic = (c.get("license") or "").strip()
+    return ((url.startswith("https://upload.wikimedia.org/") or url.startswith("https://thumb.wikimedia.org/"))
+            and bool(_COMMONS_LICENCE.match(lic)) and not _COMMONS_NO.search(lic)
+            and (key, url) not in src.media_rejected)
+
+
+def media_candidates(src: Sources, names: list[str], hand: dict | None = None,
+                     url_ok=None) -> list[tuple[dict, str]]:
+    """Every image candidate of a species that may be shown, best first: (candidate, provider).
+
+    Providers: the hand-checked register (`hand`), the Commons title / category search (`commons`),
+    the iNaturalist search (`inat`) and the GBIF occurrence media (`gbif`). A Bangladesh record comes
+    first, then a living organism over a preserved specimen, then the source.
     """
-    row = src.media.get(key) or {}
-    good = [c for c in row.get("candidates") or [] if c.get("ok") and _free_licence(c)]
-    if not good:
-        return None
-    good.sort(key=lambda c: (0 if c.get("scope") == "BD" else 1,
-                             _BASIS_RANK.get(c.get("basisOfRecord") or "", 3)))
-    pick = good[0]
+    out: list[tuple[dict, str]] = []
+    seen: set[str] = set()
+
+    def add(key: str, c: dict, provider: str) -> None:
+        url = c.get("url") or c.get("image") or ""
+        if not url or url in seen or (key, url) in src.media_rejected:
+            return
+        if provider == "commons":
+            if not _commons_usable(src, key, c) or (url_ok and not url_ok(url)):
+                return
+            c = {**c, "basisOfRecord": c.get("basisOfRecord") or "HUMAN_OBSERVATION",
+                 "scope": c.get("scope") or "global"}
+        elif provider != "hand" and not _usable(src, key, c):
+            return
+        seen.add(url)
+        out.append((c, provider))
+
+    for key in names:
+        if hand:
+            add(key, hand, "hand")
+        for c in (src.commons_search.get(key) or {}).get("candidates") or []:
+            add(key, c, "commons")
+        for c in (src.inat_images.get(key) or {}).get("candidates") or []:
+            add(key, c, "inat")
+        for c in (src.media.get(key) or {}).get("candidates") or []:
+            add(key, c, "gbif")
+    out.sort(key=lambda t: (0 if t[0].get("scope") == "BD" else 1,
+                            _BASIS_RANK.get(t[0].get("basisOfRecord") or "", 3),
+                            _SOURCE_RANK[t[1]]))
+    return out
+
+
+def _gbif_row(pick: dict) -> dict:
     where = "বাংলাদেশ" if pick.get("scope") == "BD" else (pick.get("country") or "বাংলাদেশের বাইরে")
     place = ", ".join(clean_place(x) for x in (pick.get("stateProvince"), pick.get("locality")) if clean_place(x))
     basis = {"HUMAN_OBSERVATION": "পর্যবেক্ষণ", "PRESERVED_SPECIMEN": "সংরক্ষিত নমুনা",
@@ -1443,7 +1622,41 @@ def gbif_image(src: Sources, key: str) -> dict | None:
     note = (f"GBIF উপস্থিতি রেকর্ড ({basis}, {where}{', ' + place if place else ''}) — "
             f"লাইসেন্স ও উৎস ২০২৬-১২-১৬ তারিখে GBIF API থেকে নেওয়া")
     # only the fields of the site's MediaLicense record (the register is typed)
-    return {"image": pick["url"], "license": {
-        "file": pick["url"], "credit": credit, "source": source,
-        "license": pick.get("license") or "", "licenseUrl": pick.get("licenseUrl") or "", "note": note,
-    }}
+    return {"file": pick["url"], "credit": credit, "source": source,
+            "license": pick.get("license") or "", "licenseUrl": pick.get("licenseUrl") or "", "note": note}
+
+
+def _inat_row(pick: dict) -> dict:
+    where = "বাংলাদেশ" if pick.get("scope") == "BD" else "বাংলাদেশের বাইরে"
+    place = " ".join((pick.get("country") or "").split())
+    date = (pick.get("eventDate") or "")[:10]
+    note = (f"iNaturalist পর্যবেক্ষণ (গবেষণা-মানের শনাক্তকরণ; {where}{', ' + place if place else ''}"
+            f"{', ' + date if date else ''}) — লাইসেন্স, লেখক ও উৎস {MEDIA_CHECKED} তারিখে iNaturalist API থেকে যাচাইকৃত")
+    return {"file": pick["url"], "credit": pick.get("creator") or "উল্লেখ নেই",
+            "source": pick.get("references") or "",
+            "license": pick.get("license") or "", "licenseUrl": pick.get("licenseUrl") or "", "note": note}
+
+
+def media_image(src: Sources, names: list[str], hand: dict | None = None, url_ok=None) -> dict | None:
+    """The best freely licensed image found for a species that has no Commons / Wikidata photo.
+
+    `url_ok` lets the caller refuse a URL (the builder checks the Commons thumbnail contract).
+    """
+    for c, provider in media_candidates(src, names, hand, url_ok):
+        if provider == "hand":
+            return {"image": c["image"], "provider": "hand", "candidate": c}
+        if provider == "commons":
+            return {"image": c["url"], "provider": "commons", "candidate": c}
+        return {"image": c["url"], "provider": provider, "candidate": c,
+                "license": _inat_row(c) if provider == "inat" else _gbif_row(c)}
+    return None
+
+
+def gbif_image_status(src: Sources, key: str) -> str:
+    """Why a species has no image from the online sources: ok | sa_only | broken | none."""
+    if media_candidates(src, [key]):
+        return "ok"
+    cands = ((src.media.get(key) or {}).get("candidates") or []) + ((src.inat_images.get(key) or {}).get("candidates") or [])
+    if any(c.get("ok") for c in cands):
+        return "sa_only"
+    return "broken" if cands else "none"

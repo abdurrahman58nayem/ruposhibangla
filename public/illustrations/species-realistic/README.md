@@ -51,3 +51,35 @@ How the site treats them:
 
 When a real, freely licensed photograph becomes available, point the species' `image` at it,
 then delete the illustration file and its credit record.
+
+## Checklist species (from 2026-12-17)
+
+The bulk import of the Bangladesh checklists (`cv-…` plants, `ci-…` insects) brought species for
+which no free-licensed photograph could be found. Each of them gets the same kind of picture as
+above: one 1200×800 JPEG per species, `public/illustrations/species-realistic/<slug>.jpg`.
+
+- The prompt of every picture is written by `scripts/biodiversity/illustration_prompts.py` from the
+  species record (scientific name, family, order, growth form of a plant, English name when there is
+  one); the prompts are kept in `biodiversity-work/in/illustration-prompts.json`.
+- The picture is generated from that prompt alone — no photograph or drawing is supplied as input.
+  One picture shows one species, in a scene that is invented.
+- `scripts/biodiversity/finish_illustrations.py` places the whole picture on the canvas and fills
+  the remaining strip with a blurred copy of the picture itself: a wide render is scaled to the
+  canvas width (strip above and below), a taller picture is scaled to fit (strip left and right).
+- Ninety-two pictures were not generated one by one: they were cut from ten labelled atlases of
+  ten panels each, supplied on 2026-12-17, with `scripts/biodiversity/cut_atlas.py`. Those show
+  the panel's photograph with a small circular close-up in its corner. The atlases themselves
+  say that they are AI-generated and that the identification is not fully verified.
+- `scripts/biodiversity/build_checklist_seed.py` points the species' `image` at the file and writes
+- A picture is used only while the species has no photograph. When a freely licensed real photograph
+  is found later — in the hand-checked register `biodiversity-work/in/real-photos.json` or among the
+  GBIF / iNaturalist candidates — the builder gives the record that photograph and the illustration is
+  moved to `biodiversity-work/illustrations-superseded/` (five files on 2026-12-18: `cv-acacia-sirissa`,
+  `cv-acanthephippium-sylhetense`, `cv-acanthus-leucostachyus`, `cv-astilbe-khasiana`,
+  `cv-bothriospermum-zeylanicum`).
+  its credit record to `data/seed/checklist-illustrations.ts` (the list of these files is there,
+  not in the table above).
+
+The image tool makes at most ten pictures per turn, so the rest of this set grows ten species
+at a time. `scripts/biodiversity/place_atlas.py` puts the panels of a supplied atlas in place;
+a panel is used only when its label names one species that still has no picture.

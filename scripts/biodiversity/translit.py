@@ -138,8 +138,11 @@ WORDS = {
 }
 
 CONS = [
+    # ন + ব্যঞ্জনবর্ণ: শঙ্খ, সংঘ, অংশ, ঙ্ক — আর বন-, সুমন-, সাবান- জাতীয় যৌগিক শব্দে সাধারণ ন
+    ("nph", "নফ"), ("nbh", "নভ"), ("ngh", "ঙ্ঘ"), ("nkh", "নখ"), ("nsh", "ংশ"),
+    ("np", "নপ"), ("nb", "নব"), ("nm", "নম"), ("nz", "ঞ্জ"), ("ns", "নস"), ("nk", "ঙ্ক"), ("ngk", "ঙ্ক"),
     ("chh", "ছ"), ("ch", "চ"), ("zh", "ঝ"), ("ck", "ক"), ("bh", "ভ"), ("dh", "ধ"), ("gh", "ঘ"), ("jh", "ঝ"), ("kh", "খ"),
-    ("ph", "ফ"), ("th", "থ"), ("sh", "শ"), ("ng", "ং"), ("nk", "ঙ্ক"), ("ngk", "ঙ্ক"),
+    ("ph", "ফ"), ("th", "থ"), ("sh", "শ"), ("ng", "ং"),
     ("b", "ব"), ("d", "দ"), ("g", "গ"), ("j", "জ"), ("k", "ক"), ("l", "ল"), ("m", "ম"), ("n", "ন"),
     ("p", "প"), ("r", "র"), ("s", "স"), ("t", "ত"), ("f", "ফ"), ("h", "হ"), ("y", "য়"), ("z", "জ"),
     ("v", "ভ"), ("x", "ক্স"), ("q", "ক"), ("c", "ক"),
@@ -165,6 +168,146 @@ def _explicit_o(w: str, i: int) -> bool:
 
 # বাংলা যুক্তবর্ণ যেগুলো রোমানীকৃত নামে সাধারণত লেখা হয়। এর বাইরের ব্যঞ্জনবর্ণ-জোড়া আলাদা
 # অক্ষরে লেখা হয় (মাখনা, ফেরুগিনেয়া) — অভ্যস্ত নয় এমন যুক্তবর্ণ বানানকে কঠিন করে তোলে।
+# চন্দ্রবিন্দু-যুক্ত নাম যেগুলো সঠিক (কাঁটা, বাঁদর, চাঁদা, ঝাঁঝি, সিঁদুরি …) — ২০২৬-১২-১৭ যাচাই
+WORDS.update({
+    "aidabunda": "আইদাবুঁদা",
+    "anantakanta": "অনন্তকাঁটা",
+    "anda": "আঁদা",
+    "ansi": "আঁসি",
+    "ansikani": "আঁসিকানি",
+    "ansirium": "আঁসিরিয়ুম",
+    "antamul": "অনন্তমূল",
+    "arunmeda": "আরুঁমেদা",
+    "arunpata": "আরুঁপাতা",
+    "aundabhanga": "আউন্দাভাঙা",
+    "banchapa": "বাঁচাপা",
+    "banchimany": "বাঁচিমানি",
+    "banda": "বাঁদা",
+    "bandha": "বাঁধা",
+    "bandorfuli": "বাঁদরফুলি",
+    "bandorghasi": "বাঁদরঘাসি",
+    "bandorhola": "বাঁদরহলা",
+    "bandortala": "বাঁদর্তালা",
+    "bandugi": "বাঁদুগি",
+    "banjam": "বাঁজাম",
+    "bankathal": "বাঁকাথাল",
+    "banshialbuka": "বাঁশিয়ালবুকা",
+    "banshim": "বাঁশিম",
+    "banta": "বাঁতা",
+    "bantami": "বাঁতামি",
+    "begunipindo": "বেগুনিপিঁদো",
+    "bekhunjubaz": "বেখুঁজুবাজ",
+    "bhanda": "ভাঁদা",
+    "bhantjhara": "ভাঁতঝারা",
+    "bhantur": "ভাঁতুর",
+    "bhindi": "ভিঁদি",
+    "bindi": "বিঁদি",
+    "binsowan": "বিঁসোয়ান",
+    "bishnu": "বিষ্ণু",
+    "brikkha": "বৃক্ষ",
+    "burmansil": "বুরমাঁসিল",
+    "cancer": "ক্যান্সার",
+    "candoli": "কাঁদলি",
+    "chakunda": "চাকুঁদা",
+    "chamapindo": "চামাপিঁদো",
+    "chancha": "চাঁচা",
+    "chanda": "চাঁদা",
+    "chandmala": "চাঁদমালা",
+    "chandramallika": "চন্দ্রমল্লিকা",
+    "chandumula": "চাঁদুমুলা",
+    "chavandalai": "চাভাঁদালাই",
+    "cupdanti": "কুপদাঁতি",
+    "daisy": "ডেইজি",
+    "danti": "দাঁতি",
+    "dhanshi": "ধাঁশি",
+    "dunbar": "দুঁবার",
+    "gandabhadi": "গন্ধভাদি",
+    "gandi": "গাঁদি",
+    "garjanfula": "গার্জাঁফুলা",
+    "ghanti": "ঘাঁতি",
+    "grande": "গ্রাঁদে",
+    "grandilata": "গ্রাঁদিলতা",
+    "gundhi": "গুঁধি",
+    "gunti": "গুঁতি",
+    "indur": "ইঁদুর",
+    "indurkani": "ইঁদুর্কানি",
+    "jalghanti": "জালঘাঁতি",
+    "janpani": "জাঁপানি",
+    "jhansi": "ঝাঁসি",
+    "jindabhauri": "জিঁদাভাউরি",
+    "junca": "জুঁকা",
+    "kalibans": "কালিবাঁস",
+    "kanaghanti": "কানাঘাঁতি",
+    "kanchara": "কাঁচারা",
+    "kanchira": "কাঁচিরা",
+    "kanda": "কাঁদা",
+    "kandopoli": "কাঁদপলি",
+    "kanduli": "কাঁদুলি",
+    "kanimanda": "কানিমাঁদা",
+    "kanja": "কাঁজা",
+    "kanji": "কাঁজি",
+    "kanjia": "কাঁজিয়া",
+    "kansira": "কাঁসিরা",
+    "karanta": "কারাঁতা",
+    "kundri": "কুঁদ্রি",
+    "kunthi": "কুঁথি",
+    "kuranti": "কুরাঁতি",
+    "lancepata": "লাঁকেপাতা",
+    "lanci": "লাঁকি",
+    "lancichita": "লাঁকিচিতা",
+    "lancipai": "লাঁকিপাই",
+    "lankasij": "লাঁকাসিজ",
+    "lencikunja": "লেনকিকুঁজা",
+    "lepihansi": "লেপিহাঁসি",
+    "makhansim": "মাখাঁসিম",
+    "manda": "মাঁদা",
+    "manjoni": "মাঁজনি",
+    "maranthi": "ম্যারান্থি",
+    "munda": "মুঁদা",
+    "munkooni": "মুঁকূনি",
+    "munroni": "মুঁরনি",
+    "nanthi": "নাঁথি",
+    "nilghanti": "নিলঘাঁতি",
+    "nunbora": "নুঁবরা",
+    "oxynanta": "অক্সিন্যান্থা",
+    "panchkona": "পাঁচকনা",
+    "panchnana": "পাঁচনানা",
+    "panjon": "পাঁজন",
+    "pankhiraj": "পাঁখিরাজ",
+    "panpatashiral": "পাঁপাতাশিরাল",
+    "panskeshore": "পাঁসকেশরে",
+    "paranda": "পারাঁদা",
+    "pindi": "পিঁদি",
+    "pindopata": "পিঁদপাতা",
+    "pranda": "পরাঁদা",
+    "punli": "পুঁলি",
+    "rajghanta": "রাজঘাঁতা",
+    "rantas": "রাঁতাস",
+    "sanchi": "সাঁচি",
+    "sankata": "সাঁকাতা",
+    "santali": "সাঁতালি",
+    "shayankura": "শায়ঙ্কুরা",
+    "shundhikachu": "শুঁধিকাচু",
+    "siamsindura": "সিয়ামসিঁদুরা",
+    "sinduri": "সিঁদুরি",
+    "sorishabanda": "সরিশাবাঁদা",
+    "sundi": "সুঁদি",
+    "thandamanik": "থাঁদামানিক",
+    "tilbantha": "তিলবাঁথা",
+    "tilsundi": "তিলসুঁদি",
+    "tokanpotpoti": "তকাঁপতপতি",
+    "tranriam": "ত্রাঁরিয়াম",
+    "trikunpata": "ত্রিকুঁপাতা",
+    "tripunkhi": "ত্রিপুঁখি",
+    "vandel": "ভাঁদেল",
+    "walsindura": "ওয়ালসিঁদুরা",
+    "xanthric": "জ্যান্থরিক",
+    "xanthrin": "জ্যান্থরিন",
+    "hulabankiker": "হুলাবনকিকের", "nerabanmusur": "নেরাবনমুসুর", "bansarisha": "বনসরিষা",
+    "zanji": "জাঁজি",
+    "zhanchi": "ঝাঁচি",
+})
+
 CONJ = set("""
 ক্ত ক্ন ক্ম ক্র ক্ল ক্ষ ক্স গ্ন গ্ম গ্ল গ্র ঙ্ক
 চ্চ চ্ছ জ্জ জ্ঞ জ্ব ত্ত ত্ব ত্র দ্ধ দ্র ধ্ব ন্ত
@@ -172,8 +315,26 @@ CONJ = set("""
 ব্র ভ্ব ভ্র ম্প ম্ফ ম্ব ম্ভ র্ক র্গ র্চ র্জ র্ট
 র্ত শ্ব শ্র ষ্ট ষ্ঠ স্ত স্থ স্প স্ব
 """.split())
-CONJ_EXTRA = {"nch": "ঞ্চ", "nj": "ঞ্জ", "sht": "ষ্ট", "shth": "ষ্ঠ", "ksh": "ক্ষ", "kkh": "ক্ষ", "jn": "জ্ঞ"}
+CONJ_EXTRA = {"njh": "ঁঝ", "nch": "ঞ্চ", "nj": "ঞ্জ", "sht": "ষ্ট", "shth": "ষ্ঠ", "ksh": "ক্ষ", "kkh": "ক্ষ", "jn": "জ্ঞ"}
 DOUBLED = re.compile(r"([bcdfgjklmnpqrstvwxz])\1")
+
+
+# রোমানীকৃত নামের অংশ যা অক্ষর-ভিত্তিক নিয়মে ভুল হয় (অনন্ত, চন্দন, কাঁটা, বন-, তিন- …)
+# (নিয়মিত রূপ, বাংলা, শেষে স্বরচিহ্ন আছে কি না)
+_ELEMENTS = [
+    (re.compile(r"^anant"), "অনন্ত", False), (re.compile(r"^ananda"), "আনন্দ", False),
+    (re.compile(r"^andaman"), "আন্দামান", False), (re.compile(r"^akanda"), "আকন্দ", False),
+    (re.compile(r"^basanti$"), "বাসন্তি", True), (re.compile(r"^dhankuni$"), "ধনকুনি", True),
+    (re.compile(r"gandh"), "গন্ধ", False), (re.compile(r"chandan"), "চন্দন", False),
+    (re.compile(r"chandra"), "চন্দ্র", False), (re.compile(r"rakta"), "রক্ত", False),
+    (re.compile(r"lind"), "লিন্ড", False), (re.compile(r"pandu(?![aeiou])"), "পাণ্ডু", True),
+    (re.compile(r"sankh"), "শঙ্খ", False), (re.compile(r"shankar"), "শঙ্কর", False),
+    (re.compile(r"pashan"), "পাষাণ", False), (re.compile(r"bagan"), "বাগান", False),
+    (re.compile(r"^tin(?=[^aeiouy])"), "তিন", False),
+    (re.compile(r"kanta"), "কাঁটা", True), (re.compile(r"kanti"), "কাঁটি", True),
+    (re.compile(r"kante"), "কাঁটে", True), (re.compile(r"kanto"), "কাঁট", False),
+    (re.compile(r"^ban(?=[kpmst])"), "বন", False), (re.compile(r"kank"), "কনক", False),
+]
 
 
 def _word(w: str) -> str:
@@ -184,6 +345,24 @@ def _word(w: str) -> str:
         return "-".join(_word(part) for part in w.split("-") if part)
     if w.endswith("lata") and len(w) > 5:
         return _word(w[:-4]) + "লতা"
+    for rx, bangla, vowel_end in _ELEMENTS:
+        m = rx.search(w)
+        if m:
+            # the rest of the word continues after a consonant (or a vowel sign): read it after a dummy ক
+            tail = w[m.end():]
+            rest = ""
+            if tail:         # the tail continues after a consonant (or a vowel sign): read it after a dummy ক
+                rest = (_word("ka" + tail)[2:] if vowel_end else _word("q" + tail)[1:])
+                if rest.startswith("্"):
+                    rest = rest[1:]
+            head = w[:m.start()]
+            if head.endswith("o") and not head.endswith(("oo", "ao")):
+                # a trailing 'o' before the element is the inherent vowel: ওপগন্ধালি, not ওপোগন্ধালি
+                head = _word(head + "qz")
+                head = head[:-3] if head.endswith("্কজ") else head[:-2]
+            else:
+                head = _word(head)
+            return head + bangla + rest
     w = DOUBLED.sub(r"\1", w)          # কাঁটালি, ফেরুগিনেয়া — দ্বিত্ব ব্যঞ্জনবর্ণ একবার লেখা হয়
     out: list[str] = []
     i, n = 0, len(w)
@@ -263,7 +442,8 @@ def _word(w: str) -> str:
                 prev_cons, prev_full, prev_kar = True, False, False
             i += 2
             continue
-        # --- nasalisation: an / in / un + consonant -> াঁ / িঁ / ুঁ; ang / ing / ung / ong -> ং
+        # --- an / in / un + consonant: no chandrabindu by default (গন্ধ, চন্দন, বিন্দু, শঙ্খ …);
+        #     ang / ing / ung / ong -> ং, ang / ing / ung + vowel -> ঙ (রাঙা, গঙা)
         if ch in "aiu" and w[i + 1:i + 2] == "n" and i + 2 < n and w[i + 2] not in "aeiouy":
             nxt = w[i + 2]
             if nxt == "g" and i + 3 < n and w[i + 3] not in "aeiouy":
@@ -279,8 +459,10 @@ def _word(w: str) -> str:
                 vowel({"a": "াং", "i": "িং", "u": "ুং"}[ch], {"a": "অং", "i": "ইং", "u": "উং"}[ch])
                 i += 3
                 continue
-            vowel({"a": "াঁ", "i": "িঁ", "u": "ুঁ"}[ch], {"a": "আঁ", "i": "ইঁ", "u": "উঁ"}[ch])
-            i += 2
+            # an / in / un + consonant: no chandrabindu by default (গন্ধ, চন্দন, বিন্দু, লিন্ড, শঙ্খ …);
+            # কাঁটা, বাঁশ, চাঁদা, ইঁদুর and the like are in WORDS
+            vowel({"a": "া", "i": "ি", "u": "ু"}[ch], {"a": "আ", "i": "ই", "u": "উ"}[ch])
+            i += 1
             continue
         if ch == "o" and w[i + 1:i + 2] == "n" and w[i + 2:i + 3] == "g" and i + 3 < n and w[i + 3] not in "aeiouy":
             vowel("োং", "ওং", _explicit_o(w, i))
@@ -311,7 +493,11 @@ def _word(w: str) -> str:
             i += 1
             continue
         if ch == "o" and w[i + 1:i + 2] == "n" and w[i + 2:i + 3] == "g" and i + 3 == n:
-            vowel("োং", "ওং", _explicit_o(w, i))
+            if prev_cons and not _explicit_o(w, i):
+                out.append("ং")              # লং, সং — the inherent vowel is not written, the anusvara is
+                prev_cons, prev_full, prev_vowel, prev_kar = False, False, False, False
+            else:
+                vowel("োং", "ওং", _explicit_o(w, i))
             i += 3
             continue
         matched = False
@@ -436,6 +622,121 @@ EN_WORDS = {
     "aspleen": "অ্যাসপ্লিন", "spleenwort": "স্প্লিনওয়ার্ট", "sedge": "সেজ", "thuja": "থুজা", "gynura": "গাইনুরা",
 }
 
+# words that occur in the English names of insects (checked 2026-12-17 against the 2,253 new records)
+EN_WORDS.update({
+    "hawkmoth": "হকমথ", "hummingbird": "হামিংবার্ড", "oriental": "ওরিয়েন্টাল", "royal": "রয়্যাল", "bob": "বব",
+    "ace": "এস", "sailer": "সেইলার", "sailor": "সেইলর", "greater": "গ্রেটার", "lesser": "লেসার", "looper": "লুপার",
+    "semi": "সেমি", "carpenter": "কার্পেন্টার", "webworm": "ওয়েবওয়ার্ম", "armyworm": "আর্মিওয়ার্ম",
+    "mealworm": "মিলওয়ার্ম", "glider": "গ্লাইডার", "golden": "গোল্ডেন", "katydid": "ক্যাটিডিড",
+    "skimmer": "স্কিমার", "dingy": "ডিঙ্গি", "scarlet": "স্কার্লেট", "little": "লিটল", "branded": "ব্র্যান্ডেড",
+    "pied": "পাইড", "sunbeam": "সানবিম", "painted": "পেইন্টেড", "pearl": "পার্ল", "paper": "পেপার",
+    "hunter": "হান্টার", "hedge": "হেজ", "midget": "মিজেট", "wandering": "ওয়ান্ডারিং", "slender": "স্লেন্ডার",
+    "pointed": "পয়েন্টেড", "western": "ওয়েস্টার্ন", "eastern": "ইস্টার্ন", "southern": "সাউদার্ন",
+    "northern": "নর্দার্ন", "longicorn": "লংগিকর্ন", "tortoise": "টর্টয়েস", "tortoiseshell": "টর্টয়েসশেল",
+    "maplet": "ম্যাপলেট", "tit": "টিট", "marbled": "মার্বেলড", "percher": "পার্চার",
+    "caterpillar": "ক্যাটারপিলার", "dusky": "ডাস্কি", "swordtail": "সোর্ডটেইল", "lady": "লেডি", "teak": "টিক",
+    "beet": "বিট", "line": "লাইন", "velvet": "ভেলভেট", "forester": "ফরেস্টার", "bicolored": "বাইকালার্ড",
+    "bicoloured": "বাইকালার্ড", "nomia": "নোমিয়া", "lascar": "লাস্কার", "straight": "স্ট্রেইট",
+    "snout": "স্নাউট", "acacia": "অ্যাকেসিয়া", "head": "হেড", "headed": "হেডেড", "longheaded": "লংহেডেড",
+    "grizzled": "গ্রিজলড", "scrub": "স্ক্রাব", "pygmy": "পিগমি", "milky": "মিল্কি",
+    "handmaiden": "হ্যান্ডমেইডেন", "defoliator": "ডিফোলিয়েটর", "himalayan": "হিমালয়ান",
+    "gliding": "গ্লাইডিং", "emerald": "এমেরাল্ড", "rusty": "রাস্টি", "crazy": "ক্রেজি", "ciliate": "সিলিয়েট",
+    "maggot": "ম্যাগট", "carpet": "কার্পেট", "honey": "হানি", "puffin": "পাফিন", "spot": "স্পট",
+    "powdered": "পাউডার্ড", "burmese": "বার্মিজ", "spotless": "স্পটলেস", "citrus": "সিট্রাস",
+    "paint": "পেইন্ট", "brush": "ব্রাশ", "stem": "স্টেম", "ghost": "ঘোস্ট", "sugarcane": "সুগারকেন",
+    "scarce": "স্কার্স", "cupid": "কিউপিড", "lychee": "লিচি", "garden": "গার্ডেন", "hairy": "হেয়ারি",
+    "tricolour": "ট্রাইকালার", "meadow": "মেডো", "kneed": "নিড", "scale": "স্কেল", "house": "হাউস",
+    "rustic": "রাস্টিক", "wax": "ওয়াক্স", "bright": "ব্রাইট", "hill": "হিল", "redspot": "রেডস্পট",
+    "stainer": "স্টেইনার", "hover": "হভার", "owl": "আউল", "horned": "হর্নড", "tabby": "ট্যাবি",
+    "rounded": "রাউন্ডেড", "piercing": "পিয়ার্সিং", "king": "কিং", "streaked": "স্ট্রিকড", "edged": "এজড",
+    "jewelled": "জুয়েলড", "jeweled": "জুয়েলড", "chafer": "চেফার", "poultry": "পোল্ট্রি",
+    "duskhawker": "ডাস্কহকার", "sapphire": "স্যাফায়ার", "pallid": "প্যালিড", "swinhoe": "সুইনহো",
+    "onyx": "অনিক্স", "chestnut": "চেস্টনাট", "clubtail": "ক্লাবটেইল", "bluetail": "ব্লুটেইল",
+    "blood": "ব্লাড", "paddy": "প্যাডি", "treebrown": "ট্রিব্রাউন", "mediterranean": "মেডিটেরানিয়ান",
+    "gem": "জেম", "wave": "ওয়েভ", "plains": "প্লেইনস", "lymantria": "লাইম্যান্ট্রিয়া",
+    "pennant": "পেন্যান্ট", "leafcutter": "লিফকাটার", "sixline": "সিক্সলাইন", "fourline": "ফোরলাইন",
+    "sullied": "সালিড", "broad": "ব্রড", "winged": "উইংড", "leafroller": "লিফরোলার",
+    "roller": "রোলার", "rhinoceros": "রাইনোসেরোস", "crimson": "ক্রিমসন", "staff": "স্টাফ",
+    "lilysquatter": "লিলিস্কোয়াটার", "palmer": "পামার", "hornet": "হর্নেট", "meal": "মিল",
+    "suffused": "সাফিউজড", "tufted": "টাফটেড", "plume": "প্লিউম", "earl": "আর্ল", "dropwing": "ড্রপউইং",
+    "double": "ডাবল", "timberman": "টিম্বারম্যান", "achaea": "অ্যাকিয়া", "death": "ডেথ", "pintail": "পিনটেইল",
+    "hive": "হাইভ", "adjutant": "অ্যাডজুট্যান্ট", "hooded": "হুডেড", "convolvulus": "কনভলভুলাস",
+    "ipsilon": "ইপসিলন", "unicolored": "ইউনিকালার্ড", "darkwing": "ডার্কউইং", "costate": "কস্টেট",
+    "sandalwood": "স্যান্ডালউড", "based": "বেসড", "footed": "ফুটেড", "darner": "ডার্নার",
+    "elephant": "এলিফ্যান্ট", "tasar": "তসর", "root": "রুট", "soybean": "সয়াবিন", "spiraea": "স্পাইরিয়া",
+    "cucurbit": "কিউকার্বিট", "witch": "উইচ", "crotalaria": "ক্রোটালারিয়া", "pod": "পড",
+    "aberrant": "অ্যাবেরেন্ট", "glazed": "গ্লেজড", "vinous": "ভিনাস", "tamil": "তামিল", "bushblue": "বুশব্লু",
+    "oak": "ওক", "doherty": "ডহার্টি", "yellowdisc": "ইয়েলোডিস্ক", "sylhet": "সিলেট", "musk": "মাস্ক",
+    "underwing": "আন্ডারউইং", "artena": "আর্টেনা", "poor": "পুওর", "furcated": "ফারকেটেড",
+    "sweetpotato": "সুইটপটেটো", "shady": "শেডি", "tigress": "টাইগ্রেস", "pyrgomorph": "পিরগোমর্ফ",
+    "batwing": "ব্যাটউইং", "pumpkin": "পাম্পকিন", "tau": "টাউ", "bagrada": "বাগ্রাডা",
+    "sapodilla": "স্যাপোডিলা", "arcuate": "আর্কুয়েট", "passenger": "প্যাসেঞ্জার", "brick": "ব্রিক",
+    "formosan": "ফরমোসান", "tear": "টিয়ার", "sucker": "সাকার", "dasher": "ড্যাশার",
+    "flanked": "ফ্ল্যাঙ্কড", "ditch": "ডিচ", "granite": "গ্রানাইট", "elbowed": "এলবোড",
+    "spittlebug": "স্পিটলবাগ", "tangle": "ট্যাঙ্গল", "brazilian": "ব্রাজিলিয়ান", "colon": "কোলন",
+    "full": "ফুল", "stop": "স্টপ", "blank": "ব্ল্যাঙ্ক", "lantana": "ল্যান্টানা", "blotch": "ব্লচ",
+    "miner": "মাইনার", "sultan": "সুলতান", "ocellated": "অসেলেটেড", "faced": "ফেসড", "tinsel": "টিনসেল",
+    "molossus": "মোলোসাস", "disc": "ডিস্ক", "pellucid": "পেলুসিড", "capricorn": "ক্যাপ্রিকর্ন",
+    "triangular": "ট্রায়াঙ্গুলার", "triangles": "ট্রায়াঙ্গেলস", "mud": "মাড", "dauber": "ডবার",
+    "mandarin": "ম্যান্ডারিন", "zigzag": "জিগজ্যাগ", "intermediate": "ইন্টারমিডিয়েট", "wavy": "ওয়েভি",
+    "chilades": "চিলাডেস", "lajus": "লাজুস", "blow": "ব্লো", "cosmodela": "কসমোডেলা", "virgula": "ভার্গুলা",
+    "bed": "বেড", "bathroom": "বাথরুম", "transverse": "ট্রান্সভার্স", "cranefly": "ক্রেনফ্লাই",
+    "featherlegs": "ফেদারলেগস", "anomis": "অ্যানোমিস", "lyona": "লায়োনা", "baphomet": "ব্যাফোমেট",
+    "clouded": "ক্লাউডেড", "jacobson": "জ্যাকবসন", "insect": "ইনসেক্ট", "macadamia": "ম্যাকাডামিয়া",
+    "nutborer": "নাটবোরার", "sumatran": "সুমাত্রান", "drury": "ড্রুরি", "map": "ম্যাপ", "mapwing": "ম্যাপউইং",
+    "jade": "জেড", "potter": "পটার", "hide": "হাইড", "cornelian": "কর্নেলিয়ান", "psyllid": "সিলিড",
+    "constable": "কনস্টেবল", "charcoal": "চারকোল", "chalky": "চকি", "pacific": "প্যাসিফিক",
+    "duffer": "ডাফার", "autumn": "অটাম", "bastilla": "ব্যাস্টিলা", "simillima": "সিমিলিমা",
+    "false": "ফলস", "engrailed": "এনগ্রেইলড", "squalid": "স্কোয়ালিড", "dirt": "ডার্ট",
+    "colored": "কালার্ড", "marmalade": "মারমালেড", "torrent": "টরেন্ট", "barred": "বারড",
+    "banyan": "ব্যানিয়ান", "air": "এয়ার", "popinjay": "পপিনজে", "striated": "স্ট্রায়েটেড",
+    "long": "লং", "short": "শর্ট", "tailed": "টেইলড", "spotted": "স্পটেড", "striped": "স্ট্রাইপড",
+    "banded": "ব্যান্ডেড", "necked": "নেকড", "backed": "ব্যাকড", "bellied": "বেলিড", "bodied": "বডিড",
+    "breasted": "ব্রেস্টেড", "tipped": "টিপড", "cheeked": "চিকড", "collared": "কলার্ড", "crowned": "ক্রাউনড",
+    "eared": "ইয়ার্ড", "eyed": "আইড", "legged": "লেগড", "marked": "মার্কড", "nosed": "নোজড",
+    "ringed": "রিংড", "sided": "সাইডেড", "throated": "থ্রোটেড", "veined": "ভেইনড", "horned": "হর্নড",
+})
+
+# second pass (2026-12-17): every remaining word of the insect names whose rule-based spelling was wrong
+EN_WORDS.update({
+    "one": "ওয়ান", "gold": "গোল্ড", "fire": "ফায়ার", "sweat": "সুইট", "woolly": "উলি", "old": "ওল্ড",
+    "case": "কেস", "bearer": "বেয়ারার", "casebearer": "কেসবেয়ারার", "bar": "বার", "mark": "মার্ক",
+    "china": "চায়না", "colour": "কালার", "grape": "গ্রেপ", "perak": "পেরাক", "lucas": "লুকাস",
+    "sri": "শ্রী", "lanka": "লঙ্কা", "jungle": "জাঙ্গল", "lawn": "লন", "straw": "স্ট্র", "mole": "মোল",
+    "sober": "সোবার", "shore": "শোর", "vine": "ভাইন", "snake": "স্নেক", "knight": "নাইট", "night": "নাইট",
+    "roach": "রোচ", "hoary": "হোরি", "mung": "মুং", "gutta": "গাটা", "hadda": "হ্যাডা", "netty": "নেটি",
+    "nettle": "নেটল", "mottle": "মটল", "rippled": "রিপলড", "clipper": "ক্লিপার", "lappet": "ল্যাপেট",
+    "ladder": "ল্যাডার", "webber": "ওয়েবার", "copper": "কপার", "banner": "ব্যানার", "topped": "টপড",
+    "narrow": "ন্যারো", "dancer": "ড্যান্সার", "pauper": "পপার", "studded": "স্টাডেড",
+    "pigmy": "পিগমি", "lagoon": "ল্যাগুন", "opaque": "ওপেক", "parasol": "প্যারাসল", "carinate": "ক্যারিনেট",
+    "maculate": "ম্যাকুলেট", "ornate": "অর্নেট", "keyhole": "কিহোল", "brocade": "ব্রোকেড",
+    "picture": "পিকচার", "cabbage": "ক্যাবেজ", "aurora": "অরোরা", "wight": "ওয়াইট",
+    "widow": "উইডো", "raven": "রেভেন", "weaver": "উইভার", "twister": "টুইস্টার",
+    "diadem": "ডায়াডেম", "diamondback": "ডায়মন্ডব্যাক", "biasalis": "বায়াসালিস",
+    "asiatic": "এশিয়াটিক", "hawaiian": "হাওয়াইয়ান", "malaysian": "মালেশিয়ান", "malayan": "মালয়ান",
+    "arabian": "অ্যারাবিয়ান", "siamese": "সিয়ামিজ", "hyaline": "হায়ালিন", "zygaenid": "জিগেনিড",
+    "nepalese": "নেপালিজ", "poinciana": "পয়েনসিয়ানা", "sineguelas": "সিনেগুয়েলাস",
+    "heliotrope": "হেলিওট্রপ", "geometrical": "জিওমেট্রিক্যাল", "arboreal": "আর্বোরিয়াল",
+    "subterranean": "সাবটেরানিয়ান", "singleton": "সিঙ্গলটন", "ferruginous": "ফেরুজিনাস",
+    "heterorrhina": "হেটেরোরিনা", "stomorhina": "স্টোমোরিনা", "pharaoh": "ফ্যারাও",
+    "conjoined": "কনজয়েন্ড", "contiguous": "কন্টিগুয়াস", "household": "হাউসহোল্ড",
+    "mangrove": "ম্যানগ্রোভ", "paddyfield": "প্যাডিফিল্ড", "discolored": "ডিসকালার্ড",
+    "kudzu": "কুডজু", "chequered": "চেকার্ড", "lanternfly": "ল্যান্টার্নফ্লাই",
+    "flutterer": "ফ্লাটারার", "snailkiller": "স্নেইলকিলার", "apefly": "এপফ্লাই",
+    "threadtail": "থ্রেডটেইল", "riverdamsel": "রিভারড্যামসেল", "hooktail": "হুকটেইল",
+    "bloodtail": "ব্লাডটেইল", "featherleg": "ফেদারলেগ", "pinion": "পিনিয়ন", "sawtooth": "স-টুথ",
+    "blackvein": "ব্ল্যাকভেইন", "hipoepa": "হিপোপা", "etielle": "এটিয়েলা", "fodina": "ফোডিনা",
+    "alissonotum": "অ্যালিসোনোটাম", "eocanthecona": "ইওক্যান্থেকোনা", "lines": "লাইনস",
+    "bollworm": "বলওয়ার্ম", "hornworm": "হর্নওয়ার্ম", "leafworm": "লিফওয়ার্ম",
+    "piercer": "পিয়ার্সার", "shouldered": "শোল্ডার্ড", "windowed": "উইন্ডোড",
+    "spreadwing": "স্প্রেডউইং", "metalwing": "মেটালউইং", "flashwing": "ফ্ল্যাশউইং",
+    "bluewing": "ব্লুউইং", "partwing": "পার্টউইং", "broadwinged": "ব্রডউইংড",
+    "flangetail": "ফ্ল্যাংটেইল", "fringed": "ফ্রিংড", "plushblue": "প্লাশব্লু", "oakleaf": "ওকলিফ",
+    "paintbrush": "পেইন্টব্রাশ", "swirled": "সোয়ার্লড", "swampwatcher": "সোয়াম্পওয়াচার",
+    "contigua": "কন্টিগুয়া", "progonia": "প্রগোনিয়া", "aletia": "অ্যালেটিয়া", "judolia": "জুডোলিয়া",
+    "rosalia": "রোসালিয়া", "etiella": "এটিয়েলা", "shadow": "শ্যাডো",
+})
+
 EN_CONS = [
     ("tch", "চ"), ("ch", "চ"), ("sh", "শ"), ("th", "থ"), ("ph", "ফ"), ("ck", "ক"), ("ng", "ং"), ("qu", "কোয়"),
     ("wh", "ওয়"), ("kn", "ন"), ("wr", "র"), ("gh", "গ"), ("ck", "ক"), ("ll", "ল"), ("ss", "স"), ("ff", "ফ"),
@@ -457,6 +758,8 @@ def _word_en(w: str) -> str:
         return EN_WORDS[w]
     if "-" in w:
         return "-".join(_word_en(part) for part in w.split("-") if part)
+    if w.endswith("'s") and len(w) > 3:          # Swinhoe's -> সুইনহোস
+        return _word_en(w[:-2]) + "স"
     # endings
     tail = ""
     if len(w) > 3 and w.endswith("e") and not w.endswith(("ee", "le")):
@@ -488,8 +791,12 @@ def _word_en(w: str) -> str:
             prev_cons, i = False, i + 2
             continue
         if two in ("ay", "ey"):
-            out.append("ে")
+            out.append("ে" if prev_cons else "এ")
             prev_cons, i = False, i + 2
+            continue
+        if w.startswith("ear", i):
+            out.append("িয়ার" if prev_cons else "ইয়ার")
+            prev_cons, i = False, i + 3
             continue
         if two == "ou" or two == "ow":
             if i + 2 == n and two == "ow":
@@ -504,6 +811,11 @@ def _word_en(w: str) -> str:
             continue
         if two == "eo":
             out.append("িও" if prev_cons else "ইও")
+            prev_cons, i = False, i + 2
+            continue
+        if prev_cons and two in ("ia", "io", "ua") and (i + 2 == n or _is_c(w[i + 2])):
+            # con-ti-gua -> কন্টিগুয়া, pro-go-nia -> প্রগোনিয়া, he-lio-trope -> হেলিওট্রপ
+            out.append({"ia": "িয়া", "io": "িও", "ua": "ুয়া"}[two])
             prev_cons, i = False, i + 2
             continue
         if ch == "y":
@@ -574,16 +886,139 @@ LATIN_VOWS = [("ae", "ি", "ই"), ("oe", "ি", "ই"), ("au", "ৌ", "অ"), 
               ("e", "ে", "এ"), ("i", "ি", "ই"), ("o", "ো", "ও"), ("u", "ু", "উ"), ("y", "ি", "ই")]
 
 
+# Names whose usual Bangla spelling the rules below do not produce (checked 2026-12-17 against the
+# 2,120 new records whose Bangla name is a transliteration of the scientific name).
+LATIN_WORDS = {
+    "roxburghii": "রক্সবার্গি", "roxburghiana": "রক্সবার্গিয়ানা", "roxburghianus": "রক্সবার্গিয়ানাস",
+    "roxburghiae": "রক্সবার্গিয়া", "roxburghioides": "রক্সবার্গিওইডেস",
+    "wallichii": "ওয়ালিচি", "wallichiana": "ওয়ালিচিয়ানা", "wallichianus": "ওয়ালিচিয়ানাস",
+    "wallichia": "ওয়ালিচিয়া",
+    "griffithii": "গ্রিফিথি", "griffithiana": "গ্রিফিথিয়ানা", "griffithianum": "গ্রিফিথিয়ানুম",
+    "khasiana": "খাসিয়ানা", "khasianus": "খাসিয়ানাস", "khasianum": "খাসিয়ানুম",
+    "benghalensis": "বেঙ্গালেন্সিস", "thomsonii": "থমসনি", "thomsonia": "থমসোনিয়া",
+    "hookeri": "হুকেরি", "hookerii": "হুকেরি", "hookeriana": "হুকেরিয়ানা", "hookerianus": "হুকেরিয়ানাস",
+    "hoya": "হোয়া", "leea": "লিয়া", "euploea": "ইউপ্লোয়া", "ipomoea": "ইপোমিয়া",
+    "urochloa": "উরোক্লোয়া", "poa": "পোয়া", "boerhavia": "বোয়েরহাভিয়া",
+    "aeschynanthus": "এস্কিন্যান্থাস", "ophiorrhiza": "ওফিওরাইজা", "psychotria": "সাইকোট্রিয়া",
+    "mussaenda": "মুসায়েন্ডা", "cymbopogon": "সিম্বোপোগন", "pogostemon": "পোগোস্টেমন",
+    "boehmeria": "বোহেমেরিয়া", "eriocaulon": "এরিওকৌলন",
+    "chittagongensis": "চিটাগাঙ্গেন্সিস", "chittagonga": "চিটাগাঙ্গা", "chittagongi": "চিটাগাঙ্গি",
+    "chattagramica": "চাটগ্রামিকা", "sylhetia": "সিলেটিয়া", "meghalayense": "মেঘালয়েন্সে",
+    "aegyptia": "ইজিপ্টিয়া", "aegyptiaca": "ইজিপ্টিয়াকা", "aegyptium": "ইজিপ্টিয়ুম",
+    "aegyptius": "ইজিপ্টিয়ুস",
+    "schoenoplectus": "শোয়েনোপ্লেক্টাস", "schoenoplectiella": "শোয়েনোপ্লেক্টিয়েলা",
+    "schoenorchis": "শোয়েনোরকিস", "schoepfia": "শোয়েপফিয়া", "schima": "শিমা",
+    "schefflera": "শেফলেরা", "schizachyrium": "শিজাকিরিয়ুম", "schizaphis": "শিজাফিস",
+    "schizodactylus": "শিজোড্যাক্টিলাস", "schizostachyum": "শিজোস্ট্যাকিউম",
+    "youngia": "ইয়াঙ্গিয়া", "yepcalphis": "ইয়েপক্যালফিস", "ypthima": "ইপথিমা", "xyris": "জাইরিস",
+    "typhaea": "টাইফিয়া", "zoysia": "জয়সিয়া", "roystonea": "রয়স্টোনিয়া",
+    "cyanea": "সায়ানিয়া", "cyane": "সায়ানি", "cyanus": "সায়ানুস", "cyanipardus": "সায়ানিপার্ডুস",
+    "cyanocarpa": "সায়ানোকার্পা", "cyanocarpus": "সায়ানোকার্পুস", "cyathiformis": "সায়াথিফর্মিস",
+    "cylindraceum": "সিলিন্ড্রেসিয়ুম", "cassiae": "ক্যাসিয়াই", "europaeus": "ইউরোপিয়াস",
+    "poinciana": "পয়েনসিয়ানা", "sineguelas": "সিনেগুয়েলাস",
+    "lycaena": "লায়সেনা", "lycaenaria": "লায়সেনারিয়া", "lycaenina": "লায়সেনিনা",
+    "lycaenidae": "লায়সেনিডি", "lycoides": "লায়কোইডেস", "xystrocera": "জিস্ট্রোসেরা",
+    "xanthorrhoea": "জ্যান্থোরিয়া", "rhoeas": "রোয়াস", "macraei": "ম্যাক্রেই",
+    "lethierryi": "লেথিয়েরি", "pendleburyi": "পেন্ডেলবেরি", "parryi": "প্যারি",
+    "barthelemyi": "বার্থেলেমি", "bhutaniae": "ভুটানিয়াই",
+    "doubledayi": "ডাবলডে", "bailyi": "বেইলি", "lindleyi": "লিন্ডলি", "maingayi": "মেইঙ্গে",
+    "heynei": "হেইনি", "freyi": "ফ্রে", "guilfoylei": "গিলফয়েলি", "lapeyrousei": "ল্যাপেইরোজ",
+    "gowdeyi": "গাউডি", "kirkaldyi": "কার্কাল্ডি", "gallatlyi": "গ্যালাটলি", "mckameyi": "ম্যাকক্যামি",
+    "brownii": "ব্রাউনি", "braunii": "ব্রাউনি", "lewisii": "লুইসি", "lawsonii": "লসনি",
+    "hamiltonii": "হ্যামিল্টনি", "humboldtii": "হামবোল্টি", "macarthurii": "ম্যাকার্থারি",
+    "mackinnonii": "ম্যাকিননি", "mackwoodii": "ম্যাকউডি", "maclellandii": "ম্যাক্লেল্যান্ডি",
+    "macleodii": "ম্যাক্লিওডি", "hodgsonii": "হজসনি", "koenigii": "কোনিগি",
+    "jacquemontii": "জ্যাকুয়েমন্টি", "havilandii": "হ্যাভিল্যান্ডি", "hindsii": "হাইন্ডসি",
+    "drummondii": "ড্রামন্ডি", "jamesonii": "জেমসনি", "jenkinsii": "জেনকিন্সি",
+    "lindenii": "লিন্ডেনি", "mastersii": "মাস্টার্সি", "dunalii": "ডুনালি", "elliotii": "এলিয়টি",
+    "brandisii": "ব্র্যান্ডিসি", "beccarii": "বেকারি", "benjaminii": "বেঞ্জামিনি",
+    "benthamii": "বেন্থামি", "blanchetii": "ব্ল্যানচেটি", "buchananii": "বুকানানি",
+    "grahamii": "গ্রাহামি", "clarkei": "ক্লার্কি", "mearesii": "মিয়ারেসি",
+}
+
+
+# 'w' words whose usual Bangla spelling the rules do not produce (checked 2026-12-17)
+LATIN_WORDS.update({
+    "grewia": "গ্রেভিয়া", "trewia": "ট্রেভিয়া", "hewittia": "হিউইটিয়া", "hewitsoni": "হিউইটসোনি",
+    "leeuwenia": "লেউয়েনিয়া", "ludwigia": "লুডউইজিয়া", "brownlowia": "ব্রাউনলোভিয়া",
+    "sherwilli": "শেরউইলি", "wroughtonii": "রটনি", "whitfieldia": "হুইটফিল্ডিয়া",
+    "woodfordia": "উডফোর্ডিয়া", "wurfbainia": "উরফবাইনিয়া", "wahlenbergia": "ওয়ালেনবার্গিয়া",
+    "wrightia": "রাইটিয়া", "wrightii": "রাইটি",
+})
+
+
 def _word_latin(w: str) -> str:
     """Latin (botanical / zoological) name -> Bangla, English-style pronunciation."""
-    w = w.lower().replace("cae", "ce").replace("coe", "ce").replace("gae", "ge").replace("goe", "ge")
-    w = re.sub(r"(.)\1", r"\1", w)
+    w = w.lower()
+    if w in LATIN_WORDS:
+        return LATIN_WORDS[w]
+    tail = ""
+    if len(w) > 3 and w.endswith("ae"):            # genitive ending, read "-আই": arecae -> অ্যারেকাই
+        w, tail = w[:-1], "ই"
+    w = w.replace("cae", "ce").replace("coe", "ce").replace("gae", "ge").replace("goe", "ge")
+    # double letters collapse (lindleyi -> লিন্ডলি) — but "ii" before a vowel stays (hawaiiensis -> হাওয়াইয়েন্সিস)
+    w = re.sub(r"(.)\1", lambda m: m.group(0) if (m.group(1) == "i" and w[m.end():m.end() + 1] in ("a", "e", "o", "u"))
+               else m.group(1), w)
     out: list[str] = []
     i, n = 0, len(w)
     prev_cons = False
     while i < n:
         ch = w[i]
-        two = w[i:i + 2]
+        two, three = w[i:i + 2], w[i:i + 3]
+        nxt = w[i + 1:i + 2]
+        if i == 1 and ch == "y" and w[0] in "chlm" and nxt in ("a", "e", "o", "u") \
+                and not w.startswith(("hyp", "hyd", "hym", "hyg")):
+            # Cy-/Hy-/My-/Ly- before a vowel: cyanea -> সায়ানিয়া, hyalina -> হায়ালিনা, lyona -> লায়োনা
+            out.append("ায়" + {"a": "া", "e": "ে", "o": "ো", "u": "ু"}[nxt])
+            prev_cons, i = False, i + 2
+            continue
+        if i == 1 and ch == "y" and w[0] == "x" and nxt and nxt not in "aeiou":
+            out.append("াই")                           # Xylia -> জাইলিয়া
+            prev_cons, i = False, i + 1
+            continue
+        if i == 0 and two in ("ps", "pt"):           # Greek ψ / πτ: Psychotria -> সাইকোট্রিয়া, Pteris -> টেরিস
+            out.append("স" if two == "ps" else "ট")
+            prev_cons, i = True, i + 2
+            continue
+        if i == 2 and ch == "y" and w[:2] in ("ps", "pt") and nxt and nxt not in "aeiou":
+            out.append("াই")
+            prev_cons, i = False, i + 1
+            continue
+        if i == 0 and three == "sch" and (w[3:4] in ("a", "e", "i", "o", "u", "y")
+                                         or (w[3:4] == "w" and w[4:5] in ("a", "e", "i", "o", "u", "y"))):
+            out.append("শ")                            # Schima -> শিমা, Schweinfurth -> শোয়েইনফুর্ত
+            prev_cons, i = True, i + 3                  # (elsewhere: Aeschynomene -> ইস্কিনোমেনে)
+            continue
+        if two == "rh":                               # Greek ῥ: Rhinacanthus -> রিনাকান্তুস
+            out.append("র")
+            prev_cons, i = True, i + 2
+            continue
+        if i == 0 and ch == "x":                      # Xanthium -> জান্থিয়ুম
+            out.append("জ")
+            prev_cons, i = True, i + 1
+            continue
+        if i == 0 and ch == "y" and nxt in ("a", "e", "i", "o", "u"):
+            out.append("ইয়")                          # Yamatotettix -> ইয়ামাতোটেটিক্স
+            prev_cons, i = True, i + 1
+            continue
+        if ch == "y" and nxt in ("a", "e", "o", "u"):
+            kar = {"a": "া", "e": "ে", "o": "ো", "u": "ু"}[nxt]
+            # after a consonant or after a vowel: ডিস্টাকিয়া, মেয়েরি, কায়েয়া (Kayea)
+            out.append(("িয়" if prev_cons else "য়") + kar + ("য়া" if (nxt == "e" and w[i + 2:i + 3] == "a") else ""))
+            prev_cons, i = False, i + (3 if (nxt == "e" and w[i + 2:i + 3] == "a") else 2)
+            continue
+        if ch == "i" and not prev_cons and out and nxt in ("a", "e", "o", "u"):
+            out.append("য়")                            # oiantha -> ওয়ান্থা
+            prev_cons, i = True, i + 1
+            continue
+        if two == "oi" and not prev_cons and out and i + 2 < n and _is_c(w[i + 2]):
+            out.append("য়ে")                           # poinciana -> পয়েনসিয়ানা
+            prev_cons, i = False, i + 2
+            continue
+        if two in ("oa", "ua") and prev_cons and (i + 2 == n or _is_c(w[i + 2])):
+            out.append("োয়া" if two == "oa" else "ুয়া")   # Urochloa -> উরোক্লোয়া, contigua -> কন্টিগুয়া
+            prev_cons, i = False, i + 2
+            continue
         if two in ("ia", "io", "iu", "ie") and prev_cons:
             out.append("িয়" + {"ia": "া", "io": "ো", "iu": "ু", "ie": "ে"}[two])
             prev_cons, i = False, i + 2
@@ -616,6 +1051,39 @@ def _word_latin(w: str) -> str:
             out.append("িউ" if prev_cons else "ইউ")
             prev_cons, i = False, i + 2
             continue
+        if ch == "w":
+            nxt = w[i + 1:i + 2]
+            if nxt == "r" and i == 0:
+                out.append("রাই" if w[i + 2:i + 3] == "i" else "র")   # Wrightia -> রাইটিয়া, Wroughton -> রটনি
+                prev_cons, i = False, i + (3 if w[i + 2:i + 3] == "i" else 2)
+                continue
+            if nxt == "h":
+                if w[i + 2:i + 3] == "i":
+                    out.append("হুই")                   # Whitfieldia -> হুইটফিল্ডিয়া
+                    prev_cons, i = False, i + 3
+                    continue
+                out.append("ওয়")                       # wh + vowel -> ওয়
+                prev_cons, i = nxt in "aeiouy", i + 2
+                continue
+            if nxt == "i" and (prev_cons or i == 0):
+                out.append("ুই" if prev_cons else "উই")   # Swietenia -> সুইটেনিয়া, Wikstroemia -> উইক্স্ট্রিমিয়া
+                i += 2
+                if w[i:i + 1] == "e" and i + 1 < n and _is_c(w[i + 1]):
+                    i += 1                              # the e of "wie" is silent: wiedenfeldi -> উইডেনফেল্ডি
+                prev_cons = False
+                continue
+            if nxt in ("o", "u"):
+                out.append("ু" if prev_cons else "উ")    # Wolffia -> উলফিয়া, Wurfbainia -> উরফবাইনিয়া
+                prev_cons, i = False, i + 2
+                continue
+            if prev_cons:
+                out.append("োয়")                       # স্কোয়, সোয়ার্ট্জি — a vowel sign, never a hasanta
+            elif out and out[-1] == "ও":
+                out.append("য়")                        # owensii -> ওয়েন্সি
+            else:
+                out.append("ওয়")                       # wallichii -> ওয়ালিচি, lawii -> লাওয়ি
+            prev_cons, i = nxt in "aeiouy", i + 1       # the next vowel is a sign on য়: ওয়া, ওয়ে
+            continue
         matched = False
         for roman, kar, indep in LATIN_VOWS:
             if ch == roman:
@@ -647,12 +1115,13 @@ def _word_latin(w: str) -> str:
         if matched:
             continue
         i += 1
-    return "".join(out)
+    return "".join(out) + tail
 
 
 def translit_latin(name: str) -> str:
     """Transliterate a Latin scientific name into Bangla script."""
-    return " ".join(_word_latin(p) for p in re.split(r"\s+", (name or "").strip()) if p)
+    return " ".join(_word_latin(p.lstrip("×").strip()) for p in re.split(r"\s+", (name or "").strip())
+                    if p.lstrip("×").strip())
 
 
 def translit_en(name: str) -> str:
@@ -682,13 +1151,37 @@ def translit(name: str) -> str:
     return " ".join(out)
 
 
+_CITATION = re.compile(r"\d|\b(j|journ|bull|soc|vol|pp|proc|ann|acta|phytotaxa|kew|linn|bot)\.\s", re.I)
+_HABIT = {"tree", "herb", "shrub", "climber", "vine", "creeper", "palm", "fern", "orchid", "grass", "sedge",
+          "lily", "plant", "bush", "undershrub", "small tree", "large tree", "perennial", "annual"}
+
+
 def first_name(vernacular: str) -> str:
-    """The first of several ';'/','-separated vernacular names."""
+    """The first of several ';'/','-separated vernacular names.
+
+    A reference ("J. Bombay Nat. Hist. Soc. 51: 905 (1953); Kamakher") is skipped and a
+    trailing habit word ("Modon mosta: Tree") is dropped.
+    """
     for part in re.split(r"[;,/]", vernacular or ""):
-        part = part.strip()
-        if part:
-            return part
+        part = part.strip(" .:")
+        if not part or _CITATION.search(part):
+            continue
+        if ":" in part:
+            head, tail = part.split(":", 1)
+            if head.strip() and tail.strip().lower() in _HABIT:
+                part = head.strip()
+        return part
     return ""
+
+
+_VOWEL_SIGN = r"[\u09BE-\u09CC]"
+_BAD_BANGLA = re.compile(_VOWEL_SIGN + "{2,}|^\u09CD|\u09CD$|^" + _VOWEL_SIGN + r"|\u09CD" + _VOWEL_SIGN
+                         + r"|\u09CD\u09CD|^[\u0981-\u0983\u09BC]|[\u0981-\u0983]" + _VOWEL_SIGN)
+
+
+def bad_bangla(text: str) -> bool:
+    """True when a transliteration came out malformed (two vowel signs in a row, a floating sign)."""
+    return bool(_BAD_BANGLA.search(text or ""))
 
 
 if __name__ == "__main__":

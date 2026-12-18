@@ -21,6 +21,8 @@
  * তাই সেখানে হাত না দিয়ে আলাদা রাখা হয়েছে)।
  */
 import type { MediaLicense } from './media-licenses'
+// চেকলিস্ট রেকর্ডের চিত্রণ (স্বয়ংক্রিয়ভাবে তৈরি: build_checklist_seed.py)
+import { CHECKLIST_ILLUSTRATION_LICENSES } from './checklist-illustrations'
 
 const CREDIT = 'রূপসী বাংলা — প্রকল্পের জন্য তৈরি সাধারণ চিত্রণ (AI-সহায়তায়)'
 const SOURCE = 'https://github.com/abdurrahman58nayem/ruposhibangla/blob/main/public/illustrations/landscapes/README.md'
@@ -146,4 +148,5 @@ export const ILLUSTRATION_LICENSES: MediaLicense[] = [
   ...LANDSCAPE_ILLUSTRATION_LICENSES,
   ...SPECIES_ILLUSTRATION_LICENSES,
   ...REALISTIC_ILLUSTRATION_LICENSES,
+  ...CHECKLIST_ILLUSTRATION_LICENSES,
 ]

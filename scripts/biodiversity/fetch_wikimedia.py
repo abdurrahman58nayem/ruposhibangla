@@ -49,6 +49,16 @@ BAD_FILE = re.compile(
     r"\bparatype\b|line[ _]art|\banatomy\b|flower[ _]diagram)", re.I)
 
 
+def bad_file(title: str) -> bool:
+    """Does the file name say it is a map, drawing, specimen sheet…?
+
+    Titles reach the filters with underscores for spaces ("Goodia_species_plate_3.jpg"),
+    where `\b` does not see a word boundary — so the patterns are matched against the
+    title with underscores turned back into spaces.
+    """
+    return bool(BAD_FILE.search(title.replace("_", " ")))
+
+
 def sparql(query: str) -> list[dict]:
     status, _, data = get_json(SPARQL, {"query": query, "format": "json"},
                                accept="application/sparql-results+json", retries=4, timeout=120)
@@ -249,7 +259,7 @@ def rank_files(name: str, files: list[str]) -> list[str]:
             f,
         )
 
-    return sorted((f for f in files if not BAD_FILE.search(f)), key=key)
+    return sorted((f for f in files if not bad_file(f)), key=key)
 
 
 def main() -> None:

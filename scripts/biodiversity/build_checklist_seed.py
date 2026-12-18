@@ -18,6 +18,10 @@ Inputs (all produced by the fetch scripts in this directory):
   out/wp-*/extracts.json                  Bengali / English Wikipedia lead paragraphs
   out/gbif-bulk-*/bulk.json               Bangladesh occurrence evidence (version 2)
   out/media-*/media.json                  freely licensed GBIF / iNaturalist images
+  in/real-photos.json                     real photographs found online, checked by hand (credit + licence)
+  in/media-rejects.json                   image candidates that must not be used (identity doubts)
+  out/commons-*/commons.json              Commons title / category search for species without a picture
+  out/inat-*/inat.json                   iNaturalist CC0 / CC BY photographs for species without a picture
 
 Outputs (data/seed/):
   checklist-plants-N.ts, checklist-insects-N.ts   Species[] records
@@ -43,7 +47,7 @@ OUT = os.path.join(ROOT, "biodiversity-work", "out")
 SEED_DIR = os.path.join(ROOT, "data", "seed")
 sys.path.insert(0, HERE)
 import species_fields as sf  # noqa: E402
-from translit import translit, translit_en, translit_latin  # noqa: E402
+from translit import bad_bangla, first_name, translit, translit_en, translit_latin  # noqa: E402
 
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 THUMB_STEPS = {20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840}
@@ -67,6 +71,33 @@ def ts(value: str) -> str:
 
 def is_bangla(name: str | None) -> bool:
     return bool(name) and bool(BN_RE.search(name)) and not LATIN_RE.search(name)
+
+
+def wikidata_name(label: str | None) -> str:
+    """A Wikidata label is only usable when it is one plain Bangla name.
+
+    Labels such as "ভুতভৈরব | গ্রন্থিকা | খেজুরছড়ি | মধুচুষি" are lists of synonyms: the first part is taken.
+    Disambiguators ("তাল (ফল)") are dropped; labels with a spaced dash or more than three words are rejected.
+    """
+    name = nfc(label)
+    if "|" in name:
+        name = name.split("|")[0].strip()
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    name = name.replace("\u2010", "-").replace("\u2011", "-")
+    name = re.sub(r"\u09cd(?=-)", "", name)      # "ডট্-ড্যাশ" -> "ডট-ড্যাশ": a hasanta with nothing to join
+    # a hyphen inside a compound is a name (লতা-বেগুন); a spaced dash or an en/em dash is not
+    if not is_bangla(name) or len(name) > 30 or re.search(r"[–—]|\s-\s", name) or len(name.split()) > 3:
+        return ""
+    return name
+
+
+def clean_voucher(text: str) -> str:
+    """A voucher label sometimes carries an unmatched bracket ("Rahman 8701 HCU)")."""
+    t = re.sub(r"\s+", " ", text or "").strip()
+    for opener, closer in ((")", "("), ("(", ")")):
+        while t.count(opener) > t.count(closer) and opener in t:
+            t = t.replace(opener, "", 1)
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def nfc(text: str | None) -> str:
@@ -323,7 +354,16 @@ BAMBOO_GENERA = {"Bambusa", "Dendrocalamus", "Melocanna", "Schizostachyum", "Din
                  "Yushania", "Arthrostylidium", "Bambusa"}
 FERN_CLASSES = {"Polypodiopsida", "Lycopodiopsida", "Pinopsida", "Cycadopsida", "Gnetopsida"}
 
-FAMILY_INFO = load("gbif-families", "families.json")
+# keyed by the CVPB spelling; re-keyed by the GBIF backbone name (CVPB writes "Apocyanaceae")
+FAMILY_INFO = {v.get("family") or k: v for k, v in load("gbif-families", "families.json").items()}
+# CVPB 2026 spells two families wrongly and files five species under the wrong family
+# (checked 2026-12-17 against the GBIF backbone: exact species matches)
+FAMILY_FIX = {"Apocyanaceae": "Apocynaceae", "Convoluvlaceae": "Convolvulaceae"}
+SPECIES_FAMILY_FIX = {
+    "Helixanthera cylindrica": "Loranthaceae", "Limnophila chinensis": "Plantaginaceae",
+    "Diplacrum caricinum": "Cyperaceae", "Ctenanthe oppenheimiana": "Marantaceae",
+    "Mesua ferrea": "Calophyllaceae",
+}
 PLANT_ROWS = load("cvpb-plants", "plants.json")
 PLANT_WIKI = {}
 for _i in range(4):
@@ -384,6 +424,12 @@ def binom(name: str) -> str:
     return f"{m.group(1)} {m.group(2).replace(' ', '')}" if m else ""
 
 
+# বাংলা উইকিপিডিয়ার ভূমিকাংশে ব্যবহৃত সমার্থক নাম — POWO / WFO-তে যাচাইকৃত (২০২৬-১২-১৭)
+LEAD_SYNONYMS = {
+    "Bauhinia purpurea": ["Phanera purpurea"],
+    "Diospyros blancoi": ["Diospyros discolor"],
+}
+
 # বানান-ভেদ (একই প্রজাতি, ভিন্ন বানান) এবং CVPB-তে না থাকা সমার্থক নাম
 VARIANTS = {"citrus aurantifolia": "Citrus aurantiifolia"}
 SEED_SYNONYM_OVERRIDES = {"luffa aegyptiaca": "Luffa cylindrica"}
@@ -414,9 +460,9 @@ def list1_for(mapping: dict[str, str], pairs: list[tuple[str, str]], blocked: se
 
 def build_plants() -> tuple[list[dict], list[dict], dict]:
     used = {n: "" for n in SEED_NAMES["udbhid"]}
-    records, media, gaps = [], [], []
+    records, media, gaps, illustrations = [], [], [], []
     stats = {"rows": 0, "merged_into_seed": 0, "merged_via_synonym": 0, "new": 0, "name_source": {},
-             "with_image": 0, "gbif_image": 0, "image_rejected": 0, "iucn": {}, "renamed": 0, "aliases_added": 0,
+             "with_image": 0, "real_photo": 0, "commons_photo": 0, "inat_photo": 0, "gbif_image": 0, "illustration": 0, "image_rejected": 0, "iucn": {}, "renamed": 0, "aliases_added": 0,
              "alias_targets": []}
     seen: set[str] = set()
     rows = [r for r in PLANT_ROWS if not r["rank"] and not r["infra"]]
@@ -461,7 +507,8 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
         seen.add(sci)
         stats["rows"] += 1
         wiki = PLANT_WIKI.get(sci) or {}
-        fam = FAMILY_INFO.get(row["family"]) or {}
+        family = SPECIES_FAMILY_FIX.get(sci) or FAMILY_FIX.get(row["family"], row["family"])
+        fam = FAMILY_INFO.get(family) or {}
         cls = fam.get("class") or ""
         order = fam.get("order") or ""
         habit = canon_habit(row["habit"])
@@ -474,10 +521,11 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
             base = l1[sci]
             source = "তালিকা-১"
             aliases += l1_alias.get(sci, [])
-        elif is_bangla(wiki.get("bn")):
-            base = nfc(wiki["bn"])
+        elif wikidata_name(wiki.get("bn")):
+            base = wikidata_name(wiki["bn"])
             source = "Wikidata"
-        elif roman:
+        elif roman and first_name(roman):
+            roman = first_name(roman)
             base = translit(roman)
             source = "সিভিপিবি"
             aliases.append(roman)
@@ -541,8 +589,10 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
             iucn = "NE"
         stats["iucn"][iucn] = stats["iucn"].get(iucn, 0) + 1
         en = (wiki.get("en") or "").strip()
-        if not en or en == sci:
-            en = sci
+        if not en or en == sci or (en.lower().startswith(sci.lower()) and len(en) > len(sci) + 3):
+            en = sci          # a label that only adds the authorship ("Vincetoxicum hirsutum (Michx.) Britton") is no name
+        else:
+            en = re.sub(r"\s*\([^)]*\)\s*$", "", en) or en      # page-title disambiguator ("Yam (vegetable)")
         habit_bn = HABIT_BN[habit]
         name_note = {
             "তালিকা-১": "বাংলা নামটি ব্যবহারকারীর তালিকা থেকে নেওয়া।",
@@ -550,10 +600,11 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
             "সিভিপিবি": f"বাংলা নামটি সিভিপিবি তালিকায় দেওয়া রোমানীকৃত নাম “{roman}”-এর ধ্বনি-অনুবাদ; প্রচলিত বানান যাচাই বাকি।",
             "বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ": "প্রচলিত বাংলা নাম পাওয়া যায়নি; বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ ব্যবহার করা হয়েছে।",
         }[source]
-        summary = f"{name_bn} ({row['family']} গোত্র) বাংলাদেশের {habit_bn} উদ্ভিদ।"
+        summary = f"{name_bn} ({family} গোত্র) বাংলাদেশের {habit_bn} উদ্ভিদ।"
         if iucn != "NE":
             summary += f" বৈশ্বিক IUCN অবস্থা: {iucn}।"
-        voucher = f" সিভিপিবি তালিকায় উল্লিখিত ভাউচার নমুনা: {row['voucher']}।" if row.get("voucher") else ""
+        voucher = (f" সিভিপিবি তালিকায় উল্লিখিত ভাউচার নমুনা: {clean_voucher(row['voucher'])}।"
+                   if clean_voucher(row.get("voucher")) else "")
         base_description = (
             f"বৈজ্ঞানিক নাম {sci}। সিভিপিবি (২০২৬) উদ্ভিদ তালিকায় প্রজাতিটি বাংলাদেশের উদ্ভিদ হিসেবে অন্তর্ভুক্ত।"
             f"{voucher} {name_note}"
@@ -570,34 +621,42 @@ def build_plants() -> tuple[list[dict], list[dict], dict]:
         if habit == "Aquatic herb" or category == "জলজ উদ্ভিদ":
             flags.add("aquatic")
         extra = sf.plant_fields(
-            SRC, key=sci, sci=sci, habit=habit, habit_bn=habit_bn, family=row["family"], genus=row["genus"],
+            SRC, key=sci, sci=sci, habit=habit, habit_bn=habit_bn, family=family, genus=row["genus"],
             flags=flags, iucn=iucn, base_description=base_description,
-            cvpb_synonyms=[b for b in (binom(x) for x in (row.get("synonyms") or [])) if b and b != sci])
+            cvpb_synonyms=[b for b in (binom(x) for x in (row.get("synonyms") or [])) if b and b != sci]
+            + LEAD_SYNONYMS.get(sci, []))
         if not image:
-            found = sf.gbif_image(SRC, sci)
-            if found:
-                # the GBIF photo becomes the main image; its credit goes to the licence register
-                image = found["image"]
-                media.append({**found["license"], "subject": name_bn, "slug": slug, "kind": "image", "verified": True})
-                stats["gbif_image"] += 1
+            photo = online_photo(slug, name_bn, [sci])
+            if photo:
+                # a photograph found online becomes the main image; its credit goes to the licence register
+                image = photo["image"]
+                media.append(photo["row"])
+                stats[PHOTO_STATS[photo["provider"]]] += 1
+        if not image:
+            own = illustration(slug, name_bn, sci)
+            if own:
+                # no photograph could be found: the project's own illustration stands in for one
+                image = own["file"]
+                illustrations.append(own)
+                stats["illustration"] += 1
         rec = {
             "slug": slug, "type": "udbhid", "group": group, "category": category, "nameBn": name_bn, "nameEn": en,
             "scientificName": sci, "otherNames": aliases,
             "taxonomy": {"kingdom": "Plantae", "phylum": "Tracheophyta", "class": cls, "order": order,
-                         "family": row["family"], "genus": row["genus"], "species": sci},
+                         "family": family, "genus": row["genus"], "species": sci},
             "summary": summary, "origin": origin, "conservation": iucn, "image": image,
             "dataStatus": "partial", **extra,
         }
         rec["_fetch"] = {"key": sci, "name": sci, "group": "plants", "slug": slug, "image": bool(image),
                          "synonyms": [b for b in (binom(x) for x in (row.get("synonyms") or [])) if b and b != sci],
-                         "family": row["family"], "order": order, "class": cls, "genus": row["genus"], "habit": habit,
+                         "family": family, "order": order, "class": cls, "genus": row["genus"], "habit": habit,
                          "qid": wiki.get("qid") or "", "wiki_key": sci}
         records.append(rec)
         stats["new"] += 1
         if not image:
             gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": gap_reason(sci)})
     fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
-    return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
+    return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch, "illustrations": illustrations}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -791,7 +850,7 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
     used = {n: "" for n in SEED_NAMES["prani"]}
     stats = {"union": len(set(GBIF) | set(INAT)), "included": 0, "excluded": 0, "skipped_unplaced": 0,
              "merged_into_seed": 0, "merged_via_synonym": 0, "new": 0, "name_source": {}, "with_image": 0,
-             "image_rejected": 0, "gbif_image": 0, "iucn": {}, "renamed": 0, "synonym_resolved": 0, "orders": {},
+             "image_rejected": 0, "real_photo": 0, "commons_photo": 0, "inat_photo": 0, "gbif_image": 0, "illustration": 0, "iucn": {}, "renamed": 0, "synonym_resolved": 0, "orders": {},
              "notes": 0, "rule_counts": {}, "aliases_added": 0, "alias_targets": []}
     union = set(GBIF) | set(INAT)
     for label, rule in {
@@ -882,7 +941,7 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
                     l1i_alias[sci].append(a)
         stats["list1_extra"] = stats.get("list1_extra", 0) + 1
 
-    records, media, gaps = [], [], []
+    records, media, gaps, illustrations = [], [], [], []
     for sci in sorted(groups):
         g = groups[sci]
         res, ev = g["res"], g["ev"]
@@ -901,9 +960,9 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         if sci in l1i and used.get(l1i[sci], sci) == sci:
             base, source = l1i[sci], "তালিকা-১"
             aliases += l1i_alias.get(sci, [])
-        elif is_bangla(wiki.get("bn")):
-            base, source = nfc(wiki["bn"]), "Wikidata"
-        elif ev["en"]:
+        elif wikidata_name(wiki.get("bn")):
+            base, source = wikidata_name(wiki["bn"]), "Wikidata"
+        elif ev["en"] and not bad_bangla(translit_en(ev["en"])):
             base, source = translit_en(ev["en"]), "ইংরেজি নামের ধ্বনি-অনুবাদ"
         else:
             base, source = f"{genus_bn} {epithet_bn}", "বৈজ্ঞানিক নামের ধ্বনি-অনুবাদ"
@@ -966,6 +1025,8 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         stats["iucn"][iucn] = stats["iucn"].get(iucn, 0) + 1
         stats["orders"][order or "—"] = stats["orders"].get(order or "—", 0) + 1
         en = ev["en"] or (wiki.get("en") or "").strip() or sci
+        if en.lower().startswith(sci.lower()) and len(en) > len(sci) + 3:
+            en = sci
         order_bn = ORDER_BN.get(order, "কীটপতঙ্গ")
         name_note = {
             "তালিকা-১": "বাংলা নামটি ব্যবহারকারীর তালিকা থেকে নেওয়া।",
@@ -1004,12 +1065,19 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
             wiki_key=wiki.get("key") or g["names"][0],
             distribution_base=dist_base, sources=["GBIF", "IUCN"] if is_extra else None)
         if not image:
-            found = next((f for f in (sf.gbif_image(SRC, n) for n in [sci] + g["names"]) if f), None)
-            if found:
-                # the GBIF photo becomes the main image; its credit goes to the licence register
-                image = found["image"]
-                media.append({**found["license"], "subject": name_bn, "slug": slug, "kind": "image", "verified": True})
-                stats["gbif_image"] += 1
+            photo = online_photo(slug, name_bn, [sci] + g["names"])
+            if photo:
+                # a photograph found online becomes the main image; its credit goes to the licence register
+                image = photo["image"]
+                media.append(photo["row"])
+                stats[PHOTO_STATS[photo["provider"]]] += 1
+        if not image:
+            own = illustration(slug, name_bn, sci)
+            if own:
+                # no photograph could be found: the project's own illustration stands in for one
+                image = own["file"]
+                illustrations.append(own)
+                stats["illustration"] += 1
         rec = {
             "slug": slug, "type": "prani", "group": "kitpotongo", "category": "কীটপতঙ্গ", "nameBn": name_bn, "nameEn": en,
             "scientificName": sci, "otherNames": aliases,
@@ -1029,19 +1097,117 @@ def build_insects() -> tuple[list[dict], list[dict], dict]:
         if not image:
             gaps.append({"slug": slug, "nameBn": name_bn, "scientificName": sci, "reason": gap_reason_for([sci] + g["names"])})
     fetch = [r.pop("_fetch") for r in records if "_fetch" in r]
-    return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch}
+    return records, media, {"stats": stats, "gaps": gaps, "fetch": fetch, "illustrations": illustrations}
 
 
 # ---------------------------------------------------------------------------------------------
 # Output
 # ---------------------------------------------------------------------------------------------
-def media_entry(url: str, img: dict, slug: str, subject: str) -> dict:
+ILLUSTRATION_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "public", "illustrations")
+ILLUSTRATION_LICENSE = "প্রকল্পের নিজস্ব চিত্রণ"
+ILLUSTRATION_STYLES = (
+    # folder, credit, source, subject suffix, note — the same wording as data/seed/media-illustrations.ts
+    ("species-realistic",
+     "রূপসী বাংলা — প্রকল্পের জন্য তৈরি রিয়েলস্টিক চিত্রণ (AI-সহায়তায়; প্রকৃত আলোকচিত্র নয়)",
+     "/illustrations/species-realistic/README.md", "রিয়েলস্টিক চিত্রণ, প্রকৃত ছবি নয়",
+     "রিয়েলস্টিক চিত্রণ (AI-সহায়তায় তৈরি) — আসল আলোকচিত্রের মতো দেখতে হলেও এটি কোনো প্রকৃত ছবি বা নির্দিষ্ট নমুনার ছবি নয়; "
+     "প্রজাতির সাধারণ চেহারা বোঝার জন্য প্রকল্পের নিজস্ব সৃষ্টি। ছবির দৃশ্যপট (বন, মাঠ, গাছের ডাল) কাল্পনিক। "
+     "মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে একই পথে ফাইলটি প্রতিস্থাপন করুন।"),
+    ("species",
+     "রূপসী বাংলা — প্রকল্পের জন্য তৈরি প্রতিনিধিত্বমূলক চিত্রণ (AI-সহায়তায়)",
+     "/illustrations/species/README.md", "প্রতিনিধিত্বমূলক চিত্রণ",
+     "প্রতিনিধিত্বমূলক চিত্রণ (AI-সহায়তায় তৈরি) — কোনো নির্দিষ্ট নমুনার প্রকৃত ছবি নয়, প্রজাতির সাধারণ চেহারা বোঝার জন্য। "
+     "প্রকল্পের নিজস্ব সৃষ্টি, তাই লাইসেন্স-রেকর্ড যাচাইকৃত। মুক্ত-লাইসেন্সের প্রকৃত ছবি পাওয়া গেলে একই পথে ফাইলটি প্রতিস্থাপন করুন।"),
+)
+
+
+def illustration(slug: str, name_bn: str, sci: str) -> dict | None:
+    """The project's own picture of a species (`public/illustrations/<style>/<slug>.jpg`), when there is one.
+
+    A text prompt written from the species record (scientific name, family, order, growth form) is
+    all the picture is based on — it is an AI-made illustration, not a photograph of a specimen.
+    """
+    if not slug.startswith(("cv-", "ci-")):
+        return None
+    for folder, credit, source, suffix, note in ILLUSTRATION_STYLES:
+        if os.path.isfile(os.path.join(ILLUSTRATION_ROOT, folder, slug + ".jpg")):
+            return {"file": f"/illustrations/{folder}/{slug}.jpg", "subject": f"{name_bn} ({sci}) — {suffix}",
+                    "slug": slug, "kind": "image", "credit": credit, "source": source,
+                    "license": ILLUSTRATION_LICENSE, "verified": True, "note": note}
+    return None
+
+
+REAL_PHOTOS_FILE = os.path.join(ROOT, "biodiversity-work", "in", "real-photos.json")
+REAL_PHOTO_CHECKED = "২০২৬-১২-১৮"
+
+
+def load_real_photos() -> dict[str, dict]:
+    """Real photographs found online for species that had no picture (checked by hand, see the file)."""
+    if not os.path.isfile(REAL_PHOTOS_FILE):
+        return {}
+    with open(REAL_PHOTOS_FILE, encoding="utf-8") as fh:
+        photos = json.load(fh).get("photos", [])
+    slugs = [p["slug"] for p in photos]
+    assert len(slugs) == len(set(slugs)), "real-photos.json: a slug is listed twice"
+    return {p["slug"]: p for p in photos}
+
+
+REAL_PHOTOS = load_real_photos()
+
+
+def hand_candidate(slug: str) -> dict | None:
+    """The hand-checked photograph of a species as a candidate of `sf.media_image`."""
+    p = REAL_PHOTOS.get(slug)
+    if not p:
+        return None
+    return {**p, "url": p["image"], "ok": True,
+            "scope": "BD" if p.get("place", "").startswith("বাংলাদেশ") else "global",
+            "basisOfRecord": "PRESERVED_SPECIMEN" if "হার্বেরিয়াম" in p.get("basis", "") else "HUMAN_OBSERVATION"}
+
+
+def real_photo_row(p: dict, slug: str, name_bn: str) -> dict:
+    """The credit row of a hand-checked photograph."""
+    if p["provider"] == "Wikimedia Commons":
+        assert commons_url_ok(p["image"]), f"real-photos.json: not a valid Commons URL: {p['image']}"
+    where = ", ".join(x for x in (p.get("place"), p.get("date")) if x)
+    note = (f"{p['provider']} ({p.get('basis') or 'আলোকচিত্র'}{', ' + where if where else ''}) — "
+            f"লাইসেন্স, লেখক ও উৎস {REAL_PHOTO_CHECKED} তারিখে API থেকে যাচাইকৃত")
+    if p.get("identifiedAs"):
+        note += f"; ছবির শনাক্তকরণ: {p['identifiedAs']}"
+    return {"file": p["image"], "subject": name_bn, "slug": slug, "kind": "image",
+            "credit": p["credit"], "source": p["page"], "license": p["license"], "licenseUrl": p["licenseUrl"],
+            "verified": True, "note": note}
+
+
+PHOTO_STATS = {"hand": "real_photo", "commons": "commons_photo", "inat": "inat_photo", "gbif": "gbif_image"}
+
+
+def online_photo(slug: str, name_bn: str, names: list[str]) -> dict | None:
+    """The photograph the online sources have for a species: `{"image", "row", "provider"}`.
+
+    The hand-checked register, the Commons title / category search, the iNaturalist search and the
+    GBIF occurrence media are compared in one list — a Bangladesh record first.
+    """
+    found = sf.media_image(SRC, names, hand=hand_candidate(slug), url_ok=commons_url_ok)
+    if not found:
+        return None
+    provider, c = found["provider"], found["candidate"]
+    if provider == "hand":
+        row = real_photo_row(c, slug, name_bn)
+    elif provider == "commons":
+        row = media_entry(found["image"], c, slug, name_bn, checked=sf.MEDIA_CHECKED)
+    else:
+        row = {**found["license"], "subject": name_bn, "slug": slug, "kind": "image", "verified": True}
+    return {"image": found["image"], "row": row, "provider": provider}
+
+
+def media_entry(url: str, img: dict, slug: str, subject: str, checked: str = "২০২৬-১২-১৬") -> dict:
     return {
         "file": url, "subject": subject, "slug": slug, "kind": "image",
         "credit": clean_html(img.get("artist")) or "Wikimedia Commons (লেখক উল্লেখ নেই)",
         "source": img.get("descriptionUrl") or img.get("file") or "",
         "license": img.get("license") or "", "licenseUrl": img.get("licenseUrl") or "", "verified": True,
-        "note": "Wikimedia Commons — ২০২৬-১২-১৬ তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
+        "note": f"Wikimedia Commons — {checked} তারিখে Commons API থেকে উৎস ও লাইসেন্স যাচাইকৃত",
     }
 
 
@@ -1193,6 +1359,24 @@ def main() -> None:
     with open(os.path.join(SEED_DIR, "checklist-media.ts"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
+    own = plant_info["illustrations"] + insect_info["illustrations"]
+    lines = ["import type { MediaLicense } from './media-licenses'", "",
+             "/** চেকলিস্ট রেকর্ডের নিজস্ব চিত্রণের ক্রেডিট (`public/illustrations/species-realistic/<slug>.jpg`) — "
+             "`scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি; ছবিগুলো টেক্সট প্রম্পট থেকে AI-সহায়তায় তৈরি, প্রকৃত আলোকচিত্র নয়। */",
+             "export const CHECKLIST_ILLUSTRATION_LICENSES: MediaLicense[] = ["]
+    for m in own:
+        lines.append("  {")
+        lines.append(f"    file: {ts(m['file'])},")
+        lines.append(f"    subject: {ts(m['subject'])}, slug: {ts(m['slug'])}, kind: 'image',")
+        lines.append(f"    credit: {ts(m['credit'])},")
+        lines.append(f"    source: {ts(m['source'])},")
+        lines.append(f"    license: {ts(m['license'])}, verified: true,")
+        lines.append(f"    note: {ts(m['note'])},")
+        lines.append("  },")
+    lines.append("]")
+    with open(os.path.join(SEED_DIR, "checklist-illustrations.ts"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
     gaps = plant_info["gaps"] + insect_info["gaps"]
     lines = ["import type { SpeciesImageGap } from './image-gaps'", "",
              "/** চেকলিস্ট রেকর্ড যাদের মুক্ত-লাইসেন্স ছবি পাওয়া যায়নি — `scripts/biodiversity/build_checklist_seed.py` দিয়ে তৈরি। */",
@@ -1247,7 +1431,8 @@ def main() -> None:
 
     report = {
         "plants": plant_info["stats"], "insects": insect_info["stats"],
-        "files": {"plants": plant_files, "insects": insect_files, "media": len(media), "gaps": len(gaps), "status_slugs": len(slugs),
+        "files": {"plants": plant_files, "insects": insect_files, "media": len(media), "illustrations": len(own), "gaps": len(gaps),
+                  "status_slugs": len(slugs),
                   "merges": merges},
         "coverage": {"plants": coverage(plants), "insects": coverage(insects)},
     }
