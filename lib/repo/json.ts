@@ -10,7 +10,7 @@ import { buildCoverageRows } from '@/lib/coverage'
 import { iucnInfo, normalizeConservationBn } from '@/lib/utils'
 import { DEFAULT_SETTINGS, SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } from '@/data/seed'
 import { verifySpeciesRecord } from '@/data/seed/verification'
-import type { Repo, SpeciesQuery, PostQuery, PostPage } from './types'
+import type { Repo, SpeciesQuery, PostQuery, PostPage, SpeciesFacet } from './types'
 import { pendingSeedSpecies, makeSyncResult } from './seed-sync'
 import { toLiteSpecies } from './lite'
 import type { SpeciesSyncOptions } from './seed-sync'
@@ -296,6 +296,45 @@ function sortPostsDesc(posts: Post[]) {
   return [...posts].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
 }
 
+/** Single source of truth for species list/count/facet filters (json repo). */
+function speciesPasses(s: Species, q: SpeciesQuery): boolean {
+  if (q.type && q.type !== 'all' && s.type !== q.type) return false
+  if (!groupMatches(s, q.group)) return false
+  if (q.category && q.category !== 'all') {
+    // `cat=vegetables,crops` — any segment matches (multi-category chips).
+    const targets = q.category.split(',').map((c) => normalizeCategoryName(c.trim())).filter(Boolean)
+    const itemCat = normalizeCategoryName(s.category, s.group)
+    if (!targets.some((target) => itemCat === target || s.category === target)) return false
+  }
+  if (q.conservation && q.conservation !== 'all' && s.conservation !== q.conservation) return false
+  if (q.dataStatus === 'unverified') {
+    if ((s.dataStatus || 'partial') === 'verified') return false
+  } else if (q.dataStatus && q.dataStatus !== 'all' && (s.dataStatus || 'partial') !== q.dataStatus) {
+    return false
+  }
+  if (q.featured && !s.featured) return false
+  if (q.hasVideo && !(s.media || []).some((m) => m.kind === 'video' && m.url)) return false
+  if (q.q && !matchesSpecies(s, q.q)) return false
+  return true
+}
+
+/** Single source of truth for post list/count filters (json repo). */
+function postPasses(p: Post, q: PostQuery): boolean {
+  const status = q.status || 'approved'
+  if (status !== 'all' && p.status !== status) return false
+  if (q.category && q.category !== 'all' && p.category !== q.category) return false
+  if (q.kind && q.kind !== 'all' && p.kind !== q.kind) return false
+  if (q.speciesSlug && p.speciesSlug !== q.speciesSlug) return false
+  if (q.authorId && p.authorId !== q.authorId) return false
+  if (q.authorKey && p.authorKey !== q.authorKey) return false
+  if (q.group && q.group !== 'all' && p.group !== q.group) return false
+  if (q.q) {
+    const hay = [p.title, p.body, p.authorName, (p.tags || []).join(' '), p.location].join(' ').toLowerCase()
+    if (!q.q.toLowerCase().split(/\s+/).every((t) => hay.includes(t))) return false
+  }
+  return true
+}
+
 export const jsonRepo: Repo = {
   kind: 'json',
 
@@ -306,25 +345,7 @@ export const jsonRepo: Repo = {
   // ---------- species ----------
   async listSpecies(q: SpeciesQuery): Promise<Species[]> {
     const db = read()
-    let rows = db.species.filter((s) => {
-      if (q.type && q.type !== 'all' && s.type !== q.type) return false
-      if (!groupMatches(s, q.group)) return false
-      if (q.category && q.category !== 'all') {
-        const target = normalizeCategoryName(q.category)
-        const itemCat = normalizeCategoryName(s.category, s.group)
-        if (itemCat !== target && s.category !== q.category) return false
-      }
-      if (q.conservation && q.conservation !== 'all' && s.conservation !== q.conservation) return false
-      if (q.dataStatus === 'unverified') {
-        if ((s.dataStatus || 'partial') === 'verified') return false
-      } else if (q.dataStatus && q.dataStatus !== 'all' && (s.dataStatus || 'partial') !== q.dataStatus) {
-        return false
-      }
-      if (q.featured && !s.featured) return false
-      if (q.hasVideo && !(s.media || []).some((m) => m.kind === 'video' && m.url)) return false
-      if (q.q && !matchesSpecies(s, q.q)) return false
-      return true
-    })
+    let rows = db.species.filter((s) => speciesPasses(s, q))
     rows = [...rows].sort((a, b) => {
       if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1
       return a.nameBn.localeCompare(b.nameBn, 'bn') || a.slug.localeCompare(b.slug)
@@ -335,25 +356,20 @@ export const jsonRepo: Repo = {
   },
 
   async countSpecies(q: SpeciesQuery): Promise<number> {
-    const db = read()
-    return db.species.filter((s) => {
-      if (q.type && q.type !== 'all' && s.type !== q.type) return false
-      if (!groupMatches(s, q.group)) return false
-      if (q.category && q.category !== 'all') {
-        const target = normalizeCategoryName(q.category)
-        const itemCat = normalizeCategoryName(s.category, s.group)
-        if (itemCat !== target && s.category !== q.category) return false
-      }
-      if (q.conservation && q.conservation !== 'all' && s.conservation !== q.conservation) return false
-      if (q.dataStatus === 'unverified') {
-        if ((s.dataStatus || 'partial') === 'verified') return false
-      } else if (q.dataStatus && q.dataStatus !== 'all' && (s.dataStatus || 'partial') !== q.dataStatus) {
-        return false
-      }
-      if (q.featured && !s.featured) return false
-      if (q.q && !matchesSpecies(s, q.q)) return false
-      return true
-    }).length
+    return read().species.filter((s) => speciesPasses(s, q)).length
+  },
+
+  async countSpeciesFacets(q: SpeciesQuery): Promise<SpeciesFacet[]> {
+    const map = new Map<string, SpeciesFacet>()
+    for (const s of read().species) {
+      if (!speciesPasses(s, q)) continue
+      const dataStatus = s.dataStatus || 'partial'
+      const key = `${s.type}|${s.conservation}|${dataStatus}`
+      const bucket = map.get(key)
+      if (bucket) bucket.count += 1
+      else map.set(key, { type: s.type, conservation: s.conservation, dataStatus, count: 1 })
+    }
+    return [...map.values()]
   },
 
   async getSpecies(slug) {
@@ -412,21 +428,7 @@ export const jsonRepo: Repo = {
   // ---------- posts ----------
   async listPosts(q: PostQuery): Promise<PostPage> {
     const db = read()
-    let rows = db.posts.filter((p) => {
-      const status = q.status || 'approved'
-      if (status !== 'all' && p.status !== status) return false
-      if (q.category && q.category !== 'all' && p.category !== q.category) return false
-      if (q.kind && q.kind !== 'all' && p.kind !== q.kind) return false
-      if (q.speciesSlug && p.speciesSlug !== q.speciesSlug) return false
-      if (q.authorId && p.authorId !== q.authorId) return false
-      if (q.authorKey && p.authorKey !== q.authorKey) return false
-      if (q.group && q.group !== 'all' && p.group !== q.group) return false
-      if (q.q) {
-        const hay = [p.title, p.body, p.authorName, (p.tags || []).join(' '), p.location].join(' ').toLowerCase()
-        if (!q.q.toLowerCase().split(/\s+/).every((t) => hay.includes(t))) return false
-      }
-      return true
-    })
+    let rows = db.posts.filter((p) => postPasses(p, q))
     rows = sortPostsDesc(rows)
     const limit = q.limit ?? 12
     let start = 0
@@ -437,6 +439,10 @@ export const jsonRepo: Repo = {
     const items = attachAuthors(db, rows.slice(start, start + limit))
     const nextCursor = start + limit < rows.length ? items[items.length - 1]?.id ?? null : null
     return { items, nextCursor }
+  },
+
+  async countPosts(q: PostQuery): Promise<number> {
+    return read().posts.filter((p) => postPasses(p, q)).length
   },
 
   async getPost(id) {
@@ -778,7 +784,11 @@ export const jsonRepo: Repo = {
   async listAiQuestions(opts = {}) {
     let rows = [...read().aiQuestions]
     if (opts.status && opts.status !== 'all') rows = rows.filter((q) => q.status === opts.status)
+    if (opts.userKey) rows = rows.filter((q) => q.userKey === opts.userKey)
     return rows.sort((a, b) => +new Date(a.createdAt) - +new Date(b.createdAt))
+  },
+  async getAiQuestion(id) {
+    return read().aiQuestions.find((q) => q.id === id) || null
   },
   async getAiQuestionByCode(code) {
     return read().aiQuestions.find((q) => q.trackCode === code) || null

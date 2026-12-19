@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { siteUrl } from '@/lib/site-url'
 import { headers } from 'next/headers'
 import './fonts.css'
 import './globals.css'
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     settings = null as any
   }
   const name = settings?.siteName || DEFAULT_NAME
-  const url = process.env.NEXT_PUBLIC_SITE_URL || 'https://ruposhibangla.org'
+  const url = siteUrl()
   return {
     metadataBase: new URL(url),
     title: {

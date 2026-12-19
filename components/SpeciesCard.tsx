@@ -11,7 +11,7 @@ export default function SpeciesCard({ s, compact = false, priority = false }: { 
   const status = iucnInfo(s.conservation)
   const href = speciesPath(s)
   const tone = toneOf(s.group)
-  /** সংরক্ষণ-অবস্থা (ঝুঁকি) সব কার্ডে ছবির উপরে বাম দিকে দেখায় — নিচে আলাদা কোনো চিপ নেই। */
+  /** সংরক্ষণ-অবস্থা (ঝুঁকি) ছবির উপরে নয় — কার্ডের কনটেন্টের নিচে দেখায়। */
   const showIucn = s.type === 'prani' || s.type === 'udbhid' || s.conservation !== 'NE'
   /** মোট ছবি — প্রধান + গ্যালারি + যাচাইকৃত মিডিয়া (ডুপ্লিকেট বাদ) */
   const photoUrls = new Set<string>()
@@ -56,14 +56,6 @@ export default function SpeciesCard({ s, compact = false, priority = false }: { 
             <Images size={11} /> {toBn(photoCount)}টি ছবি
           </span>
         )}
-        {showIucn && (
-          <span
-            className={`absolute left-2 top-2 max-w-[calc(100%-5.5rem)] truncate rounded-full px-2 py-0.5 text-[10px] font-bold shadow-sm ${status.color}`}
-            title={`${status.code} — ${status.en}: ${status.meaning}`}
-          >
-            {status.code} · {status.meaning}
-          </span>
-        )}
       </div>
       <div className="p-3">
         <h3 className="font-display text-[16px] font-bold leading-tight text-forest-900 group-hover:text-forest-700">
@@ -71,6 +63,14 @@ export default function SpeciesCard({ s, compact = false, priority = false }: { 
         </h3>
         <p className="mt-0.5 truncate text-[11.5px] italic text-black/50">{s.scientificName}</p>
         {!compact && <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-black/65">{s.summary}</p>}
+        {showIucn && (
+          <span
+            className={`mt-2 inline-flex max-w-full truncate rounded-full px-2 py-0.5 text-[10px] font-bold ${status.color}`}
+            title={`${status.code} — ${status.en}: ${status.meaning}`}
+          >
+            {status.code} · {status.meaning}
+          </span>
+        )}
       </div>
     </Link>
   )

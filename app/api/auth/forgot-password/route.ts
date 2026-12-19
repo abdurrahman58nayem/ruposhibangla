@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { siteUrl } from '@/lib/site-url'
 import { getReadyRepo } from '@/lib/repo'
 import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 import { isValidEmail, normalizeEmail } from '@/lib/setup'
@@ -45,7 +46,7 @@ export async function POST(req: Request) {
 
   // রিসেট লিংকের ঠিকানা শুধু কনফিগার করা সাইট-URL থেকে নেওয়া হয় — রিকোয়েস্টের Host
   // হেডার বিশ্বাস করলে কেউ জাল Host দিয়ে লিংক অন্য ডোমেইনে পাঠাতে পারত।
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ruposhibangla.org').trim().replace(/\/$/, '')
+  const base = siteUrl()
   const host = (req.headers.get('host') || '').split(',')[0].trim()
   if (host && !base.includes(host)) {
     console.warn(`[forgot-password] NEXT_PUBLIC_SITE_URL (${base}) রিকোয়েস্টের হোস্ট (${host})-এর সাথে মেলে না — রিসেট লিংক ভুল ডোমেইনে যেতে পারে`)

@@ -1065,7 +1065,7 @@ export const MORE_PLANTS: Species[] = [
   {
     slug: 'puin-shak', type: 'udbhid', group: 'udbhidful', category: 'শাক-সবজি',
     nameBn: 'পুঁই শাক', nameEn: 'Malabar Spinach', scientificName: 'Basella alba',
-    otherNames: ['পুঁই', 'পুই শাক', 'ভিঁটি'],
+    otherNames: ['পুঁই', 'পুই শাক', 'ভিঁটি', 'পুঁইশাক'],
     taxonomy: { kingdom: 'Plantae', phylum: 'Tracheophyta', class: 'Magnoliopsida', order: 'Caryophyllales', family: 'Basellaceae', genus: 'Basella', species: 'Basella alba' },
     summary: 'মাংসল রসালো আরোহী শাক; গ্রীষ্ম ও বর্ষায় প্রচুর জন্মায়।',
     description:

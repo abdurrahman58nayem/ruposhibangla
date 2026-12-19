@@ -5,6 +5,7 @@ import PostCard from '@/components/PostCard'
 import SpeciesCard from '@/components/SpeciesCard'
 import SearchBar from '@/components/SearchBar'
 import { getRepo } from '@/lib/repo'
+import { decodeQuery, searchHref } from '@/lib/navigation'
 import { bnDate, toBn } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { q = '' } = await searchParams
+  const { q: rawQ = '' } = await searchParams
+  const q = decodeQuery(rawQ)
   const repo = getRepo()
   const [results, allObservations] = q.trim() ? await Promise.all([
     repo.search(q.trim()),
@@ -52,7 +54,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
 
       {!!observations.length && <section className="mb-8">
         <h2 className="mb-3 text-lg font-bold text-forest-900">ব্যবহারকারীর প্রকৃতি পর্যবেক্ষণ</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{observations.map((item) => <Link key={item.id} href={`/observations?q=${encodeURIComponent(q)}`} className="card flex gap-3 p-3 hover:bg-forest-50">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{observations.map((item) => <Link key={item.id} href={searchHref(q, '/observations')} className="card flex gap-3 p-3 hover:bg-forest-50">
           <SmartImage src={item.photoUrl} alt={item.guessedName || item.name} fallbackKind="gram" fallbackLabel="পর্যবেক্ষণ" width={100} height={100} sizes="100px" className="h-20 w-24 shrink-0 rounded-lg" />
           <span className="min-w-0"><span className="block truncate text-sm font-bold text-forest-900">{item.guessedName || item.speciesSlug || item.name}</span><span className="mt-1 block text-[11px] text-black/45">{item.name} · {item.status === 'verified' ? 'যাচাইকৃত' : 'পর্যালোচনাধীন'}</span>{item.notes && <span className="mt-1 line-clamp-2 block text-xs text-black/60">{item.notes}</span>}</span>
         </Link>)}</div>

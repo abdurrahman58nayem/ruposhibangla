@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
 import { speciesPath, typeLabel } from '@/lib/categories'
+import { searchHref } from '@/lib/navigation'
 import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
@@ -41,7 +42,7 @@ export async function GET(req: Request) {
     })),
     ...observationHits.filter((item) => item.status !== 'rejected').map((item) => ({
       title: `${item.guessedName || item.speciesSlug || item.name} · পর্যবেক্ষণ`,
-      href: `/observations?q=${encodeURIComponent(q)}`,
+      href: searchHref(q, '/observations'),
       type: 'ব্যবহারকারীর প্রজাতি পর্যবেক্ষণ',
       image: item.photoUrl || undefined,
       imageKind: 'gram' as const,

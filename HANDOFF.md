@@ -7,8 +7,8 @@
 
 ## ০) এক লাইনে বর্তমান অবস্থা
 
-জ্ঞানভান্ডারে **<!-- stats:records -->৮৭৩৯<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->৩৯৫১<!-- /stats --> — মাছ <!-- stats:fish -->৪০৬<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->৪৬৩৭<!-- /stats -->, স্থান <!-- stats:places -->১০৩<!-- /stats -->, সাহিত্য <!-- stats:literature -->৪৮<!-- /stats -->) · **ছবি <!-- stats:withImage -->৭৬১১<!-- /stats -->/<!-- stats:records -->৮৭৩৯<!-- /stats -->** (<!-- stats:imageGaps -->১১২৮<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
-**ভিডিও-এন্ট্রি <!-- stats:videos -->১৯৩<!-- /stats -->** (১৫৬ কমন্স সিড + ৩৭ ওয়েব) · তথ্যের অবস্থা: **<!-- stats:verified -->১৮৯১<!-- /stats --> verified**, <!-- stats:review -->৩৫<!-- /stats --> review, <!-- stats:identityUncertain -->৯<!-- /stats --> identity_uncertain, <!-- stats:needsCorrection -->১<!-- /stats --> needs_correction ·
+জ্ঞানভান্ডারে **<!-- stats:records -->৮৭৫৮<!-- /stats -->টি রেকর্ড** (প্রাণী <!-- stats:animals -->৩৯৫৫<!-- /stats --> — মাছ <!-- stats:fish -->৪০৬<!-- /stats -->; উদ্ভিদ/ছত্রাক/অনুজীব <!-- stats:plants -->৪৬৩৭<!-- /stats -->, স্থান <!-- stats:places -->১১৮<!-- /stats -->, সাহিত্য <!-- stats:literature -->৪৮<!-- /stats -->) · **ছবি <!-- stats:withImage -->৭৬১১<!-- /stats -->/<!-- stats:records -->৮৭৫৮<!-- /stats -->** (<!-- stats:imageGaps -->১১৪৭<!-- /stats -->টি নথিভুক্ত ফাঁক) ·
+**ভিডিও-এন্ট্রি <!-- stats:videos -->১৯৩<!-- /stats -->** (১৫৬ কমন্স সিড + ৩৭ ওয়েব) · তথ্যের অবস্থা: **<!-- stats:verified -->১৯১০<!-- /stats --> verified**, <!-- stats:review -->৩৫<!-- /stats --> review, <!-- stats:identityUncertain -->৯<!-- /stats --> identity_uncertain, <!-- stats:needsCorrection -->১<!-- /stats --> needs_correction ·
 মিডিয়া-ক্রেডিট **<!-- stats:credits -->৭৫৯৮<!-- /stats -->** (<!-- stats:creditsVerified -->৭৫৯০<!-- /stats --> যাচাইকৃত, <!-- stats:creditsPending -->৮<!-- /stats --> বাকি) · অ্যাডমিন-ইমেইল লগইন, প্রোফাইল কভার-অবতার, সেটিংস, প্রজাতি CRUD+ছবি-আপলোড সব চালু।
 
 > **সংখ্যা হাতে লিখবেন না।** ডকে `<!-- stats:key -->মান<!-- /stats -->` ব্লক থাকে; `npm run stats -- --write` সেগুলো
@@ -17,9 +17,20 @@
 
 ---
 
-## ০.১) ছবি ও ভিডিও — রক্ষণাবেক্ষণ
+## ০.১) রূপসী সহচর — স্থানীয় উন্নয়ন
 
-**অবস্থা: <!-- stats:withImage -->৭৬১১<!-- /stats -->/<!-- stats:records -->৮৭৩৯<!-- /stats -->-এ ছবি আছে।** নথিভুক্ত ফাঁক: **<!-- stats:imageGaps -->১১২৮<!-- /stats -->টি**। আগে তিনটি বাদুড়ের কোনো মুক্ত-লাইসেন্স ছবি ছিল না (শুধু বিস্তার-মানচিত্র); ২০২৬-১২-১০ থেকে সেগুলোতে ও আরও সাতটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ বসেছে (`public/illustrations/species/`) — এগুলো প্রকৃত ছবি নয়। একই দিন আরও দশটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব **রিয়েলস্টিক চিত্রণ** বসেছে (`public/illustrations/species-realistic/`) — আসল ছবির মতো দেখতে হলেও প্রকৃত আলোকচিত্র নয়।
+সহচরের indexed retrieval/context/filter/ranking ইঞ্জিন, bounded API, অনিশ্চয়তা ও expert-review flow স্থানীয়ভাবে উন্নত করা হয়েছে। এটি model-weight training নয়। কাজের বিবরণ, সীমা, API/cache/privacy এবং চালানোর নির্দেশ: [`docs/AI-COMPANION.md`](docs/AI-COMPANION.md)।
+
+- **যাচাই:** ২৬১ unit test (১৯ ফাইল; AI subset ১৬১/৭ ফাইল), সম্পূর্ণ contract suite, type-check, lint এবং production build পাস। `npm run test:ai`, `npm run bench:ai` ও ঐচ্ছিক `npm run test:ai:browser` যোগ হয়েছে।
+- Browser smoke-এ বাস্তব local chat/follow-up, error ও mocked image/review handoff; ৩২০/৩৯০/৭৬৮/১০২৪/১২৮০ px-এ overflow নেই। আলাদা local integration-এ আসল upload → প্রশ্ন জমা → admin publish/edit → tracking/notification/close যাচাই হয়েছে; পরীক্ষার ২টি প্রশ্ন/২টি notification/১টি upload সরানো হয়েছে।
+- **পৃথক index-এর নিয়ম:** plan-এর name-head group-এ `Doc`/document ID থাকে, engine-নির্দিষ্ট array index নয়। খালি/ভিন্ন ক্রমের extra index-এর regression আছে।
+- **বিশেষজ্ঞ workflow:** খালি উত্তর প্রকাশ হয় না; `resolved`/DELETE মানে review বন্ধ, physical deletion নয়। সুপারিশে টিক মানে automatic training বা public corpus update নয়।
+- **সীমা:** ছবিতে শুধু রঙের মিল; অসম্পূর্ণ seed/স্থান/মাপের তথ্য বৈজ্ঞানিকভাবে নতুন করে যাচাই করা হয়নি। full index-এ ~৭২২ MB peak RSS; অন্তত ২ GB function memory দিয়ে production পরিমাপ শুরু করার পরামর্শ।
+- সব কাজ বর্তমান শাখায় **লোকাল**। এই AI কাজের commit/push/PR/merge, live Neon/R2/provider call বা deployment/reseed করা হয়নি। ব্যবহারকারীর নির্দেশ না পাওয়া পর্যন্ত করবেন না। sandbox preview-এর JSON-এ পূর্ণ seed থাকা মানে live database-এ সব নতুন রেকর্ড আছে—এমন নয়।
+
+## ০.২) ছবি ও ভিডিও — রক্ষণাবেক্ষণ
+
+**অবস্থা: <!-- stats:withImage -->৭৬১১<!-- /stats -->/<!-- stats:records -->৮৭৫৮<!-- /stats -->-এ ছবি আছে।** নথিভুক্ত ফাঁক: **<!-- stats:imageGaps -->১১৪৭<!-- /stats -->টি**। আগে তিনটি বাদুড়ের কোনো মুক্ত-লাইসেন্স ছবি ছিল না (শুধু বিস্তার-মানচিত্র); ২০২৬-১২-১০ থেকে সেগুলোতে ও আরও সাতটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব প্রতিনিধিত্বমূলক চিত্রণ বসেছে (`public/illustrations/species/`) — এগুলো প্রকৃত ছবি নয়। একই দিন আরও দশটি সামুদ্রিক মাছে প্রকল্পের নিজস্ব **রিয়েলস্টিক চিত্রণ** বসেছে (`public/illustrations/species-realistic/`) — আসল ছবির মতো দেখতে হলেও প্রকৃত আলোকচিত্র নয়।
 
 ২০২৬-১২-১৮: অনলাইনে পাওয়া ১৮টি প্রকৃত আলোকচিত্র (১৩টি উদ্ভিদ, ৫টি কীটপতঙ্গ; ১২টি iNaturalist, ৫টি Wikimedia Commons, ১টি GBIF) ও GBIF/iNaturalist-এর আরও ১১টি ছবি রেকর্ডে বসেছে — ২৯টি রেকর্ডে ছবি যোগ বা বদল হয়েছে, নথিভুক্ত ফাঁক ১,৭৪৪ থেকে ১,৭২০। প্রকৃত ছবির লেখক, লাইসেন্স ও উৎসের পাতা যাচাই করে `biodiversity-work/in/real-photos.json`-এ রাখা; বাংলাদেশি ছবি আগে, না থাকলে বিদেশি (বাংলাদেশি দুটি: রাজশাহীর *Schistophleps kendricki* ও সিলেটের ১৮৩০ সালের *Acanthus leucostachyus* নমুনা)। পাঁচটি রেকর্ডে নিজস্ব চিত্রণের বদলে প্রকৃত ছবি বসেছে (দুটি হার্বেরিয়াম নমুনা); *Acacia suma*-য় শনাক্তকরণ-সংশয় থাকায় চিত্রণই রাখা হয়েছে (`in/media-rejects.json`)। `media-sample`/`media-smoke` ট্রায়াল ফাইল আর আসল ফলাফলকে ঢেকে দেয় না।
 ২০২৬-১২-১৮ (অনলাইন অনুসন্ধান): ছবিহীন ১,৭১০টি প্রজাতির জন্য GitHub Actions-এ iNaturalist (গবেষণা-মানের পর্যবেক্ষণ, CC0/CC BY; বাংলাদেশ আগে) ও Wikimedia Commons (শিরোনাম ও বিভাগ অনুসন্ধান) চালানো হয়েছে (`biodiversity-work/out/inat-sweep-*/`, `commons-sweep-*/`, `commons-verify/`)। ৫৭২টি প্রজাতিতে প্রকৃত আলোকচিত্র বসেছে (৪২৪টি iNaturalist, ১৪৬টি Commons; বাংলাদেশি ছবি ১৩টি) এবং GBIF-এর আরও ১৩টি — নথিভুক্ত ফাঁক ১,৭১০ থেকে ১,১২৫। Commons ফাইলের শনাক্তকরণ `verify_commons.py`-র ফলাফল (বিভাগ, বিবরণ, লেখক) দেখে যাচাই করা হয়েছে: চিত্র, কাঠের নমুনা, জাত (cultivar), জীবন-চর্যার ধাপ, অন্য প্রজাতির ছবি ও সমনামী প্রাণীর ছবি বাদ দেওয়া হয়েছে (`in/media-rejects.json`-এ আরও দুটি)। ছবিগুলো চোখে দেখে যাচাই করা হয়নি — API-এর তথ্যের ভিত্তিতে যাচাই; প্রতিটি ছবির উৎসের পাতা `/credits`-এ দেওয়া আছে।
@@ -210,7 +221,7 @@ npm run stats                           # প্রকৃত সংখ্যা 
 npm run dev                             # 0.0.0.0:3000
 # রিসিড: সার্ভার বন্ধ → rm -f .data/db.json → start → warm: curl "/api/species?limit=1"
 # কভারেজ যাচাই: curl -s localhost:3000/api/coverage | python3 -m json.tool | head -40
-#   → totals.records = 1451 (rows-এর প্রাণীজগৎ ছাতা-রো বাদ দিয়ে)
+#   → totals.records = বর্তমান DB-র প্রকৃত রেকর্ডসংখ্যা (ছাতা-রো বাদ দিয়ে; পূর্ণ seed-এ <!-- stats:records:raw -->8758<!-- /stats -->)
 ```
 রুট: `/prani/<slug>` · `/udbhid/<slug>` · `/sthan/<slug>` · `/sahitto/<slug>` · `/gyan?group=<g>` (এমবেডড ৪০৪ নয়)।
 `/api/species`-এ `limit` সর্বোচ্চ ৩০০ (পাবলিক); অ্যাডমিন/অভ্যন্তরীণ কোডে ৫০০০ পর্যন্ত।

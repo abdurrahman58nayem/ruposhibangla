@@ -1,104 +1,141 @@
 import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
-import { buildDocs, retrieve, answer, matchByColors } from '@/lib/ai'
+import { speciesPath } from '@/lib/categories'
 import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
+import { Engine, ask, buildDocs, describeImage, fallbackText, llmAnswer, matchByColors } from '@/lib/ai'
+import { getCorpus } from '@/lib/ai/corpus'
+import { chatInput } from '@/lib/ai/input'
+import type { Hit } from '@/lib/ai/types'
+import type { Species } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
+
+type ImageMatch = { slug: string; name: string; scientificName: string; score: number; image: string; href: string }
+
+/** একই ডক বারবার না দেখানো */
+function uniqueHits(hits: Hit[]): Hit[] {
+  const seen = new Set<string>()
+  return hits.filter((h) => !seen.has(h.doc.id) && !!seen.add(h.doc.id))
+}
 
 export async function POST(req: Request) {
   const _rl = await rateGuard(req, RULES.ai, 'ai')
   if (!_rl.ok) return tooManyRequests(_rl)
 
-  const body = (await req.json().catch(() => ({}))) as {
-    message?: string
-    palette?: string[]
-    imageUrl?: string
-    history?: { role: string; content: string }[]
+  const parsed = chatInput.safeParse(await req.json().catch(() => null))
+  if (!parsed.success) return NextResponse.json({ error: 'প্রশ্ন, ছবির রং বা আগের বার্তার তথ্য সঠিক নয়। প্রশ্ন সর্বোচ্চ ৫০০ অক্ষরের হতে পারে।' }, { status: 400 })
+  const { message, palette, history } = parsed.data
+
+  try {
+    const repo = getRepo()
+    /**
+     * প্রজাতির ইনডেক্স কিছুক্ষণের জন্য ক্যাশ করা থাকে (lib/ai/corpus) — পূর্ণ রেকর্ডসহ।
+     * খবর, পোস্ট ও সেটিংস প্রতি অনুরোধে নতুন করে আনা হয়।
+     */
+    const [corpus, news, posts, settings] = await Promise.all([
+      getCorpus(repo),
+      repo.listNews({ publishedOnly: true, limit: 50 }),
+      repo.listPosts({ status: 'approved', limit: 60 }),
+      repo.getSettings(),
+    ])
+    const postItems = posts.items
+    const extra = new Engine(buildDocs([], news, postItems, settings))
+
+    // ---- ছবি দেওয়া হলে রঙের মিল থেকে সম্ভাব্য প্রজাতি ----
+    let colors: string[] = []
+    let rivals = 0
+    let imageRaw: { species: Species; score: number }[] = []
+    let imageMatches: ImageMatch[] = []
+    let imageHits: Hit[] = []
+    if (palette.length) {
+      const m = matchByColors(palette, corpus.species)
+      colors = m.colors
+      rivals = m.rivals
+      imageRaw = m.matches.filter((x) => !!x.species.image).slice(0, 5)
+      imageMatches = imageRaw.map((x) => ({
+        slug: x.species.slug,
+        name: x.species.nameBn,
+        scientificName: x.species.scientificName,
+        score: Math.round(x.score * 10) / 10,
+        image: x.species.image,
+        href: speciesPath(x.species),
+      }))
+      imageHits = imageRaw
+        .map((x) => corpus.engine.entryBySlug(x.species.slug)?.doc)
+        .filter((doc): doc is NonNullable<typeof doc> => !!doc)
+        .map((doc) => ({ doc, score: 1 }))
+    }
+    const imageNote = imageRaw.length ? describeImage(colors, imageRaw, rivals) : ''
+
+    // ---- পাঠ্য প্রশ্ন ----
+    const question = message || (imageRaw.length ? 'এই ছবির প্রাণী বা উদ্ভিদটি সম্পর্কে বলুন' : '')
+    const local = question
+      ? ask(corpus.engine, question, { history, extra, aiName: settings.aiName, intro: settings.aiIntro })
+      : null
+    // ছবির সাথে “এটি কী?” রকম প্রশ্ন, কিংবা কোনো লেখা নেই — উত্তর ছবির রঙের বিশ্লেষণ
+    const identify =
+      palette.length > 0 &&
+      (!imageRaw.length || !message || !local || ['empty', 'unknown', 'clarify', 'greeting', 'identity'].includes(local.intent))
+
+    let answer: string
+    let hits: Hit[] = []
+    let lowConfidence = true
+    let missingInfo = ''
+    let followUps: string[] = []
+    if (identify) {
+      answer = imageNote || `ছবির প্রধান রং: ${colors.join(', ') || 'শনাক্ত করা যায়নি'}। এই রঙের সাথে মিলে এমন কোনো প্রজাতি পাওয়া যায়নি।`
+      hits = imageHits
+      // Colour similarity is never a confirmed visual identification.
+      lowConfidence = true
+      missingInfo = lowConfidence
+        ? [
+            imageRaw.length ? `ছবির রঙের সেরা মিল: ${Math.round(imageRaw[0].score)}%` : 'ছবির রঙের সাথে মিলে কোনো প্রজাতি পাওয়া যায়নি',
+            rivals > 3 ? `কাছাকাছি মিল: ${rivals}টি প্রজাতি` : '',
+            'রঙের মিল দিয়ে নিশ্চিত শনাক্তকরণ সম্ভব নয়',
+          ]
+            .filter(Boolean)
+            .join(' · ')
+        : ''
+      followUps = imageRaw.slice(0, 2).map((x) => `${x.species.nameBn} সম্পর্কে বলুন`)
+    } else if (local) {
+      answer = local.answer
+      hits = local.hits
+      lowConfidence = local.lowConfidence
+      missingInfo = local.missingInfo
+      followUps = local.followUps
+      if (imageRaw.length) {
+        answer = `${imageNote}\n\n${answer}`
+        hits = [...imageHits, ...hits]
+        lowConfidence = true
+        missingInfo = missingInfo || 'রঙের মিল দিয়ে নিশ্চিত শনাক্তকরণ সম্ভব নয়'
+      }
+    } else {
+      answer = fallbackText()
+      missingInfo = 'প্রশ্ন পাওয়া যায়নি'
+    }
+
+    // Do not replace exact counts, uncertain answers or image caveats using a small LLM context.
+    const rewrite = local && !lowConfidence && ['about', 'field', 'why', 'compare'].includes(local.intent) && !palette.length
+    const result = rewrite ? await llmAnswer(question || message, uniqueHits(hits).slice(0, 6), answer, {
+      aiName: settings.aiName,
+      intro: settings.aiIntro,
+    }) : { answer, mode: 'local' as const }
+
+    return NextResponse.json({
+      answer: result.answer,
+      mode: result.mode,
+      lowConfidence,
+      missingInfo,
+      sources: uniqueHits(hits)
+        .slice(0, 5)
+        .map((h) => ({ title: h.doc.title, href: h.doc.href, type: h.doc.type })),
+      imageMatches,
+      followUps,
+      intent: identify ? 'image' : (local?.intent ?? 'empty'),
+      confidence: palette.length ? 0.3 : (local?.confidence ?? 0),
+    })
+  } catch {
+    return NextResponse.json({ error: 'তথ্যভাণ্ডার এখন পড়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।' }, { status: 503 })
   }
-  const message = (body.message || '').trim()
-  const palette = Array.isArray(body.palette) ? body.palette.slice(0, 6) : []
-
-  const repo = getRepo()
-  /**
-   * আগে কেবল প্রথম ৫০০টি প্রজাতি দেখা হতো — বাকি ~১,৪০০টি প্রজাতি নিয়ে প্রশ্ন করলে
-   * “তথ্য নেই” উত্তর আসত (যেমন “ঘরের মাছি”, “ফলের মাছি”)। এখন সব প্রজাতি তালিকাভুক্ত
-   * হয়, তবে `fields: 'lite'` — ভারী লেখার কলাম ডেটাবেজ থেকে আনা হয় না; নিচে শুধু
-   * সেরা মিলগুলোর পূর্ণ রেকর্ড আনা হয়।
-   */
-  const [species, news, posts, settings] = await Promise.all([
-    repo.listSpecies({ limit: 10000, fields: 'lite' }),
-    repo.listNews({ publishedOnly: true, limit: 50 }),
-    repo.listPosts({ status: 'approved', limit: 60 }),
-    repo.getSettings(),
-  ])
-
-  const docs = buildDocs(species, news, posts.items, settings)
-  const hits = message ? retrieve(docs, message, 6) : []
-
-  // ছবি দেওয়া হলে রঙের মিল থেকে সম্ভাব্য প্রজাতি বের করা
-  let imageMatches: { slug: string; name: string; scientificName: string; score: number; image: string; href: string }[] = []
-  if (palette.length) {
-    const { matches } = matchByColors(palette, species)
-    imageMatches = matches.map((m) => ({
-      slug: m.species.slug,
-      name: m.species.nameBn,
-      scientificName: m.species.scientificName,
-      score: Math.round(m.score * 10) / 10,
-      image: m.species.image,
-      href: m.species.type === 'prani' ? `/prani/${m.species.slug}` : `/udbhid/${m.species.slug}`,
-    }))
-  }
-
-  /**
-   * সেরা মিলগুলোর পূর্ণ রেকর্ড (description, whereToSee, season…) এনে ডক পূর্ণ করা।
-   * PK লুকআপ — Neon-এ সমান্তরালে কয়েকটি ছোট কুয়েরি; JSON রেপোতে মেমোরি থেকেই।
-   */
-  const wanted = new Set<string>()
-  for (const h of hits) if (h.doc.type === 'species' || h.doc.type === 'poet') wanted.add(h.doc.id.split(':')[1])
-  for (const m of imageMatches) wanted.add(m.slug)
-  const fullRows = (await Promise.all([...wanted].map((slug) => repo.getSpecies(slug)))).filter(
-    (row): row is NonNullable<typeof row> => !!row,
-  )
-  const fullDocs = new Map(buildDocs(fullRows, [], [], settings).map((doc) => [doc.id, doc]))
-  for (const h of hits) {
-    const full = fullDocs.get(h.doc.id)
-    if (full) h.doc = full
-  }
-
-  // ছবির সাথে মিল পাওয়া গেলে সেই প্রজাতিগুলোকেও প্রসঙ্গে যোগ করা
-  if (imageMatches.length) {
-    const extra = imageMatches
-      .map((m) => fullDocs.get(`species:${m.slug}`))
-      .filter((doc): doc is NonNullable<typeof doc> => !!doc)
-      .map((doc) => ({ doc, score: 5 }))
-    hits.unshift(...extra)
-  }
-
-  const question = message || (imageMatches.length ? 'এই ছবির প্রাণী বা উদ্ভিদটি সম্পর্কে বলুন' : '')
-  const result = await answer(question, hits.slice(0, 6), { aiName: settings.aiName, intro: settings.aiIntro })
-
-  /**
-   * আস্থা যাচাই — যথেষ্ট প্রসঙ্গ না থাকলে বা ছবির মিল দুর্বল হলে
-   * উত্তরটি “অনিশ্চিত” হিসেবে চিহ্নিত হয় এবং বিশেষজ্ঞের কাছে পাঠানোর পথ দেখানো হয়।
-   */
-  const bestScore = hits[0]?.score ?? 0
-  const bestImage = imageMatches[0]?.score ?? 0
-  const lowConfidence = hits.length === 0 || bestScore < 1.2 || (!!palette.length && bestImage < 55)
-
-  return NextResponse.json({
-    answer: result.answer,
-    mode: result.mode,
-    lowConfidence,
-    missingInfo: lowConfidence
-      ? [
-          hits.length ? 'প্রসঙ্গ পাওয়া গেলেও মিল যথেষ্ট শক্তিশালী নয়' : 'এই প্রশ্নের জন্য কোনো প্রসঙ্গ পাওয়া যায়নি',
-          palette.length ? `ছবির সেরা মিল: ${bestImage}%` : '',
-        ]
-          .filter(Boolean)
-          .join(' · ')
-      : '',
-    sources: hits.slice(0, 5).map((h) => ({ title: h.doc.title, href: h.doc.href, type: h.doc.type })),
-    imageMatches,
-  })
 }

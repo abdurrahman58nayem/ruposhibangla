@@ -3,13 +3,15 @@ import ObservationForm from '@/components/ObservationForm'
 import { getRepo } from '@/lib/repo'
 import SmartImage from '@/components/SmartImage'
 import { toBn, timeAgoBn, bnDate } from '@/lib/utils'
+import { decodeQuery, searchHref } from '@/lib/navigation'
 import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'আমি কী দেখলাম? — পর্যবেক্ষণ' }
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { q = '' } = await searchParams
+  const { q: rawQ = '' } = await searchParams
+  const q = decodeQuery(rawQ)
   const items = (await getRepo().listObservations?.({ limit: 200 })) || []
   const needle = q.trim().toLowerCase()
   const visibleItems = items.filter((item) => item.status !== 'rejected' && (!needle || [item.name, item.guessedName, item.speciesSlug, item.notes].join(' ').toLowerCase().includes(needle)))
@@ -53,7 +55,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-forest-900">
                     {o.speciesSlug ? (
-                      <Link href={`/search?q=${encodeURIComponent(o.speciesSlug)}`} className="hover:underline">
+                      <Link href={searchHref(o.speciesSlug)} className="hover:underline">
                         {o.speciesSlug}
                       </Link>
                     ) : (

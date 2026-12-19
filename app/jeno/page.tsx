@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import JenoForm from '@/components/JenoForm'
 import { getRepo } from '@/lib/repo'
+import { decodeQuery } from '@/lib/navigation'
 import { MessageSquarePlus } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
@@ -30,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
         <JenoForm
           speciesOptions={all.map((s) => ({ slug: s.slug, nameBn: s.nameBn, category: s.category }))}
           defaultSpecies={sp.species || ''}
-          defaultTopic={sp.topic || ''}
+          defaultTopic={decodeQuery(sp.topic)}
         />
       </div>
     </div>

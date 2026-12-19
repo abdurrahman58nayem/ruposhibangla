@@ -49,6 +49,9 @@ export default async function Page() {
   const hiddenUnverified = unverifiedList.length - shownUnverified.length
 
   const neDdSpecies = bioSpecies.filter((s) => s.conservation === 'NE' || s.conservation === 'DD')
+  // ~৫,৬০০+ NE/DD সারি DOM-এ বসালে পাতা ভারী হয় — প্রথম ১৫০, বাকি গণনাসহ জ্ঞানভান্ডারে।
+  const neDdShown = neDdSpecies.slice(0, 150)
+  const neDdHidden = neDdSpecies.length - neDdShown.length
 
   return (
     <div className="container-pb py-6">
@@ -312,7 +315,7 @@ export default async function Page() {
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5">
-              {neDdSpecies.map((s) => {
+              {neDdShown.map((s) => {
                 const info = IUCN[s.conservation] || IUCN.NE
                 return (
                   <tr key={s.slug} className="align-top hover:bg-forest-50/40">
@@ -336,6 +339,11 @@ export default async function Page() {
             </tbody>
           </table>
         </div>
+        {neDdHidden > 0 && (
+          <p className="mt-3 text-xs leading-relaxed text-black/60">
+            তালিকায় প্রথম <b>{toBn(neDdShown.length)}টি</b> দেখানো হয়েছে; আরও <b>{toBn(neDdHidden)}টি</b> রেকর্ড — <Link href="/gyan?iucn=NE" className="font-semibold text-forest-800 underline">NE ({toBn(countsByCode.NE || 0)})</Link> ও <Link href="/gyan?iucn=DD" className="font-semibold text-forest-800 underline">DD ({toBn(countsByCode.DD || 0)})</Link> — জ্ঞানভান্ডারে সব দেখুন।
+          </p>
+        )}
       </section>
 
       {/* কভারেজ সারাংশ */}
@@ -367,7 +375,13 @@ export default async function Page() {
                     className={c.umbrella ? 'border-t-2 border-forest-200 bg-forest-50/60 font-semibold' : 'border-t border-black/5'}
                   >
                     <td className="p-2 font-medium text-forest-900">
-                      {c.label}
+                      {c.kind === 'species' && c.group && !c.umbrella ? (
+                        <Link href={'/gyan?group=' + c.group} className="hover:text-forest-700 hover:underline">
+                          {c.label}
+                        </Link>
+                      ) : (
+                        c.label
+                      )}
                       {c.umbrella && <span className="ml-1.5 text-[10px] font-normal text-black/45">(ছাতা · সাবটোটাল, মোটে গণনা হয় না)</span>}
                     </td>
                     <td className="p-2">{toBn(c.total)}</td>

@@ -36,7 +36,12 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          // A configured CSP frame-ancestors allowlist must not be contradicted by X-Frame-Options.
+          // Without an enforced allowlist, retain same-origin protection (also in off/report-only mode).
+          ...(!['off', '0', 'false', 'report-only', 'reportonly'].includes((process.env.CSP_MODE || '').trim().toLowerCase()) &&
+            (process.env.CSP_FRAME_ANCESTORS || '').split(/[\s,]+/).some((s) => /^https?:\/\/[\w.*-]+$/.test(s))
+            ? []
+            : [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }]),
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },

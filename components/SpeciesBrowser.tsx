@@ -9,6 +9,7 @@ import {
   matchesMammalSubCategory,
   normalizeCategoryName,
 } from '@/lib/categories'
+import { categoryId, categoryName, decodeQuery, encodeQuery } from '@/lib/navigation'
 import type { Conservation, SpeciesType } from '@/lib/types'
 
 export default async function SpeciesBrowser({
@@ -35,41 +36,66 @@ export default async function SpeciesBrowser({
   const repo = getRepo()
   const base = type === 'prani' ? '/prani' : '/udbhid'
   const validIucn = iucn && IUCN[iucn] ? (iucn as Conservation) : undefined
-  const normCat = cat ? normalizeCategoryName(cat) : undefined
+  // URLs carry ASCII ids (or legacy Bengali); resolve to canonical Bengali labels for the repo.
+  const catLabel = cat ? cat.split(',').map((part) => categoryName(part.trim())).join(',') : undefined
+  const normCat = catLabel ? catLabel.split(',').map((part) => normalizeCategoryName(part)).join(',') : undefined
+  const query = decodeQuery(q)
   const isMammalCat = normCat === 'স্তন্যপায়ী'
-
-  const allForCounts = await repo.listSpecies({ type, category: normCat, q, limit: 10000, fields: 'lite' })
-
-  // স্তন্যপায়ীর ভেতরের উপ-বিভাগ (তিমি-শুশুক, বাঘ ও শিকারি, হরিণ, বাদুড় ইত্যাদি) ফিল্টার
-  const subFiltered =
-    isMammalCat && sub && sub !== 'all'
-      ? allForCounts.filter((s) => matchesMammalSubCategory(s, sub))
-      : allForCounts
-
-  const iucnFiltered = validIucn
-    ? subFiltered.filter((s) => s.conservation === validIucn)
-    : subFiltered
-
-  const total = iucnFiltered.length
-  const pages = Math.max(1, Math.ceil(total / perPage))
-  const currentPage = Math.min(page, pages)
-  const offset = (currentPage - 1) * perPage
-  const rows = iucnFiltered.slice(offset, offset + perPage)
+  const safePage = Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1
 
   const iucnCounts: Partial<Record<Conservation, number>> = {}
   for (const code of IUCN_ORDER) iucnCounts[code] = 0
-  for (const s of subFiltered) {
-    iucnCounts[s.conservation] = (iucnCounts[s.conservation] || 0) + 1
+
+  let total = 0
+  let rows: Awaited<ReturnType<typeof repo.listSpecies>> = []
+
+  let mammalTotal = 0
+  if (isMammalCat) {
+    const mammalFacets = await repo.countSpeciesFacets({ type, category: normCat })
+    for (const f of mammalFacets) mammalTotal += f.count
   }
+
+  if (isMammalCat && sub && sub !== 'all') {
+    // স্তন্যপায়ীর উপ-বিভাগ (তিমি-শুশুক, বাঘ ও শিকারি, হরিণ…) JS-সাইড ফিল্টার — সব স্তন্যপায়ী রেকর্ড।
+    const mammals = await repo.listSpecies({ type, category: normCat, q: query, fields: 'lite' })
+    const subFiltered = mammals.filter((s) => matchesMammalSubCategory(s, sub))
+    const iucnFiltered = validIucn ? subFiltered.filter((s) => s.conservation === validIucn) : subFiltered
+    for (const s of subFiltered) iucnCounts[s.conservation] = (iucnCounts[s.conservation] || 0) + 1
+    total = iucnFiltered.length
+    const pages = Math.max(1, Math.ceil(total / perPage))
+    const currentPage = Math.min(safePage, pages)
+    rows = iucnFiltered.slice((currentPage - 1) * perPage, (currentPage - 1) * perPage + perPage)
+  } else {
+    // Faceted counts + one paged fetch instead of loading every species into memory.
+    const baseQuery = { type, category: normCat, q: query }
+    const facets = await repo.countSpeciesFacets(baseQuery)
+    let unfiltered = 0
+    for (const f of facets) {
+      unfiltered += f.count
+      if (f.conservation in iucnCounts) {
+        const code = f.conservation as Conservation
+        iucnCounts[code] = (iucnCounts[code] || 0) + f.count
+      }
+    }
+    total = validIucn ? iucnCounts[validIucn] || 0 : unfiltered
+    const pages = Math.max(1, Math.ceil(total / perPage))
+    const currentPage = Math.min(safePage, pages)
+    const offset = (currentPage - 1) * perPage
+    rows = await repo.listSpecies({ ...baseQuery, conservation: validIucn, limit: perPage, offset, fields: 'lite' })
+  }
+
+  const pages = Math.max(1, Math.ceil(total / perPage))
+  const currentPage = Math.min(safePage, pages)
 
   const buildHref = (opts: { cat?: string; sub?: string; iucn?: Conservation; page?: number }) => {
     const params = new URLSearchParams()
     const nextCat = opts.cat !== undefined ? opts.cat : cat
     const nextSub = opts.sub !== undefined ? opts.sub : sub
-    if (nextCat) params.set('cat', nextCat)
-    if (nextSub && nextSub !== 'all' && nextCat === 'স্তন্যপায়ী') params.set('sub', nextSub)
+    // Always write ASCII ids back to the URL (legacy Bengali in, ASCII out).
+    if (nextCat) params.set('cat', nextCat.split(',').map((part) => categoryId(part.trim())).join(','))
+    if (nextSub && nextSub !== 'all' && nextCat && categoryId(nextCat.split(',')[0].trim()) === 'mammals') params.set('sub', nextSub)
     if (opts.iucn) params.set('iucn', opts.iucn)
-    if (q) params.set('q', q)
+    if (query) params.set('q', encodeQuery(query))
     if (opts.page && opts.page > 1) params.set('page', String(opts.page))
     const qs = params.toString()
     return qs ? `${base}?${qs}` : base
@@ -81,7 +107,7 @@ export default async function SpeciesBrowser({
         <h1 className="text-2xl font-bold text-forest-900 sm:text-3xl">{title}</h1>
         <p className="mt-1 text-sm text-black/55">{subtitle}</p>
         <div className="mt-4 max-w-2xl">
-          <SearchBar placeholder={type === 'prani' ? 'পাখি, বাঘ, তিমি, ডলফিন বা মাছের নাম লিখুন…' : 'গাছ বা ফুলের নাম লিখুন…'} />
+          <SearchBar path={base} placeholder={type === 'prani' ? 'পাখি, বাঘ, তিমি, ডলফিন বা মাছের নাম লিখুন…' : 'গাছ বা ফুলের নাম লিখুন…'} />
         </div>
       </header>
 
@@ -92,7 +118,7 @@ export default async function SpeciesBrowser({
         <div className="mb-4 rounded-2xl border border-earth-100 bg-earth-50/50 p-3">
           <div className="mb-2 flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-earth-900">স্তন্যপায়ীর দলসমূহ:</span>
-            <span className="text-[11px] text-earth-700">১৩৯টি বন্য স্তন্যপায়ী</span>
+            <span className="text-[11px] text-earth-700">{toBn(mammalTotal)}টি স্তন্যপায়ী</span>
           </div>
           <div className="no-scrollbar -mx-2 flex gap-1.5 overflow-x-auto px-2 sm:mx-0 sm:flex-wrap sm:px-0">
             {MAMMAL_SUB_FILTERS.map((f) => {

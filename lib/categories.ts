@@ -116,7 +116,7 @@ export type MammalSubCategory = {
 }
 
 export const MAMMAL_SUB_FILTERS: MammalSubCategory[] = [
-  { id: 'all', label: 'সব স্তন্যপায়ী', hint: 'বাংলাদেশের ১৩৯টি স্তন্যপায়ী প্রজাতি' },
+  { id: 'all', label: 'সব স্তন্যপায়ী', hint: 'বাংলাদেশের স্তন্যপায়ী প্রজাতির তালিকা' },
   { id: 'cetacea', label: 'তিমি ও শুশুক', badge: 'সামুদ্রিক', hint: 'নীল তিমি, ডলফিন ও সামুদ্রিক স্তন্যপায়ী' },
   { id: 'carnivora', label: 'বাঘ ও শিকারি প্রাণী', badge: 'মাংসাশী', hint: 'রয়্যাল বেঙ্গল বাঘ, চিতাবাঘ, ভাম ও ভোঁদড়' },
   { id: 'herbivore', label: 'হরিণ, হাতি ও বুনো মহিষ', badge: 'তৃণভোজী', hint: 'চিত্রা হরিণ, এশীয় হাতি ও সম্বর' },

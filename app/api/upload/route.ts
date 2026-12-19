@@ -9,6 +9,7 @@ import {
 } from '@/lib/storage'
 import { getSession } from '@/lib/auth'
 import { RULES, guard, tooManyRequests } from '@/lib/rate-limit'
+import { VIDEO_UPLOAD_NOTICE } from '@/lib/publishing'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -72,8 +73,10 @@ export async function POST(req: Request) {
     )
   }
   const isVideo = contentType.startsWith('video/')
-  if (isVideo && !session) {
-    return NextResponse.json({ error: 'ভিডিও আপলোড করতে অ্যাকাউন্ট দরকার' }, { status: 401 })
+  // নতুন ভিডিও আপলোড আপাতত বন্ধ — অ্যাডমিন ছাড়া সবার জন্য (স্পেসিমেন/সম্পাদকীয়
+  // প্রজাতি-ভিডিও অ্যাডমিন প্যানেল থেকে যায়)। ছবি সবার জন্য চালু।
+  if (isVideo && role !== 'admin') {
+    return NextResponse.json({ error: VIDEO_UPLOAD_NOTICE }, { status: 403 })
   }
 
   const maxBytes = session ? MAX_UPLOAD_BYTES : MAX_UPLOAD_BYTES_ANON
