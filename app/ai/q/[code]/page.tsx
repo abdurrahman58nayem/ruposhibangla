@@ -67,6 +67,11 @@ export default async function Page({ params }: { params: Promise<{ code: string 
             </p>
           )}
         </div>
+      ) : q.status === 'resolved' ? (
+        <div className="card p-4">
+          <p className="text-sm font-semibold text-forest-900">পর্যালোচনা বন্ধ করা হয়েছে</p>
+          <p className="mt-1 text-xs text-black/55">এই প্রশ্নে কোনো বিশেষজ্ঞের উত্তর প্রকাশ করা হয়নি। নতুন তথ্য থাকলে সহচরে ফিরে আবার প্রশ্ন করতে পারেন।</p>
+        </div>
       ) : (
         <div className="card p-4">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-forest-900">
@@ -89,7 +94,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
       )}
 
       <p className="text-[11px] text-black/40">
-        ব্যক্তিগত তথ্য প্রয়োজনের অতিরিক্ত সংগ্রহ করা হয় না — শুধু প্রশ্ন ও এই ট্র্যাকিং কোড সংরক্ষিত থাকে।
+        প্রশ্ন, সংযুক্ত ছবি, আগের উত্তরের বিবরণ ও ট্র্যাকিং কোড সংরক্ষিত থাকে। এই লিংক যার কাছে থাকবে, তিনি প্রশ্ন ও উত্তর দেখতে পারবেন—ব্যক্তিগত তথ্য থাকলে লিংকটি শেয়ার করবেন না।
       </p>
     </div>
   )

@@ -17,6 +17,7 @@ export default async function Page() {
   const repo = getRepo()
   const [settings, stats] = await Promise.all([repo.getSettings(), repo.stats()])
   const mode = (process.env.AI_PROVIDER || 'local').toLowerCase()
+  const enhanced = ['openai', 'openrouter', 'gemini'].includes(mode) && !!process.env.AI_API_KEY
 
   return (
     <div className="container-pb py-6">
@@ -26,22 +27,22 @@ export default async function Page() {
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-black/60">
           এটি বাইরের কোনো সাধারণ চ্যাটবট নয় — এই সাইটেই থাকা বাংলাদেশের প্রাণী, পাখি, উদ্ভিদ, খবর আর সম্প্রদায়ের পোস্ট
-          থেকে তথ্য খুঁজে উত্তর দেয়। তাই উত্তরের সাথে সবসময় উৎসের লিংকও পাবেন।
+          থেকে তথ্য খুঁজে উত্তর দেয়। প্রাসঙ্গিক তথ্য পাওয়া গেলে উৎসের লিংকও পাবেন; না পেলে সেটি স্পষ্ট বলা হবে।
         </p>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-4">
-        <div className="lg:col-span-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-4">
+        <div className="min-w-0 lg:col-span-3">
           <AiChat settings={settings} />
         </div>
 
-        <aside className="space-y-3">
+        <aside className="min-w-0 space-y-3">
           <div className="card p-4">
             <h2 className="mb-2 flex items-center gap-2 text-sm font-bold text-forest-900">
               <Database size={15} /> তথ্যভাণ্ডার
             </h2>
             <ul className="space-y-1.5 text-[13px] text-black/65">
-              <li>প্রজাতির তথ্য: {toBn(stats.species)}</li>
+              <li>জ্ঞানভাণ্ডারের রেকর্ড: {toBn(stats.species)}</li>
               <li>পাখি: {toBn(stats.birds)}</li>
               <li>উদ্ভিদ: {toBn(stats.plants)}</li>
               <li>প্রকাশিত খবর: {toBn((await repo.listNews({ publishedOnly: true })).length)}</li>
@@ -54,19 +55,18 @@ export default async function Page() {
               <Wifi size={15} /> কীভাবে কাজ করে
             </h2>
             <p className="text-[13px] leading-relaxed text-black/65">
-              {mode === 'local' ? (
+              {!enhanced ? (
                 <>
-                  এখন <b>অফলাইন মোডে</b> চলছে — আমাদের নিজস্ব রিট্রিভাল ইঞ্জিন প্রশ্নের সাথে মিলিয়ে তথ্য খুঁজে বের করে
-                  উত্তর তৈরি করে। কোনো বাইরের সার্ভারে তথ্য যায় না, খরচও নেই।
+                  এখন <b>স্থানীয় অনুসন্ধান মোডে</b> চলছে — আমাদের নিজস্ব রিট্রিভাল ইঞ্জিন প্রশ্নের সাথে মিলিয়ে তথ্য খুঁজে বের করে
+                  উত্তর তৈরি করে। উত্তর তৈরির জন্য বাইরের ভাষা-মডেলের API লাগে না। সাইট ব্যবহারে ইন্টারনেট সংযোগ লাগবে।
                   <br />
                   <br />
-                  চাইলে এডমিন প্যানেল বা এনভায়রনমেন্টে <code>AI_PROVIDER</code> ও <code>AI_API_KEY</code> সেট করলে
+                  চাইলে সার্ভারের এনভায়রনমেন্টে <code>AI_PROVIDER</code> ও <code>AI_API_KEY</code> সেট করলে
                   ভাষা-মডেল যুক্ত হয়ে উত্তর আরও প্রাঞ্জল হবে।
                 </>
               ) : (
                 <>
-                  উন্নত ভাষা-মডেল (<code>{process.env.AI_MODEL || 'gpt-4o-mini'}</code>) ব্যবহার করছে, তবে শুধু এই
-                  সাইটের তথ্যের ভিত্তিতে উত্তর দেয় — তথ্য না থাকলে কল্পনা করবে না।
+                  কিছু উত্তর প্রাঞ্জল করতে ঐচ্ছিক ভাষা-মডেল ব্যবহার করা হতে পারে। তালিকা, গণনা, ছবির মিল ও অনিশ্চিত উত্তর স্থানীয় ইঞ্জিন থেকেই আসে। উৎস মিলিয়ে তথ্য যাচাই করুন।
                 </>
               )}
             </p>
@@ -78,7 +78,7 @@ export default async function Page() {
             </h2>
             <p className="text-[13px] leading-relaxed text-black/65">
               কোনো প্রাণী বা গাছের ছবি দিলে আমরা ছবির প্রধান রঙ বিশ্লেষণ করে আমাদের তথ্যভাণ্ডার থেকে সম্ভাব্য মিল খুঁজে
-              দেখাই। সঠিক শনাক্তকরণের জন্য ভিশন-মডেল কনফিগার করা থাকলে আরও নিখুঁত ফল পাবেন।
+              দেখাই। এটি ভিশন-মডেল দিয়ে শনাক্তকরণ নয়; রঙের মিল নিশ্চিত পরিচয় প্রমাণ করে না। ছবি পাঠালে সেটি সাইটের স্টোরেজে জমা হয়। বিশেষজ্ঞের কাছে পাঠালে প্রশ্ন ও উত্তরের প্রসঙ্গও সংরক্ষিত থাকে।
             </p>
           </div>
         </aside>

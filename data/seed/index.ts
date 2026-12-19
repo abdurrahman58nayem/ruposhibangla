@@ -12,6 +12,7 @@ import { INVERTEBRATES } from './invertebrates'
 import { FUNGI_ALGAE } from './fungi-algae'
 import { MICROBES } from './microbes'
 import { PLACES } from './places'
+import { FAMILIAR } from './familiar'
 import { HILLS_AND_FORESTS } from './hills-forests'
 import { LITERATURE } from './literature'
 import { EXTRA_SPECIES } from './extra-species'
@@ -254,6 +255,8 @@ const ALL_SPECIES_SEED: Species[] = [
   ...BIRDS, ...ANIMALS, ...PLANTS, ...FISH, ...REPTILES, ...AMPHIBIANS,
   ...INSECTS, ...INVERTEBRATES, ...FUNGI_ALGAE, ...MICROBES, ...PLACES, ...HILLS_AND_FORESTS, ...LITERATURE,
   ...EXTRA_SPECIES, ...MORE_PLANTS, ...MORE_ANIMALS, ...MORE_BIRDS, ...MORE_FISH, ...MORE_FISH2, ...MORE_FISH3, ...MORE_FISH4, ...MORE_FISH5, ...MORE_FISH6, ...MORE_FISH7, ...MORE_FISH8, ...MORE_FISH9, ...MORE_FISH10, ...MORE_FISH11, ...MORE_FISH12, ...MORE_FISH13, ...MORE_FISH14, ...MORE_FISH15, ...MORE_FISH16, ...MORE_FISH17, ...MORE_FISH18, ...MORE_FISH19, ...MORE_FISH20, ...MORE_FISH21, ...MORE_FISH22, ...MORE_FISH23, ...MORE_FISH24, ...MORE_FISH25, ...MORE_FISH26, ...ILLUSTRATED_FISH1, ...ILLUSTRATED_FISH2, ...MORE_HERPS, ...MORE_REPTILES, ...MORE_REPTILES2, ...MORE_REPTILES3, ...MORE_REPTILES4, ...MORE_REPTILES5, ...MORE_REPTILES6, ...MORE_REPTILES7, ...MORE_REPTILES8, ...MORE_REPTILES9, ...MORE_REPTILES10, ...MORE_REPTILES11, ...MORE_AMPHIBIANS1, ...MORE_AMPHIBIANS2, ...MORE_AMPHIBIANS3, ...MORE_AMPHIBIANS4, ...MORE_MAMMALS, ...MORE_MAMMALS2, ...MORE_PLANTS2, ...MORE_INSECTS, ...MORE_BIRDS2, ...MORE_BIRDS3, ...MORE_BIRDS4, ...MORE_BIRDS5, ...MORE_BIRDS6, ...MORE_BIRDS7, ...MORE_BIRDS8, ...MORE_BIRDS9, ...MORE_BIRDS10, ...MORE_BIRDS11, ...MORE_BIRDS12, ...MORE_BIRDS13, ...MORE_BIRDS14, ...MORE_BIRDS15, ...MORE_BIRDS16, ...MORE_BIRDS17, ...MORE_BIRDS18, ...MORE_BIRDS19, ...MORE_BIRDS20, ...MORE_BIRDS21, ...MORE_BIRDS22, ...MORE_BIRDS23, ...MORE_BIRDS24, ...MORE_BIRDS25, ...MORE_BIRDS26, ...MORE_BIRDS27, ...MORE_BIRDS28, ...MORE_BIRDS29, ...MORE_BIRDS30, ...MORE_BIRDS31, ...MORE_BIRDS32, ...MORE_BIRDS33, ...MORE_BIRDS34, ...MORE_BIRDS35, ...MORE_BIRDS36, ...MORE_BIRDS37, ...MORE_BIRDS38, ...MORE_BIRDS39, ...MORE_BIRDS40, ...MORE_BIRDS41, ...MORE_BIRDS42, ...MORE_BIRDS43, ...MORE_BIRDS44, ...MORE_PLANTS3, ...MORE_INSECTS2,
+  // ইউজার-অনুরোধে যাচাইকৃত ঘরের প্রাণী, নদী-খাল ও সুন্দর গ্রাম (data/seed/familiar.ts)
+  ...FAMILIAR,
   // চেকলিস্ট-ভিত্তিক নতুন রেকর্ড সবার শেষে — একই প্রজাতির পুরোনো রেকর্ড থাকলে সেটিই মূল থাকে
   ...CHECKLIST_PLANTS_1, ...CHECKLIST_PLANTS_2, ...CHECKLIST_PLANTS_3, ...CHECKLIST_PLANTS_4,
   ...CHECKLIST_INSECTS_1, ...CHECKLIST_INSECTS_2,
@@ -391,7 +394,7 @@ export const SEED_POSTS: Post[] = [
     title: 'সকালের কুয়াশায় ধানখেত',
     body:
       'ভোরের আলো ফুটতেই কুয়াশার নিচে হারিয়ে যাওয়া ধানখেত। গ্রামের এই দৃশ্য না দেখলে বোঝা যায় না আমাদের দেশ কতটা সুন্দর।',
-    mediaUrl: '/seed/village/paddy-1.jpg',
+    mediaUrl: '/seed/village/paddy-2.jpg',
     mediaType: 'image',
     location: 'ময়মনসিংহ',
     tags: ['ধানখেত', 'কুয়াশা', 'গ্রামবাংলা'],
@@ -637,7 +640,7 @@ export const SEED_POSTS: Post[] = [
     category: 'grambangla',
     title: 'ম্যানগ্রোভের সকাল',
     body: 'সুন্দরবনের ভেতর দিয়ে খাল বেয়ে যাওয়া — কুয়াশা, পাখির ডাক আর লোনা হাওয়ার গন্ধ।',
-    mediaUrl: '/seed/village/sundarbans.jpg',
+    mediaUrl: '/seed/village/sundarban.jpg',
     mediaType: 'image',
     location: 'সুন্দরবন',
     tags: ['সুন্দরবন', 'কুয়াশা'],

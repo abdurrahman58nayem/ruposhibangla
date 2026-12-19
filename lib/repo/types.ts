@@ -39,6 +39,12 @@ export type PostQuery = {
 
 export type PostPage = { items: Post[]; nextCursor: string | null }
 
+/**
+ * One `group by type, conservation, data_status` bucket — lets pages compute
+ * IUCN/data-status counts in a single pass instead of fetching every species.
+ */
+export type SpeciesFacet = { type: string; conservation: string; dataStatus: string; count: number }
+
 export interface Repo {
   readonly kind: 'json' | 'neon'
 
@@ -48,6 +54,10 @@ export interface Repo {
   // --- species / জ্ঞানভান্ডার ---
   listSpecies(q: SpeciesQuery): Promise<Species[]>
   countSpecies(q: SpeciesQuery): Promise<number>
+  /** Faceted counts (type × conservation × dataStatus) for the same filters as countSpecies. */
+  countSpeciesFacets(q: SpeciesQuery): Promise<SpeciesFacet[]>
+  /** Total number of posts matching a listPosts query (ignores cursor). */
+  countPosts(q: PostQuery): Promise<number>
   getSpecies(slug: string): Promise<Species | null>
   upsertSpecies(s: Species): Promise<Species>
   /** Replace only the media JSON column, preserving all other species fields. */
@@ -124,7 +134,8 @@ export interface Repo {
 
   // --- AI questions ---
   createAiQuestion?(q: AiQuestion): Promise<AiQuestion>
-  listAiQuestions?(opts?: { status?: string }): Promise<AiQuestion[]>
+  listAiQuestions?(opts?: { status?: string; userKey?: string }): Promise<AiQuestion[]>
+  getAiQuestion?(id: string): Promise<AiQuestion | null>
   getAiQuestionByCode?(code: string): Promise<AiQuestion | null>
   updateAiQuestion?(id: string, patch: Partial<AiQuestion>): Promise<AiQuestion | null>
 

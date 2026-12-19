@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { buildCsp, cspMode, parseFrameAncestors } from './lib/csp'
+import { canonicalPublicPath } from './lib/navigation'
 
 const GUEST_COOKIE = 'pb_guest'
 
@@ -36,6 +37,12 @@ function withCsp(req: NextRequest): NextResponse {
 }
 
 export function middleware(req: NextRequest) {
+  // পুরনো বাংলা-ফিল্টার URLগুলোকে ASCII ক্যানোনিকাল রূপে একবার রিরাইট (৩০৮)।
+  // canonicalPublicPath ক্যানোনিকাল URL-এ null ফেরত দেয় — তাই লুপ অসম্ভব।
+  if (req.method === 'GET') {
+    const canonical = canonicalPublicPath(req.nextUrl)
+    if (canonical) return NextResponse.redirect(new URL(canonical, req.nextUrl), 308)
+  }
   const res = withCsp(req)
   if (!req.cookies.get(GUEST_COOKIE)) {
     const value = 'g-' + crypto.randomUUID().replace(/-/g, '').slice(0, 24)

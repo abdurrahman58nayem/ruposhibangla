@@ -5,6 +5,7 @@ import { uid } from '@/lib/utils'
 import { z } from 'zod'
 import { CATEGORIES } from '@/lib/categories'
 import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
+import { postCategoryForGroup, isSafeMediaUrl, isVideoSubmission, VIDEO_UPLOADS_ENABLED, VIDEO_UPLOAD_NOTICE } from '@/lib/publishing'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,22 +30,17 @@ const CreateSchema = z.object({
   needsIdentification: z.boolean().optional().default(false),
 })
 
-/** group → legacy category (পুরোনো ফিল্টার যাতে কাজ করে) */
-function legacyCategory(group: string): string {
-  if (['pakhi', 'machh', 'stonyopayi', 'sorisorip', 'ubhochor', 'kitpotongo', 'ameruddondi'].includes(group)) return 'prani'
-  if (['ful', 'gachbon', 'chhatrashaibal', 'onujib'].includes(group)) return 'udbhid'
-  if (['nodi', 'pahar', 'grambangla'].includes(group)) return 'grambangla'
-  if (group === 'songrokkhon') return 'songrokkhon'
-  if (group === 'sahitto') return 'other'
-  return 'other'
-}
 
 export async function GET(req: Request) {
   const _rl = await rateGuard(req, RULES.read, 'posts-list')
   if (!_rl.ok) return tooManyRequests(_rl)
   const url = new URL(req.url)
+  // সাধারণ পাঠক শুধু approved পোস্ট দেখবেন; pending/archived শুধু স্টাফ।
+  const session = await getSession()
+  const isStaff = !!session && ['admin', 'super_admin', 'editor'].includes(session.role)
+  const requested = (url.searchParams.get('status') as any) || 'approved'
   const page = await getRepo().listPosts({
-    status: (url.searchParams.get('status') as any) || 'approved',
+    status: isStaff ? requested : 'approved',
     category: (url.searchParams.get('category') as any) || undefined,
     kind: (url.searchParams.get('kind') as any) || undefined,
     group: (url.searchParams.get('group') as any) || undefined,
@@ -100,7 +96,8 @@ export async function POST(req: Request) {
     id: uid('post'),
     kind: data.kind,
     group: data.group as any,
-    category: (data.category || legacyCategory(data.group)) as any,
+    // ক্লায়েন্টের পুরনো/ভুল category উপেক্ষা — সবসময় group থেকে বৈধ category।
+    category: postCategoryForGroup(data.group),
     title: data.title,
     body: data.body,
     mediaUrl: data.mediaUrl,

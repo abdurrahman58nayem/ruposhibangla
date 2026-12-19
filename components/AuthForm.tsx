@@ -4,17 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Leaf, Loader2 } from 'lucide-react'
-
-/**
- * লগইনের পর কোথায় ফিরবেন — শুধু একই সাইটের পথ গ্রহণ করা হয়।
- * `?next=//evil.example` বা `?next=https://…` দিলে বাইরের সাইটে পাঠানো হবে না
- * (ওপেন রিডাইরেক্ট রোধ)।
- */
-function safeNext(next?: string): string {
-  if (!next || !next.startsWith('/')) return '/'
-  if (next.startsWith('//') || next.startsWith('/\\')) return '/'
-  return next
-}
+import { safeInternalPath } from '@/lib/navigation'
 
 export default function AuthForm({ mode, next, setupOpen, notice }: { mode: 'login' | 'register'; next?: string; setupOpen?: boolean; notice?: string }) {
   const router = useRouter()
@@ -40,7 +30,8 @@ export default function AuthForm({ mode, next, setupOpen, notice }: { mode: 'log
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'সমস্যা হয়েছে')
-      router.push(safeNext(next))
+      // ওপেন রিডাইরেক্ট রোধ — শুধু একই সাইটের নিরাপদ পথ (lib/navigation)।
+      router.push(safeInternalPath(next))
       router.refresh()
     } catch (e: any) {
       setError(e.message)

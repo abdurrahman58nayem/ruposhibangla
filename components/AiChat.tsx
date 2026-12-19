@@ -1,11 +1,11 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import Image from 'next/image'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Send, SendHorizontal, ImagePlus, Sparkles, Loader2, X, Info } from 'lucide-react'
+import { Send, SendHorizontal, ImagePlus, Loader2, X, Info } from 'lucide-react'
 import type { SiteSettings } from '@/lib/types'
 import { cn } from '@/lib/utils'
+import { MAX_AI_HISTORY, MAX_AI_MESSAGE, MAX_AI_TURN } from '@/lib/ai/limits'
 
 type Msg = {
   id: string
@@ -17,8 +17,16 @@ type Msg = {
   mode?: 'llm' | 'local'
   /** এআই নিশ্চিত নয় — বিশেষজ্ঞের কাছে পাঠানোর প্রস্তাব */
   lowConfidence?: boolean
+  /** উত্তরে কী কী তথ্য পাওয়া যায়নি */
+  missingInfo?: string
   question?: string
+  /** পরবর্তী প্রশ্নের পরামর্শ */
+  followUps?: string[]
   escalated?: string
+  questionImage?: string
+  imageUploadFailed?: boolean
+  error?: boolean
+  escalationError?: string
 }
 
 const SUGGESTIONS = [
@@ -87,17 +95,53 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   const [palette, setPalette] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
+  const [preparing, setPreparing] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [escalating, setEscalating] = useState<string[]>([])
+  const busyRef = useRef(false)
+  const selection = useRef(0)
+  const blobUrls = useRef(new Set<string>())
+  const escalatingRef = useRef(new Set<string>())
+  useEffect(() => {
+    const urls = blobUrls.current
+    return () => { for (const url of urls) URL.revokeObjectURL(url) }
+  }, [])
+  // Replaced/removed previews are released promptly; transcript images remain until unmount.
+  useEffect(() => {
+    const active = new Set([imageUrl, ...messages.map((m) => m.image)])
+    for (const url of blobUrls.current) if (!active.has(url)) {
+      URL.revokeObjectURL(url)
+      blobUrls.current.delete(url)
+    }
+  }, [imageUrl, messages])
   const fileRef = useRef<HTMLInputElement | null>(null)
   const bottomRef = useRef<HTMLDivElement | null>(null)
 
   async function pickImage(file: File | null) {
-    if (!file) return
+    if (!file || busyRef.current) return
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'].includes(file.type) || file.size > 8 * 1024 * 1024) {
+      setNotice('৮ মেগাবাইটের মধ্যে JPEG, PNG, WebP, GIF বা AVIF ছবি দিন।')
+      return
+    }
+    setNotice('')
+    const id = ++selection.current
+    const url = URL.createObjectURL(file)
+    blobUrls.current.add(url)
     setImage(file)
-    setImageUrl(URL.createObjectURL(file))
-    setPalette(await extractPalette(file))
+    setImageUrl(url)
+    setPalette([])
+    setPreparing(true)
+    const colors = await extractPalette(file)
+    if (selection.current === id) {
+      setPalette(colors)
+      setPreparing(false)
+      if (!colors.length) setNotice('ছবিটি পড়া যায়নি। অন্য একটি ছবি দিন।')
+    }
   }
 
   function clearImage() {
+    selection.current++
+    setPreparing(false)
     setImage(null)
     setImageUrl(null)
     setPalette([])
@@ -106,12 +150,18 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
 
   async function send(text?: string) {
     const message = (text ?? input).trim()
-    if ((!message && !image) || busy) return
+    if ((!message && !image) || busyRef.current || preparing) return
+    if (message.length > MAX_AI_MESSAGE) { setNotice('প্রশ্ন সর্বোচ্চ ৫০০ অক্ষরের মধ্যে লিখুন।'); return }
+    if (!message && !palette.length) { setNotice('ছবিটি পড়া যায়নি। অন্য ছবি দিন বা প্রশ্ন লিখুন।'); return }
+    busyRef.current = true
+    setNotice('')
     const userMsg: Msg = { id: `u-${Date.now()}`, role: 'user', text: message || 'এই ছবিটি দেখুন', image: imageUrl || undefined }
     setMessages((m) => [...m, userMsg])
     setInput('')
     setBusy(true)
 
+    let uploadedImage = ''
+    let imageUploadFailed = false
     // ছবি থাকলে আগে আপলোড (R2/লোকাল) — পরে রঙের তথ্য দিয়ে প্রশ্ন পাঠানো হবে
     if (image && !String(imageUrl).startsWith('http')) {
       try {
@@ -119,21 +169,30 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
         fd.append('file', image)
         const res = await fetch('/api/upload', { method: 'POST', body: fd })
         const data = await res.json()
-        if (data?.url) {
-          setMessages((m) => m.map((x) => (x.id === userMsg.id ? { ...x, image: data.url } : x)))
-        }
+        if (!res.ok || typeof data?.url !== 'string' || !data.url) throw new Error('upload failed')
+        uploadedImage = data.url
+        setMessages((m) => m.map((x) => (x.id === userMsg.id ? { ...x, image: data.url } : x)))
       } catch {
-        /* ignore */
+        imageUploadFailed = true
       }
     }
+
+    // আগের কয়েকটি বার্তা — “এর খাদ্য কী?” রকম প্রশ্নে প্রসঙ্গ বোঝার জন্য
+    const history = messages
+      .filter((m) => m.id !== 'm0' && !m.error && m.text.trim())
+      .slice(-MAX_AI_HISTORY)
+      .map((m) => ({ role: m.role, content: m.text.slice(0, MAX_AI_TURN) }))
 
     try {
       const res = await fetch('/api/ai', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ message, palette }),
+        body: JSON.stringify({ message, palette, history }),
       })
       const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'এখন উত্তর দেওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।')
+      const previous = [...history].reverse().find((h) => h.role === 'user')?.content
+      const question = message || (image ? 'এই ছবির প্রাণী বা উদ্ভিদটি চিনতে পারছি না' : '')
       setMessages((m) => [
         ...m,
         {
@@ -144,47 +203,64 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
           matches: data.imageMatches,
           mode: data.mode,
           lowConfidence: !!data.lowConfidence,
-          question: message || (image ? 'এই ছবির প্রাণী বা উদ্ভিদটি চিনতে পারছি না' : ''),
+          missingInfo: typeof data.missingInfo === 'string' ? data.missingInfo : '',
+          followUps: Array.isArray(data.followUps) ? data.followUps.filter((f: unknown): f is string => typeof f === 'string').slice(0, 4) : [],
+          question: previous ? `আগের প্রশ্ন: ${previous.slice(0, 440)}\nবর্তমান প্রশ্ন: ${question}` : question,
+          questionImage: uploadedImage,
+          imageUploadFailed,
         },
       ])
       clearImage()
-    } catch {
-      setMessages((m) => [...m, { id: `a-err-${Date.now()}`, role: 'ai', text: 'সংযোগে সমস্যা হয়েছে, একটু পরে চেষ্টা করুন।' }])
+    } catch (err) {
+      setMessages((m) => [...m.map((x) => x.id === userMsg.id ? { ...x, error: true } : x), { id: `a-err-${Date.now()}`, role: 'ai', error: true, text: err instanceof Error ? err.message : 'সংযোগে সমস্যা হয়েছে, একটু পরে চেষ্টা করুন।' }])
     } finally {
+      busyRef.current = false
       setBusy(false)
       setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 100)
     }
   }
 
-  async function escalate(msgId: string, question: string, image?: string) {
+  async function escalate(msg: Msg) {
+    const msgId = msg.id
+    if (escalatingRef.current.has(msgId)) return
+    escalatingRef.current.add(msgId)
+    setEscalating([...escalatingRef.current])
+    setMessages((items) => items.map((m) => m.id === msgId ? { ...m, escalationError: '' } : m))
     try {
       const res = await fetch('/api/ai/questions', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          question: question || 'প্রশ্ন পাঠানো হয়েছে',
-          imageUrl: image || '',
-          aiAnalysis: 'এআই এই প্রশ্নের নির্ভরযোগ্য উত্তর খুঁজে পায়নি — বিশেষজ্ঞ পর্যালোচনা প্রয়োজন।',
-          missingInfo: 'তথ্যভাণ্ডারে যথেষ্ট প্রসঙ্গ পাওয়া যায়নি',
+          question: (msg.question || 'প্রশ্ন পাঠানো হয়েছে').slice(0, 1000),
+          imageUrl: msg.questionImage || '',
+          aiAnalysis: msg.text.slice(0, 6000),
+          missingInfo: (msg.missingInfo || 'তথ্যভাণ্ডারে যথেষ্ট প্রসঙ্গ পাওয়া যায়নি').slice(0, 1500),
         }),
       })
       const data = await res.json()
-      if (data?.trackCode) {
+      if (!res.ok || !data?.trackCode) throw new Error(data.error || 'প্রশ্ন পাঠানো যায়নি। আবার চেষ্টা করুন।')
+      if (data.trackCode) {
         setMessages((m) => m.map((x) => (x.id === msgId ? { ...x, escalated: data.trackCode } : x)))
       }
-    } catch {
-      /* ignore */
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'প্রশ্ন পাঠানো যায়নি। আবার চেষ্টা করুন।'
+      setMessages((items) => items.map((m) => m.id === msgId ? { ...m, escalationError: message } : m))
+    } finally {
+      escalatingRef.current.delete(msgId)
+      setEscalating([...escalatingRef.current])
     }
   }
 
+  const lastAiId = [...messages].reverse().find((m) => m.role === 'ai')?.id
+
   return (
-    <div className="card overflow-hidden">
-      <div className="max-h-[62vh] space-y-4 overflow-y-auto p-4 sm:p-6">
+    <div className="card w-full min-w-0 overflow-hidden">
+      <div role="log" aria-live="polite" aria-label="কথোপকথন" className="max-h-[62vh] space-y-4 overflow-y-auto p-4 sm:p-6">
         {messages.map((m) => (
           <div key={m.id} className={cn('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
             <div
               className={cn(
-                'max-w-[88%] rounded-2xl px-4 py-3 text-[14px] leading-relaxed',
+                'min-w-0 max-w-[88%] break-words rounded-2xl px-4 py-3 text-[14px] leading-relaxed',
                 m.role === 'user' ? 'bg-forest-700 text-white' : 'bg-forest-50 text-black/80',
               )}
             >
@@ -192,7 +268,7 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={m.image} alt="আপলোড" className="mb-2 max-h-56 w-full rounded-xl object-cover" />
               )}
-              <p className="whitespace-pre-wrap">{m.text}</p>
+              <p className="whitespace-pre-wrap break-words">{m.text}</p>
 
               {!!m.matches?.length && (
                 <div className="mt-3 space-y-2">
@@ -230,8 +306,28 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
                 </div>
               )}
 
+              {/* পরবর্তী প্রশ্নের পরামর্শ — সর্বশেষ উত্তরের নিচে */}
+              {m.role === 'ai' && m.id === lastAiId && !!m.followUps?.length && !busy && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {m.followUps.map((f) => (
+                    <button
+                      key={f}
+                      onClick={() => void send(f)}
+                      disabled={preparing}
+                      className="rounded-full border border-forest-200 bg-white px-2.5 py-1 text-[11px] font-medium text-forest-800 transition hover:bg-forest-100"
+                    >
+                      {f}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {m.mode === 'local' && m.role === 'ai' && (
-                <p className="mt-2 text-[10px] text-black/40">— সাইটের নিজস্ব তথ্যভাণ্ডার থেকে (অফলাইন মোড)</p>
+                <p className="mt-2 text-[10px] text-black/40">— সাইটের নিজস্ব তথ্যভাণ্ডার থেকে; বাহ্যিক ভাষা-মডেল ব্যবহার হয়নি</p>
+              )}
+
+              {m.imageUploadFailed && (
+                <p role="alert" className="mt-2 text-xs text-red-700">ছবি আপলোড হয়নি। বিশেষজ্ঞের কাছে ছবিটি যাবে না—শুধু প্রশ্ন ও রঙের মিল যাবে। ছবি সংযুক্ত করতে আবার চেষ্টা করুন।</p>
               )}
 
               {/* এআই অনিশ্চিত — বিশেষজ্ঞের কাছে পাঠানোর পথ */}
@@ -241,6 +337,8 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
                     এই প্রশ্নের নির্ভরযোগ্য উত্তর দিতে আরও যাচাই প্রয়োজন। চাইলে প্রশ্নটি রূপসী বাংলার
                     বিশেষজ্ঞ/অ্যাডমিন টিমের কাছে পাঠান।
                   </p>
+                  {m.missingInfo && <p className="mt-1 text-[10px] leading-relaxed text-earth-900/70">কারণ: {m.missingInfo}</p>}
+                  {m.escalationError && <p role="alert" className="mt-1 text-xs text-red-700">{m.escalationError}</p>}
                   {m.escalated ? (
                     <Link
                       href={`/ai/q/${m.escalated}`}
@@ -250,10 +348,11 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
                     </Link>
                   ) : (
                     <button
-                      onClick={() => escalate(m.id, m.question || '', m.image)}
+                      onClick={() => void escalate(m)}
+                      disabled={escalating.includes(m.id)}
                       className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-earth-500 px-3 py-1.5 text-[11px] font-semibold text-white"
                     >
-                      <SendHorizontal size={12} /> বিশেষজ্ঞের কাছে পাঠান
+                      {escalating.includes(m.id) ? <Loader2 size={12} className="animate-spin" /> : <SendHorizontal size={12} />} বিশেষজ্ঞের কাছে পাঠান
                     </button>
                   )}
                 </div>
@@ -272,17 +371,19 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
       </div>
 
       <div className="border-t border-black/5 bg-white p-3">
+        {notice && <p role="alert" className="mb-2 text-xs text-red-700">{notice}</p>}
+        {preparing && <p role="status" className="mb-2 text-xs text-forest-700">ছবির রং পড়ছি…</p>}
         {imageUrl && (
-          <div className="mb-2 inline-flex items-center gap-2 rounded-xl bg-forest-50 p-1.5">
+          <div className="mb-2 inline-flex max-w-full items-center gap-2 rounded-xl bg-forest-50 p-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={imageUrl} alt="" className="h-10 w-10 rounded-lg object-cover" />
-            <span className="max-w-[160px] truncate text-[11px] text-black/60">{image?.name}</span>
+            <span className="min-w-0 max-w-[100px] truncate text-[11px] text-black/60 sm:max-w-[160px]">{image?.name}</span>
             <div className="flex gap-0.5">
               {palette.slice(0, 4).map((c) => (
                 <span key={c} className="h-4 w-4 rounded-full border border-white" style={{ background: c }} />
               ))}
             </div>
-            <button onClick={clearImage} className="rounded-full p-1 hover:bg-black/5" aria-label="সরিয়ে দিন">
+            <button onClick={clearImage} disabled={busy} className="rounded-full p-1 hover:bg-black/5" aria-label="সরিয়ে দিন">
               <X size={14} />
             </button>
           </div>
@@ -292,12 +393,14 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
           <input
             ref={fileRef}
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+            disabled={busy}
             className="hidden"
             onChange={(e) => pickImage(e.target.files?.[0] || null)}
           />
           <button
             onClick={() => fileRef.current?.click()}
+            disabled={busy}
             className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-black/10 text-forest-700 transition hover:bg-forest-50"
             aria-label="ছবি যোগ করুন"
           >
@@ -305,20 +408,22 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
           </button>
           <textarea
             value={input}
+            maxLength={MAX_AI_MESSAGE}
+            aria-label="আপনার প্রশ্ন"
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault()
                 void send()
               }
             }}
             rows={1}
             placeholder="প্রকৃতি নিয়ে যেকোনো প্রশ্ন করুন…"
-            className="max-h-32 min-h-[44px] flex-1 resize-none rounded-2xl border border-black/10 px-4 py-2.5 text-sm outline-none focus:border-forest-400"
+            className="max-h-32 min-h-[44px] min-w-0 flex-1 resize-none rounded-2xl border border-black/10 px-4 py-2.5 text-sm outline-none focus:border-forest-400"
           />
           <button
             onClick={() => void send()}
-            disabled={busy || (!input.trim() && !image)}
+            disabled={busy || preparing || (!input.trim() && !image)}
             className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-forest-700 text-white transition hover:bg-forest-800 disabled:opacity-40"
             aria-label="পাঠান"
           >
@@ -331,6 +436,7 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
             <button
               key={s}
               onClick={() => void send(s)}
+              disabled={busy || preparing}
               className="whitespace-nowrap rounded-full border border-forest-100 bg-white px-3 py-1 text-[11px] text-forest-800 transition hover:bg-forest-50"
             >
               {s}

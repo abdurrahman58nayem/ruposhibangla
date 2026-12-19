@@ -84,7 +84,10 @@
 - “বিশেষজ্ঞের কাছে পাঠান” → ট্র্যাক কোড পাওয়া যায় → `/ai/q/<code>` পেজে অবস্থা দেখা যায়; এই পেজ `robots: noindex`।
 
 **২১. অ্যাডমিন উত্তর প্রকাশ**
-- `/admin/ai` → ৭টি অবস্থা (নতুন/পর্যালোচনায়/অতিরিক্ত তথ্য/প্রক্রিয়াধীন/প্রকাশিত/সমাধান/সরানো); উত্তর লিখে প্রকাশ করলে ট্র্যাকিং পেজে দেখা যায়; “জ্ঞানভান্ডারে পরামর্শ” টিক দিলে পরামর্শ জমা পড়ে।
+- `/admin/ai` → উত্তর লিখে প্রকাশ/সংশোধন করলে ট্র্যাকিং পেজে দেখা যায়। খালি উত্তর বা শুধু `status: answered` দিয়ে উত্তরহীন প্রশ্ন প্রকাশ করা যায় না। সংরক্ষণ ব্যর্থ হলে ত্রুটি দেখা যায়, draft হারায় না।
+- “জ্ঞানভান্ডারে পরামর্শ” শুধু flag—তথ্য স্বয়ংক্রিয়ভাবে corpus-এ যায় না। পর্যালোচনা বন্ধ (`resolved`) মানে প্রশ্ন/ছবি স্থায়ীভাবে মুছে ফেলা নয়।
+- রঙের মিল সবসময় অনিশ্চিত; upload ব্যর্থ হলে ছবিটি বিশেষজ্ঞের কাছে যাবে না বলে জানায়। ৩২০/৩৯০ px-এ চ্যাটের জন্য পুরো পাতা আড়াআড়ি প্রসারিত হবে না।
+- আগের প্রশ্নের পরে “এর খাদ্য কী?” এবং তালিকার পরে “এর মধ্যে বিপন্ন কোনগুলো?” পরীক্ষা করুন। API `400`/`429`/`503`-তে ভুয়া উত্তর বা সফলতার বার্তা নয়।
 
 ## ছ) অ্যাডমিন ও তথ্য ব্যবস্থাপনা (§১৭–§১৮)
 
@@ -119,6 +122,8 @@
 npm run test:unit       # Vitest — কভারেজ, রেট-লিমিট, সেশন/পাসওয়ার্ড, CSP, সেটআপ, রিসেট, sitemap-ভাগ, আপলোড-নিরাপত্তা, যাচাই-লক
 npm run test:contract   # ছবি, ক্রেডিট-রেজিস্টার, ভিডিও, SmartImage, Commons URL (md5/প্রস্থ) + ১৪টি মাছ-ব্যাচ
 npm test                # দুটোই
+npm run test:ai         # বাংলা retrieval/context/ranking + API, review, cache, LLM fallback
+npm run bench:ai        # full-seed cold index / warm query / memory benchmark (কোনো DB write নেই)
 npm run stats:check     # ডকের সংখ্যা সিডের সাথে মিলছে কি না (CI-তে বাধ্যতামূলক)
 npm run lint            # ESLint
 ./node_modules/.bin/tsc --noEmit
@@ -138,12 +143,19 @@ node scripts/measure-home-images.cjs        # চালু সার্ভার
 | `tests/unit/csp.test.ts` | CSP মোড, `frame-ancestors` যাচাই, `script-src`-এ `unsafe-inline`/`unsafe-eval` নেই |
 | `tests/unit/setup.test.ts` | সেটআপ ফর্মের যাচাই, ইউজারনেম তৈরি, `SETUP_TOKEN` |
 | `tests/unit/password-reset.test.ts` | রিসেট টোকেন হ্যাশ, মেয়াদ, একবার ব্যবহার, নতুন পাসওয়ার্ড যাচাই, রিসেট ইমেইল |
-| `tests/unit/ai.test.ts` | এআই ইঞ্জিনের রিট্রিভাল ও উত্তর তৈরি |
+| `tests/unit/ai.test.ts` | legacy retrieval/answer compatibility |
+| `tests/unit/ai-engine.test.ts` | পূর্ণ সিডে বাংলা intent/name/context/group/place/ranking regression |
+| `tests/unit/ai-plan.test.ts` | পৃথক বা ভিন্ন ক্রমের index-এ document ID দিয়ে নামের দল মেলে |
+| `tests/unit/ai-api.test.ts` | bounded request/response, uncertainty, staff lifecycle, tracking privacy, errors |
+| `tests/unit/ai-size.test.ts` | মাপ/একক/পরিসর/অংশ বাদ দেওয়া, বাংলা স্বাভাবিকীকরণ |
+| `tests/unit/ai-corpus.test.ts` | TTL, pagination, in-flight sharing, repo isolation/invalidation race |
+| `tests/unit/ai-llm.test.ts` | default no-network, bounded context, safe optional-provider fallback |
+| `tests/unit/preview-headers.test.ts` | explicit CSP preview allowlist বনাম default SAMEORIGIN সুরক্ষা |
 | `tests/unit/lite.test.ts` | লাইট রেপোজিটরি ও অ্যাডমিন গার্ড |
 
 > **নতুন বাগ ধরা পড়লে আগে টেস্ট লিখুন** — উপরের ফাইলগুলোর বাইরে নতুন ফাইল যোগ করলে `vitest run` নিজেই সেটি তুলে নেবে।
 
-কভারেজ টেস্টের মূল দাবি: **প্রাণীজগৎ ছাতা-রো মোটে গোনা হয় না** (নইলে <!-- stats:records -->৮৭৩৯<!-- /stats -->-এর জায়গায় প্রায় দ্বিগুণ কাল্পনিক যোগফল দেখায়)
+কভারেজ টেস্টের মূল দাবি: **প্রাণীজগৎ ছাতা-রো মোটে গোনা হয় না** (নইলে <!-- stats:records -->৮৭৫৮<!-- /stats -->-এর জায়গায় প্রায় দ্বিগুণ কাল্পনিক যোগফল দেখায়)
 এবং স্থান/সাহিত্যের অপ্রযোজ্য ক্ষেত্র ফাঁক হিসেবে গোনা হয় না।
 
 ## দ্রুত স্মোক টেস্ট (কপি-পেস্ট)

@@ -11,6 +11,7 @@ import type { SiteSettings, UserRole } from '@/lib/types'
 import { cn, toBn } from '@/lib/utils'
 import { useApp } from '@/components/Providers'
 import { PORTAL_CATEGORIES } from '@/lib/portal-categories'
+import { searchHref } from '@/lib/navigation'
 import CategoryIcon, { toneOf } from '@/components/icons/CategoryIcon'
 import { TOGGLE_CATEGORIES_EVENT, TOGGLE_SEARCH_EVENT } from '@/components/CategoryTopBarClient'
 
@@ -82,7 +83,7 @@ export default function HeaderClient({
     e.preventDefault()
     if (!q.trim()) return
     setOpen(false)
-    router.push(`/search?q=${encodeURIComponent(q.trim())}`)
+    router.push(searchHref(q.trim()))
   }
 
   return (
@@ -104,7 +105,8 @@ export default function HeaderClient({
         </span>
       </Link>
 
-      <nav className="ml-4 hidden items-center gap-1 md:flex">
+      {/* The full navigation and search/actions do not fit together on tablet widths. */}
+      <nav className="ml-4 hidden items-center gap-1 xl:flex">
         {NAV.map((n) => (
           <Link
             key={n.href}
@@ -210,14 +212,14 @@ export default function HeaderClient({
           aria-controls="mobile-site-menu"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="rounded-full border border-black/10 bg-white/70 p-2 text-forest-800 shadow-sm transition hover:bg-forest-50 md:hidden"
+          className="rounded-full border border-black/10 bg-white/70 p-2 text-forest-800 shadow-sm transition hover:bg-forest-50 xl:hidden"
         >
           <Menu size={21} />
         </button>
       </div>
 
       {mounted && open && createPortal(
-        <div className="fixed inset-0 z-[100] md:hidden">
+        <div className="fixed inset-0 z-[100] xl:hidden">
           <button
             type="button"
             aria-label="মেনু বন্ধ করুন"
@@ -245,7 +247,7 @@ export default function HeaderClient({
               </button>
             </div>
 
-            <form onSubmit={submit} className="mb-4 md:hidden">
+            <form onSubmit={submit} className="mb-4 xl:hidden">
               <div className="relative">
                 <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/45" />
                 <input

@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto'
+import { questionInput } from '@/lib/ai/input'
 import { NextResponse } from 'next/server'
 import { getRepo } from '@/lib/repo'
 import { getGuestKey, getSession } from '@/lib/auth'
@@ -14,18 +16,24 @@ export const dynamic = 'force-dynamic'
 export async function POST(req: Request) {
   const _rl = await rateGuard(req, RULES.ai, 'ai-questions')
   if (!_rl.ok) return tooManyRequests(_rl)
-  const body = (await req.json().catch(() => null)) as Partial<AiQuestion> | null
-  const question = (body?.question || '').trim()
-  if (!question) return NextResponse.json({ error: 'প্রশ্ন লিখুন' }, { status: 400 })
+  const parsed = questionInput.safeParse(await req.json().catch(() => null))
+  if (!parsed.success) return NextResponse.json({ error: 'প্রশ্ন বা সংযুক্ত তথ্য সঠিক নয়' }, { status: 400 })
+  const body = parsed.data
+  const question = body.question
+  const repo = getRepo()
+  if (!repo.createAiQuestion) return NextResponse.json({ error: 'প্রশ্ন পাঠানোর ব্যবস্থা এখন চালু নেই' }, { status: 503 })
 
   const session = await getSession()
+  const guest = session ? '' : await getGuestKey()
+  // Requests without a visitor cookie must never share an owner bucket.
+  const ownerKey = session ? `u:${session.id}` : `g:${guest === 'guest-anon' ? randomUUID() : guest}`
   const q: AiQuestion = {
     id: uid('aiq'),
     question: question.slice(0, 1000),
     userId: session?.id || null,
     userName: session?.name || body?.userName || '',
-    userKey: session ? `u:${session.id}` : `g:${await getGuestKey()}`,
-    trackCode: uid('q').replace(/[^a-zA-Z0-9]/g, '').toLowerCase() + Math.random().toString(36).slice(2, 6),
+    userKey: ownerKey,
+    trackCode: randomUUID().replace(/-/g, ''),
     imageUrl: body?.imageUrl || '',
     aiAnalysis: body?.aiAnalysis || '',
     missingInfo: body?.missingInfo || '',
@@ -34,7 +42,11 @@ export async function POST(req: Request) {
     speciesSlug: body?.speciesSlug || '',
     createdAt: new Date().toISOString(),
   }
-  await getRepo().createAiQuestion?.(q)
+  try {
+    await repo.createAiQuestion(q)
+  } catch {
+    return NextResponse.json({ error: 'প্রশ্ন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।' }, { status: 503 })
+  }
   return NextResponse.json({ ok: true, trackCode: q.trackCode, id: q.id })
 }
 
@@ -42,8 +54,14 @@ export async function GET(req: Request) {
   const _rl = await rateGuard(req, RULES.read, 'ai-questions')
   if (!_rl.ok) return tooManyRequests(_rl)
   const session = await getSession()
-  const key = session ? `u:${session.id}` : `g:${await getGuestKey()}`
-  const all = (await getRepo().listAiQuestions?.()) || []
-  const items = all.filter((q) => q.userKey === key)
-  return NextResponse.json({ items })
+  const guest = session ? '' : await getGuestKey()
+  if (!session && guest === 'guest-anon') return NextResponse.json({ items: [] })
+  const key = session ? `u:${session.id}` : `g:${guest}`
+  try {
+    // Filter before the database's limit, not after the first 300 questions from all visitors.
+    const all = (await getRepo().listAiQuestions?.({ userKey: key })) || []
+    return NextResponse.json({ items: all.filter((q) => q.userKey === key) })
+  } catch {
+    return NextResponse.json({ error: 'প্রশ্নের তালিকা এখন দেখা যাচ্ছে না। আবার চেষ্টা করুন।' }, { status: 503 })
+  }
 }

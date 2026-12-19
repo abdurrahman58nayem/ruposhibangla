@@ -2013,7 +2013,7 @@ export const CHECKLIST_PLANTS_3: Species[] = [
   {
     slug: "cv-limonia-acidissima", type: "udbhid", group: "gachhbon", category: "ফল গাছ",
     nameBn: "কৎ বেল", nameEn: "Limonia acidissima", scientificName: "Limonia acidissima",
-    otherNames: ["Kadbel"],
+    otherNames: ["Kadbel", "চালকুমড়া"],
     synonyms: ["Feronia limonia", "Feronia elephantum"],
     taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Sapindales", family: "Rutaceae", genus: "Limonia", species: "Limonia acidissima" },
     summary: "কৎ বেল (Rutaceae গোত্র) বাংলাদেশের বৃক্ষ উদ্ভিদ।",
@@ -26314,7 +26314,7 @@ export const CHECKLIST_PLANTS_3: Species[] = [
   {
     slug: "cv-punica-granatum", type: "udbhid", group: "gachhbon", category: "ফল গাছ",
     nameBn: "ডালিম", nameEn: "pomegranate", scientificName: "Punica granatum",
-    otherNames: ["Dalim"],
+    otherNames: ["Dalim", "বেদানা"],
     taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Myrtales", family: "Lythraceae", genus: "Punica", species: "Punica granatum" },
     summary: "ডালিম (Lythraceae গোত্র) বাংলাদেশের গুল্ম বা বৃক্ষ উদ্ভিদ। বৈশ্বিক IUCN অবস্থা: LC।",
     description: "বৈজ্ঞানিক নাম Punica granatum। সিভিপিবি (২০২৬) উদ্ভিদ তালিকায় প্রজাতিটি বাংলাদেশের উদ্ভিদ হিসেবে অন্তর্ভুক্ত। সিভিপিবি তালিকায় উল্লিখিত ভাউচার নমুনা: SSS 3609। বাংলা নামটি ব্যবহারকারীর তালিকা থেকে নেওয়া। বাংলা উইকিপিডিয়ার ভূমিকাংশ (যাচাইকৃত নয়): বেদানা, আনার বা ডালিম এর বৈজ্ঞানিক নাম: Punica granatum। এটি Lythraceae পরিবারের Punica গণের অন্তর্ভুক্ত ফলের গাছ। ইংরেজি উইকিপিডিয়ার ভূমিকাংশ (অনূদিত নয়): “The pomegranate (Punica granatum) is a fruit-bearing, deciduous shrub or tree in the family Lythraceae, subfamily Punicoideae, that grows to between 1.5 and 5 metres (4.9 and 16.4 ft) tall. Rich in symbolic and mythological associations in many cultures, and mentioned in the Old Testament, it originated in the region spanning the Caucasus and the Iranian plateau—including modern-day Iran, Turkmenistan and Afghanistan—and down to Pakistan. Pomegranates were first domesticated by ancient Iranians in the Iranian plateau and nearby regions about 5,000 years ago. They are extensively cultivated for their fruit. Pomegranate was exported from the Iranian plateau to other parts of Asia including all over the Middle East, Turkey, and India, as well as parts of Africa and Europe. It was also introduced into Spanish America in the late 16th century and into California by Spanish settlers in 1769. Although the pomegranate is indigenous to Iran and its nearby regions, it is also nowadays cultivated across West Asia, South Asia, Central Asia, north and Sub-Saharan Africa, the drier parts of Southeast Asia, the Mediterranean basin, United States and Chile. The fruit is typically in season in the Northern Hemisphere from September to February, and in the Southern Hemisphere from March to May. Pomegranate molasses is a key ingredient in traditional Persian cuisine, where it is used to add a rich sweet-sour flavour to dishes such as stews, sauces, and marinades, most notably in classic recipes like fesenjān, kabab torsh and zeytoon parvardeh.” উপরের বিবরণটি মাঠপর্যায়ে যাচাই করা হয়নি।",

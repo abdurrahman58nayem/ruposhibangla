@@ -9,7 +9,7 @@ import { mapCoverageAggregates } from '@/lib/coverage'
 import { normalizeConservationBn } from '@/lib/utils'
 import { DEFAULT_SETTINGS, SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } from '@/data/seed'
 import { verifySpeciesRecord } from '@/data/seed/verification'
-import type { Repo, SpeciesQuery, PostQuery, PostPage } from './types'
+import type { Repo, SpeciesQuery, PostQuery, PostPage, SpeciesFacet } from './types'
 import { pendingSeedSpecies, makeSyncResult, syncSummary, SEED_SPECIES_COUNT } from './seed-sync'
 import { toLiteSpecies } from './lite'
 import type { SpeciesSyncOptions } from './seed-sync'
@@ -25,6 +25,73 @@ const P = (v: string | undefined | null): any[] => {
 }
 
 type SpeciesRow = Record<string, any>
+
+/**
+ * WHERE builder shared by listSpecies / countSpecies / countSpeciesFacets so
+ * counts can never drift from the list they describe (incl. the 'unverified'
+ * pseudo-status, featured, hasVideo and multi-category `cat=a,b` filters).
+ */
+function speciesWhere(q: SpeciesQuery): { text: string; params: any[] } {
+  const params: any[] = []
+  const p = (v: any) => { params.push(v); return `$${params.length}` }
+  const conds: string[] = []
+  const umbrella = q.group === 'pranijogot'
+  const typeFilter = umbrella ? 'prani' : q.type && q.type !== 'all' ? q.type : null
+  const grpFilter = umbrella ? null : q.group && q.group !== 'all' ? q.group : null
+  const cat = q.category && q.category !== 'all' ? q.category : null
+  const cons = q.conservation && q.conservation !== 'all' ? q.conservation : null
+  const unverifiedOnly = q.dataStatus === 'unverified'
+  const st = !unverifiedOnly && q.dataStatus && q.dataStatus !== 'all' ? q.dataStatus : null
+  const term = q.q ? `%${q.q.trim().toLowerCase()}%` : null
+  if (typeFilter) conds.push(`type = ${p(typeFilter)}`)
+  if (cat) {
+    if (cat.includes(',')) conds.push(`category = any(string_to_array(${p(cat)}, ','))`)
+    else conds.push(`category = ${p(cat)}`)
+  }
+  if (grpFilter) conds.push(`"group" = ${p(grpFilter)}`)
+  if (cons) conds.push(`conservation = ${p(cons)}`)
+  if (unverifiedOnly) conds.push(`data_status is distinct from 'verified'`)
+  if (st) conds.push(`data_status = ${p(st)}`)
+  if (term) {
+    conds.push(`lower(
+      name_bn || ' ' || coalesce(name_en,'') || ' ' || coalesce(scientific_name,'') || ' ' ||
+      category || ' ' || coalesce(summary,'') || ' ' || coalesce(habitat,'') || ' ' ||
+      coalesce(other_names,'') || ' ' || coalesce(conservation,'') || ' ' || coalesce(conservation_bn,'')
+    ) like ${p(term)}`)
+  }
+  if (q.featured) conds.push(`featured = true`)
+  if (q.hasVideo) conds.push(`(media like '%"kind":"video"%' or media like '%"kind": "video"%')`)
+  return { text: conds.length ? conds.join(' and ') : 'true', params }
+}
+
+/** WHERE builder shared by listPosts / countPosts (cursor pagination included). */
+function postWhere(q: PostQuery): { text: string; params: any[] } {
+  const params: any[] = []
+  const p = (v: any) => { params.push(v); return `$${params.length}` }
+  const conds: string[] = []
+  const status = q.status && q.status !== 'all' ? q.status : null
+  const cat = q.category && q.category !== 'all' ? q.category : null
+  const kind = q.kind && q.kind !== 'all' ? q.kind : null
+  const species = q.speciesSlug || null
+  const author = q.authorId || null
+  const authorKey = q.authorKey || null
+  const group = q.group && q.group !== 'all' ? q.group : null
+  const term = q.q ? `%${q.q.trim().toLowerCase()}%` : null
+  if (status) conds.push(`status = ${p(status)}`)
+  if (cat) conds.push(`category = ${p(cat)}`)
+  if (kind) conds.push(`kind = ${p(kind)}`)
+  if (species) conds.push(`species_slug = ${p(species)}`)
+  if (author) conds.push(`author_id = ${p(author)}`)
+  if (authorKey) conds.push(`author_key = ${p(authorKey)}`)
+  if (group) conds.push(`"group" = ${p(group)}`)
+  if (term) {
+    conds.push(`lower(
+      coalesce(title,'') || ' ' || coalesce(body,'') || ' ' || coalesce(author_name,'') || ' ' ||
+      coalesce(tags,'') || ' ' || coalesce(location,'')
+    ) like ${p(term)}`)
+  }
+  return { text: conds.length ? conds.join(' and ') : 'true', params }
+}
 
 /**
  * `password_resets` টেবিল নিশ্চিত করে — DDL এক জায়গায়ই (`db/schema.sql`); মাইগ্রেশন
@@ -356,18 +423,7 @@ export const neonRepo: Repo = {
   // ---------- species ----------
   async listSpecies(q: SpeciesQuery): Promise<Species[]> {
     const sql = getSql()
-    const type = q.type && q.type !== 'all' ? q.type : null
-    const cat = q.category && q.category !== 'all' ? q.category : null
-    const grp = q.group && q.group !== 'all' ? q.group : null
-    // “প্রাণীজগৎ” = সব প্রাণী
-    const umbrella = q.group === 'pranijogot'
-    const grpFilter = umbrella ? null : grp
-    const typeFilter = umbrella ? 'prani' : type
-    const cons = q.conservation && q.conservation !== 'all' ? q.conservation : null
-    // 'unverified' কোনো সংরক্ষিত মান নয় — যাচাইকৃত নয় এমন সব রেকর্ড (json রেপোর মতো)
-    const unverifiedOnly = q.dataStatus === 'unverified'
-    const st = !unverifiedOnly && q.dataStatus && q.dataStatus !== 'all' ? q.dataStatus : null
-    const term = q.q ? `%${q.q.trim().toLowerCase()}%` : null
+    const { text, params } = speciesWhere(q)
     const limit = q.limit ?? 10000
     const offset = q.offset ?? 0
     /**
@@ -376,69 +432,44 @@ export const neonRepo: Repo = {
      * `toLiteSpecies()` দিয়ে একই ফিল্ডগুলো JS-এও বাদ দেওয়া হয়।
      */
     const lite = q.fields === 'lite'
-    const rows = lite
-      ? await sql`
-      select slug, type, category, "group", name_bn, name_en, scientific_name, other_names,
+    const select = lite
+      ? `select slug, type, category, "group", name_bn, name_en, scientific_name, other_names,
         summary, habitat, diet, size_info, conservation, conservation_bn, color_tags, image,
         gallery, poet_views, synonyms, taxonomy, origin, media, data_status, last_verified_at,
         conflicting_info, status_locked_at, sensitive, featured, views, created_at, updated_at
-      from species
-      where (${typeFilter}::text is null or type = ${typeFilter})
-        and (${cat}::text is null or category = ${cat})
-        and (${grpFilter}::text is null or "group" = ${grpFilter})
-        and (${cons}::text is null or conservation = ${cons})
-        and (${unverifiedOnly}::boolean = false or data_status is distinct from 'verified')
-        and (${st}::text is null or data_status = ${st})
-        and (${term}::text is null or lower(
-              name_bn || ' ' || coalesce(name_en,'') || ' ' || coalesce(scientific_name,'') || ' ' ||
-              category || ' ' || coalesce(summary,'') || ' ' || coalesce(habitat,'') || ' ' || coalesce(other_names,'') || ' ' || coalesce(conservation,'') || ' ' || coalesce(conservation_bn,'')
-            ) like ${term})
-        and (${!!q.featured}::boolean = false or featured = true)
-        and (${!q.hasVideo}::boolean = true or media like '%"kind":"video"%' or media like '%"kind": "video"%')
-      order by featured desc, name_bn asc, slug asc
-      limit ${limit} offset ${offset}
-    `
-      : await sql`
-      select * from species
-      where (${typeFilter}::text is null or type = ${typeFilter})
-        and (${cat}::text is null or category = ${cat})
-        and (${grpFilter}::text is null or "group" = ${grpFilter})
-        and (${cons}::text is null or conservation = ${cons})
-        and (${unverifiedOnly}::boolean = false or data_status is distinct from 'verified')
-        and (${st}::text is null or data_status = ${st})
-        and (${term}::text is null or lower(
-              name_bn || ' ' || coalesce(name_en,'') || ' ' || coalesce(scientific_name,'') || ' ' ||
-              category || ' ' || coalesce(summary,'') || ' ' || coalesce(habitat,'') || ' ' || coalesce(other_names,'') || ' ' || coalesce(conservation,'') || ' ' || coalesce(conservation_bn,'')
-            ) like ${term})
-        and (${!!q.featured}::boolean = false or featured = true)
-        and (${!q.hasVideo}::boolean = true or media like '%"kind":"video"%' or media like '%"kind": "video"%')
-      order by featured desc, name_bn asc, slug asc
-      limit ${limit} offset ${offset}
-    `
+      from species`
+      : `select * from species`
+    const rows = await sql(
+      `${select} where ${text} order by featured desc, name_bn asc, slug asc limit ${limit} offset ${offset}`,
+      params,
+    )
     const mapped = asRows(rows).map(rowToSpecies)
     return lite ? mapped.map(toLiteSpecies) : mapped
   },
 
   async countSpecies(q: SpeciesQuery): Promise<number> {
     const sql = getSql()
-    const type = q.type && q.type !== 'all' ? q.type : null
-    const cat = q.category && q.category !== 'all' ? q.category : null
-    const cons = q.conservation && q.conservation !== 'all' ? q.conservation : null
-    const term = q.q ? `%${q.q.trim().toLowerCase()}%` : null
-    const rows = await sql`
-      select count(*)::int as c from species
-      where (${type}::text is null or type = ${type})
-        and (${cat}::text is null or category = ${cat})
-        and (${q.group === 'pranijogot' ? null : (q.group && q.group !== 'all' ? q.group : null)}::text is null or "group" = ${q.group === 'pranijogot' ? null : (q.group && q.group !== 'all' ? q.group : null)})
-        and (${q.group === 'pranijogot' ? 'prani' : null}::text is null or type = ${q.group === 'pranijogot' ? 'prani' : null})
-        and (${cons}::text is null or conservation = ${cons})
-        and (${(q.dataStatus && q.dataStatus !== 'all' ? q.dataStatus : null)}::text is null or data_status = ${(q.dataStatus && q.dataStatus !== 'all' ? q.dataStatus : null)})
-        and (${term}::text is null or lower(
-              name_bn || ' ' || coalesce(name_en,'') || ' ' || coalesce(scientific_name,'') || ' ' ||
-              category || ' ' || coalesce(summary,'') || ' ' || coalesce(habitat,'') || ' ' || coalesce(other_names,'') || ' ' || coalesce(conservation,'') || ' ' || coalesce(conservation_bn,'')
-            ) like ${term})
-    `
+    const { text, params } = speciesWhere(q)
+    const rows = await sql(`select count(*)::int as c from species where ${text}`, params)
     return Number(asRows(rows)[0]?.c || 0)
+  },
+
+  async countSpeciesFacets(q: SpeciesQuery): Promise<SpeciesFacet[]> {
+    const sql = getSql()
+    const { text, params } = speciesWhere(q)
+    const rows = await sql(
+      `select type, coalesce(conservation,'NE') as conservation, coalesce(data_status,'partial') as data_status,
+              count(*)::int as c
+       from species where ${text}
+       group by type, coalesce(conservation,'NE'), coalesce(data_status,'partial')`,
+      params,
+    )
+    return asRows(rows).map((r) => ({
+      type: String(r.type),
+      conservation: String(r.conservation),
+      dataStatus: String(r.data_status),
+      count: Number(r.c),
+    }))
   },
 
   async getSpecies(slug) {
@@ -523,47 +554,39 @@ export const neonRepo: Repo = {
   // ---------- posts ----------
   async listPosts(q: PostQuery): Promise<PostPage> {
     const sql = getSql()
-    const status = q.status && q.status !== 'all' ? q.status : null
-    const cat = q.category && q.category !== 'all' ? q.category : null
-    const kind = q.kind && q.kind !== 'all' ? q.kind : null
-    const species = q.speciesSlug || null
-    const author = q.authorId || null
-    const term = q.q ? `%${q.q.trim().toLowerCase()}%` : null
     const limit = q.limit ?? 12
+    // Cursor offset = posts strictly newer than the cursor, under the SAME filters
+    // (incl. search term) as the page query — otherwise paging drifts with q set.
+    const cursorWhere = q.cursor ? postWhere(q) : null
     let offset = 0
     if (q.cursor) {
       const cur = await sql`select created_at from posts where id = ${q.cursor}`
       if (asRows(cur)[0]) {
-        const cnt = await sql`
-          select count(*)::int as c from posts
-          where (${status}::text is null or status = ${status})
-            and (${cat}::text is null or category = ${cat})
-            and (${kind}::text is null or kind = ${kind})
-            and (${species}::text is null or species_slug = ${species})
-            and (${author}::text is null or author_id = ${author})
-            and (${(q.group && q.group !== 'all' ? q.group : null)}::text is null or "group" = ${(q.group && q.group !== 'all' ? q.group : null)})
-            and created_at > ${asRows(cur)[0].created_at}
-        `
+        const newer = cursorWhere
+          ? `${cursorWhere.text} and created_at > ${'$'}${cursorWhere.params.length + 1}`
+          : 'true'
+        const cnt = await sql(
+          `select count(*)::int as c from posts where ${newer}`,
+          [...(cursorWhere?.params || []), asRows(cur)[0].created_at],
+        )
         offset = Number(asRows(cnt)[0]?.c || 0)
       }
     }
-    const rows = await sql`
-      select * from posts
-      where (${status}::text is null or status = ${status})
-        and (${cat}::text is null or category = ${cat})
-        and (${kind}::text is null or kind = ${kind})
-        and (${species}::text is null or species_slug = ${species})
-        and (${author}::text is null or author_id = ${author})
-        and (${(q.group && q.group !== 'all' ? q.group : null)}::text is null or "group" = ${(q.group && q.group !== 'all' ? q.group : null)})
-        and (${term}::text is null or lower(
-              coalesce(title,'') || ' ' || coalesce(body,'') || ' ' || coalesce(author_name,'') || ' ' ||
-              coalesce(tags,'') || ' ' || coalesce(location,'')) like ${term})
-      order by created_at desc
-      limit ${limit} offset ${offset}
-    `
+    const { text, params } = postWhere(q)
+    const rows = await sql(
+      `select * from posts where ${text} order by created_at desc limit ${limit} offset ${offset}`,
+      params,
+    )
     const items = await withAuthors(asRows(rows).map(rowToPost))
     const nextCursor = items.length === limit ? items[items.length - 1].id : null
     return { items, nextCursor }
+  },
+
+  async countPosts(q: PostQuery): Promise<number> {
+    const sql = getSql()
+    const { text, params } = postWhere(q)
+    const rows = await sql(`select count(*)::int as c from posts where ${text}`, params)
+    return Number(asRows(rows)[0]?.c || 0)
   },
 
   async getPost(id) {
@@ -930,10 +953,10 @@ export const neonRepo: Repo = {
     const aggregates = await sql`
       select "group",
              count(*)::int as total,
-             count(*) filter (where data_status = 'verified')::int as verified,
-             count(*) filter (where data_status <> 'verified')::int as partial,
-             count(*) filter (where coalesce(name_bn,'') = '')::int as missing_name_bn,
-             count(*) filter (where coalesce(image,'') = '')::int as missing_image,
+             (count(*) filter (where data_status = 'verified'))::int as verified,
+             (count(*) filter (where data_status <> 'verified'))::int as partial,
+             (count(*) filter (where coalesce(name_bn,'') = ''))::int as missing_name_bn,
+             (count(*) filter (where coalesce(image,'') = ''))::int as missing_image,
              count(*) filter (where coalesce(sources,'[]') in ('[]',''))::int as missing_source,
              count(*) filter (where type in ('prani','udbhid') and coalesce(other_names,'[]') in ('[]',''))::int as missing_other_names,
              count(*) filter (where type in ('prani','udbhid') and coalesce(origin,'') = '')::int as missing_origin,
@@ -944,14 +967,14 @@ export const neonRepo: Repo = {
       union all
       select 'pranijogot' as "group",
              count(*)::int as total,
-             count(*) filter (where data_status = 'verified')::int as verified,
-             count(*) filter (where data_status <> 'verified')::int as partial,
-             count(*) filter (where coalesce(name_bn,'') = '')::int as missing_name_bn,
-             count(*) filter (where coalesce(image,'') = '')::int as missing_image,
+             (count(*) filter (where data_status = 'verified'))::int as verified,
+             (count(*) filter (where data_status <> 'verified'))::int as partial,
+             (count(*) filter (where coalesce(name_bn,'') = ''))::int as missing_name_bn,
+             (count(*) filter (where coalesce(image,'') = ''))::int as missing_image,
              count(*) filter (where coalesce(sources,'[]') in ('[]',''))::int as missing_source,
              count(*) filter (where coalesce(other_names,'[]') in ('[]',''))::int as missing_other_names,
-             count(*) filter (where coalesce(origin,'') = '')::int as missing_origin,
-             count(*) filter (where coalesce(size_info,'') = '')::int as missing_size,
+             (count(*) filter (where coalesce(origin,'') = ''))::int as missing_origin,
+             (count(*) filter (where coalesce(size_info,'') = ''))::int as missing_size,
              count(*) filter (where coalesce(taxonomy,'{}') in ('{}',''))::int as missing_taxonomy,
              max(updated_at) as last_updated
       from species where type = 'prani'`
@@ -1112,9 +1135,18 @@ export const neonRepo: Repo = {
   async listAiQuestions(opts = {}) {
     const sql = getSql()
     const status = opts.status && opts.status !== 'all' ? opts.status : null
+    const userKey = opts.userKey || null
     const rows = await sql`select * from ai_questions
-      where (${status}::text is null or status = ${status}) order by created_at asc limit 300`
+      where (${status}::text is null or status = ${status})
+        and (${userKey}::text is null or user_key = ${userKey})
+      order by created_at asc limit 300`
     return asRows(rows).map(rowToAiQuestion)
+  },
+  async getAiQuestion(id) {
+    const sql = getSql()
+    const rows = await sql`select * from ai_questions where id = ${id} limit 1`
+    const r = asRows(rows)[0]
+    return r ? rowToAiQuestion(r) : null
   },
   async getAiQuestionByCode(code) {
     const sql = getSql()
@@ -1138,7 +1170,10 @@ export const neonRepo: Repo = {
       sets.push(`suggest_to_kb = $${i++}`)
       vals.push(!!(patch as any).suggestToKnowledgeBase)
     }
-    if (patch.answer) {
+    if (patch.answeredAt !== undefined) {
+      sets.push(`answered_at = $${i++}`)
+      vals.push(patch.answeredAt)
+    } else if (patch.answer) {
       sets.push(`answered_at = now()`)
     }
     if (!sets.length) return null
@@ -1185,35 +1220,41 @@ export const neonRepo: Repo = {
   // ---------- stats / search ----------
   async stats(): Promise<Stats> {
     const sql = getSql()
-    const one = async (query: string) => {
-      const rows = await sql(query)
-      return Number((rows as any)?.[0]?.c || 0)
-    }
-    const [species, birds, nonBirdAnimals, plants, posts, photos, videos, users, partners, pending] = await Promise.all([
-      one("select count(*)::int as c from species"),
-      one("select count(*)::int as c from species where category = 'পাখি'"),
-      one("select count(*)::int as c from species where type = 'prani' and category <> 'পাখি'"),
-      one("select count(*)::int as c from species where type = 'udbhid'"),
-      one("select count(*)::int as c from posts where status = 'approved'"),
-      one("select count(*)::int as c from posts where status = 'approved' and kind = 'photo'"),
-      one("select count(*)::int as c from posts where status = 'approved' and kind = 'video'"),
-      one("select count(*)::int as c from users"),
-      one("select count(*)::int as c from users where verified = true"),
-      one("select count(*)::int as c from posts where status = 'pending'"),
+    // ১৮টি আলাদা count(*) কোয়েরির বদলে ৪টি — প্রতি টেবিলে একটি করে FILTER-কাউন্ট।
+    const [sp, post, usr, misc] = await Promise.all([
+      sql`select count(*)::int as species,
+        (count(*) filter (where category = 'পাখি'))::int as birds,
+        (count(*) filter (where type = 'prani' and category <> 'পাখি'))::int as animals,
+        (count(*) filter (where type = 'udbhid'))::int as plants,
+        (count(*) filter (where type = 'sthan'))::int as places,
+        (count(*) filter (where type = 'sahitto'))::int as literature,
+        (count(*) filter (where data_status = 'verified'))::int as verified,
+        (count(*) filter (where data_status is distinct from 'verified'))::int as partial
+      from species`,
+      sql`select (count(*) filter (where status = 'approved'))::int as posts,
+        (count(*) filter (where status = 'approved' and kind = 'photo'))::int as photos,
+        (count(*) filter (where status = 'approved' and kind = 'video'))::int as videos,
+        (count(*) filter (where status = 'approved' and kind = 'reel'))::int as reels,
+        (count(*) filter (where status = 'pending'))::int as pending
+      from posts`,
+      sql`select count(*)::int as users,
+        (count(*) filter (where verified = true))::int as partners
+      from users`,
+      sql`select (select count(*)::int from ai_questions where status not in ('answered','resolved')) as ai_pending,
+        (select count(*)::int from reports where status = 'new') as reports,
+        (select count(*)::int from observations) as observations`,
     ])
-    const [places, literature, verifiedSpecies, partialSpecies, reels, aiPending, reports, observations] = await Promise.all([
-      one("select count(*)::int as c from species where type = 'sthan'"),
-      one("select count(*)::int as c from species where type = 'sahitto'"),
-      one("select count(*)::int as c from species where data_status = 'verified'"),
-      one("select count(*)::int as c from species where data_status <> 'verified'"),
-      one("select count(*)::int as c from posts where status = 'approved' and kind = 'reel'"),
-      one("select count(*)::int as c from ai_questions where status not in ('answered','resolved')"),
-      one("select count(*)::int as c from reports where status = 'new'"),
-      one("select count(*)::int as c from observations"),
-    ])
+    const s = asRows(sp)[0] || {}
+    const p = asRows(post)[0] || {}
+    const u = asRows(usr)[0] || {}
+    const m = asRows(misc)[0] || {}
+    const n = (v: any) => Number(v || 0)
     return {
-      species, birds, animals: nonBirdAnimals, plants, places, literature, verifiedSpecies, partialSpecies,
-      posts, photos, videos, reels, users, partners, pending, aiPending, reports, observations,
+      species: n(s.species), birds: n(s.birds), animals: n(s.animals), plants: n(s.plants),
+      places: n(s.places), literature: n(s.literature), verifiedSpecies: n(s.verified), partialSpecies: n(s.partial),
+      posts: n(p.posts), photos: n(p.photos), videos: n(p.videos), reels: n(p.reels), pending: n(p.pending),
+      users: n(u.users), partners: n(u.partners),
+      aiPending: n(m.ai_pending), reports: n(m.reports), observations: n(m.observations),
     }
   },
 

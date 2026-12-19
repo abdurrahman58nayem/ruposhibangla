@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Search, CheckCircle2, AlertTriangle } from 'lucide-react'
+import { CheckCircle2, AlertTriangle } from 'lucide-react'
 import CategoryRail from '@/components/CategoryRail'
 import SpeciesCard from '@/components/SpeciesCard'
+import QuerySearchForm from '@/components/QuerySearchForm'
 import { IucnFilterBar } from '@/components/IucnGuide'
 import { getReadyRepo } from '@/lib/repo'
 import { CATEGORY_MAP } from '@/lib/categories'
+import { decodeQuery, encodeQuery } from '@/lib/navigation'
 import { IUCN_ORDER, toBn } from '@/lib/utils'
 import type { Conservation, DataStatus, GroupId, SpeciesType } from '@/lib/types'
 
@@ -32,7 +34,7 @@ export default async function Page({
   const sp = await searchParams
   const group = (sp.group && CATEGORY_MAP[sp.group] ? sp.group : 'all') as GroupId | 'all'
   const type = (TYPES.some((t) => t.id === sp.type) ? sp.type : 'all') as SpeciesType | 'all'
-  const q = (sp.q || '').trim()
+  const q = decodeQuery(sp.q).trim()
   const rawIucn = (sp.iucn || '').toUpperCase() as Conservation
   const iucn: Conservation | 'all' = IUCN_ORDER.includes(rawIucn) ? rawIucn : 'all'
   const statusFilter: DataStatus | 'unverified' | 'all' =
@@ -48,20 +50,25 @@ export default async function Page({
     conservation: iucn,
     dataStatus: statusFilter,
   }
-  const [total, allInGroup] = await Promise.all([
+  // Faceted counts replace a 10 000-row fetch: one group-by pass gives
+  // totals, verified/unverified split and per-IUCN counts at once.
+  const [total, facets] = await Promise.all([
     repo.countSpecies(filters),
-    repo.listSpecies({ group, type, q: q || undefined, limit: 10000, fields: 'lite' }),
+    repo.countSpeciesFacets({ group, type, q: q || undefined }),
   ])
 
   const countsByIucn: Partial<Record<Conservation, number>> = {}
   let verifiedCount = 0
   let unverifiedCount = 0
+  let allInGroupCount = 0
   for (const code of IUCN_ORDER) countsByIucn[code] = 0
-  for (const s of allInGroup) {
-    if ((s.dataStatus || 'partial') === 'verified') verifiedCount++
-    else unverifiedCount++
-    if (s.type === 'prani' || s.type === 'udbhid' || s.conservation !== 'NE') {
-      countsByIucn[s.conservation] = (countsByIucn[s.conservation] || 0) + 1
+  for (const f of facets) {
+    allInGroupCount += f.count
+    if (f.dataStatus === 'verified') verifiedCount += f.count
+    else unverifiedCount += f.count
+    // স্থান/সাহিত্যের NE রেকর্ড ঝুঁকি-তালিকার সংখ্যায় ধুকে যায় না (আগের নিয়ম অপরিবর্তিত)।
+    if (f.type === 'prani' || f.type === 'udbhid' || f.conservation !== 'NE') {
+      countsByIucn[f.conservation as Conservation] = (countsByIucn[f.conservation as Conservation] || 0) + f.count
     }
   }
 
@@ -82,7 +89,7 @@ export default async function Page({
     const st = next.status !== undefined ? next.status : statusFilter
     if (g && g !== 'all') params.set('group', g)
     if (t && t !== 'all') params.set('type', t)
-    if (q) params.set('q', q)
+    if (q) params.set('q', encodeQuery(q))
     if (c) params.set('iucn', c)
     if (st && st !== 'all') params.set('status', st)
     if (next.page && next.page > 1) params.set('page', String(next.page))
@@ -91,7 +98,7 @@ export default async function Page({
   }
 
   const pageHref = (target: number) => buildHref({ page: target })
-  const items = await repo.listSpecies({ ...filters, limit: pageSize, offset: (page - 1) * pageSize })
+  const items = await repo.listSpecies({ ...filters, limit: pageSize, offset: (page - 1) * pageSize, fields: 'lite' })
 
   return (
     <div className="container-pb py-6">
@@ -101,23 +108,18 @@ export default async function Page({
         উৎস, যাচাই অবস্থা এবং যেগুলো একক প্রজাতি হিসেবে যাচাই করা যায়নি সেগুলোর সুনির্দিষ্ট কারণ দেওয়া আছে।
       </p>
 
-      {/* অনুসন্ধান */}
-      <form action="/gyan" className="mt-4 flex items-center gap-2">
-        <div className="relative flex-1">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/35" />
-          <input
-            name="q"
-            defaultValue={q}
-            placeholder="বাংলা, ইংরেজি, বৈজ্ঞানিক নাম বা IUCN চিহ্ন (CR, EN, VU)…"
-            className="field pl-9"
-          />
-        </div>
-        {group !== 'all' && <input type="hidden" name="group" value={group} />}
-        {type !== 'all' && <input type="hidden" name="type" value={type} />}
-        {iucn !== 'all' && <input type="hidden" name="iucn" value={iucn} />}
-        {statusFilter !== 'all' && <input type="hidden" name="status" value={statusFilter} />}
-        <button className="btn-primary shrink-0">খুঁজুন</button>
-      </form>
+      {/* অনুসন্ধান — কোয়েরি ASCII-তে এনকোড হয় (QuerySearchForm) */}
+      <QuerySearchForm
+        action="/gyan"
+        defaultValue={q}
+        placeholder="বাংলা, ইংরেজি, বৈজ্ঞানিক নাম বা IUCN চিহ্ন (CR, EN, VU)…"
+        hidden={{
+          group: group !== 'all' ? group : '',
+          type: type !== 'all' ? type : '',
+          iucn: iucn !== 'all' ? iucn : '',
+          status: statusFilter !== 'all' ? statusFilter : '',
+        }}
+      />
 
       {/* ক্যাটাগরি রেল */}
       <div className="mt-4">
@@ -138,7 +140,7 @@ export default async function Page({
         <Link href="/categories" className="chip">
           সব ক্যাটাগরি
         </Link>
-        <Link href="/admin/coverage" className="chip">
+        <Link href="/songrokkhon#ne-dd-reasons" className="chip">
           কভারেজ ও যাচাই রিপোর্ট
         </Link>
       </div>
@@ -151,7 +153,7 @@ export default async function Page({
             href={buildHref({ status: 'all', page: 1 })}
             className={`chip text-xs ${statusFilter === 'all' ? 'chip-active' : ''}`}
           >
-            সব রেকর্ড ({toBn(allInGroup.length)})
+            সব রেকর্ড ({toBn(allInGroupCount)})
           </Link>
           <Link
             href={buildHref({ status: 'verified', page: 1 })}

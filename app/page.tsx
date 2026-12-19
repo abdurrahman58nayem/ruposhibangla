@@ -6,6 +6,7 @@ import SpeciesCard from '@/components/SpeciesCard'
 import SmartImage from '@/components/SmartImage'
 import SearchBar from '@/components/SearchBar'
 import { getRepo } from '@/lib/repo'
+import { speciesPath } from '@/lib/categories'
 import { buildFeedPage } from '@/lib/feed'
 import { toBn } from '@/lib/utils'
 
@@ -19,13 +20,13 @@ const PLACE_HIGHLIGHTS = [
     note: 'পদ্মা, মেঘনা, হাওর ও বাংলার জলজ জীবন',
   },
   {
-    href: '/sthan?cat=বনাঞ্চল',
+    href: '/sthan?cat=forest',
     image: '/illustrations/landscapes/forest-placeholder.jpg',
     title: 'বন ও ম্যানগ্রোভ',
     note: 'সুন্দরবন, রাতারগুল ও দেশের বনাঞ্চল',
   },
   {
-    href: '/sthan?cat=পাহাড়',
+    href: '/sthan?cat=hill',
     image: '/illustrations/landscapes/hills-placeholder.jpg',
     title: 'পাহাড়ি অঞ্চল',
     note: 'রাঙামাটি, কাপ্তাই ও পাহাড়ি বাস্তুতন্ত্র',
@@ -208,7 +209,7 @@ export default async function HomePage() {
         <div className="mb-4 flex items-end justify-between gap-3"><div><h2 className="section-title">গ্রামবাংলার চোখে দেখা</h2><p className="text-xs text-black/50">মাঠ, উঠান, নৌকা আর মানুষের দৈনন্দিন জীবন</p></div><Link href="/grambangla" className="shrink-0 text-xs font-semibold text-forest-700 hover:underline">সব ছবি <ArrowRight size={13} className="ml-1 inline"/></Link></div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
-            { src: '/seed/village/paddy-1.jpg', label: 'ধানখেত ও ফসলের মাঠ' },
+            { src: '/seed/village/paddy-2.jpg', label: 'ধানখেত ও ফসলের মাঠ' },
             { src: '/seed/village/homestead.jpg', label: 'গ্রামীণ বাড়ি ও উঠান' },
             { src: '/seed/village/nouka.jpg', label: 'নদীপাড় ও নৌকার ঘাট' },
             { src: '/seed/village/haat.jpg', label: 'হাটবাজার ও লোকজ জীবন' },
@@ -237,7 +238,7 @@ export default async function HomePage() {
             {poetEntries.map(({ s, pv }, i) => (
               <Link
                 key={`${s.slug}-${i}`}
-                href={(s.type === 'prani' ? `/prani/${s.slug}` : `/udbhid/${s.slug}`) + '#kobi'}
+                href={speciesPath(s) + '#kobi'}
                 className="card p-4 transition hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-forest-600">{pv.poet}</p>

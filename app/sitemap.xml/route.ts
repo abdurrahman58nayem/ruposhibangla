@@ -1,5 +1,6 @@
 import { getRepo } from '@/lib/repo'
 import { SITEMAP_MAX_CHUNKS, sitemapChunkCount } from '@/lib/sitemap'
+import { siteUrl } from '@/lib/site-url'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 3600
@@ -13,7 +14,7 @@ export const revalidate = 3600
  * ফিরিয়ে দেওয়া হয় — ভেতরে প্রতিটি ভাগের লিংক থাকে।
  */
 export async function GET() {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ruposhibangla.org').replace(/\/$/, '')
+  const base = siteUrl()
   let chunks = 1
   try {
     const total = await getRepo().countSpecies({})

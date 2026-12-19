@@ -4,6 +4,8 @@ import { ArrowRight, Mountain, Trees, Waves } from 'lucide-react'
 import SpeciesCard from '@/components/SpeciesCard'
 import SearchBar from '@/components/SearchBar'
 import { getRepo } from '@/lib/repo'
+import { categoryId, decodeQuery } from '@/lib/navigation'
+import { normalizeCategoryName } from '@/lib/categories'
 import { toBn } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
@@ -18,6 +20,7 @@ const TOPICS: { id: string; label: string; test: (text: string, group: string, c
   { id: 'mangrove', label: 'ম্যানগ্রোভ বন', test: (text) => /ম্যানগ্রোভ|সুন্দরবন|নিঝুম দ্বীপ|টেংরাগিরি|কুকরি|mangrove|sundarban/.test(text) },
   { id: 'hill', label: 'পাহাড় ও টিলা', test: (text, group, cat) => cat === 'পাহাড়' || /পাহাড়|পাহাড়|উপত্যকা|শৃঙ্গ|hill|mountain/.test(text) },
   { id: 'river', label: 'নদী ও চর', test: (text, group, cat) => group === 'nadi' && /নদী|চর|নদী/.test(`${text} ${cat}`) || /নদী|নদীর চর|river/.test(text) },
+  { id: 'char', label: 'নদীর চর ও বালুচর', test: (text) => /চর|বালুচর/.test(text) },
   { id: 'haor', label: 'হাওর ও বিল', test: (text) => /হাওর|বিল|haor/.test(text) },
   { id: 'wetland', label: 'হ্রদ ও জলাভূমি', test: (text, group, cat) => /জলাভূমি|জলাবন|হ্রদ|হাওর|বিল|lake|wetland|swamp/.test(`${text} ${cat}`) },
   { id: 'coast', label: 'সমুদ্র ও উপকূল', test: (text) => /উপকূল|সমুদ্র|সৈকত|সেন্ট মার্টিন|কুয়াকাটা|কক্সবাজার|coast|sea/.test(text) },
@@ -33,25 +36,30 @@ const TOPICS: { id: string; label: string; test: (text: string, group: string, c
 
 export default async function LandscapesPage({ searchParams }: { searchParams: Promise<{ cat?: string; topic?: string; q?: string }> }) {
   const { cat, topic, q = '' } = await searchParams
-  const all = await getRepo().listSpecies({ type: 'sthan', q: q.trim() || undefined, limit: 5000 })
+  // cat ASCII id হোক বা পুরনো বাংলা — categoryId() দুটোই সামলায় (ইউনিকোড ফর্ম-ভিন্নতা সহ)।
+  const catId = cat ? categoryId(cat) : undefined
+  const query = decodeQuery(q).trim()
+  // ১০৩টি স্থানের তালিকা; টপিক-টেস্ট whereToSee পড়ে তাই full রেকর্ড, সীমা ৩০০।
+  const all = await getRepo().listSpecies({ type: 'sthan', q: query || undefined, limit: 300 })
   const places = all.filter((place) => place.type === 'sthan')
-  const hills = places.filter((place) => place.category === 'পাহাড়')
-  const forests = places.filter((place) => place.category === 'বনাঞ্চল' || /বন|জলাবন/.test(place.category))
-  const legacyFilter = cat === 'পাহাড়' ? hills : cat === 'বনাঞ্চল' ? forests : places
+  const catOf = (place: { category?: string }) => categoryId(normalizeCategoryName(place.category || ''))
+  const hills = places.filter((place) => catOf(place) === 'hill')
+  const forests = places.filter((place) => catOf(place) === 'forest' || /বন|জলাবন/.test(place.category || ''))
+  const legacyFilter = catId === 'hill' ? hills : catId === 'forest' ? forests : places
   const activeTopic = TOPICS.find((item) => item.id === topic)
   const selected = activeTopic ? legacyFilter.filter((place) => activeTopic.test(`${place.nameBn} ${place.nameEn} ${place.habitat || ''} ${place.summary} ${place.whereToSee || ''}`.toLowerCase(), place.group, place.category)) : legacyFilter
-  const sectionTitle = activeTopic?.label || (cat === 'পাহাড়' ? 'পাহাড় ও উপত্যকা' : cat === 'বনাঞ্চল' ? 'বন, জাতীয় উদ্যান ও অভয়ারণ্য' : 'প্রকৃতি ও পর্যটনের সব স্থান')
+  const sectionTitle = activeTopic?.label || (catId === 'hill' ? 'পাহাড় ও উপত্যকা' : catId === 'forest' ? 'বন, জাতীয় উদ্যান ও অভয়ারণ্য' : 'প্রকৃতি ও পর্যটনের সব স্থান')
 
   return <main className="container-pb py-6 sm:py-9">
     <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-950 via-forest-800 to-emerald-700 p-6 text-white sm:p-10">
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-emerald-100">বাংলাদেশের প্রাকৃতিক ঐতিহ্য</p>
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl">প্রকৃতি, আবাসস্থল ও ভ্রমণ</h1>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/80">পাহাড়, সংরক্ষিত বন, ম্যানগ্রোভ, নদী, হাওর, দ্বীপ ও প্রাকৃতিক পর্যটনকেন্দ্র—একই স্থানের মূল রেকর্ড অক্ষুণ্ণ রেখে আবাসস্থল ও ভ্রমণ-ধরন ধরে খুঁজুন।</p>
-      <div className="mt-5 max-w-xl"><SearchBar compact placeholder="সুন্দরবন, কাপ্তাই, রাতারগুল…"/></div>
+      <div className="mt-5 max-w-xl"><SearchBar path="/sthan" compact placeholder="সুন্দরবন, কাপ্তাই, রাতারগুল…"/></div>
       <div className="mt-5 flex flex-wrap gap-2 text-xs sm:text-sm">
         <Link href="/sthan" className={`rounded-full px-3 py-2 ${!cat && !topic ? 'bg-white text-forest-900' : 'bg-white/15 hover:bg-white/25'}`}>সব স্থান ({toBn(places.length)})</Link>
-        <Link href="/sthan?cat=পাহাড়" className={`rounded-full px-3 py-2 ${cat === 'পাহাড়' ? 'bg-white text-forest-900' : 'bg-white/15 hover:bg-white/25'}`}>পাহাড় ({toBn(hills.length)})</Link>
-        <Link href="/sthan?cat=বনাঞ্চল" className={`rounded-full px-3 py-2 ${cat === 'বনাঞ্চল' ? 'bg-white text-forest-900' : 'bg-white/15 hover:bg-white/25'}`}>বন ও উদ্যান ({toBn(forests.length)})</Link>
+        <Link href="/sthan?cat=hill" className={`rounded-full px-3 py-2 ${catId === 'hill' ? 'bg-white text-forest-900' : 'bg-white/15 hover:bg-white/25'}`}>পাহাড় ({toBn(hills.length)})</Link>
+        <Link href="/sthan?cat=forest" className={`rounded-full px-3 py-2 ${catId === 'forest' ? 'bg-white text-forest-900' : 'bg-white/15 hover:bg-white/25'}`}>বন ও উদ্যান ({toBn(forests.length)})</Link>
       </div>
     </header>
 

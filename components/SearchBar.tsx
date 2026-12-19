@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Search, ArrowRight } from 'lucide-react'
 import SmartImage from '@/components/SmartImage'
 import { illustrationKind, ILLUSTRATION_BADGE } from '@/lib/illustration'
+import { encodeQuery, searchHref } from '@/lib/navigation'
 
 type Hit = { title: string; href: string; type: string; image?: string; imageKind?: 'prani' | 'udbhid' | 'sthan' | 'sahitto' | 'gram' }
 
@@ -12,7 +13,8 @@ export default function SearchBar({
   placeholder = 'দোয়েল, বাংলার বাঘ, শাপলা — যেকোনো কিছু খুঁজুন…',
   compact = false,
   autoFocus = false,
-}: { placeholder?: string; compact?: boolean; autoFocus?: boolean }) {
+  path,
+}: { placeholder?: string; compact?: boolean; autoFocus?: boolean; path?: string }) {
   const router = useRouter()
   const [q, setQ] = useState('')
   const [hits, setHits] = useState<Hit[]>([])
@@ -53,7 +55,16 @@ export default function SearchBar({
   const goToResults = () => {
     if (!q.trim()) return
     setOpen(false)
-    router.push(`/search?q=${encodeURIComponent(q.trim())}`)
+    if (path) {
+      // Scoped search: keep the current filters (cat/sub/iucn), replace q, reset paging.
+      const params = new URLSearchParams(window.location.search)
+      params.delete('q')
+      params.delete('page')
+      params.set('q', encodeQuery(q.trim()))
+      router.push(`${path}?${params.toString()}`)
+    } else {
+      router.push(searchHref(q.trim()))
+    }
   }
 
   return <div className="relative">

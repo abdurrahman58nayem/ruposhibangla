@@ -5,6 +5,7 @@ import IllustrationBadge from '@/components/IllustrationBadge'
 import { getRepo } from '@/lib/repo'
 import { Quote } from 'lucide-react'
 import { toBn } from '@/lib/utils'
+import { encodeQuery } from '@/lib/navigation'
 
 export const dynamic = 'force-dynamic'
 
@@ -107,7 +108,7 @@ export default async function Page() {
           কবির চোখে প্রকৃতির এই সংগ্রহ আমরা ধীরে ধীরে বাড়াতে চাই। আপনার জানা কবিতা বা তথ্য থাকলে পাঠিয়ে দিন — যাচাই করে
           যোগ করে দেব।
         </p>
-        <Link href="/jeno?topic=কবির চোখে প্রকৃতি" className="btn-primary mt-4">
+        <Link href={`/jeno?topic=${encodeQuery('কবির চোখে প্রকৃতি')}`} className="btn-primary mt-4">
           তথ্য পাঠান
         </Link>
       </section>

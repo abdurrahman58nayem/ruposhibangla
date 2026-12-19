@@ -8,6 +8,7 @@ import { PORTAL_CATEGORIES } from '@/lib/portal-categories'
 import { CATEGORIES, normalizeCategoryName } from '@/lib/categories'
 import CategoryIcon, { toneOf } from '@/components/icons/CategoryIcon'
 import SearchBar from '@/components/SearchBar'
+import { categoryId, categoryName, decodeQuery, searchHref, villageTopicName } from '@/lib/navigation'
 import { cn, toBn } from '@/lib/utils'
 
 /** হেডারের ক্যাটাগরি/সার্চ আইকন থেকে প্যানেল খোলা-বন্ধ করার ইভেন্ট (HeaderClient ছুড়ে দেয়) */
@@ -61,9 +62,10 @@ export default function CategoryTopBarClient({
     if (id === 'plants') return pathname.startsWith('/udbhid') || (pathname === '/gyan' && searchParams?.get('type') === 'udbhid')
     if (id === 'habitats' || id === 'tourism') return pathname.startsWith('/sthan') && (id === 'tourism' ? topic === 'tourism' : topic !== 'tourism')
     const cultureTopics = ['মেলা', 'নৌকাবাইচ', 'লোকসংগীত', 'কৃষি উৎসব', 'নৌকা', 'কারুশিল্প']
-    if (id === 'village' || id === 'culture') return pathname === '/grambangla' && (id === 'culture' ? cultureTopics.includes(searchParams?.get('topic') || '') : !cultureTopics.includes(searchParams?.get('topic') || ''))
+    const topicLabel = villageTopicName(topic)
+    if (id === 'village' || id === 'culture') return pathname === '/grambangla' && (id === 'culture' ? cultureTopics.includes(topicLabel) : !cultureTopics.includes(topicLabel))
     if (id === 'water') return pathname === '/gyan' && searchParams?.get('group') === 'nadi'
-    if (id === 'seasons') return pathname === '/search' && /ঋতু|গ্রীষ্ম|বর্ষা|শরৎ|হেমন্ত|শীত|বসন্ত/.test(searchParams?.get('q') || '')
+    if (id === 'seasons') return pathname === '/search' && /ঋতু|গ্রীষ্ম|বর্ষা|শরৎ|হেমন্ত|শীত|বসন্ত/.test(decodeQuery(searchParams?.get('q')))
     if (id === 'conservation') return pathname === '/songrokkhon'
     return id === 'stories' && ['/feed', '/khobor', '/observations'].includes(pathname)
   }
@@ -79,12 +81,13 @@ export default function CategoryTopBarClient({
   const currentPortal = PORTAL_CATEGORIES.find((c) => isActive(c.id))
 
   const catParam = searchParams?.get('cat') || undefined
-  const normCat = catParam ? normalizeCategoryName(catParam) : undefined
+  // cat may be an ASCII id (`birds`) or legacy Bengali — resolve before comparing.
+  const normCat = catParam ? normalizeCategoryName(categoryName(catParam)) : undefined
 
   const speciesHref = (cat?: string) => {
     const base = speciesType === 'prani' ? '/prani' : '/udbhid'
     const params = new URLSearchParams()
-    if (cat) params.set('cat', cat)
+    if (cat) params.set('cat', categoryId(cat))
     // তালিকার পাতায় থাকলে চলমান IUCN/খোঁজ ফিল্টার ধরে রাখি (SpeciesBrowser-এর মতো)
     if (pathname === base) {
       const iucn = searchParams?.get('iucn')
@@ -218,7 +221,7 @@ export default function CategoryTopBarClient({
       {searchOpen && <div id="category-search-panel" className="absolute right-3 top-full z-[70] mt-2 w-[min(94vw,34rem)] rounded-2xl border border-black/10 bg-white p-3 shadow-2xl dark:bg-[#122218]">
         <p className="mb-2 text-xs font-semibold text-forest-900 dark:text-white">প্রাণী, উদ্ভিদ, স্থান, সংবাদ বা পোস্ট খুঁজুন</p>
         <SearchBar compact autoFocus placeholder="বাংলা বা English নাম লিখুন…" />
-        <div className="mt-2 flex flex-wrap gap-1.5">{['বাঘ', 'Sundarbans', 'শাপলা', 'কাপ্তাই'].map((term) => <Link key={term} href={`/search?q=${encodeURIComponent(term)}`} onClick={closePanels} className="rounded-full bg-forest-50 px-2.5 py-1 text-[10px] text-forest-800 hover:bg-forest-100">{term}</Link>)}</div>
+          <div className="mt-2 flex flex-wrap gap-1.5">{['বাঘ', 'Sundarbans', 'শাপলা', 'কাপ্তাই'].map((term) => <Link key={term} href={searchHref(term)} onClick={closePanels} className="rounded-full bg-forest-50 px-2.5 py-1 text-[10px] text-forest-800 hover:bg-forest-100">{term}</Link>)}</div>
       </div>}
 
       {allOpen && <div id="all-category-panel" className="absolute left-0 right-0 top-full z-[70] max-h-[min(76vh,46rem)] overflow-y-auto border-b border-black/10 bg-white shadow-2xl dark:bg-[#102017]">

@@ -426,7 +426,7 @@ export const MORE_MAMMALS: Species[] = [
   {
     slug: 'gonrar', type: 'prani', group: 'stanapayi', category: 'স্তন্যপায়ী',
     nameBn: 'গণ্ডার', nameEn: 'Greater One-horned Rhinoceros', scientificName: 'Rhinoceros unicornis',
-    otherNames: ['একশৃঙ্গ গণ্ডার', 'ভারতীয় গণ্ডার'],
+    otherNames: ['একশৃঙ্গ গণ্ডার', 'ভারতীয় গণ্ডার', 'গন্ডার'],
     taxonomy: { kingdom: 'Animalia', phylum: 'Chordata', class: 'Mammalia', order: 'Perissodactyla', family: 'Rhinocerotidae', genus: 'Rhinoceros', species: 'Rhinoceros unicornis' },
     summary: 'এক শিংয়ের দৈত্য তৃণভোজী; বাংলাদেশ থেকে বিলুপ্ত বলে ধরা হয় — ঐতিহাসিক প্রজাতি।',
     description:

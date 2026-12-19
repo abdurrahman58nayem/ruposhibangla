@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getRepo } from '@/lib/repo'
 import { speciesPath } from '@/lib/categories'
 import { SITEMAP_CHUNK, SITEMAP_MAX_CHUNKS, sitemapChunkCount } from '@/lib/sitemap'
+import { siteUrl } from '@/lib/site-url'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 3600
@@ -14,14 +15,15 @@ export const revalidate = 3600
  * এবং `generateSitemaps()` দিয়ে অংশে ভাগ করা হয় (`/sitemap/0.xml`, `/sitemap/1.xml` …)।
  */
 export default async function sitemap({ id }: { id?: number } = {}): Promise<MetadataRoute.Sitemap> {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ruposhibangla.org').replace(/\/$/, '')
+  const base = siteUrl()
   const chunk = Number.isFinite(Number(id)) ? Math.max(0, Number(id)) : 0
   const offset = chunk * SITEMAP_CHUNK
 
   try {
     const repo = getRepo()
-    // limit না দিলে রিপো সব রেকর্ড ফেরত দেয় (json + neon দুই স্টোরেই)
-    const species = await repo.listSpecies({ fields: 'lite' })
+    // প্রতি অংশে শুধু ওই অংশের রেকর্ড (offset/limit) — আগে পুরো ৮,৭০০+ রেকর্ড
+    // এনে স্লাইস করা হতো, প্রতিটি /sitemap/N.xml রিকোয়েস্টে।
+    const totalForChunks = await repo.countSpecies({})
     const news = chunk === 0 ? await repo.listNews({ publishedOnly: true, limit: 200 }) : []
     const posts = chunk === 0 ? await repo.listPosts({ status: 'approved', limit: 200 }) : { items: [] as { id: string; createdAt: string }[] }
 
@@ -50,11 +52,12 @@ export default async function sitemap({ id }: { id?: number } = {}): Promise<Met
         : []
 
     // চাহিদার চেয়ে বেশি অংশ এলে খালি ফেরত — ক্রলার অযথা পাতা চাইবে না
-    if (chunk >= sitemapChunkCount(species.length)) return staticRoutes
+    if (chunk >= sitemapChunkCount(totalForChunks)) return staticRoutes
+    const species = await repo.listSpecies({ fields: 'lite', limit: SITEMAP_CHUNK, offset })
 
     return [
       ...staticRoutes,
-      ...species.slice(offset, offset + SITEMAP_CHUNK).map((s) => ({
+      ...species.map((s) => ({
         url: `${base}${speciesPath(s)}`,
         lastModified: s.updatedAt ? new Date(s.updatedAt) : undefined,
         changeFrequency: 'monthly' as const,
