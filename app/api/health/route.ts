@@ -4,7 +4,8 @@ import { NextResponse } from 'next/server'
 import { getRepo, getInitStatus } from '@/lib/repo'
 import { getDbSource } from '@/lib/repo/json'
 import { getSql, hasDb } from '@/lib/db/client'
-import { getBootSyncStatus } from '@/lib/repo/neon-repo'
+import { getBootSyncStatus, getStepTimings } from '@/lib/repo/neon-repo'
+import { getHomeData, homeCacheInfo } from '@/lib/home-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,7 +16,7 @@ const BOOT_AT = Date.now()
  * নিয়েছে (init, নিয়ন-পিং, বুট-সিঙ্ক) এবং আর্টিফ্যাক্ট পৌঁছেছে কিনা।
  * কোনো গোপন তথ্য নেই (শুধু সময় ও ফাইল-উপস্থিতি)।
  */
-export async function GET() {
+export async function GET(req: Request) {
   const t0 = Date.now()
   try {
     // ১) নিয়ন রাউন্ড-ট্রিপ — কম্পিউট ঘুম থাকলে এখানেই ওয়েক-খরচ প্রকাশ পায়
@@ -30,9 +31,20 @@ export async function GET() {
     const s0 = Date.now()
     await repo.getSettings()
     const settingsMs = Date.now() - s0
+    // ঐচ্ছিক: ?probe=home — আসল হোমপেজের ৬ কোয়েরি চালিয়ে সময় মাপে
+    // (ক্যাশ-হিট হলেও বয়স দেখায়); প্রোবই ক্যাশকে উষ্ণ করে।
+    const url = new URL(req.url)
+    let home: { ms: number; cache: ReturnType<typeof homeCacheInfo> } | null = null
+    if (url.searchParams.get('probe') === 'home') {
+      const h0 = Date.now()
+      await getHomeData()
+      home = { ms: Date.now() - h0, cache: homeCacheInfo() }
+    }
     const cwd = process.cwd()
     return NextResponse.json({
       ok: true,
+      home,
+      steps: hasDb() ? getStepTimings() : null,
       uptimeSec: Math.round(process.uptime()),
       bootAt: new Date(BOOT_AT).toISOString(),
       db: {
