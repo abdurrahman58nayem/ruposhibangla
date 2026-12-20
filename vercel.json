@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "keepwarm": {
+      "path": "/api/warm",
+      "schedule": "*/15 * * * *",
+      "requestMethod": "GET"
+    }
+  }
+}
