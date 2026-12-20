@@ -1,0 +1,1515 @@
+# ইমেজ-অডিট রিপোর্ট — রূপসী বাংলা
+
+সময়: 2026-12-20 · উৎস: `data/generated/db.json.br` (৮,৭৫৮ প্রজাতি) + `species-fallback` ম্যাপ · পাথ-অস্তিত্য যাচাই `public/`-এ
+
+## সারসংক্ষেপ
+
+| বিভাগ | সংখ্যা |
+|---|---|
+| মোট প্রজাতি | ৮,৭৫৮ |
+| স্থানীয় ছবি ঠিকমতো আছে (কোনো 404 নেই) | ১,০২৯ |
+| **বাইরের URL (হটলিংক — wikimedia/inaturalist ইত্যাদি)** | **6582** |
+| **ছবি একেবারেই নেই** | **1147** |
+| একাধিক প্রজাতিতে একই ছবি (সম্ভাব্য অমিল/প্লেসহোল্ডার) | 16 দল |
+| ভাঙা স্থানীয় পাথ (404) | ০ |
+
+## ১. ছবি নেই (১,১৪৭টি) — অনুভূমিক তালিকা
+
+### প্রাণী (356)
+
+- `goru` — গরু (Domestic Cattle)
+- `chagol` — ছাগল (Domestic Goat)
+- `hash` — হাঁস (Domestic Duck)
+- `murgi` — মুরগী (Domestic Chicken)
+- `ci-acalyptris-clinomochla` — আকালিপ্ট্রিস ক্লিনোমোক্লা (Acalyptris clinomochla)
+- `ci-acanthonevra-vaga` — আকান্তোনেভ্রা ভাগা (Acanthonevra vaga)
+- `ci-acrania-eximia` — আক্রানিয়া এক্সিমিয়া (Acrania eximia)
+- `ci-acroceratitis-parastriata` — আক্রোসেরাটিটিস পারাস্ট্রিয়াটা (Acroceratitis parastriata)
+- `ci-adoretus-duvauceli` — আডোরেটুস ডুভৌসেলি (Adoretus duvauceli)
+- `ci-adrama-apicalis` — আড্রামা আপিকালিস (Adrama apicalis)
+- `ci-aedes-flavopictus` — ইডেস ফ্লাভোপিক্টুস (Aedes flavopictus)
+- `ci-aeoloderma-brachmana` — ইওলোডের্মা ব্রাক্মানা (Aeoloderma brachmana)
+- `ci-agadasys-hexablepharis` — আগাডাসিস হেক্সাব্লেফারিস (Agadasys hexablepharis)
+- `ci-agaeus-mimus` — আজিউস মিমুস (Agaeus mimus)
+- `ci-aganocrossus-pallidicornis` — আগানোক্রোসুস পালিডিকোর্নিস (Aganocrossus pallidicornis)
+- `ci-agathocles-limbatus` — আগাতোক্লেস লিম্বাটুস (Agathocles limbatus)
+- `ci-agrilus-grisator` — আগ্রিলুস গ্রিসাটোর (Agrilus grisator)
+- `ci-aleurocanthus-arecae` — আলিউরোকান্তুস আরেকাই (Aleurocanthus arecae)
+- `ci-allograpta-nigripilosa` — আলোগ্রাপ্টা নিগ্রিপিলোসা (Allograpta nigripilosa)
+- `ci-amatissa-cuprea` — আমাটিসা কুপ্রেয়া (Amatissa cuprea)
+- `ci-amida-nigropectoralis` — আমিডা নিগ্রোপেক্টোরালিস (Amida nigropectoralis)
+- `ci-anagrus-flaviapex` — আনাগ্রুস ফ্লাভিয়াপেক্স (Anagrus flaviapex)
+- `ci-anopheles-baimaii` — আনোফেলেস বাইমাই (Anopheles baimaii)
+- `ci-anopheles-varuna` — আনোফেলেস ভারুনা (Anopheles varuna)
+- `ci-anormogomphus-heteropterus` — আনোর্মোগোম্ফুস হেটেরোপ্টেরুস (Anormogomphus heteropterus)
+- `ci-antheraea-steinkeorum` — আন্তেরিআ স্টেইন্কেওরুম (Antheraea steinkeorum)
+- `ci-apanteles-cato` — আপান্টেলেস কাটো (Apanteles cato)
+- `ci-apertochrysa-eumorpha` — আপের্টোক্রিসা ইউমোর্ফা (Apertochrysa eumorpha)
+- `ci-aphanogmus-fijiensis` — আফানোগ্মুস ফিজিয়েন্সিস (Aphanogmus fijiensis)
+- `ci-aphelinus-gossypii` — আফেলিনুস গোসিপি (Aphelinus gossypii)
+- `ci-aphelinus-varipes` — আফেলিনুস ভারিপেস (Aphelinus varipes)
+- `ci-aphis-medicaginis` — আফিস মেডিকাগিনিস (Aphis medicaginis)
+- `ci-armigeres-flavus` — আর্মিজেরেস ফ্লাভুস (Armigeres flavus)
+- `ci-astenus-indicus` — আস্টেনুস ইন্ডিকুস (Astenus indicus)
+- `ci-atherigona-oryzae` — আতেরিগোনা ওরিজাই (Atherigona oryzae)
+- `ci-atracis-fimbria` — আট্রাসিস ফিম্ব্রিয়া (Atracis fimbria)
+- `ci-aulacobothrus-luteipes` — অলাকোবোত্রুস লুটেইপেস (Aulacobothrus luteipes)
+- `ci-australosepsis-frontalis` — অস্ট্রালোসেপ্সিস ফ্রোন্টালিস (Australosepsis frontalis)
+- `ci-australosepsis-niveipennis` — অস্ট্রালোসেপ্সিস নিভেইপেনিস (Australosepsis niveipennis)
+- `ci-axona-chalcopyga` — আক্সোনা কাল্কোপিগা (Axona chalcopyga)
+- `ci-bactrocera-abbreviata` — বাক্ট্রোসেরা আব্রেভিয়াটা (Bactrocera abbreviata)
+- `ci-bactrocera-caudata` — বাক্ট্রোসেরা কৌডাটা (Bactrocera caudata)
+- `ci-bactrocera-diaphora` — বাক্ট্রোসেরা ডিয়াফোরা (Bactrocera diaphora)
+- `ci-bactrocera-limbifera` — বাক্ট্রোসেরা লিম্বিফেরা (Bactrocera limbifera)
+- `ci-bactrocera-neocognata` — বাক্ট্রোসেরা নেওকোগ্নাটা (Bactrocera neocognata)
+- `ci-bactrocera-nigrifacia` — বাক্ট্রোসেরা নিগ্রিফাসিয়া (Bactrocera nigrifacia)
+- `ci-bactrocera-nigrotibialis` — বাক্ট্রোসেরা নিগ্রোটিবিয়ালিস (Bactrocera nigrotibialis)
+- `ci-bactrocera-syzygii` — বাক্ট্রোসেরা সিজিগি (Bactrocera syzygii)
+- `ci-balclutha-thea` — বাল্ক্লুতা তেয়া (Balclutha thea)
+- `ci-balinta-delinenda` — বালিন্টা ডেলিনেন্ডা (Balinta delinenda)
+- `ci-bathrips-melanicornis` — বাত্রিপ্স মেলানিকোর্নিস (Bathrips melanicornis)
+- `ci-bemisia-breyniae` — বেমিসিয়া ব্রেইনিয়াই (Bemisia breyniae)
+- `ci-binodoxys-acalephae` — বিনোডোক্সিস আকালেফাই (Binodoxys acalephae)
+- `ci-binodoxys-communis` — বিনোডোক্সিস কোমুনিস (Binodoxys communis)
+- `ci-blattella-lituricollis` — ব্লাটেলা লিটুরিকোলিস (Blattella lituricollis)
+- `ci-bolacothrips-striatopennatus` — বোলাকোত্রিপ্স স্ট্রিয়াটোপেনাটুস (Bolacothrips striatopennatus)
+- `ci-campylomma-livida` — কাম্পিলোমা লিভিডা (Campylomma livida)
+- `ci-campylomma-lividicorne` — কাম্পিলোমা লিভিডিকোর্নে (Campylomma lividicorne)
+- `ci-cantacader-ceylonicus` — কান্টাকাডের সেইলোনিকুস (Cantacader ceylonicus)
+- `ci-cardiochiles-fuscipennis` — কার্ডিয়োকিলেস ফুসিপেনিস (Cardiochiles fuscipennis)
+- `ci-cassianeura-cassiae` — কাসিয়ানিউরা ক্যাসিয়াই (Cassianeura cassiae)
+- `ci-centrotypus-flexuosa` — সেন্ট্রোটিপুস ফ্লেক্সুওসা (Centrotypus flexuosa)
+- `ci-ceratina-binghami` — সেরাটিনা বিংহামি (Ceratina binghami)
+- `ci-chironomus-circumdatus` — কিরোনোমুস সির্কুম্ডাটুস (Chironomus circumdatus)
+- `ci-chironomus-crassiforceps` — কিরোনোমুস ক্রাসিফোরসেপ্স (Chironomus crassiforceps)
+- `ci-chrysotus-pulchellus` — ক্রিসোটুস পুল্কেলুস (Chrysotus pulchellus)
+- `ci-cicindela-cyanea` — সিসিন্ডেলা সায়ানিয়া (Cicindela cyanea)
+- `ci-cletus-pugnator` — ক্লেটুস পুগ্নাটোর (Cletus pugnator)
+- `ci-closterocerus-formosus` — ক্লোস্টেরোসেরুস ফোর্মোসুস (Closterocerus formosus)
+- `ci-clovia-puncta` — ক্লোভিয়া পুন্ক্টা (Clovia puncta)
+- `ci-coeleumenes-impavidus` — সেলিউমেনেস ইম্পাভিডুস (Coeleumenes impavidus)
+- `ci-coelioxys-subelongatus` — সেলিয়োক্সিস সুবেলোঙ্গাটুস (Coelioxys subelongatus)
+- `ci-compsoctena-faridahsani` — কোম্প্সোক্টেনা ফারিডাহ্সানি (Compsoctena faridahsani)
+- `ci-compsoctena-pulla` — কোম্প্সোক্টেনা পুলা (Compsoctena pulla)
+- `ci-conopobathra-gravissima` — কোনোপোবাত্রা গ্রাভিসিমা (Conopobathra gravissima)
+- `ci-contarinia-maculipennis` — কোন্টারিনিয়া মাকুলিপেনিস (Contarinia maculipennis)
+- `ci-copelatus-brivioi` — কোপেলাটুস ব্রিভিয়োই (Copelatus brivioi)
+- `ci-coproica-hirtula` — কোপ্রোইকা হির্টুলা (Coproica hirtula)
+- `ci-coproica-lugubris` — কোপ্রোইকা লুগুব্রিস (Coproica lugubris)
+- `ci-coproporus-tachyporoides` — কোপ্রোপোরুস টাকিপোরোইডেস (Coproporus tachyporoides)
+- `ci-cordylocera-livida` — কোর্ডিলোসেরা লিভিডা (Cordylocera livida)
+- `ci-corethrura-fuscovaria` — কোরেত্রুরা ফুস্কোভারিয়া (Corethrura fuscovaria)
+- `ci-cosmopterix-crassicervicella` — কোস্মোপ্টেরিক্স ক্রাসিসের্ভিসেলা (Cosmopterix crassicervicella)
+- `ci-cotesia-vestalis` — কোটেসিয়া ভেস্টালিস (Cotesia vestalis)
+- `ci-cryptogonus-bimaculatus` — ক্রিপ্টোগোনুস বিমাকুলাটুস (Cryptogonus bimaculatus)
+- `ci-ctenoplectra-davidi` — ক্টেনোপ্লেক্ট্রা ডাভিডি (Ctenoplectra davidi)
+- `ci-culex-infantulus` — কুলেক্স ইন্ফান্টুলুস (Culex infantulus)
+- `ci-culex-pallidothorax` — কুলেক্স পালিডোতোরাক্স (Culex pallidothorax)
+- `ci-culex-rubithoracis` — কুলেক্স রুবিতোরাসিস (Culex rubithoracis)
+- `ci-culex-vishnui` — কুলেক্স ভিশ্নুই (Culex vishnui)
+- `ci-culicoides-actoni` — কুলিকোইডেস আক্টোনি (Culicoides actoni)
+- `ci-culicoides-asiana` — কুলিকোইডেস আসিয়ানা (Culicoides asiana)
+- `ci-culicoides-brevipalpis` — কুলিকোইডেস ব্রেভিপাল্পিস (Culicoides brevipalpis)
+- `ci-culicoides-huffi` — কুলিকোইডেস হুফি (Culicoides huffi)
+- `ci-culicoides-innoxius` — কুলিকোইডেস ইনোক্সিয়ুস (Culicoides innoxius)
+- `ci-culicoides-jacobsoni` — কুলিকোইডেস জাকোব্সোনি (Culicoides jacobsoni)
+- `ci-culicoides-orientalis` — কুলিকোইডেস ওরিয়েন্টালিস (Culicoides orientalis)
+- `ci-culicoides-oxystoma` — কুলিকোইডেস ওক্সিস্টোমা (Culicoides oxystoma)
+- `ci-culicoides-peregrinus` — কুলিকোইডেস পেরেগ্রিনুস (Culicoides peregrinus)
+- `ci-culicoides-shortti` — কুলিকোইডেস শোর্টি (Culicoides shortti)
+- `ci-culicoides-similis` — কুলিকোইডেস সিমিলিস (Culicoides similis)
+- `ci-culicoides-sumatrae` — কুলিকোইডেস সুমাট্রাই (Culicoides sumatrae)
+- `ci-cybister-confusus` — সিবিস্টের কোন্ফুসুস (Cybister confusus)
+- `ci-dacus-jacobi` — ডাকুস জাকোবি (Dacus jacobi)
+- `ci-dacus-longicornis` — ডাকুস লোঙ্গিকোর্নিস (Dacus longicornis)
+- `ci-dasyhelea-ludingensis` — ডাসিহেলেয়া লুডিঙ্গেন্সিস (Dasyhelea ludingensis)
+- `ci-delopleurus-parvus` — ডেলোপ্লিউরুস পার্ভুস (Delopleurus parvus)
+- `ci-deltocephalus-vulgaris` — ডেল্টোসেফালুস ভুল্গারিস (Deltocephalus vulgaris)
+- `ci-demonax-narayani` — ডেমোনাক্স নারায়ানি (Demonax narayani)
+- `ci-deraeocoris-indianus` — ডেরিওকোরিস ইন্ডিয়ানুস (Deraeocoris indianus)
+- `ci-dichomeris-viridella` — ডিকোমেরিস ভিরিডেলা (Dichomeris viridella)
+- `ci-dicranosepsis-crinita` — ডিক্রানোসেপ্সিস ক্রিনিটা (Dicranosepsis crinita)
+- `ci-diplazon-orientalis` — ডিপ্লাজোন ওরিয়েন্টালিস (Diplazon orientalis)
+- `ci-distantasca-terminalis` — ডিস্টান্টাস্কা টের্মিনালিস (Distantasca terminalis)
+- `ci-drosophila-albomicans` — ড্রোসোফিলা আল্বোমিকান্স (Drosophila albomicans)
+- `ci-drosophila-bipectinata` — ড্রোসোফিলা বিপেক্টিনাটা (Drosophila bipectinata)
+- `ci-drosophila-kikkawai` — ড্রোসোফিলা কিকাওয়াই (Drosophila kikkawai)
+- `ci-drosophila-truncata` — ড্রোসোফিলা ট্রুন্কাটা (Drosophila truncata)
+- `ci-dundubia-ensifera` — ডুন্ডুবিয়া এন্সিফেরা (Dundubia ensifera)
+- `ci-dysodia-fenestrata` — ডিসোডিয়া ফেনেস্ট্রাটা (Dysodia fenestrata)
+- `ci-echmepteryx-unicolor` — এক্মেপ্টেরিক্স উনিকোলোর (Echmepteryx unicolor)
+- `ci-empoascanara-alami` — এম্পোয়াস্কানারা আলামি (Empoascanara alami)
+- `ci-encarsia-inaron` — এন্কার্সিয়া ইনারোন (Encarsia inaron)
+- `ci-endothenia-citharistis` — এন্ডোতেনিয়া সিতারিস্টিস (Endothenia citharistis)
+- `ci-enicospilus-melanocarpus` — এনিকোস্পিলুস মেলানোকার্পুস (Enicospilus melanocarpus)
+- `ci-eumenes-inconspicuus` — ইউমেনেস ইন্কোন্স্পিকুস (Eumenes inconspicuus)
+- `ci-euparatettix-erythronotus` — ইউপারাটেটিক্স এরিত্রোনোটুস (Euparatettix erythronotus)
+- `ci-euparatettix-nigritibis` — ইউপারাটেটিক্স নিগ্রিটিবিস (Euparatettix nigritibis)
+- `ci-euphranta-cassiae` — ইউফ্রান্টা ক্যাসিয়াই (Euphranta cassiae)
+- `ci-euphranta-flavothoracica` — ইউফ্রান্টা ফ্লাভোতোরাসিকা (Euphranta flavothoracica)
+- `ci-euphranta-laosica` — ইউফ্রান্টা লাওসিকা (Euphranta laosica)
+- `ci-euproctis-antiphates` — ইউপ্রোক্টিস আন্টিফাটেস (Euproctis antiphates)
+- `ci-eupterote-citrina` — ইউপ্টেরোটে সিট্রিনা (Eupterote citrina)
+- `ci-exitianus-nanus` — এক্সিটিয়ানুস নানুস (Exitianus nanus)
+- `ci-exochus-pictus` — এক্সোকুস পিক্টুস (Exochus pictus)
+- `ci-exorista-hyalipennis` — এক্সোরিস্টা হায়ালিপেনিস (Exorista hyalipennis)
+- `ci-fannia-pusio` — ফানিয়া পুসিয়ো (Fannia pusio)
+- `ci-feltiella-acarisuga` — ফেল্টিয়েলা আকারিসুগা (Feltiella acarisuga)
+- `ci-florithrips-traegardhi` — ফ্লোরিত্রিপ্স ট্রিগার্ড্হি (Florithrips traegardhi)
+- `ci-gargara-majuscula` — গার্গারা মাজুস্কুলা (Gargara majuscula)
+- `ci-gastrozona-fasciventris` — গাস্ট্রোজোনা ফাসিভেন্ট্রিস (Gastrozona fasciventris)
+- `ci-gastrozona-soror` — গাস্ট্রোজোনা সোরোর (Gastrozona soror)
+- `ci-giaura-leucophaea` — গিয়াউরা লিউকোফিআ (Giaura leucophaea)
+- `ci-gilletianus-costatulus` — গিলেটিয়ানুস কোস্টাটুলুস (Gilletianus costatulus)
+- `ci-gilletianus-miksici` — গিলেটিয়ানুস মিক্সিসি (Gilletianus miksici)
+- `ci-glenea-extrema` — গ্লেনেয়া এক্স্ট্রেমা (Glenea extrema)
+- `ci-glenea-strigata` — গ্লেনেয়া স্ট্রিগাটা (Glenea strigata)
+- `ci-glenea-wiedenfeldi` — গ্লেনেয়া উইডেন্ফেল্ডি (Glenea wiedenfeldi)
+- `ci-haematobosca-sanguinolenta` — হিমাটোবোস্কা সাঙ্গুইনোলেন্টা (Haematobosca sanguinolenta)
+- `ci-halictus-smaragdulus` — হালিক্টুস স্মারাগ্ডুলুস (Halictus smaragdulus)
+- `ci-hallodapus-linnavuorii` — হালোডাপুস লিনাভুওরি (Hallodapus linnavuorii)
+- `ci-haplothrips-andresi` — হাপ্লোত্রিপ্স আন্ড্রেসি (Haplothrips andresi)
+- `ci-haplothrips-bagrolis` — হাপ্লোত্রিপ্স বাগ্রোলিস (Haplothrips bagrolis)
+- `ci-haplothrips-ceylonicus` — হাপ্লোত্রিপ্স সেইলোনিকুস (Haplothrips ceylonicus)
+- `ci-haplothrips-ganglbaueri` — হাপ্লোত্রিপ্স গাংল্বৌএরি (Haplothrips ganglbaueri)
+- `ci-haplothrips-tenuipennis` — হাপ্লোত্রিপ্স টেনুইপেনিস (Haplothrips tenuipennis)
+- `ci-harmalia-anacharsis` — হার্মালিয়া আনাকার্সিস (Harmalia anacharsis)
+- `ci-harnischia-tenuitubercula` — হার্নিস্কিয়া টেনুইটুবের্কুলা (Harnischia tenuitubercula)
+- `ci-hecalus-nitobei` — হেকালুস নিটোবেই (Hecalus nitobei)
+- `ci-helionidia-karachiensis` — হেলিয়োনিডিয়া কারাকিয়েন্সিস (Helionidia karachiensis)
+- `ci-hemiptarsenus-varicornis` — হেমিপ্টার্সেনুস ভারিকোর্নিস (Hemiptarsenus varicornis)
+- `ci-hexacentrus-mundus` — হেক্সাসেন্ট্রুস মুন্ডুস (Hexacentrus mundus)
+- `ci-hishimonoides-orientalis` — হিশিমোনোইডেস ওরিয়েন্টালিস (Hishimonoides orientalis)
+- `ci-hishimonus-acuminatus` — হিশিমোনুস আকুমিনাটুস (Hishimonus acuminatus)
+- `ci-hishimonus-phycitis` — হিশিমোনুস ফিসিটিস (Hishimonus phycitis)
+- `ci-hybosorus-orientalis` — হিবোসোরুস ওরিয়েন্টালিস (Hybosorus orientalis)
+- `ci-hydaropsis-longirostris` — হিডারোপ্সিস লোঙ্গিরোস্ট্রিস (Hydaropsis longirostris)
+- `ci-hydrellia-flaviceps` — হিড্রেলিয়া ফ্লাভিসেপ্স (Hydrellia flaviceps)
+- `ci-hydroptila-thuna` — হিড্রোপ্টিলা তুনা (Hydroptila thuna)
+- `ci-hypena-mandatalis` — হিপেনা মান্ডাটালিস (Hypena mandatalis)
+- `ci-hypocryphalus-mangiferae` — হিপোক্রিফালুস মাঙ্গিফেরাই (Hypocryphalus mangiferae)
+- `ci-hypoponera-indet` — হিপোপোনেরা ইন্ডেট (Hypoponera indet)
+- `ci-imma-tricrocota` — ইমা ট্রিক্রোকোটা (Imma tricrocota)
+- `ci-japanagallia-trifurcata` — জাপানাগালিয়া ট্রিফুর্কাটা (Japanagallia trifurcata)
+- `ci-kiefferulus-calligaster` — কিয়েফেরুলুস কালিগাস্টের (Kiefferulus calligaster)
+- `ci-kiefferulus-longilobus` — কিয়েফেরুলুস লোঙ্গিলোবুস (Kiefferulus longilobus)
+- `ci-kirchnerius-spencei` — কির্ক্নেরিয়ুস স্পেনসেই (Kirchnerius spencei)
+- `ci-kotenkosius-tricarinatus` — কোটেন্কোসিয়ুস ট্রিকারিনাটুস (Kotenkosius tricarinatus)
+- `ci-krisna-sherwilli` — ক্রিস্না শেরউইলি (Krisna sherwilli)
+- `ci-kuwanimyia-appendiculata` — কুওয়ানিমিয়া আপেন্ডিকুলাটা (Kuwanimyia appendiculata)
+- `ci-labarrus-hoabinhensis` — লাবারুস হোয়াবিন্হেন্সিস (Labarrus hoabinhensis)
+- `ci-labdia-stibogramma` — লাব্ডিয়া স্টিবোগ্রামা (Labdia stibogramma)
+- `ci-laelia-suffusa` — লিলিয়া সুফুসা (Laelia suffusa)
+- `ci-lasioglossum-serenum` — লাসিয়োগ্লোসুম সেরেনুম (Lasioglossum serenum)
+- `ci-lepidiota-sticticoptera` — লেপিডিয়োটা স্টিক্টিকোপ্টেরা (Lepidiota sticticoptera)
+- `ci-lepropus-flavovittatus` — লেপ্রোপুস ফ্লাভোভিটাটুস (Lepropus flavovittatus)
+- `ci-leptomastix-nigrocincta` — লেপ্টোমাস্টিক্স নিগ্রোসিন্ক্টা (Leptomastix nigrocincta)
+- `ci-leucophenga-angusta` — লিউকোফেঙ্গা আঙ্গুস্টা (Leucophenga angusta)
+- `ci-leucophenga-interrupta` — লিউকোফেঙ্গা ইন্টেরুপ্টা (Leucophenga interrupta)
+- `ci-leucophenga-striatipennis` — লিউকোফেঙ্গা স্ট্রিয়াটিপেনিস (Leucophenga striatipennis)
+- `ci-limassolla-bengalensis` — লিমাসোলা বেঙ্গালেন্সিস (Limassolla bengalensis)
+- `ci-lipolexis-oregmae` — লিপোলেক্সিস ওরেগ্মাই (Lipolexis oregmae)
+- `ci-liposcelis-paeta` — লিপোসেলিস পিটা (Liposcelis paeta)
+- `ci-lipotriches-fulvinerva` — লিপোট্রিকেস ফুল্ভিনের্ভা (Lipotriches fulvinerva)
+- `ci-liris-festinans` — লিরিস ফেস্টিনান্স (Liris festinans)
+- `ci-lisarda-rhypata` — লিসার্ডা রিপাটা (Lisarda rhypata)
+- `ci-lispe-assimilis` — লিস্পে আসিমিলিস (Lispe assimilis)
+- `ci-lispe-kowarzi` — লিস্পে কোওয়ার্জি (Lispe kowarzi)
+- `ci-lispe-sydneyensis` — লিস্পে সিড্নেয়েন্সিস (Lispe sydneyensis)
+- `ci-lopaphus-trilineatus` — লোপাফুস ট্রিলিনেয়াটুস (Lopaphus trilineatus)
+- `ci-macarostola-zehntneri` — মাকারোস্টোলা জেহ্ন্ট্নেরি (Macarostola zehntneri)
+- `ci-machaerota-spangbergii` — মাকিরোটা স্পাংবের্গি (Machaerota spangbergii)
+- `ci-maiestas-distincta` — মায়েস্টাস ডিস্টিন্ক্টা (Maiestas distincta)
+- `ci-maiestas-hopponis` — মায়েস্টাস হোপোনিস (Maiestas hopponis)
+- `ci-maiestas-rostriformis` — মায়েস্টাস রোস্ট্রিফোর্মিস (Maiestas rostriformis)
+- `ci-maiestas-xanthocephalus` — মায়েস্টাস জান্তোসেফালুস (Maiestas xanthocephalus)
+- `ci-mansonia-indiana` — মান্সোনিয়া ইন্ডিয়ানা (Mansonia indiana)
+- `ci-megachile-hera` — মেগাকিলে হেরা (Megachile hera)
+- `ci-megaselia-flava` — মেগাসেলিয়া ফ্লাভা (Megaselia flava)
+- `ci-megaselia-spiracularis` — মেগাসেলিয়া স্পিরাকুলারিস (Megaselia spiracularis)
+- `ci-melanagromyza-cleomae` — মেলানাগ্রোমিজা ক্লেওমাই (Melanagromyza cleomae)
+- `ci-mesophleps-albilinella` — মেসোফ্লেপ্স আল্বিলিনেলা (Mesophleps albilinella)
+- `ci-metadelphax-propinquus` — মেটাডেল্ফাক্স প্রোপিন্কোয়্স (Metadelphax propinquus)
+- `ci-micronecta-altera` — মিক্রোনেক্টা আল্টেরা (Micronecta altera)
+- `ci-micronecta-punctata` — মিক্রোনেক্টা পুন্ক্টাটা (Micronecta punctata)
+- `ci-micronecta-quadristrigata` — মিক্রোনেক্টা কোয়াড্রিস্ট্রিগাটা (Micronecta quadristrigata)
+- `ci-micronecta-scutellaris` — মিক্রোনেক্টা স্কুটেলারিস (Micronecta scutellaris)
+- `ci-microplitis-varicolor` — মিক্রোপ্লিটিস ভারিকোলোর (Microplitis varicolor)
+- `ci-milichiella-lacteipennis` — মিলিকিয়েলা লাক্টেইপেনিস (Milichiella lacteipennis)
+- `ci-mimohippopsis-inaequalis` — মিমোহিপোপ্সিস ইনিকোয়ালিস (Mimohippopsis inaequalis)
+- `ci-minettia-decussata` — মিনেটিয়া ডেকুসাটা (Minettia decussata)
+- `ci-monalocoris-amamianus` — মোনালোকোরিস আমামিয়ানুস (Monalocoris amamianus)
+- `ci-musca-conducens` — মুস্কা কোন্ডুসেন্স (Musca conducens)
+- `ci-musca-confiscata` — মুস্কা কোন্ফিস্কাটা (Musca confiscata)
+- `ci-musca-convexifrons` — মুস্কা কোন্ভেক্সিফ্রোন্স (Musca convexifrons)
+- `ci-musca-formosana` — মুস্কা ফোর্মোসানা (Musca formosana)
+- `ci-musca-inferior` — মুস্কা ইন্ফেরিয়োর (Musca inferior)
+- `ci-myittana-alami` — মিইটানা আলামি (Myittana alami)
+- `ci-myittana-bipunctata` — মিইটানা বিপুন্ক্টাটা (Myittana bipunctata)
+- `ci-myriochila-atelesta` — মিরিয়োকিলা আটেলেস্টা (Myriochila atelesta)
+- `ci-neoblastobasis-eurotella` — নেওব্লাস্টোবাসিস ইউরোটেলা (Neoblastobasis eurotella)
+- `ci-neomyia-indica` — নেওমিয়া ইন্ডিকা (Neomyia indica)
+- `ci-nephotettix-parvus` — নেফোটেটিক্স পার্ভুস (Nephotettix parvus)
+- `ci-neurozerra-conferta` — নিউরোজেরা কোন্ফের্টা (Neurozerra conferta)
+- `ci-nilaparvata-bakeri` — নিলাপার্ভাটা বাকেরি (Nilaparvata bakeri)
+- `ci-nilaparvata-muiri` — নিলাপার্ভাটা মুইরি (Nilaparvata muiri)
+- `ci-nilobezzia-minor` — নিলোবেজিয়া মিনোর (Nilobezzia minor)
+- `ci-ochodaeus-barbei` — ওকোডিউস বার্বেই (Ochodaeus barbei)
+- `ci-oxya-fuscuvittata` — ওক্সিয়া ফুস্কুভিটাটা (Oxya fuscuvittata)
+- `ci-oxya-velox` — ওক্সিয়া ভেলোক্স (Oxya velox)
+- `ci-paraclius-digitatus` — পারাক্লিয়ুস ডিগিটাটুস (Paraclius digitatus)
+- `ci-paradidactylia-haafi` — পারাডিডাক্টিলিয়া হাফি (Paradidactylia haafi)
+- `ci-paraleyrodes-bondari` — পারালেইরোডেস বোন্ডারি (Paraleyrodes bondari)
+- `ci-paraleyrodes-pseudonaranjae` — পারালেইরোডেস সিউডোনারান্জাই (Paraleyrodes pseudonaranjae)
+- `ci-paramerina-divisa` — পারামেরিনা ডিভিসা (Paramerina divisa)
+- `ci-paramesodes-lineaticollis` — পারামেসোডেস লিনেয়াটিকোলিস (Paramesodes lineaticollis)
+- `ci-pealius-mori` — পেয়ালিয়ুস মোরি (Pealius mori)
+- `ci-pentalonia-caladii` — পেন্টালোনিয়া কালাডি (Pentalonia caladii)
+- `ci-pentapedilum-nodosum` — পেন্টাপেডিলুম নোডোসুম (Pentapedilum nodosum)
+- `ci-penthimia-compacta` — পেন্তিমিয়া কোম্পাক্টা (Penthimia compacta)
+- `ci-phaedrotoma-depressa` — ফিড্রোটোমা ডেপ্রেসা (Phaedrotoma depressa)
+- `ci-philagra-bimaculata` — ফিলাগ্রা বিমাকুলাটা (Philagra bimaculata)
+- `ci-phlaeoba-sikkimensis` — ফ্লিওবা সিকিমেন্সিস (Phlaeoba sikkimensis)
+- `ci-phlaeoba-tenebrosa` — ফ্লিওবা টেনেব্রোসা (Phlaeoba tenebrosa)
+- `ci-phlebotomus-argentipes` — ফ্লেবোটোমুস আরজেন্টিপেস (Phlebotomus argentipes)
+- `ci-phragmataecia-ishuqii` — ফ্রাগ্মাটিসিয়া ইশুই (Phragmataecia ishuqii)
+- `ci-phytomyza-thalictrella` — ফিটোমিজা তালিক্ট্রেলা (Phytomyza thalictrella)
+- `ci-pinocchias-natus` — পিনোকিয়াস নাটুস (Pinocchias natus)
+- `ci-plagiostenopterina-dubiosa` — প্লাগিয়োস্টেনোপ্টেরিনা ডুবিয়োসা (Plagiostenopterina dubiosa)
+- `ci-polypedilum-griseoguttatum` — পোলিপেডিলুম গ্রিসেওগুটাটুম (Polypedilum griseoguttatum)
+- `ci-polypedilum-kyotoense` — পোলিপেডিলুম কিয়োটিন্সে (Polypedilum kyotoense)
+- `ci-polyrhachis-paracamponota` — পোলিরাকিস পারাকাম্পোনোটা (Polyrhachis paracamponota)
+- `ci-prionolomia-fulvicornis` — প্রিয়োনোলোমিয়া ফুল্ভিকোর্নিস (Prionolomia fulvicornis)
+- `ci-procladius-choreus` — প্রোক্লাডিয়ুস কোরিউস (Procladius choreus)
+- `ci-protapanteles-creatonoti` — প্রোটাপান্টেলেস ক্রেয়াটোনোটি (Protapanteles creatonoti)
+- `ci-pseudomallada-astur` — সিউডোমালাডা আস্টুর (Pseudomallada astur)
+- `ci-pseudopagyda-homoculorum` — সিউডোপাগিডা হোমোকুলোরুম (Pseudopagyda homoculorum)
+- `ci-psilopa-singaporensis` — সিলোপা সিঙ্গাপোরেন্সিস (Psilopa singaporensis)
+- `ci-psyttalia-fletcheri` — সাইটালিয়া ফ্লেট্কেরি (Psyttalia fletcheri)
+- `ci-ptilona-conformis` — টিলোনা কোন্ফোর্মিস (Ptilona conformis)
+- `ci-ptyomaxia-syntaractis` — টিয়োমাক্সিয়া সিন্টারাক্টিস (Ptyomaxia syntaractis)
+- `ci-purusha-reversa` — পুরুশা রেভের্সা (Purusha reversa)
+- `ci-pygophora-respondens` — পিগোফোরা রেস্পোন্ডেন্স (Pygophora respondens)
+- `ci-rachispoda-intermedia` — রাকিস্পোডা ইন্টের্মেডিয়া (Rachispoda intermedia)
+- `ci-ranghana-punctata` — রাংহানা পুন্ক্টাটা (Ranghana punctata)
+- `ci-rehimena-striolalis` — রেহিমেনা স্ট্রিয়োলালিস (Rehimena striolalis)
+- `ci-rhamphophasma-spinicorne` — রাম্ফোফাস্মা স্পিনিকোর্নে (Rhamphophasma spinicorne)
+- `ci-rhyssemus-freyi` — রিসেমুস ফ্রে (Rhyssemus freyi)
+- `ci-rhyssemus-hamatus` — রিসেমুস হামাটুস (Rhyssemus hamatus)
+- `ci-rhyssemus-nitidus` — রিসেমুস নিটিডুস (Rhyssemus nitidus)
+- `ci-rioxoptilona-vaga` — রিয়োক্সোপ্টিলোনা ভাগা (Rioxoptilona vaga)
+- `ci-riptortus-strenuus` — রিপ্টোর্টুস স্ট্রেনুস (Riptortus strenuus)
+- `ci-rivellia-tomentosa` — রিভেলিয়া টোমেন্টোসা (Rivellia tomentosa)
+- `ci-rosama-strigosa` — রোসামা স্ট্রিগোসা (Rosama strigosa)
+- `ci-saliocleta-armata` — সালিয়োক্লেটা আর্মাটা (Saliocleta armata)
+- `ci-sarcophaga-brevicornis` — সার্কোফাগা ব্রেভিকোর্নিস (Sarcophaga brevicornis)
+- `ci-sarcophaga-hainanensis` — সার্কোফাগা হাইনানেন্সিস (Sarcophaga hainanensis)
+- `ci-sarcophaga-kempi` — সার্কোফাগা কেম্পি (Sarcophaga kempi)
+- `ci-sarcophaga-martellata` — সার্কোফাগা মার্টেলাটা (Sarcophaga martellata)
+- `ci-sarcophaga-peregrina` — সার্কোফাগা পেরেগ্রিনা (Sarcophaga peregrina)
+- `ci-sarcophaga-taenionota` — সার্কোফাগা টিনিয়োনোটা (Sarcophaga taenionota)
+- `ci-scaphoideus-subsculptus` — স্কাফোইডিউস সুব্স্কুল্প্টুস (Scaphoideus subsculptus)
+- `ci-schizaphis-rotundiventris` — শিজাফিস রোটুন্ডিভেন্ট্রিস (Schizaphis rotundiventris)
+- `ci-schoutedenia-ralumensis` — শোউটেডেনিয়া রালুমেন্সিস (Schoutedenia ralumensis)
+- `ci-sepsis-dissimilis` — সেপ্সিস ডিসিমিলিস (Sepsis dissimilis)
+- `ci-sepsis-nitens` — সেপ্সিস নিটেন্স (Sepsis nitens)
+- `ci-sergentomyia-babu` — সেরজেন্টোমিয়া বাবু (Sergentomyia babu)
+- `ci-sergentomyia-bailyi` — সেরজেন্টোমিয়া বেইলি (Sergentomyia bailyi)
+- `ci-siccia-tau` — সিসিয়া টৌ (Siccia tau)
+- `ci-sophrops-burmanicus` — সোফ্রোপ্স বুর্মানিকুস (Sophrops burmanicus)
+- `ci-spaniocelyphus-bigoti` — স্পানিয়োসেলিফুস বিগোটি (Spaniocelyphus bigoti)
+- `ci-spelobia-bifrons` — স্পেলোবিয়া বিফ্রোন্স (Spelobia bifrons)
+- `ci-sphetta-apicalis` — স্ফেটা আপিকালিস (Sphetta apicalis)
+- `ci-sphrageidus-xanthorrhoea` — স্ফ্রাজেইডুস জ্যান্থোরিয়া (Sphrageidus xanthorrhoea)
+- `ci-stenochironomus-tobaduodecimus` — স্টেনোকিরোনোমুস টোবাডুওডেসিমুস (Stenochironomus tobaduodecimus)
+- `ci-stenus-piliferus` — স্টেনুস পিলিফেরুস (Stenus piliferus)
+- `ci-stomoxys-sitiens` — স্টোমোক্সিস সিটিয়েন্স (Stomoxys sitiens)
+- `ci-stomoxys-uruma` — স্টোমোক্সিস উরুমা (Stomoxys uruma)
+- `ci-striatochrista-radians` — স্ট্রিয়াটোক্রিস্টা রাডিয়ান্স (Striatochrista radians)
+- `ci-stueningeria-htetae` — স্টুএনিঙ্গেরিয়া হ্টেটাই (Stueningeria htetae)
+- `ci-sylhetia-punctata` — সিলেটিয়া পুন্ক্টাটা (Sylhetia punctata)
+- `ci-synonychimorpha-chittagongi` — সিনোনিকিমোর্ফা চিটাগাঙ্গি (Synonychimorpha chittagongi)
+- `ci-syritta-indica` — সিরিটা ইন্ডিকা (Syritta indica)
+- `ci-tabanus-megalops` — টাবানুস মেগালোপ্স (Tabanus megalops)
+- `ci-tanytarsus-formosanus` — টানিটার্সুস ফোর্মোসানুস (Tanytarsus formosanus)
+- `ci-tanytarsus-oscillans` — টানিটার্সুস ওসিলান্স (Tanytarsus oscillans)
+- `ci-tanytarsus-pollexus` — টানিটার্সুস পোলেক্সুস (Tanytarsus pollexus)
+- `ci-telenomus-dignus` — টেলেনোমুস ডিগ্নুস (Telenomus dignus)
+- `ci-telenomus-remus` — টেলেনোমুস রেমুস (Telenomus remus)
+- `ci-telostylus-trilineatus` — টেলোস্টিলুস ট্রিলিনেয়াটুস (Telostylus trilineatus)
+- `ci-terthron-albovittatum` — টের্ত্রোন আল্বোভিটাটুম (Terthron albovittatum)
+- `ci-thaia-assamensis` — তায়া আসামেন্সিস (Thaia assamensis)
+- `ci-thisizima-bubalopa` — তিসিজিমা বুবালোপা (Thisizima bubalopa)
+- `ci-thomsonia-porrecta` — থমসোনিয়া পোরেক্টা (Thomsonia porrecta)
+- `ci-trabala-pinratanai` — ট্রাবালা পিন্রাটানাই (Trabala pinratanai)
+- `ci-trachyopella-leucoptera` — ট্রাকিয়োপেলা লিউকোপ্টেরা (Trachyopella leucoptera)
+- `ci-trachyopella-lineafrons` — ট্রাকিয়োপেলা লিনেয়াফ্রোন্স (Trachyopella lineafrons)
+- `ci-tricentrus-angularis` — ট্রিসেন্ট্রুস আঙ্গুলারিস (Tricentrus angularis)
+- `ci-tricentrus-bengalensis` — ট্রিসেন্ট্রুস বেঙ্গালেন্সিস (Tricentrus bengalensis)
+- `ci-tricentrus-capneri` — ট্রিসেন্ট্রুস কাপ্নেরি (Tricentrus capneri)
+- `ci-tricentrus-gibbiformis` — ট্রিসেন্ট্রুস গিবিফোর্মিস (Tricentrus gibbiformis)
+- `ci-tricentrus-latiformis` — ট্রিসেন্ট্রুস লাটিফোর্মিস (Tricentrus latiformis)
+- `ci-tricentrus-mckameyi` — ট্রিসেন্ট্রুস ম্যাকক্যামি (Tricentrus mckameyi)
+- `ci-tricentrus-neokamaonensis` — ট্রিসেন্ট্রুস নেওকামাওনেন্সিস (Tricentrus neokamaonensis)
+- `ci-tricentrus-nigritus` — ট্রিসেন্ট্রুস নিগ্রিটুস (Tricentrus nigritus)
+- `ci-tricentrus-pseudobifurcus` — ট্রিসেন্ট্রুস সিউডোবিফুর্কুস (Tricentrus pseudobifurcus)
+- `ci-tricentrus-qadrii` — ট্রিসেন্ট্রুস আড্রি (Tricentrus qadrii)
+- `ci-tricentrus-sinuaticornis` — ট্রিসেন্ট্রুস সিনুয়াটিকোর্নিস (Tricentrus sinuaticornis)
+- `ci-tricentrus-yasmeeni` — ট্রিসেন্ট্রুস ইয়াস্মেনি (Tricentrus yasmeeni)
+- `ci-trichogramma-achaeae` — ট্রিকোগ্রামা আকিআই (Trichogramma achaeae)
+- `ci-trichogrammatoidea-bactrae` — ট্রিকোগ্রামাটোইডেয়া বাক্ট্রাই (Trichogrammatoidea bactrae)
+- `ci-tristria-marginicosta` — ট্রিস্ট্রিয়া মার্গিনিকোস্টা (Tristria marginicosta)
+- `ci-tropobracon-luteus` — ট্রোপোব্রাকোন লুটিউস (Tropobracon luteus)
+- `ci-trypoxylon-schmiedecknechti` — ট্রিপোক্সিলোন স্ক্মিয়েডেক্নেক্টি (Trypoxylon schmiedecknechti)
+- `ci-uloma-polita` — উলোমা পোলিটা (Uloma polita)
+- `ci-uzeldikra-citrina` — উজেল্ডিক্রা সিট্রিনা (Uzeldikra citrina)
+- `ci-velarifictorus-flavifrons` — ভেলারিফিক্টোরুস ফ্লাভিফ্রোন্স (Velarifictorus flavifrons)
+- `ci-vittagaeana-dives` — ভিটাজেয়ানা ডিভেস (Vittagaeana dives)
+- `ci-xanthocampoplex-nigromaculatus` — জান্তোকাম্পোপ্লেক্স নিগ্রোমাকুলাটুস (Xanthocampoplex nigromaculatus)
+- `ci-xanthopimpla-flavolineata` — জান্তোপিম্প্লা ফ্লাভোলিনেয়াটা (Xanthopimpla flavolineata)
+- `ci-xyleborus-cognatus` — জাইলেবোরুস কোগ্নাটুস (Xyleborus cognatus)
+- `ci-xylocopa-bryorum` — জাইলোকোপা ব্রিয়োরুম (Xylocopa bryorum)
+- `ci-zavreliella-cranstoni` — জাভ্রেলিয়েলা ক্রান্স্টোনি (Zavreliella cranstoni)
+- `ci-zeugodacus-abbreviatus` — জিউগোডাকুস আব্রেভিয়াটুস (Zeugodacus abbreviatus)
+- `ci-zeugodacus-apicalis` — জিউগোডাকুস আপিকালিস (Zeugodacus apicalis)
+- `ci-zeugodacus-hochii` — জিউগোডাকুস হোকি (Zeugodacus hochii)
+
+### উদ্ভিদ (773)
+
+- `cv-calamus-mitis` — মাইতাগতা (Calamus mitis)
+- `cv-calanthe-nana` — নানাফাই অর্কিড (Calanthe nana)
+- `cv-callerya-cinerea` — নেরা মিলাতি (Callerya cinerea)
+- `cv-colocasia-lihengiae` — লিহেন-কচু (Colocasia lihengiae)
+- `cv-colocasia-mannii` — মানিকাচু (Colocasia mannii)
+- `cv-colona-flagrocarpa` — কলনা (Colona flagrocarpa)
+- `cv-combretum-acuminatum` — পাতুয়িনিয়া (Combretum acuminatum)
+- `cv-combretum-apetalum` — দলহারা (Combretum virgatum)
+- `cv-combretum-griffithii` — গ্রিফ্রেতা (Combretum griffithii)
+- `cv-combretum-wallichii` — যুনানলতা (Combretum wallichii)
+- `cv-commelina-longifolia` — পানি কাঁশিরা (Commelina longifolia)
+- `cv-convolvulus-divaricatus` — কোন্ভোল্ভুলুস ডিভারিকাটুস (Convolvulus divaricatus)
+- `cv-convolvulus-glandulosus` — কোন্ভোল্ভুলুস গ্লান্ডুলোসুস (Convolvulus glandulosus)
+- `cv-conyza-semipinnatifida` — কনিজা (Conyza semipinnatifida)
+- `cv-cordia-fragrantissima` — কালাদুতি (Cordia fragrantissima)
+- `cv-cordia-grandis` — কালাউজা (Cordia grandis)
+- `cv-cordia-serrata` — করাতসরা (Cordia serrata)
+- `cv-crepidium-biauritum` — মালাবির (Crepidium biauritum)
+- `cv-crepidorhopalon-flavus` — ক্রেপিডোরোপালোন ফ্লাভুস (Crepidorhopalon flavus)
+- `cv-crinum-stenophyllum` — চিকন শুখদারশন (Crinum stenophyllum)
+- `cv-crotalaria-bracteata` — ধাকা ঝুঁঝুনি (Crotalaria bracteata)
+- `cv-crotalaria-cytisoides` — কিতি ঝুঁঝুনি (Crotalaria cytisoides)
+- `cv-crotalaria-dubia` — সোনা ঝুঁঝুনি (Crotalaria dubia)
+- `cv-crotalaria-kurzii` — কুর ঝুঁঝুনি (Crotalaria kurzii)
+- `cv-crotalaria-occulta` — কুলা ঝুঁঝুনি (Crotalaria occulta)
+- `cv-crotalaria-prostrata` — শ্যাওন ঝুঁঝুনি (Crotalaria prostrata)
+- `cv-croton-aromaticus` — গন্ধ ক্রোটন (Croton aromaticus)
+- `cv-croton-chittagongensis` — চিতাগঙা মরিচ্চা (Croton chittagongensis)
+- `cv-croton-lissophyllus` — লিশাম্বুদা (Croton lissophyllus)
+- `cv-cryptocarya-calderi` — ক্রিপ্টোকারিয়া কাল্ডেরি (Cryptocarya calderi)
+- `cv-cucumis-javanicus` — জাভা শাসা (Cucumis javanicus)
+- `cv-curcuma-bakerii` — কুর্কুমা বাকেরি (Curcuma bakerii)
+- `cv-curcuma-ferruginea` — রুগিন হলুদ (Curcuma ferruginea)
+- `cv-curcuma-hookerii` — কুর্কুমা হুকেরি (Curcuma hookerii)
+- `cv-curcuma-latifolia` — বড় হলুদ (Curcuma latifolia)
+- `cv-curcuma-phaeocaulis` — শতি (Curcuma phaeocaulis)
+- `cv-curcuma-roxburghii` — কুর্কুমা রক্সবার্গি (Curcuma roxburghii)
+- `cv-curcuma-wallichii` — কুর্কুমা ওয়ালিচি (Curcuma wallichii)
+- `cv-curcuma-wilcockii` — কুর্কুমা উইল্কোকি (Curcuma wilcockii)
+- `cv-cuscuta-chittagongensis` — পাহাড়ি স্বর্ণলতা (Cuscuta chittagongensis)
+- `cv-cuscuta-hyalina` — হলুদ স্বর্ণলতা (Cuscuta hyalina)
+- `cv-cyanotis-moluccana` — সায়ানোটিস মোলুকানা (Cyanotis moluccana)
+- `cv-cyanthillium-patulum` — কুক্ষিম (Cyanthillium patulum)
+- `cv-cyclocodon-parviflorus` — জুত্যন-দং (Cyclocodon parviflorus)
+- `cv-cymbidium-cyperifolium` — ঘুরনিবতা (Cymbidium cyperifolium)
+- `cv-cymbopogon-gidarba` — সিম্বোপোগন গিডার্বা (Cymbopogon gidarba)
+- `cv-cymbopogon-khasianus` — সিম্বোপোগন খাসিয়ানাস (Cymbopogon khasianus)
+- `cv-cymbopogon-microthecus` — সিম্বোপোগন মিক্রোতেকুস (Cymbopogon microthecus)
+- `cv-cymbopogon-osmastonii` — জায় ঘাস (Cymbopogon osmastonii)
+- `cv-cymbopogon-pendulus` — দলা ঘাস (Cymbopogon pendulus)
+- `cv-cynodon-radiatus` — সিনোডোন রাডিয়াটুস (Cynodon radiatus)
+- `cv-cynometra-polyandra` — পিং (Cynometra polyandra)
+- `cv-cyperus-babakan` — বাবা ঘাস (Cyperus babakan)
+- `cv-cyperus-ceylanicus` — সিপেরুস সেইলানিকুস (Cyperus ceylanicus)
+- `cv-cyperus-dilatatus` — তনিমুথা (Cyperus dilatatus)
+- `cv-cyperus-kyllingiella` — নিরবিশা ঘাস (Cyperus kyllingiella)
+- `cv-cyperus-macer` — মাসার ঘাস (Cyperus macer)
+- `cv-cyperus-pangorei` — মাদুর কাথি (Cyperus pangorei)
+- `cv-cyperus-pulcherrimus` — শুমমুথা (Cyperus pulcherrimus)
+- `cv-cyperus-sieberianus` — বরিমুথা (Cyperus sieberianus)
+- `cv-cyperus-thomsonii` — সানিমুথা (Cyperus thomsonii)
+- `cv-dalbergia-confertiflora` — জঙ্গলি তলয়ার শীম (Dalbergia confertiflora)
+- `cv-dalbergia-elegans` — সিংরিবিষলতা (Dalbergia elegans)
+- `cv-dalbergia-spinosa` — অনন্তকাঁটা (Dalbergia spinosa)
+- `cv-dalbergia-stipulacea` — দাদবারি (Dalbergia stipulacea)
+- `cv-dalbergia-tamarindifolia` — ডাল্বের্গিয়া টামারিন্ডিফোলিয়া (Dalbergia tamarindifolia)
+- `cv-dalbergia-velutina` — সাবানফুল (Dalbergia velutina)
+- `cv-dalbergia-yunnanensis` — যুনান্দালবার (Dalbergia yunnanensis)
+- `cv-debia-ovatifolia` — ডেবিয়া ওভাটিফোলিয়া (Debia ovatifolia)
+- `cv-debregeasia-squamata` — দেব্রিতালা (Debregeasia squamata)
+- `cv-decaspermum-paniculatum` — দাশ্বিজি (Decaspermum paniculatum)
+- `cv-deeringia-spicata` — ডেরিঙ্গিয়া স্পিকাটা (Deeringia spicata)
+- `cv-dehaasia-kurzii` — বাঘরাঙা (Dehaasia kurzii)
+- `cv-dehaasia-rangamattiensis` — ডেহাসিয়া রাঙ্গামাটিয়েন্সিস (Dehaasia rangamattiensis)
+- `cv-delima-sarmentosa` — ডেলিমা সার্মেন্টোসা (Delima sarmentosa)
+- `cv-delphinium-stapeliosmum` — ডেল্ফিনিয়ুম স্টাপেলিয়োস্মুম (Delphinium stapeliosmum)
+- `cv-dendrobium-fuscescens` — ডেন্ড্রোবিয়ুম ফুসেসেন্স (Dendrobium fuscescens)
+- `cv-dendrobium-triangulum` — ডেন্ড্রোবিয়ুম ট্রিয়াঙ্গুলুম (Dendrobium triangulum)
+- `cv-dendrotrophe-granulata` — দ্রানা ত্রফি (Dendrotrophe granulata)
+- `cv-derris-andamanica` — ডেরিস আন্ডামানিকা (Derris andamanica)
+- `cv-derris-cuneifolia` — কানিতাম্বুল (Derris cuneifolia)
+- `cv-derris-marginata` — মাক্রিগিলা (Derris marginata)
+- `cv-derris-monticola` — মন্তিলতা (Derris monticola)
+- `cv-desmodium-polycarpum` — ডেস্মোডিয়ুম পোলিকার্পুম (Desmodium polycarpum)
+- `cv-desmos-dumosus` — দুময়ালাং (Desmos dumosus)
+- `cv-desmos-dunalii` — দুনায়ালাং (Desmos dunalii)
+- `cv-dicliptera-fera` — ফেরা নাসাভাঙা (Dicliptera fera)
+- `cv-didymocarpus-acuminatus` — ডিডিমোকার্পুস আকুমিনাটুস (Didymocarpus acuminatus)
+- `cv-didymocarpus-mollis` — জামজমলি (Didymocarpus mollis)
+- `cv-didymocarpus-punduanus` — ডিডিমোকার্পুস পুন্ডুয়ানুস (Didymocarpus punduanus)
+- `cv-didymosperma-gracilis` — গ্রাকিফুলি (Didymosperma gracilis)
+- `cv-dillenia-scabrella` — একুয়িশ (Dillenia scabrella)
+- `cv-dioscorea-acutangula` — ডিয়োস্কোরেয়া আকুটাঙ্গুলা (Dioscorea acutangula)
+- `cv-dioscorea-decipiens` — দেসিমাইত্যা আলু (Dioscorea decipiens)
+- `cv-dioscorea-melanophyma` — মিলানমাইত্যা আলু (Dioscorea melanophyma)
+- `cv-dioscorea-pubera` — কুকুর আলু (Dioscorea pubera)
+- `cv-dioscorea-wightii` — ডিয়োস্কোরেয়া উইগ্টি (Dioscorea wightii)
+- `cv-diospyros-albiflora` — পেচি গাব (Diospyros albiflora)
+- `cv-diospyros-cordata` — ডিয়োস্পিরোস কোর্ডাটা (Diospyros cordata)
+- `cv-diospyros-elegans` — ডিয়োস্পিরোস এলেগান্স (Diospyros elegans)
+- `cv-diospyros-lanceolata` — ডিয়োস্পিরোস লানসেওলাটা (Diospyros lanceolata)
+- `cv-diospyros-nigricans` — লহামরি গাব (Diospyros nigricans)
+- `cv-diospyros-ramiflora` — রাম গাব (Diospyros ramiflora)
+- `cv-diospyros-stricta` — খালদা গাব (Diospyros stricta)
+- `cv-diospyros-variegata` — বাহারি গাব (Diospyros variegata)
+- `cv-diplazium-banglum` — ডিপ্লাজিয়ুম বাংলুম (Diplazium banglum)
+- `cv-diplazium-bantamense` — বাঁতামি প্লাজি (Diplazium bantamense)
+- `cv-diplazium-stoliczkae` — ডিপ্লাজিয়ুম স্টোলিক্জ্কাই (Diplazium stoliczkae)
+- `cv-diplotaxis-griffithii` — দিপলতা (Diplotaxis griffithii)
+- `cv-dipterocarpus-scaber` — ডিপ্টেরোকার্পুস স্কাবের (Dipterocarpus scaber)
+- `cv-dryopteris-cochleata` — কক্লিয়া ফার্ন (Dryopteris cochleata)
+- `cv-drypetes-eglandulosa` — বন জাম (Drypetes eglandulosa)
+- `cv-drypetes-subsessilis` — খাতো দ্র্যপেত (Drypetes subsessilis)
+- `cv-duhaldea-eupatorioides` — ডুহাল্ডেয়া ইউপাটোরিয়োইডেস (Duhaldea eupatorioides)
+- `cv-dunbaria-glandulosa` — গন্ধ দুঁবার (Dunbaria glandulosa)
+- `cv-dysolobium-dolichoides` — দলি কাকুয়া (Dysolobium dolichoides)
+- `cv-dysolobium-grande` — বাহহার কাকুয়া (Dysolobium grande)
+- `cv-dysolobium-lucens` — লুসি কাকুয়া (Dysolobium lucens)
+- `cv-dysoxylum-grande` — গ্রাঁদে রাতা (Dysoxylum grande)
+- `cv-ehretia-silvana` — এহ্রেটিয়া সিল্ভানা (Ehretia silvana)
+- `cv-elaeocarpus-aristatus` — গেরেলা সপা (Elaeocarpus aristatus)
+- `cv-elaeocarpus-lucidus` — বামুনপাই (Elaeocarpus lucidus)
+- `cv-elaeocarpus-prunifolius` — পরানিপাই (Elaeocarpus prunifolius)
+- `cv-elaeocarpus-varunua` — রুনুপাই (Elaeocarpus varunua)
+- `cv-elatostema-clarkei` — ক্লার্কেঝারা (Elatostema clarkei)
+- `cv-elatostema-dissectum` — এলাটোস্টেমা ডিসেক্টুম (Elatostema dissectum)
+- `cv-elatostema-ellipticum` — এলাটোস্টেমা এলিপ্টিকুম (Elatostema ellipticum)
+- `cv-elatostema-griffithii` — এলাটোস্টেমা গ্রিফিথি (Elatostema griffithii)
+- `cv-elatostema-heterolobum` — এলাটোস্টেমা হেটেরোলোবুম (Elatostema heterolobum)
+- `cv-elatostema-integrifolium` — সেসকিঝারা (Elatostema integrifolium)
+- `cv-elatostema-papillosum` — সিলা ঝরা (Elatostema papillosum)
+- `cv-elatostema-procridioides` — এলাটোস্টেমা প্রোক্রিডিয়োইডেস (Elatostema procridioides)
+- `cv-elatostema-reptans` — পানিঝারা (Elatostema reptans)
+- `cv-elatostema-sesquifolium` — সেসকিঝারা (এলাটোস্টেমা) (Elatostema sesquifolium)
+- `cv-elatostema-subincisum` — এলাটোস্টেমা সুবিনসিসুম (Elatostema subincisum)
+- `cv-embelia-floribunda` — ফলরিবেলা (Embelia floribunda)
+- `cv-embelia-gallatlyi` — গালাবেলা (Embelia gallatlyi)
+- `cv-embelia-subcoriacea` — এম্বেলিয়া সুব্কোরিয়াসেয়া (Embelia subcoriacea)
+- `cv-emilia-prenanthoidea` — এমিলিয়া প্রেনান্তোইডেয়া (Emilia prenanthoidea)
+- `cv-endiandra-firma` — এন্দিয়ান্দ্রা (Endiandra firma)
+- `cv-eragrostis-multiflora` — মুলাকনি (Eragrostis multiflora)
+- `cv-eragrostis-nigra` — কালাকনি (Eragrostis nigra)
+- `cv-eragrostis-riparia` — নদিকনি (Eragrostis riparia)
+- `cv-eragrostis-zeylanica` — লকাকনি (Eragrostis zeylanica)
+- `cv-eranthemum-macrophyllum` — এরান্তেমুম মাক্রোফিলুম (Eranthemum macrophyllum)
+- `cv-eranthemum-palatiferum` — এরান্তেমুম পালাটিফেরুম (Eranthemum palatiferum)
+- `cv-eranthemum-splendens` — আনন্দ মুরালি (Eranthemum splendens)
+- `cv-erianthus-longisetosus` — এরিয়ান্তুস লোঙ্গিসেটোসুস (Erianthus longisetosus)
+- `cv-erigeron-sublyratus` — বিনাজেরন (Erigeron sublyratus)
+- `cv-eriocaulon-cristatum` — এরিওকৌলন ক্রিস্টাটুম (Eriocaulon cristatum)
+- `cv-eriocaulon-echinulatum` — কাতাগুচা (Eriocaulon echinulatum)
+- `cv-eriocaulon-minimum` — খুদেয়গুচা (Eriocaulon minimum)
+- `cv-eriochloa-barbatus` — মোটা নল (Eriochloa barbatus)
+- `cv-erycibe-coriacea` — করিয়ালতা (Erycibe coriacea)
+- `cv-erycibe-laurifolia` — এরিসিবে লৌরিফোলিয়া (Erycibe laurifolia)
+- `cv-erycibe-peguensis` — কারিলতা (Erycibe peguensis)
+- `cv-erythrina-blakei` — কাই মাদার (Erythrina blakei)
+- `cv-erythrodes-blumei` — এরিত্রোডেস ব্লুমেই (Erythrodes blumei)
+- `cv-erythroxylum-parishii` — এরিত্রোক্সিলুম পারিশি (Erythroxylum parishii)
+- `cv-eugenia-cuneata` — ইউজেনিয়া কুনেয়াটা (Eugenia cuneata)
+- `cv-eugenia-mooniana` — মূঞ্জুম (Eugenia mooniana)
+- `cv-eulophia-bracteosa` — মাঞ্জুরি পারাঁদা (Eulophia bracteosa)
+- `cv-eulophia-dabia` — সালাব মিসরি (Eulophia dabia)
+- `cv-eulophia-mackinnonii` — ডুথির ইউলোফিয়া (Eulophia mackinnonii)
+- `cv-eulophia-promensis` — পরমে পারাঁদা (Eulophia promensis)
+- `cv-eulophia-recurva` — ইউলোফিয়া রেকুর্ভা (Eulophia recurva)
+- `cv-eumachia-montana` — তানা ভুট্টা (Eumachia montana)
+- `cv-euonymus-attenuatus` — আতে-নিম (Euonymus attenuatus)
+- `cv-euonymus-bullatus` — বুলি-নিম (Euonymus bullatus)
+- `cv-euonymus-glaber` — গ্লাবের-নিম (Euonymus glaber)
+- `cv-euonymus-lawsonii` — ইউওনিমুস লসনি (Euonymus lawsonii)
+- `cv-euonymus-theifolius` — ইউওনিমুস তেইফোলিয়ুস (Euonymus theifolius)
+- `cv-euphorbia-dracunculoides` — ছাগল পুপুতি (Euphorbia dracunculoides)
+- `cv-euphorbia-hispida` — লমাহরি (Euphorbia hispida)
+- `cv-euphorbia-parviflora` — পারভিহরি (Euphorbia parviflora)
+- `cv-eurya-trichocarpa` — দেউরা (Eurya trichocarpa)
+- `cv-exallage-cristata` — এক্সালাজে ক্রিস্টাটা (Exallage cristata)
+- `cv-exallage-insularis` — এক্সালাজে ইন্সুলারিস (Exallage insularis)
+- `cv-exallage-ulmifolia` — এক্সালাজে উল্মিফোলিয়া (Exallage ulmifolia)
+- `cv-ficus-bistipulata` — সিলহেতি বট (Ficus bistipulata)
+- `cv-ficus-concinna` — কনকি-ডুমুর (Ficus concinna)
+- `cv-ficus-conglobata` — বাতা-ডুমুর (Ficus conglobata)
+- `cv-ficus-cyrtophylla` — ফিকুস সির্টোফিলা (Ficus cyrtophylla)
+- `cv-ficus-prostrata` — সায়ন ডুমুর (Ficus prostrata)
+- `cv-fimbristylis-aphylla` — ফ্যলা ফিম্ব্রি (Fimbristylis aphylla)
+- `cv-fimbristylis-argentea` — রুপালি ফিম্ব্রি (Fimbristylis argentea)
+- `cv-fimbristylis-disticha` — তিকা ফিম্ব্রি (Fimbristylis disticha)
+- `cv-fimbristylis-falcata` — বিঁদি মাথি (Fimbristylis falcata)
+- `cv-fimbristylis-fuscinux` — ফুসকি ফিম্ব্রি (Fimbristylis fuscinux)
+- `cv-fimbristylis-intonsa` — ফিম্ব্রিস্টিলিস ইন্টোন্সা (Fimbristylis intonsa)
+- `cv-fimbristylis-rigidula` — দুলা ফিম্ব্রি (ফিম্ব্রিস্টিলিস) (Fimbristylis rigidula)
+- `cv-fimbristylis-stolonifera` — লনি ফিম্ব্রি (Fimbristylis stolonifera)
+- `cv-fimbristylis-tenera` — নেরা ফিম্ব্রি (Fimbristylis tenera)
+- `cv-fimbristylis-tenuicula` — কুলা ফিম্ব্রি (Fimbristylis tenuicula)
+- `cv-finlaysonia-obovata` — মামাকলা (Finlaysonia obovata)
+- `cv-fissistigma-polyanthum` — থুম ভেঁড়ুলি (Fissistigma polyanthum)
+- `cv-fissistigma-rubiginosum` — রুবি ভেঁড়ুলি (Fissistigma rubiginosum)
+- `cv-fissistigma-verrucosum` — খাসি (Fissistigma verrucosum)
+- `cv-fissistigma-wallichii` — লিচি ভেঁড়ুলি (Fissistigma wallichii)
+- `cv-flemingia-chappar` — সাল ফণ (Flemingia chappar)
+- `cv-flemingia-congesta` — ফ্লেমিঙ্গিয়া কোঙ্গেস্টা (Flemingia congesta)
+- `cv-flemingia-fluminalis` — ফলুমি ফণ (Flemingia fluminalis)
+- `cv-flemingia-lineata` — আতা ফণ (Flemingia lineata)
+- `cv-flemingia-paniculata` — কুলা ফণ (Flemingia paniculata)
+- `cv-flemingia-stricta` — চার্চারা (Flemingia stricta)
+- `cv-flemingia-trifoliata` — ভুলুক ফণ (Flemingia trifoliata)
+- `cv-flueggea-microcarpa` — শিকরি (Flueggea microcarpa)
+- `cv-galium-pusillosetosum` — গালিয়ুম পুসিলোসেটোসুম (Galium pusillosetosum)
+- `cv-garcinia-kydia` — তেক্রা (Garcinia kydia)
+- `cv-garcinia-sopsopia` — সপসপিয়া (Garcinia sopsopia)
+- `cv-gigantochloa-andamanica` — কালিবাঁস (Gigantochloa andamanica)
+- `cv-gigantochloa-macrostachya` — তাকি বাঁশ (Gigantochloa macrostachya)
+- `cv-globba-bracteolata` — ধাকি গ্লোবা (Globba bracteolata)
+- `cv-globba-clarkei` — ক্লার্ক গ্লোবা (Globba clarkei)
+- `cv-globba-orixensis` — ঝাঁসি গ্লোবা (Globba orixensis)
+- `cv-globba-pendula` — ঝুলি গ্লোবা (Globba pendula)
+- `cv-globba-rahmanii` — রাহমানি গ্লোবা (Globba rahmanii)
+- `cv-globba-spathulata` — চামচেয় খেয়া (Globba spathulata)
+- `cv-globba-wengeri` — গ্লোবা ওয়েঙ্গেরি (Globba wengeri)
+- `cv-glochidion-daltonii` — গুম কচুয়া (Glochidion daltonii)
+- `cv-glochidion-fagifolium` — ফাগি কচুয়া (Glochidion fagifolium)
+- `cv-glochidion-khasicum` — খাসিয়া কচুয়া (Glochidion khasicum)
+- `cv-glochidion-oblatum` — দিমা কচুয়া (Glochidion oblatum)
+- `cv-glochidion-sphaerogynum` — কাইমুলা (Glochidion sphaerogynum)
+- `cv-glochidion-thomsonii` — সোনা কচুয়া (Glochidion thomsonii)
+- `cv-glochidion-velutinum` — মাতাছার কচুয়া (Glochidion velutinum)
+- `cv-glossanthus-wallichiana` — গ্লোসান্তুস ওয়ালিচিয়ানা (Glossanthus wallichiana)
+- `cv-gluta-elegans` — কাবিতা (Gluta elegans)
+- `cv-gnetum-oblongum` — লম্বুপাতি নেতুম (Gnetum oblongum)
+- `cv-gnomophalium-pulvinatum` — নমফালি (Gnomophalium pulvinatum)
+- `cv-gomphostema-salarkhaniana` — কানিমালা (Gomphostema salarkhaniana)
+- `cv-gomphostemma-mastersii` — তেরসিমালা (Gomphostemma mastersii)
+- `cv-gomphostemma-melissifolium` — মিলিমালা (Gomphostemma melissifolium)
+- `cv-gomphostemma-salarkhaniana` — খানিমালা (Gomphostemma salarkhaniana)
+- `cv-gomphostemma-strobilinum` — বিরালের লেজা (Gomphostemma strobilinum)
+- `cv-gomphostemma-velutinum` — ভেলুমালা (Gomphostemma velutinum)
+- `cv-goniostemma-acuminatum` — চখাতক্সো (Goniostemma acuminatum)
+- `cv-goodyera-hispida` — গোডিয়েরা হিস্পিডা (Goodyera hispida)
+- `cv-gouania-napalensis` — গোউআনিয়া নাপালেন্সিস (Gouania napalensis)
+- `cv-gouania-tiliifolia` — হের্জেঙতা (Gouania tiliifolia)
+- `cv-grewia-arborea` — বাকাফালশা (Grewia arborea)
+- `cv-grewia-nagensium` — দাত ধামনি (Grewia nagensium)
+- `cv-grewia-sapida` — চুহুরা (Grewia sapida)
+- `cv-gymnema-acuminatum` — নিমাকুমিনা (Gymnema acuminatum)
+- `cv-gymnema-yunnanense` — গিম্নেমা ইয়ুনানেন্সে (Gymnema yunnanense)
+- `cv-gymnosporia-wallichiana` — ওয়ালিমিন (Gymnosporia wallichiana)
+- `cv-gymnostachyum-listeri` — গ্যমনতরি (Gymnostachyum listeri)
+- `cv-habenaria-longifolia` — লাম্বু হাবিনা (Habenaria longifolia)
+- `cv-habenaria-rhynchocarpa` — হাবেনারিয়া রিন্কোকার্পা (Habenaria rhynchocarpa)
+- `cv-habenaria-viridiflora` — ভিরিদ হাবিনা (Habenaria viridiflora)
+- `cv-haematocarpus-validus` — রক্তগোটা (Haematocarpus validus)
+- `cv-haplanthus-laxiflorus` — আলগাতিতা (Haplanthus laxiflorus)
+- `cv-hedychium-aureum` — হলুদ আদা (Hedychium aureum)
+- `cv-hedychium-gracile` — শারু চাঁপা (Hedychium gracile)
+- `cv-hedychium-griffithianum` — ফিতা আদা (Hedychium griffithianum)
+- `cv-hedychium-specious` — হিমালয়া আদা (Hedychium specious)
+- `cv-hedyotis-neesiana` — নাসিকানি (Hedyotis neesiana)
+- `cv-hedyotis-nodulosa` — তেলাকানি (Hedyotis nodulosa)
+- `cv-hedyotis-pseudocorymbosa` — হেডিয়োটিস সিউডোকোরিম্বোসা (Hedyotis pseudocorymbosa)
+- `cv-helicia-attenuata` — হেলিসিয়া আটেনুয়াটা (Helicia attenuata)
+- `cv-helicia-robusta` — বড় পাকান (Helicia robusta)
+- `cv-helicteres-viscida` — হেলিক্টেরেস ভিসিডা (Helicteres viscida)
+- `cv-hemarthria-hamiltoniana` — মিলতন চৈলা ঘাস (Hemarthria hamiltoniana)
+- `cv-hemicyclia-venusta` — হেমিসিক্লিয়া ভেনুস্টা (Hemicyclia venusta)
+- `cv-hemionitis-albomarginata` — সিলভার ফার্ন (Hemionitis albomarginata)
+- `cv-hemionitis-bicolor` — সিলভার ফার্ন (হেমিয়োনিটিস) (Hemionitis bicolor)
+- `cv-hemionitis-grisea` — সিলভার ফার্ন (হেমিয়োনিটিস গ্রিসেয়া) (Hemionitis grisea)
+- `cv-hemiorchis-burmanica` — হেমিয়োর্কিস বুর্মানিকা (Hemiorchis burmanica)
+- `cv-hemiorchis-pantlingii` — পেন্তিলিং (Hemiorchis pantlingii)
+- `cv-hemiorchis-rhodorrhachis` — হেমিয়োর্কিস রোডোরাকিস (Hemiorchis rhodorrhachis)
+- `cv-henckelia-dimidiata` — হেন্কেলিয়া ডিমিডিয়াটা (Henckelia dimidiata)
+- `cv-heptapleurum-bengalense` — হেপ্টাপ্লিউরুম বেঙ্গালেন্সে (Heptapleurum bengalense)
+- `cv-heritiera-macrophylla` — হেরিটিয়েরা মাক্রোফিলা (Heritiera macrophylla)
+- `cv-hibiscus-fragrans` — জবা (হিবিস্কুস) (Hibiscus fragrans)
+- `cv-hiptage-acuminata` — হিপ্টাজে আকুমিনাটা (Hiptage acuminata)
+- `cv-hiptage-candicans` — হিদুলা (Hiptage candicans)
+- `cv-homalium-napalense` — শুমমুখি (হোমালিয়ুম) (Homalium napalense)
+- `cv-homalium-schlichii` — দিয়েং-সহ-মেরা (Homalium schlichii)
+- `cv-hornstedtia-costata` — থেদি ঘাস (Hornstedtia costata)
+- `cv-hoya-arnottiana` — তিনাহয়া (Hoya arnottiana)
+- `cv-hoya-hookeriana` — হোয়া হুকেরিয়ানা (Hoya hookeriana)
+- `cv-huberantha-jenkinsii` — হুবেরান্তা জেনকিন্সি (Huberantha jenkinsii)
+- `cv-huberantha-pendula` — ওয়ীপিং দেবদারু (Huberantha pendula)
+- `cv-hypobathrum-racemosum` — পীতুঙা (Hypobathrum racemosum)
+- `cv-hyptianthera-stricta` — হাইপ্তিয়ান (Hyptianthera stricta)
+- `cv-ilex-embelioides` — আমলাগজা (Ilex embelioides)
+- `cv-ilex-fragilis` — ইলেক্স ফ্রাগিলিস (Ilex fragilis)
+- `cv-ilex-glomerata` — ইলেক্স গ্লোমেরাটা (Ilex glomerata)
+- `cv-ilex-godajam` — রাক্তিম (Ilex godajam)
+- `cv-ilex-odorata` — গন্ধগজা (Ilex odorata)
+- `cv-ilex-umbellulata` — সাতাগজা (Ilex umbellulata)
+- `cv-illigera-khasiana` — খাসিয়াগেরা (Illigera khasiana)
+- `cv-illigera-trifoliata` — গেরালতা (Illigera trifoliata)
+- `cv-impatiens-benthamii` — থামি দোপাটি (Impatiens benthamii)
+- `cv-impatiens-bracteolata` — ইম্পাটিয়েন্স ব্রাক্টেওলাটা (Impatiens bracteolata)
+- `cv-impatiens-depauperata` — ইম্পাটিয়েন্স ডেপৌপেরাটা (Impatiens depauperata)
+- `cv-impatiens-latiflora` — ইম্পাটিয়েন্স লাটিফ্লোরা (Impatiens latiflora)
+- `cv-impatiens-racemulosa` — রাকিম দোপাটি (Impatiens racemulosa)
+- `cv-impatiens-stricta` — ইম্পাটিয়েন্স স্ট্রিক্টা (Impatiens stricta)
+- `cv-impatiens-trilobata` — দুপাতি (Impatiens trilobata)
+- `cv-indigofera-bracteata` — তিতা নীল (Indigofera bracteata)
+- `cv-indigofera-galegoides` — গালেগ নীল (Indigofera galegoides)
+- `cv-isachne-pulchella` — চেলাদানা (Isachne pulchella)
+- `cv-isachne-scabrosa` — ব্রসাদানা (Isachne scabrosa)
+- `cv-ischaemum-thomsonianum` — সানিয়ানমনা (Ischaemum thomsonianum)
+- `cv-iseilema-prostratum` — শ্যন সেলিমা (Iseilema prostratum)
+- `cv-isodon-coetsa` — সাইঞ্চিং (Isodon coetsa)
+- `cv-isodon-hispidus` — কাটা সাইঞ্চিং (Isodon hispidus)
+- `cv-ixora-acuminata` — নাটা রাঙান (Ixora acuminata)
+- `cv-ixora-athroantha` — রাজ রাঙান (Ixora athroantha)
+- `cv-ixora-cuneifolia` — বেয়োফুল রাঙান (Ixora cuneifolia)
+- `cv-ixora-pubirama` — কায়েমসি (Ixora pubirama)
+- `cv-ixora-recurva` — বাকা রাঙান (Ixora recurva)
+- `cv-ixora-roxburghii` — ভাঁতঝারা (Ixora roxburghii)
+- `cv-ixora-tigriomustax` — বিসকু রাঙান (Ixora tigriomustax)
+- `cv-jasminum-attenuatum` — আউতেনু জ্যাসমিন (Jasminum attenuatum)
+- `cv-jasminum-calycinum` — জাস্মিনুম কালিসিনুম (Jasminum calycinum)
+- `cv-jasminum-flexile` — জাস্মিনুম ফ্লেক্সিলে (Jasminum flexile)
+- `cv-jasminum-listeri` — লিস্তা জ্যাসমিন (Jasminum listeri)
+- `cv-jasminum-subglandulosum` — জাস্মিনুম সুব্গ্লান্ডুলোসুম (Jasminum subglandulosum)
+- `cv-justicia-oreophila` — ছোট আরুশা (Justicia oreophila)
+- `cv-knema-bengalensis` — ক্ষুদে বড়লা (Knema bengalensis)
+- `cv-knema-cinerea` — মোটা পাসুতি (Knema cinerea)
+- `cv-knema-clarkeana` — কিনা বারালা (Knema clarkeana)
+- `cv-knema-furfuracea` — ক্নেমা ফুর্ফুরাসেয়া (Knema furfuracea)
+- `cv-knema-lenta` — ক্নেমা লেন্টা (Knema lenta)
+- `cv-knema-tenuinervia` — ক্নেমা টেনুইনের্ভিয়া (Knema tenuinervia)
+- `cv-knoxia-roxburghii` — ক্নোক্সিয়া রক্সবার্গি (Knoxia roxburghii)
+- `cv-lablab-lignosus` — লাব্লাব লিগ্নোসুস (Lablab lignosus)
+- `cv-lagenandra-gomezii` — লাগেন্দ্রাগি (Lagenandra gomezii)
+- `cv-lagerstroemia-macrocarpa` — বেতুয়া জারুল (Lagerstroemia macrocarpa)
+- `cv-lasianthus-chrysoneurus` — সোনা লাসি (Lasianthus chrysoneurus)
+- `cv-lasianthus-constrictus` — লাসিয়ান্তুস কোন্স্ট্রিক্টুস (Lasianthus constrictus)
+- `cv-lasianthus-inodorus` — শুলা লসি (Lasianthus inodorus)
+- `cv-lasianthus-lancifolius` — লাঁকি লসি (Lasianthus lancifolius)
+- `cv-lasianthus-rigidus` — খাড়া লসি (Lasianthus rigidus)
+- `cv-launaea-aspleniifolia` — তিকাদানা (Launaea aspleniifolia)
+- `cv-leea-alata` — দানাঝহলা (Leea alata)
+- `cv-lepidagathis-hamiltoniana` — তনিগাথিস (Lepidagathis hamiltoniana)
+- `cv-lepidagathis-linearis` — লাম্বুগাথিস (Lepidagathis linearis)
+- `cv-lepidium-pinnatifidum` — পিদিদুম (Lepidium pinnatifidum)
+- `cv-lepisanthes-andamanica` — বারাহারিনা (Lepisanthes andamanica)
+- `cv-lepistemon-lobatum` — লেপিস্টেমোন লোবাটুম (Lepistemon lobatum)
+- `cv-leucas-nubica` — লিউকাস নুবিকা (Leucas nubica)
+- `cv-leucas-vestita` — তিতা দ্রন (Leucas vestita)
+- `cv-ligustrum-confusum` — লিগুফাস (Ligustrum confusum)
+- `cv-limnophila-cana` — কনকুত্রা (Limnophila cana)
+- `cv-limnophila-erecta` — খারাকুত্রা (Limnophila erecta)
+- `cv-limnophila-pulcherrima` — শুমো কেশরী (Limnophila pulcherrima)
+- `cv-lindera-latifolia` — শিকরিয়া (Lindera latifolia)
+- `cv-lindera-nacusua` — লিন্ডেরা নাকুসুয়া (Lindera nacusua)
+- `cv-lindera-reticulata` — জালি শিকরি (Lindera reticulata)
+- `cv-liparis-gamblei` — গাম্বলি লিপারিস (Liparis gamblei)
+- `cv-liparis-luteola` — লুতি লিপারিস (Liparis luteola)
+- `cv-lithocarpus-lappaceus` — লাপা বাতনা (Lithocarpus lappaceus)
+- `cv-lithocarpus-polystachyus` — শিল বাতনা (Lithocarpus polystachyus)
+- `cv-lithocarpus-thomsonii` — ধলি-বাতনা (Lithocarpus thomsonii)
+- `cv-litsea-clarkei` — ক্লার্কেয়ি হরিয়া (Litsea clarkei)
+- `cv-litsea-hookeri` — খাসিয়াচিতা (Litsea hookeri)
+- `cv-litsea-kingii` — লিট্সেয়া কিঙ্গি (Litsea kingii)
+- `cv-litsea-kurzii` — লিট্সেয়া কুর্জি (Litsea kurzii)
+- `cv-litsea-panamanja` — নাওরি (Litsea panamanja)
+- `cv-litsea-saligna` — হরিয়া (Litsea saligna)
+- `cv-litsea-semecarpifolia` — সিমাচিতা (Litsea semecarpifolia)
+- `cv-litsea-sericea` — লিট্সেয়া সেরিসেয়া (Litsea sericea)
+- `cv-litsea-variabilis` — লিট্সেয়া ভারিয়াবিলিস (Litsea variabilis)
+- `cv-lobelia-rosea` — গোলাপ লোবেল (Lobelia rosea)
+- `cv-lobelia-terminalis` — মিনা লোবেল (Lobelia terminalis)
+- `cv-loeseneriella-macrantha` — মাক্রান নারিলা (Loeseneriella macrantha)
+- `cv-luisia-inconspicua` — ছোট থতামতা (Luisia inconspicua)
+- `cv-luvunga-scandens` — লাবাঙালতা (Luvunga scandens)
+- `cv-lygodium-altum` — আলতালতা ফার্ন (Lygodium altum)
+- `cv-lygodium-yunnanense` — লতা ঢেকিয়া (Lygodium yunnanense)
+- `cv-machilus-fruticosus` — মাকিলুস ফ্রুটিকোসুস (Machilus fruticosus)
+- `cv-machilus-listeri` — মাকিলুস লিস্টেরি (Machilus listeri)
+- `cv-maclura-fruticosa` — চীনা মাচুরা (Maclura fruticosa)
+- `cv-macropanax-dispermus` — পানি কেসুরি (Macropanax dispermus)
+- `cv-macropsychanthus-hexander` — দক্লিয়া (Macropsychanthus hexander)
+- `cv-macrosolen-ampullaceus` — মাক্রোসোলেন আম্পুলাসিউস (Macrosolen ampullaceus)
+- `cv-macrosolen-globosus` — গলালরুস (Macrosolen globosus)
+- `cv-maesa-bengalensis` — বাংলাউনি (Maesa bengalensis)
+- `cv-maesa-paniculata` — কুলজনি (Maesa paniculata)
+- `cv-maesa-ramentacea` — নয়ামরিচা (Maesa ramentacea)
+- `cv-maesa-rugosa` — মিসা রুগোসা (Maesa rugosa)
+- `cv-magnolia-baillonii` — বিলিনি চাঁপা (Magnolia baillonii)
+- `cv-magnolia-caveana` — মাগ্নোলিয়া কাভেয়ানা (Magnolia caveana)
+- `cv-magnolia-griffithii` — ফিতিচাপা (Magnolia griffithii)
+- `cv-magnolia-kingii` — মাগ্নোলিয়া কিঙ্গি (Magnolia kingii)
+- `cv-magnolia-punduana` — মাগ্নোলিয়া পুন্ডুয়ানা (Magnolia punduana)
+- `cv-mallotus-albus` — মালোটুস আল্বুস (Mallotus albus)
+- `cv-malvaviscus-glabrescens` — মাল্ভাভিস্কুস গ্লাব্রেসেন্স (Malvaviscus glabrescens)
+- `cv-mammea-nervosa` — সুরিঙি (Mammea nervosa)
+- `cv-mappianthus-hookerianus` — ইদকেরি (Mappianthus hookerianus)
+- `cv-marsdenia-eriocarpa` — কার্জাঞ্চিতা (Marsdenia eriocarpa)
+- `cv-marsdenia-roylei` — রয়লেচিতা (Marsdenia roylei)
+- `cv-marsdenia-thyrsiflora` — তেরসিচিতা (Marsdenia thyrsiflora)
+- `cv-maxillaria-cassapensis` — মাক্সিলারিয়া কাসাপেন্সিস (Maxillaria cassapensis)
+- `cv-melocalamus-compactiflorus` — লথা বাঁশ (Melocalamus compactiflorus)
+- `cv-memecylon-cerasiforme` — সিরাফ অঞ্জন (Memecylon cerasiforme)
+- `cv-memecylon-elegans` — রাজ অঞ্জন (Memecylon elegans)
+- `cv-memecylon-plebejum` — জুম অঞ্জন (Memecylon plebejum)
+- `cv-meyna-pubescens` — সারল মৈনা (Meyna pubescens)
+- `cv-mezoneuron-enneaphyllum` — নাতাইনে (Mezoneuron enneaphyllum)
+- `cv-mezoneuron-hymenocarpum` — নাতাহিম (Mezoneuron hymenocarpum)
+- `cv-micrargeria-filiformis` — পাবিয়া (Micrargeria filiformis)
+- `cv-micromelum-hirsutum` — ঘাসখাসা (Micromelum hirsutum)
+- `cv-microsorum-insigne` — দিলাদরুম ফার্ন (Microsorum insigne)
+- `cv-microtoena-moupinensis` — তিনা (Microtoena moupinensis)
+- `cv-middletonia-multiflora` — মিড্লেটোনিয়া মুল্টিফ্লোরা (Middletonia multiflora)
+- `cv-miliusa-balansae` — মিলিয়ুসা বালান্সাই (Miliusa balansae)
+- `cv-miliusa-sclerocarpa` — লম্বা তসবি (Miliusa sclerocarpa)
+- `cv-millettia-caerulea` — নীয়া মিলাতি (Millettia caerulea)
+- `cv-millettia-extensa` — গাজরলা (Millettia extensa)
+- `cv-millettia-fruticosa` — খাড়া মিলাতি (Millettia fruticosa)
+- `cv-millettia-piscidia` — মহাল মিলাতি (Millettia piscidia)
+- `cv-mimulus-orbicularis` — তাকা-বারি (Mimulus orbicularis)
+- `cv-mischocarpus-pentapetalus` — মিসকাফাল (Mischocarpus pentapetalus)
+- `cv-mitrephora-tomentosa` — মিন্তাসামনি (Mitrephora tomentosa)
+- `cv-moullava-tortuosa` — মাথাচুরা (Moullava tortuosa)
+- `cv-mucuna-imbricata` — কাশি (Mucuna imbricata)
+- `cv-murdannia-hookeri` — মুর্ডানিয়া হুকেরি (Murdannia hookeri)
+- `cv-mussaenda-glabra` — সাদা মুসেন্দা (Mussaenda glabra)
+- `cv-mussaenda-keenanii` — মুসায়েন্ডা কেনানি (Mussaenda keenanii)
+- `cv-mycetia-clarkei` — ম্যরনুরান (Mycetia clarkei)
+- `cv-mycetia-listeri` — মিসেটিয়া লিস্টেরি (Mycetia listeri)
+- `cv-mycetia-longifolia` — ম্যকেতেলন (Mycetia longifolia)
+- `cv-mycetia-malayana` — মালায়ান ম্যকেতে (Mycetia malayana)
+- `cv-mycetia-mukerjiana` — মিসেটিয়া মুকের্জিয়ানা (Mycetia mukerjiana)
+- `cv-mycetia-nutans` — নাতানুরান (Mycetia nutans)
+- `cv-mycetia-sinensis` — মিসেটিয়া সিনেন্সিস (Mycetia sinensis)
+- `cv-myrcia-amplexicaulis` — মিরসিয়া আম্প্লেক্সিকৌলিস (Myrcia amplexicaulis)
+- `cv-myriopteron-extensum` — শুক্ময় (Myriopteron extensum)
+- `cv-myriostachya-wightiana` — বালিয়া ঘাস (Myriostachya wightiana)
+- `cv-myristica-glabra` — লাব বারেলা (Myristica glabra)
+- `cv-nekemias-rubifolia` — রুবি-লতা (Nekemias rubifolia)
+- `cv-neocheiropteris-ovata` — চিরপ্তেরিস (Neocheiropteris ovata)
+- `cv-nephrolepis-undulata` — দুলা ফার্ন (Nephrolepis undulata)
+- `cv-nervilia-gammieana` — নের্ভিলিয়া গামিয়েআনা (Nervilia gammieana)
+- `cv-nostolachma-triflorum` — খাসিয়া লক্মা (Nostolachma triflorum)
+- `cv-nymphaea-edulis` — নিম্ফিআ এডুলিস (Nymphaea edulis)
+- `cv-nyssa-javanica` — মালাতি (Nyssa javanica)
+- `cv-oberonia-gammiei` — গামিরনি অর্কিড (Oberonia gammiei)
+- `cv-oberonia-mannii` — মানিরনি অর্কিড (Oberonia mannii)
+- `cv-ocimum-suave` — স্যামা তুলাসি (Ocimum suave)
+- `cv-oenanthe-benghalensis` — বন ধনে (Oenanthe benghalensis)
+- `cv-oenanthe-hookeri` — ইনান্তে হুকেরি (Oenanthe hookeri)
+- `cv-oenanthe-thomsonii` — পান্তুরাশি (Oenanthe thomsonii)
+- `cv-olax-acuminata` — কাপসুল গাছ (Olax acuminata)
+- `cv-oldenlandia-glabra` — গ্লাবি পাপড়া (Oldenlandia glabra)
+- `cv-oldenlandia-monocephala` — মনা পাপড়া (Oldenlandia monocephala)
+- `cv-oldenlandia-thomsonii` — সোনা পাপড়া (Oldenlandia thomsonii)
+- `cv-onychium-siliculosum` — চিকন সোনালি ঢেকি (Onychium siliculosum)
+- `cv-ophiorrhiza-eriantha` — ওফিওরাইজা এরিয়ান্তা (Ophiorrhiza eriantha)
+- `cv-ophiorrhiza-fasciculata` — ওফিওরাইজা ফাসিকুলাটা (Ophiorrhiza fasciculata)
+- `cv-ophiorrhiza-harrisiana` — হারিগন্ধালি (Ophiorrhiza harrisiana)
+- `cv-ophiorrhiza-oppositiflora` — ওপগন্ধালি (Ophiorrhiza oppositiflora)
+- `cv-ophiorrhiza-succirubra` — ওফিওরাইজা সুসিরুব্রা (Ophiorrhiza succirubra)
+- `cv-ophiorrhiza-tingens` — তিনগন্ধালি (Ophiorrhiza tingens)
+- `cv-ophiorrhiza-trichocarpos` — কারফাগন্ধালি (Ophiorrhiza trichocarpos)
+- `cv-ophiorrhiza-villosa` — পিসলাগন্ধালি (Ophiorrhiza villosa)
+- `cv-ophiorrhiza-wallichii` — ওয়ালিগন্ধালি (Ophiorrhiza wallichii)
+- `cv-ophiuros-megaphyllus` — ওফুরসমে দূর্বা (Ophiuros megaphyllus)
+- `cv-ormosia-robusta` — ঘরাচখা শিম (Ormosia robusta)
+- `cv-oryza-minuta` — খুদিধান (Oryza minuta)
+- `cv-osbeckia-aspericaulis` — কুলাগাচি (Osbeckia aspericaulis)
+- `cv-osbeckia-capitata` — তাতাগাচি (Osbeckia capitata)
+- `cv-osmoxylon-insigne` — ওস্মোক্সিলোন ইন্সিগ্নে (Osmoxylon insigne)
+- `cv-ototropis-multiflora` — বহুফুলি মদি (Ototropis multiflora)
+- `cv-oxyspora-vagans` — ভেগা চখা (Oxyspora vagans)
+- `cv-pachystylidium-hirsutum` — পাকিস্টিলিডিয়ুম হির্সুটুম (Pachystylidium hirsutum)
+- `cv-paederia-roxburghii` — খাড়া গন্ধাভাদুলি (Paederia roxburghii)
+- `cv-palaquium-polyanthum` — টালি (Palaquium polyanthum)
+- `cv-pandanus-unguifer` — ছোট কেয়া (Pandanus unguifer)
+- `cv-panicum-curviflorum` — জুপি কাঁটা ঘাস (Panicum curviflorum)
+- `cv-panicum-humidorum` — দুবখের (Panicum humidorum)
+- `cv-panicum-incomtum` — পানিক ঘাস (Panicum incomtum)
+- `cv-panicum-notatum` — পানিতা ঘাস (Panicum notatum)
+- `cv-parabaena-sagittata` — সামানুয়িয়আ (Parabaena sagittata)
+- `cv-parainvolucrella-scabra` — পারাইন্ভোলুক্রেলা স্কাব্রা (Parainvolucrella scabra)
+- `cv-paraphlomis-rugosa` — আগ্নিপাস (Paraphlomis rugosa)
+- `cv-pavetta-naucleiflora` — মরিচা (Pavetta naucleiflora)
+- `cv-pecteilis-triflora` — পেক্তিল (Pecteilis triflora)
+- `cv-pedicularis-flagellaris` — পেডিকুলারিস ফ্লাজেলারিস (Pedicularis flagellaris)
+- `cv-peliosanthes-violacea` — পেলিয়োসান্তেস ভিয়োলাসেয়া (Peliosanthes violacea)
+- `cv-pentasacme-wallichii` — পেন্তাসমিচি (Pentasacme wallichii)
+- `cv-persea-owdeni` — তিলসুঁদি (Persea owdeni)
+- `cv-persicaria-assamica` — আসামি বিষকাটালি (Persicaria assamica)
+- `cv-persicaria-eciliata` — একিল বিষকাটালি (Persicaria eciliata)
+- `cv-persicaria-flaccida` — লতা বাশকাতালি (Persicaria flaccida)
+- `cv-persicaria-macrantha` — রানা বিষকাটালি (Persicaria macrantha)
+- `cv-persicaria-stagnina` — বড় বিষকাটালি (Persicaria stagnina)
+- `cv-peucedanum-dhana` — গন্ধধানা (Peucedanum dhana)
+- `cv-phanera-glabrifolia` — লতা কাঞ্চন (Phanera glabrifolia)
+- `cv-phanera-macrostachya` — মাখরি-ঘিলা (Phanera macrostachya)
+- `cv-phanera-nervosa` — গোলাপি কাঞ্চন (Phanera nervosa)
+- `cv-phanera-ornata` — খো খালান (Phanera ornata)
+- `cv-phanera-roxburghiana` — কাইরাল (Phanera roxburghiana)
+- `cv-philodendron-scandens` — ফিলোডেন্ড্রোন স্কান্ডেন্স (Philodendron scandens)
+- `cv-phlogacanthus-jenkinsii` — আগ্নিজেন (Phlogacanthus jenkinsii)
+- `cv-phoebe-attenuata` — বনসুম (Phoebe attenuata)
+- `cv-phoradendron-falcatum` — ফোরাডেন্ড্রোন ফাল্কাটুম (Phoradendron falcatum)
+- `cv-phrynium-imbricatum` — পিতুলিপাতা (Phrynium imbricatum)
+- `cv-phyllanthus-boeobatryoides` — ববাব্লকি (Phyllanthus boeobatryoides)
+- `cv-phyllanthus-columnaris` — ফিলান্তুস কোলুম্নারিস (Phyllanthus columnaris)
+- `cv-phyllanthus-pendulus` — ঝুলিয়ামলা (Phyllanthus pendulus)
+- `cv-phymatosorus-cuspidatus` — ফ্যমাকুস ফার্ন (Phymatosorus cuspidatus)
+- `cv-phytocrene-gigantea` — বারঝারনা (Phytocrene gigantea)
+- `cv-picria-fel-terrae` — রাঙামারা (Picria fel-terrae)
+- `cv-pilea-anisophylla` — আনিমারিছা (Pilea anisophylla)
+- `cv-pilea-bracteosa` — পিলেয়া ব্রাক্টেওসা (Pilea bracteosa)
+- `cv-pilea-insolens` — পিলেয়া ইন্সোলেন্স (Pilea insolens)
+- `cv-pimpinella-hastata` — পিম্পিনেলা হাস্টাটা (Pimpinella hastata)
+- `cv-pimpinella-nervosa` — পিম্পিনেলা নের্ভোসা (Pimpinella nervosa)
+- `cv-pinalia-acervata` — পিনালিয়া আসের্ভাটা (Pinalia acervata)
+- `cv-pinalia-pumila` — পিনালিয়া পুমিলা (Pinalia pumila)
+- `cv-piper-carnistigmum` — পিপের কার্নিস্টিগ্মুম (Piper carnistigmum)
+- `cv-piper-fallax` — বন পিপুল (Piper fallax)
+- `cv-piper-griffithii` — ফিতমারিচ (Piper griffithii)
+- `cv-piper-hamiltonii` — জাঙালি পান (Piper hamiltonii)
+- `cv-piper-indicum` — বন পিপুল (পিপের) (Piper indicum)
+- `cv-pithecellobium-angulatum` — জিগ্রা (Pithecellobium angulatum)
+- `cv-pithecellobium-heterophyllum` — কুরামারা গাছ (Pithecellobium heterophyllum)
+- `cv-platea-latifolia` — প্লাটেয়া লাটিফোলিয়া (Platea latifolia)
+- `cv-platostoma-coloratum` — হাতুভাঙা (Platostoma coloratum)
+- `cv-pleocnemia-leuzeana` — লুজান ঢেকি (Pleocnemia leuzeana)
+- `cv-pluchea-linearifolia` — প্লুকেয়া লিনেয়ারিফোলিয়া (Pluchea linearifolia)
+- `cv-pogostemon-brachystachyus` — পোগোস্টেমন ব্রাকিস্টাকিয়ুস (Pogostemon brachystachyus)
+- `cv-pogostemon-cruciatus` — পোগোস্টেমন ক্রুসিয়াটুস (Pogostemon cruciatus)
+- `cv-pogostemon-griffithii` — পোগোস্টেমন গ্রিফিথি (Pogostemon griffithii)
+- `cv-pogostemon-hispidus` — লম্পাচুলি (Pogostemon hispidus)
+- `cv-pogostemon-linearis` — পোগোস্টেমন লিনেয়ারিস (Pogostemon linearis)
+- `cv-pogostemon-villosus` — খুদিপাচুলি (Pogostemon villosus)
+- `cv-pollia-thyrsiflora` — পোলিয়া তির্সিফ্লোরা (Pollia thyrsiflora)
+- `cv-polyalthia-obliqua` — বাকাদারু (Polyalthia obliqua)
+- `cv-polygala-alphonsii` — পোলিগালা আল্ফোন্সি (Polygala alphonsii)
+- `cv-polygala-buxiformis` — বুচকিদুধি (Polygala buxiformis)
+- `cv-polygala-furcata` — কাঁটাদুধি (Polygala furcata)
+- `cv-polygala-tricholopha` — পোলিগালা ট্রিকোলোফা (Polygala tricholopha)
+- `cv-polygonum-effusum` — রানিফুল (Polygonum effusum)
+- `cv-polygonum-polycephalum` — পোলিগোনুম পোলিসেফালুম (Polygonum polycephalum)
+- `cv-polytoca-digitata` — তকাতাতা ঘাস (Polytoca digitata)
+- `cv-pomatocalpa-decipiens` — দেশিকালপা অর্কিড (Pomatocalpa decipiens)
+- `cv-premna-bengalensis` — কয়া-জারুল (Premna bengalensis)
+- `cv-premna-bracteata` — ব্রাক্লালানা (Premna bracteata)
+- `cv-premna-interrupta` — সিমা লালনা (Premna interrupta)
+- `cv-premna-longifolia` — লাম্বু লালনা (Premna longifolia)
+- `cv-premna-micrantha` — মাসুমা (Premna micrantha)
+- `cv-premna-punduana` — পান্দুয়া লালনা (Premna punduana)
+- `cv-prenanthes-poosia` — প্রেনান্তেস পোসিয়া (Prenanthes poosia)
+- `cv-pseudocaryopteris-foetida` — তেরাপানি (Pseudocaryopteris foetida)
+- `cv-pseudopogonatherum-trispicatum` — ইউলালিপিকা ঘাস (Pseudopogonatherum trispicatum)
+- `cv-pseudoraphis-minuta` — আশা দূর্বা (Pseudoraphis minuta)
+- `cv-pseudosorghum-fasciculare` — ভুয়াকাতি ঘাস (Pseudosorghum fasciculare)
+- `cv-pseudostachyum-polymorphum` — পলি ঘাস (Pseudostachyum polymorphum)
+- `cv-psychotria-bangladeshica` — সাইকোট্রিয়া বাংলাডেশিকা (Psychotria bangladeshica)
+- `cv-psychotria-denticulata` — দাঁতি ভুট্টা (Psychotria denticulata)
+- `cv-psychotria-helferiana` — হেলা ভুট্টা (Psychotria helferiana)
+- `cv-psychotria-malayana` — সাইকোট্রিয়া মালায়ানা (Psychotria malayana)
+- `cv-psychotria-silhetensis` — সিলেটি ভুট্টা (Psychotria silhetensis)
+- `cv-psychotria-sphaerocarpa` — গোল ভুট্টা (Psychotria sphaerocarpa)
+- `cv-psychotria-symplocifolia` — শিম ভুট্টা (Psychotria symplocifolia)
+- `cv-psydrax-glabrum` — গ্লাব কাঠ (Psydrax glabrum)
+- `cv-pteris-geminata` — গেমিতেরিস (Pteris geminata)
+- `cv-pteris-giasii` — টেরিস গিয়াসি (Pteris giasii)
+- `cv-pteris-griffithii` — গ্রিফিতেরিস (Pteris griffithii)
+- `cv-pteris-pseudopellucida` — মেকিলুকিতেরিস (Pteris pseudopellucida)
+- `cv-pteris-sylhetensis` — টেরিস সিল্হেটেন্সিস (Pteris sylhetensis)
+- `cv-pueraria-candollei` — কাঁদলি কুচ (Pueraria candollei)
+- `cv-pueraria-thunbergiana` — পুএরারিয়া তুন্বের্গিয়ানা (Pueraria thunbergiana)
+- `cv-pycnarrhena-lucida` — পিক্নারেনা লুসিডা (Pycnarrhena lucida)
+- `cv-pyrenaria-diospyricarpa` — পিরেনারিয়া ডিয়োস্পিরিকার্পা (Pyrenaria diospyricarpa)
+- `cv-pyrrosia-costata` — তাতারসি (Pyrrosia costata)
+- `cv-pyrrosia-flocculosa` — ফলকুরসি ফার্ন (Pyrrosia flocculosa)
+- `cv-pyrrosia-glabra` — নুদারসি (Pyrrosia glabra)
+- `cv-quercus-gomeziana` — গূর্জা-বাতনা (Quercus gomeziana)
+- `cv-quercus-lobbii` — কোয়ের্কুস লোবি (Quercus lobbii)
+- `cv-quercus-mespilifolia` — ওক বাতনা (Quercus mespilifolia)
+- `cv-rhaphidophora-calophylla` — ফিদসিল (Rhaphidophora calophylla)
+- `cv-rhaphidophora-peepla` — রাফিডোফোরা পেপ্লা (Rhaphidophora peepla)
+- `cv-rhaphidophora-schottii` — রাফিডোফোরা শোটি (Rhaphidophora schottii)
+- `cv-rhaphiolepis-longifolia` — রাফিয়োলেপিস লোঙ্গিফোলিয়া (Rhaphiolepis longifolia)
+- `cv-rhynchodia-wallichii` — ওয়ালিকরদি (Rhynchodia wallichii)
+- `cv-rhynchosia-bracteata` — তিয়াভাত্রাজি (Rhynchosia bracteata)
+- `cv-rhynchospora-hookeri` — রিন্কোস্পোরা হুকেরি (Rhynchospora hookeri)
+- `cv-rhynchotechum-hookeri` — রিন্কোটেকুম হুকেরি (Rhynchotechum hookeri)
+- `cv-rinorea-heteroclita` — হেত্রিনুরি (Rinorea heteroclita)
+- `cv-rorippa-benghalensis` — বিলরাই (Rorippa benghalensis)
+- `cv-rorippa-cochlearioides` — চামচেয় (Rorippa cochlearioides)
+- `cv-rosa-alba` — সাদা গোলাপ (Rosa ×alba)
+- `cv-rostellularia-peploides` — পেপ্লো বাসক (Rostellularia peploides)
+- `cv-rotala-cordata` — পান-ঘূর্ণি (Rotala cordata)
+- `cv-rotala-simpliciuscula` — রোটেলা (Rotala simpliciuscula)
+- `cv-rotala-subrotunda` — গোলা ঘূর্ণি (Rotala subrotunda)
+- `cv-rotala-wallichii` — ওলি ঘূর্ণি (Rotala wallichii)
+- `cv-rottboellia-striata` — রোট্বিলিয়া স্ট্রিয়াটা (Rottboellia striata)
+- `cv-rubus-hexagynus` — হিরাচুরা (Rubus hexagynus)
+- `cv-rubus-lucens` — রুবুস লুসেন্স (Rubus lucens)
+- `cv-rubus-praestans` — রুবুস প্রিস্টান্স (Rubus praestans)
+- `cv-sageraea-listeri` — সাজেরিআ লিস্টেরি (Sageraea listeri)
+- `cv-sageria-listeri` — সাজেরিয়া লিস্টেরি (Sageria listeri)
+- `cv-salacca-secunda` — সালাকা সেকুন্ডা (Salacca secunda)
+- `cv-salacia-malabarica` — সালাসিয়া মালাবারিকা (Salacia malabarica)
+- `cv-salacia-salacioides` — সালা মধু-ফল (Salacia salacioides)
+- `cv-salacia-wrightii` — সালাসিয়া রাইটি (Salacia wrightii)
+- `cv-sarcolobus-carinatus` — বান্দালিলতা (Sarcolobus carinatus)
+- `cv-sarcosperma-arboreum` — পারমরি (Sarcosperma arboreum)
+- `cv-saurauia-armata` — সৌরৌয়া আর্মাটা (Saurauia armata)
+- `cv-sauromatum-meghalayense` — তেরিকচু (Sauromatum meghalayense)
+- `cv-schefflera-pubigera` — জির সচেফলের (Schefflera pubigera)
+- `cv-schismatoglottis-picta` — সিসমাতো (Schismatoglottis picta)
+- `cv-schizachyrium-exile` — তুশি ঘাস (Schizachyrium exile)
+- `cv-schizostachyum-dullooa` — দলু বাঁশ (Schizostachyum dullooa)
+- `cv-schoepfia-fragrans` — সচিফসুখ (Schoepfia fragrans)
+- `cv-sciaphila-khasiana` — সিয়াফিলা খাসিয়ানা (Sciaphila khasiana)
+- `cv-scleria-annularis` — রিয়ানু ঘাস (Scleria annularis)
+- `cv-scleria-corymbosa` — রিয়াবসা ঘাস (Scleria corymbosa)
+- `cv-scleria-oblata` — রিয়ালতা ঘাস (Scleria oblata)
+- `cv-scleria-pergracilis` — রিয়াসিলি ঘাস (Scleria pergracilis)
+- `cv-scleria-psilorrhiza` — রিয়ালিজ ঘাস (Scleria psilorrhiza)
+- `cv-scolopia-kermodei` — স্কোলোপিয়া কের্মোডেই (Scolopia kermodei)
+- `cv-scurrula-cordifolia` — পানাসকু (Scurrula cordifolia)
+- `cv-selaginella-tenera` — তেনাগিনেলা (Selaginella tenera)
+- `cv-selaginella-tenuifolia` — তেনুগিনেলা (Selaginella tenuifolia)
+- `cv-selaginella-vaginata` — সেলাগিনেলা (Selaginella vaginata)
+- `cv-semecarpus-acuminatus` — সেমেকার্পুস আকুমিনাটুস (Semecarpus acuminatus)
+- `cv-semecarpus-nigroviridis` — কালো কাতুলা (Semecarpus nigroviridis)
+- `cv-semecarpus-subpanduriformis` — ভেলা (Semecarpus subpanduriformis)
+- `cv-senecio-ramosus` — বাতাসি রাম (Senecio ramosus)
+- `cv-seseli-diffusum` — বানায়ানামি (Seseli diffusum)
+- `cv-setaria-intermedia` — জঙ্গলি কাউন (Setaria intermedia)
+- `cv-sida-orientalis` — বাইলদি (Sida orientalis)
+- `cv-sloanea-sterculiacea` — সলয়ান (Sloanea sterculiacea)
+- `cv-smilax-aspericaulis` — পেরিকুলাচিনি (Smilax aspericaulis)
+- `cv-smilax-odoratissima` — গন্ধলতা (Smilax odoratissima)
+- `cv-smilax-orthoptera` — স্মিলাক্স ওর্তোপ্টেরা (Smilax orthoptera)
+- `cv-sonerila-squarrosa` — সোনেরিলা স্কোয়ারোসা (Sonerila squarrosa)
+- `cv-sonneratia-griffithii` — লেমসি (Sonneratia griffithii)
+- `cv-sophora-wightii` — সফাই (Sophora wightii)
+- `cv-sorocea-guilleminiana` — পাহাড়ি শেয়োরা (Sorocea guilleminiana)
+- `cv-spatholobus-acuminatus` — পালাশিলতা (Spatholobus acuminatus)
+- `cv-spatholobus-crassifolius` — ফলিলতা (Spatholobus crassifolius)
+- `cv-spermacoce-auriculata` — স্পের্মাকোসে অরিকুলাটা (Spermacoce auriculata)
+- `cv-sphenodesme-unguiculata` — উঙুদেসমি (Sphenodesme unguiculata)
+- `cv-stachys-splendens` — কিসমদি (Stachys splendens)
+- `cv-stauntonia-brunoniana` — স্টৌন্টোনিয়া ব্রুনোনিয়ানা (Stauntonia brunoniana)
+- `cv-stauranthera-grandifolia` — আবানগন্ধি (Stauranthera grandifolia)
+- `cv-stauranthera-umbrosa` — আরানসাতা (Stauranthera umbrosa)
+- `cv-staurogyne-angustifolia` — অঙুতিগ্যনে (Staurogyne angustifolia)
+- `cv-staurogyne-glutinosa` — গ্লুতিঙ্যনে (Staurogyne glutinosa)
+- `cv-staurogyne-simonsii` — স্টৌরোগিনে সিমোন্সি (Staurogyne simonsii)
+- `cv-staurogyne-thyrsoidea` — দেয়াগ্যনে (Staurogyne thyrsoidea)
+- `cv-stellaria-wallichiana` — সাদা ফুলকি (স্টেলারিয়া) (Stellaria wallichiana)
+- `cv-stephegyne-diversifolia` — স্টেফেগিনে ডিভের্সিফোলিয়া (Stephegyne diversifolia)
+- `cv-sterculia-versicolor` — রাঙা উদাল (Sterculia versicolor)
+- `cv-steudnera-colocasioides` — বিসকাচু (Steudnera colocasioides)
+- `cv-steudnera-gagei` — স্টিউড্নেরা গাজেই (Steudnera gagei)
+- `cv-strobilanthes-acrocephalus` — স্ট্রোবিলান্তেস আক্রোসেফালুস (Strobilanthes acrocephalus)
+- `cv-strobilanthes-chinensis` — স্ট্রোবিলান্তেস কিনেন্সিস (Strobilanthes chinensis)
+- `cv-strobilanthes-dimorphotricha` — স্ট্রোবিলান্তেস ডিমোর্ফোট্রিকা (Strobilanthes dimorphotricha)
+- `cv-strobilanthes-panichanga` — পানিবিলা (Strobilanthes panichanga)
+- `cv-strobilanthes-sabineana` — স্ট্রোবিলান্তেস সাবিনেয়ানা (Strobilanthes sabineana)
+- `cv-strobilanthes-urophylla` — স্ট্রোবিলান্তেস উরোফিলা (Strobilanthes urophylla)
+- `cv-strychnos-nitida` — হিম কচিলা (Strychnos nitida)
+- `cv-symplocos-ferruginea` — জিঁদাভাউরি (Symplocos ferruginea)
+- `cv-symplocos-glomerata` — রাতাভাউরি (Symplocos glomerata)
+- `cv-symplocos-pyrifolia` — পিরিভাউরি (Symplocos pyrifolia)
+- `cv-syzygium-acuminatum` — সিজিগিয়ুম আকুমিনাটুম (Syzygium acuminatum)
+- `cv-syzygium-amplexicaule` — সিজিগিয়ুম আম্প্লেক্সিকৌলে (Syzygium amplexicaule)
+- `cv-syzygium-cerasoides` — বতি জাম (Syzygium cerasoides)
+- `cv-syzygium-cuneatum` — সিজিগিয়ুম কুনেয়াটুম (Syzygium cuneatum)
+- `cv-syzygium-diospyrifolium` — গাবজাম (Syzygium diospyrifolium)
+- `cv-syzygium-inophyllum` — শুতিজাম (Syzygium inophyllum)
+- `cv-syzygium-khasianum` — খাসিয়াজাম (Syzygium khasianum)
+- `cv-syzygium-lanceolarium` — আতসিজাম (Syzygium lanceolarium)
+- `cv-syzygium-laurifolium` — লুরিজাম (Syzygium laurifolium)
+- `cv-syzygium-mishmiense` — সিজিগিয়ুম মিশ্মিয়েন্সে (Syzygium mishmiense)
+- `cv-syzygium-reticulatum` — জালি জামরুল (Syzygium reticulatum)
+- `cv-syzygium-rubens` — লালি জামরুল (Syzygium rubens)
+- `cv-syzygium-thumra` — সিজিগিয়ুম তুম্রা (Syzygium thumra)
+- `cv-tapiria-hirsuta` — টাপিরিয়া হির্সুটা (Tapiria hirsuta)
+- `cv-tarenna-disperma` — তারামা (Tarenna disperma)
+- `cv-tarenna-helferi` — টারেনা হেল্ফেরি (Tarenna helferi)
+- `cv-tarenna-odorata` — পাতুগ্রূজা (Tarenna odorata)
+- `cv-tarenna-scandens` — বরতারান (Tarenna scandens)
+- `cv-taxillus-thelocarpa` — তাক্সিলাদি (Taxillus thelocarpa)
+- `cv-taxillus-umbellifer` — তক্সিসাতি (Taxillus umbellifer)
+- `cv-tectaria-chattagramica` — জঙ্গলি ঢেকিয়া (Tectaria chattagramica)
+- `cv-tectaria-heterocarpa` — জঙ্গলি ঢেকিয়া (টেক্টারিয়া) (Tectaria heterocarpa)
+- `cv-tectaria-vasta` — ভাস্তারিয়া ঢেকি (Tectaria vasta)
+- `cv-tephrosia-alba` — বন নীল (টেফ্রোসিয়া) (Tephrosia alba)
+- `cv-tephrosia-hookeriana` — হূক-নীল (Tephrosia hookeriana)
+- `cv-teramnus-flexilis` — তেরামিলিস (Teramnus flexilis)
+- `cv-terminalia-coronata` — পশমি কশি (Terminalia coronata)
+- `cv-ternstroemia-wallichiana` — মিয়াচি (Ternstroemia wallichiana)
+- `cv-tetraphylloides-bengalensis` — চারফলা (Tetraphylloides bengalensis)
+- `cv-tetrapilus-gamblei` — ওলিগুম (Tetrapilus gamblei)
+- `cv-tetrastigma-dubium` — রিয়ামলতা (Tetrastigma dubium)
+- `cv-tetrastigma-serrulatum` — করাতিলতা (Tetrastigma serrulatum)
+- `cv-tetrastigma-thomsonianum` — টেট্রাস্টিগ্মা তোম্সোনিয়ানুম (Tetrastigma thomsonianum)
+- `cv-thelypteris-articulata` — পঙ্কুলা ফার্ন (Thelypteris articulata)
+- `cv-thelypteris-calcarata` — কারাতা ফার্ন (Thelypteris calcarata)
+- `cv-thelypteris-clarkei` — নালাতিলা (Thelypteris clarkei)
+- `cv-thelypteris-crinipes` — বিষ ঢেকিয়া (Thelypteris crinipes)
+- `cv-thelypteris-evoluta` — এভতিলা (Thelypteris evoluta)
+- `cv-thelypteris-falciloba` — মেকিক্যক্লো ফার্ন (Thelypteris falciloba)
+- `cv-thelypteris-lakhimpurensis` — লাক্সমিপরন ফার্ন (Thelypteris lakhimpurensis)
+- `cv-thelypteris-loyalii` — লয়ালতেরিস (Thelypteris loyalii)
+- `cv-thelypteris-nudata` — নুদাপরন ফার্ন (Thelypteris nudata)
+- `cv-thelypteris-parishii` — পারিস্পরন ফার্ন (Thelypteris parishii)
+- `cv-thelypteris-procera` — কুলাতিলা (Thelypteris procera)
+- `cv-thelypteris-semisagittata` — কারাতিলা (Thelypteris semisagittata)
+- `cv-thelypteris-tenera` — ঝারনা ফার্ন (Thelypteris tenera)
+- `cv-themeda-strigosa` — গসামেদা ঘাস (Themeda strigosa)
+- `cv-themeda-tremula` — মুলামেদা ঘাস (Themeda tremula)
+- `cv-thladiantha-cordifolia` — পারাঙা লুদি (Thladiantha cordifolia)
+- `cv-thottea-tomentosa` — মাতিয়া ফু (Thottea tomentosa)
+- `cv-thrixspermum-scortechinii` — ত্রিচিনি অর্কিড (Thrixspermum scortechinii)
+- `cv-thunbergia-lutea` — বাসরলতা (Thunbergia lutea)
+- `cv-thyrsostachys-oliveri` — বুরমা বাঁশ (Thyrsostachys oliveri)
+- `cv-tolypanthus-involucratus` — রাংহুমালা (Tolypanthus involucratus)
+- `cv-tournefortia-candollei` — টোউর্নেফোর্টিয়া কান্ডোলেই (Tournefortia candollei)
+- `cv-tournefortia-hookeri` — টোউর্নেফোর্টিয়া হুকেরি (Tournefortia hookeri)
+- `cv-tournefortia-viridiflora` — শামশগ (Tournefortia viridiflora)
+- `cv-toxicodendron-khasianum` — কাক্রিসিংহা (Toxicodendron khasianum)
+- `cv-toxocarpus-himalensis` — হিমালয়তক্সো (Toxocarpus himalensis)
+- `cv-trachyspermum-khasianum` — ট্রাকিস্পের্মুম খাসিয়ানুম (Trachyspermum khasianum)
+- `cv-trichoglottis-lorata` — ট্রিকোগ্লোটিস লোরাটা (Trichoglottis lorata)
+- `cv-trichosanthes-cordata` — ভুয়িকাক্রা (Trichosanthes cordata)
+- `cv-trigonostemon-praetervisus` — ট্রিগোনোস্টেমোন প্রিটের্ভিসুস (Trigonostemon praetervisus)
+- `cv-trigonostemon-viridissimus` — ট্রিগোনোস্টেমোন ভিরিডিসিমুস (Trigonostemon viridissimus)
+- `cv-triumfetta-obliqua` — কুয়াফেতা (Triumfetta obliqua)
+- `cv-trivalvaria-argentea` — রুপালিভারিয়া (Trivalvaria argentea)
+- `cv-trivalvaria-costata` — দুবিভারিয়া (Trivalvaria costata)
+- `cv-typhonium-elatum` — টিফোনিয়ুম এলাটুম (Typhonium elatum)
+- `cv-uncaria-canescens` — ভাইলফুলতা (Uncaria canescens)
+- `cv-uncaria-homomalla` — মালাফুলি (Uncaria homomalla)
+- `cv-uncaria-laevigata` — লাভিফুলি (Uncaria laevigata)
+- `cv-uraria-lagopus` — পুসলেজা (Uraria lagopus)
+- `cv-urochloa-setigera` — বড় জালঘাঁতি (Urochloa setigera)
+- `cv-utricularia-rosettifolia` — জলজঝাঝি (Utricularia rosettifolia)
+- `cv-uvaria-ferruginea` — বনখেজুর (উভারিয়া) (Uvaria ferruginea)
+- `cv-uvaria-hamiltonii` — লাতকানরাঙা (Uvaria hamiltonii)
+- `cv-vaccinium-leucobotrys` — ভাসিনিয়ুম লিউকোবোট্রিস (Vaccinium leucobotrys)
+- `cv-vachellia-tomentosa` — ম্যারান্থি (Vachellia tomentosa)
+- `cv-vandellia-elata` — লম্বা চাপড়া (Vandellia elata)
+- `cv-vandellia-montana` — তুলাতরেন (Vandellia montana)
+- `cv-vanilla-havilandii` — ভানিলা হ্যাভিল্যান্ডি (Vanilla havilandii)
+- `cv-vernonia-thomsonii` — তমসিভেরনন (Vernonia thomsonii)
+- `cv-vicia-tenera` — নেরাবনমুসুর (Vicia tenera)
+- `cv-vigna-schlechteri` — ভিগ্না স্ক্লেক্টেরি (Vigna schlechteri)
+- `cv-vincetoxicum-nanum` — পাঁচনানা ঘাস (Vincetoxicum nanum)
+- `cv-vitis-aquosa` — ভিটিস আকোয়োসা (Vitis aquosa)
+- `cv-vrydagzynea-viridiflora` — ভ্রিডাগ্জিনেয়া ভিরিডিফ্লোরা (Vrydagzynea viridiflora)
+- `cv-wahlenbergia-erecta` — খারানাক-ফুল (Wahlenbergia erecta)
+- `cv-wahlenbergia-hirsuta` — পাশমনাক-ফুল (Wahlenbergia hirsuta)
+- `cv-wahlenbergia-hookeri` — পারাসনাথ (Wahlenbergia hookeri)
+- `cv-wallichia-caryotoides` — চিলপাতা (Wallichia caryotoides)
+- `cv-wallichia-nana` — নানাওলি (Wallichia nana)
+- `cv-wendlandia-heyneana` — লিনা-কাফাসি (Wendlandia heyneana)
+- `cv-wendlandia-paniculata` — পানি-কাপাশি (Wendlandia paniculata)
+- `cv-wendlandia-scabra` — সেরা-কাপাশি (Wendlandia scabra)
+- `cv-wendlandia-wallichii` — ওয়েন্ড্লান্ডিয়া ওয়ালিচি (Wendlandia wallichii)
+- `cv-wolffia-microscopica` — শুজিপানা (Wolffia microscopica)
+- `cv-wurfbainia-uliginosa` — উরফবাইনিয়া উলিগিনোসা (Wurfbainia uliginosa)
+- `cv-xanthophyllum-andamanicum` — জাম্বমানিক (Xanthophyllum andamanicum)
+- `cv-xanthophyllum-virens` — জান্তোফিলুম ভিরেন্স (Xanthophyllum virens)
+- `cv-xantolis-assamica` — আসামিক্সান্তল (Xantolis assamica)
+- `cv-xerospermum-laevigatum` — বুড়া (জেরোস্পের্মুম) (Xerospermum laevigatum)
+- `cv-zanthoxylum-hamiltonianum` — কনকৈবাজনা (Zanthoxylum hamiltonianum)
+- `cv-zeuxine-membranacea` — জিউক্সিনে মেম্ব্রানাসেয়া (Zeuxine membranacea)
+- `cv-zingiber-capitatum` — জঙ্গলি আদা (Zingiber capitatum)
+- `cv-zingiber-salarkhanii` — জিঙ্গিবের সালার্ক্হানি (Zingiber salarkhanii)
+- `cv-ziziphus-funiculosa` — বব বগুরি (Ziziphus funiculosa)
+
+### স্থান (15)
+
+- `buriganga-nodi` — বুড়িগঙ্গা (Buriganga River)
+- `shitalakkhya-nodi` — শীতলক্ষ্যা (Shitalakshya River)
+- `ichamati-nodi` — ইছামতী (Ichamati River)
+- `gomti-nodi` — গোমতী (Gumti River)
+- `dhalleswari-nodi` — ধলেশ্বরী (Dhaleshwari River)
+- `someshwari-nodi` — সোমেশ্বরী (Someshwari River)
+- `chandana-nodi` — চন্দনা (Chandana River)
+- `gabkhan-khal` — গাবখান খাল (Gabkhan Channel)
+- `ghoria-khal` — ঘড়িয়া খাল (Ghoria Khal)
+- `bogi-khal` — বগি খাল (Bogi Khal)
+- `ruilui` — রুইলুই (Ruilui Village (Sajek))
+- `tongchorpara` — টংঘরপাড়া (Tongchorpara Village (Bandarban))
+- `sonargaon` — সোনারগাঁও (Sonargaon (Panam))
+- `manipuri-gram` — মণিপুরি গ্রাম (Manipuri Village (Kamalganj))
+- `bhanga` — ভাঙ্গা (Bhanga Char Area (Faridpur))
+
+### অন্যান্য (3)
+
+- `rekhachitra` — রেখাচিত্র (Rekhachitra)
+- `farrukh-ahmad` — ফররুখ আহমদ (Farruk Ahmad)
+- `hasan-arif` — হাসান আরিফ (Hasan Arif)
+
+## ২. একই ছবি একাধিক প্রজাতিতে (অমিল-প্রবল সম্ভাব্য)
+
+- **30×** `/illustrations/landscapes/forest-placeholder.jpg`
+  - `kaptai-national-park` (কাপ্তাই জাতীয় উদ্যান), `satchari-national-park` (সাতছড়ি জাতীয় উদ্যান), `rema-kalenga` (রেমা-কালেঙ্গা বন্যপ্রাণী অভয়ারণ্য), `chunati-wildlife-sanctuary` (চুনতি বন্যপ্রাণী অভয়ারণ্য), `teknaf-wildlife-sanctuary` (টেকনাফ বন্যপ্রাণী অভয়ারণ্য), `himchari-national-park` (হিমছড়ি জাতীয় উদ্যান), `fashiakhali-wildlife-sanctuary` (ফাসিয়াখালী বন্যপ্রাণী অভয়ারণ্য), `medhakachhapia-national-park` (মেধাকচ্ছপিয়া জাতীয় উদ্যান), `bhawal-national-park` (ভাওয়াল জাতীয় উদ্যান), `pablakhali-wildlife-sanctuary` (পাবলাখালী বন্যপ্রাণী অভয়ারণ্য), `dudpukuria-dhopachari` (দুপপুকুরিয়া-ধোপাছড়ি বন্যপ্রাণী অভয়ারণ্য), `sangu-wildlife-sanctuary` (সাঙ্গু বন্যপ্রাণী অভয়ারণ্য), `baraiyadhala-national-park` (বারৈয়াঢালা জাতীয় উদ্যান), `nijhum-dwip-national-park` (নিঝুম দ্বীপ জাতীয় উদ্যান), `tengragiri-wildlife-sanctuary` (টেংরাগিরি বন্যপ্রাণী অভয়ারণ্য), `char-kukri-mukri` (চর কুকরি-মুকরি বন্যপ্রাণী অভয়ারণ্য), `hazarikhil-wildlife-sanctuary` (হাজারিখিল বন্যপ্রাণী অভয়ারণ্য), `khadimnagar-national-park` (খাদিমনগর জাতীয় উদ্যান), `ramsagar-national-park` (রামসাগর জাতীয় উদ্যান), `kuakata-national-park` (কুয়াকাটা জাতীয় উদ্যান), `nawabganj-national-park` (নবাবগঞ্জ জাতীয় উদ্যান), `singra-national-park` (সিংড়া জাতীয় উদ্যান), `kadigarh-national-park` (কাদিগড় জাতীয় উদ্যান), `altadighi-national-park` (আলতাদীঘি জাতীয় উদ্যান), `birganj-national-park` (বীরগঞ্জ জাতীয় উদ্যান), `inani-national-park` (শেখ জামাল ইনানী জাতীয় উদ্যান), `dharmapur-national-park` (ধর্মপুর জাতীয় উদ্যান), `sundarbans-east-sanctuary` (সুন্দরবন পূর্ব বন্যপ্রাণী অভয়ারণ্য), `sundarbans-west-sanctuary` (সুন্দরবন পশ্চিম বন্যপ্রাণী অভয়ারণ্য), `sundarbans-south-sanctuary` (সুন্দরবন দক্ষিণ বন্যপ্রাণী অভয়ারণ্য)
+- **7×** `/illustrations/landscapes/hills-placeholder.jpg`
+  - `chittagong-hill-tracts` (পার্বত্য চট্টগ্রাম), `sajek-valley` (সাজেক উপত্যকা), `keokradong` (কেওক্রাডং), `tazing-dong` (তাজিংডং (বিজয়)), `bogalake` (বগা লেক), `nilgiri-bandarban` (নীলগিরি), `alutila` (আলুটিলা পাহাড়)
+- **2×** `/seed/prani/nona-kumir.jpg`
+  - `nona-kumir` (নোনা কুমির), `nonakumir` (মেছো কুমির)
+- **2×** `https://upload.wikimedia.org/wikipedia/commons/9/96/Saphu_u2.jpg`
+  - `phulo-barb` (ফুলশল মাছ), `finescale-razorbelly-minnow` (ফুলচেলা)
+- **2×** `https://upload.wikimedia.org/wikipedia/commons/d/d1/Lesser_fish_eagle.jpg`
+  - `choto-machh-eagle` (ছোট মাছ ঈগল), `chhoto-mach-eagle` (ছোট মাছঈগল)
+- **2×** `https://inaturalist-open-data.s3.amazonaws.com/photos/182827641/large.jpg`
+  - `cv-aporosa-dioica` (পাতা খরলা), `cv-aporosa-roxburghii` (আপোরোসা রক্সবার্গি)
+- **2×** `https://upload.wikimedia.org/wikipedia/commons/3/37/Pycreus.jpg`
+  - `cv-cyperus-polystachyos` (পাইকপলি ঘাস), `cv-fimbristylis-dipsacea` (দিপসা ফিম্ব্রি)
+- **2×** `https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Starr_980601-4322_Diospyros_discolor.jpg/960px-Starr_980601-432`
+  - `cv-diospyros-blancoi` (গাব), `cv-diospyros-discolor` (গাব (ডিয়োস্পিরোস))
+- **2×** `https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Eugenia_bracteata_%28Willd%29_Roxb_ex_DC.jpg/960px-Eugenia_brac`
+  - `cv-eugenia-bracteata` (ইউজেনিয়া ব্রাক্টেয়াটা), `cv-eugenia-roxburghii` (ইউজেনিয়া রক্সবার্গি)
+- **2×** `https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Description_de_l%27%C3%89gypte_%28Pl._6%29_%289301601178%29.jpg`
+  - `cv-fimbristylis-ferruginea` (গিনি ফিম্ব্রি), `cv-schoenoplectiella-erecta` (শোয়েনোপ্লেক্টিয়েলা এরেক্টা)
+- **2×** `https://collections.nmnh.si.edu/media/?i=15305045&h=2000`
+  - `cv-glochidion-multiloculare` (কেয়ুতুমি), `cv-phyllanthus-multilocularis` (আনিয়াতরি)
+- **2×** `https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Piper_longum.jpg/960px-Piper_longum.jpg`
+  - `cv-piper-longum` (পিপুল (পিপের)), `cv-piper-retrofractum` (চোই ঝাল)
+- **2×** `https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Pteris_quadriaurita-1-bsi-yercaud-salem-India.JPG/960px-Pteris_`
+  - `cv-pteris-khasiana` (খাসিয়াতেরিস), `cv-pteris-oppositipinnata` (চারকাঁটাতেরি)
+- **2×** `https://inaturalist-open-data.s3.amazonaws.com/photos/154912513/large.jpeg`
+  - `cv-wattakaka-lanceolata` (লেনকিকুঁজা), `cv-wattakaka-volubilis` (জুক্তি ফুল)
+- **2×** `https://inaturalist-open-data.s3.amazonaws.com/photos/155628029/large.jpeg`
+  - `ci-clovia-conifer` (ক্লোভিয়া কোনিফের), `ci-clovia-conifera` (ক্লোভিয়া কোনিফেরা)
+- **2×** `https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Thripinae_%28Thysanoptera%29_of_Malaysia_%2810.3897-zookeys.810`
+  - `ci-microcephalothrips-abdominalis` (মিক্রোসেফালোত্রিপ্স আব্ডোমিনালিস), `ci-thrips-palmi` (ত্রিপ্স পাল্মি)
+
+## ৩. বাইরের URL (হটলিংক) — পূর্ণ তালিকা (প্রথম ৩০০)
+
+- `boro-bok` — বড় বক: https://upload.wikimedia.org/wikipedia/commons/7/76/Great_Egret_%2833624647804%29.jpg
+- `jol-murgi` — জল মুরগি: https://upload.wikimedia.org/wikipedia/commons/0/0f/Amaurornis_phoenicurus_-_Singapore_Botanic_Gardens.jpg
+- `dholabuk-machranga` — ধলাবুক মাছরাঙা: https://upload.wikimedia.org/wikipedia/commons/c/cb/Halcyon_smyrnensis_%28Alcedinidae%29_%28White-throated_Kingfisher%29%2C_Dhaka%2C_Bangladesh.jpg
+- `shatbhaya` — সাত ভাই: https://upload.wikimedia.org/wikipedia/commons/2/2f/Jungle_Babbler_Turdoides_striata_by_Dr._Raju_Kasambe_DSCN7472_%2810%29.jpg
+- `tuntuni` — টুনটুনি: https://upload.wikimedia.org/wikipedia/commons/6/6d/26._Common_tailorbird_%28Orthotomus_sutorius%29_photograph_by_Shantanu_Kuveskar.jpg
+- `boshonti` — বসন্তী: https://upload.wikimedia.org/wikipedia/commons/4/4f/Black-hooded_oriole_%28Oriolus_xanthornus%29_by_Davidraju_IMG_7218.jpg
+- `ababil` — আবাবিল: https://upload.wikimedia.org/wikipedia/commons/2/23/A_Barn_Swallow_resting_in_the_morning_sun_%2849422942858%29.jpg
+- `shikra` — শিকরা: https://upload.wikimedia.org/wikipedia/commons/0/06/Shikra_%28Accipiter_badius%29_in_golden_sunlight.jpg
+- `yellowfin-tuna` — হলুদ পাখা টুনা: https://upload.wikimedia.org/wikipedia/commons/9/99/Fish4499_-_Flickr_-_NOAA_Photo_Library.jpg
+- `gangetic-leaffish` — মেনদা মাছ: https://upload.wikimedia.org/wikipedia/commons/3/3b/Nandus_nandus_73705427.jpg
+- `barred-spiny-eel` — বামন বাইন মাছ: https://upload.wikimedia.org/wikipedia/commons/5/54/Macrognathus_pancalus_219614393.jpg
+- `badis-blue-perch` — বদি মাছ: https://upload.wikimedia.org/wikipedia/commons/d/d6/Badis_badis.jpg
+- `freshwater-puffer` — টেপা মাছ: https://upload.wikimedia.org/wikipedia/commons/f/f2/Tetraodon_cutcutia.jpg
+- `trout-barb` — বোরালি মাছ: https://upload.wikimedia.org/wikipedia/commons/b/bb/Raiamas_bola.jpg
+- `sucker-head-garra` — গোটল মাছ: https://upload.wikimedia.org/wikipedia/commons/2/22/Garra_Gotyla%2Bcryptocoryne.jpg
+- `flying-barb` — নিত্তি মাছ: https://upload.wikimedia.org/wikipedia/commons/8/84/Esomus_Danrica_in_Assam.jpg
+- `cotio-carp` — কোটি মাছ: https://upload.wikimedia.org/wikipedia/commons/4/42/Osteobrama_cotio.jpg
+- `barna-baril` — বারনা মাছ: https://upload.wikimedia.org/wikipedia/commons/7/78/Barilius_barna.jpg
+- `corsula-mullet` — খালসা মাছ: https://upload.wikimedia.org/wikipedia/commons/7/7e/False_four-eyed_fish_%28Rhinomugil_corsula%29.jpg
+- `phulo-barb` — ফুলশল মাছ: https://upload.wikimedia.org/wikipedia/commons/9/96/Saphu_u2.jpg
+- `bengal-danio` — বিন্দিরানি মাছ: https://upload.wikimedia.org/wikipedia/commons/f/f0/Devario_devario_hi_res_%28cropped%29.jpg
+- `rosy-barb` — কাঞ্চন পুঁটি: https://upload.wikimedia.org/wikipedia/commons/6/6c/Puntius_conchonius.jpg
+- `golden-dwarf-barb` — জেলি পুঁটি: https://upload.wikimedia.org/wikipedia/commons/c/c4/Pethia_gelius_hi_res.jpg
+- `striped-dwarf-catfish` — ডোরা টেংরা: https://upload.wikimedia.org/wikipedia/commons/3/3f/Mystus_vittatus.jpg
+- `honey-gourami` — চুনা খলশা: https://upload.wikimedia.org/wikipedia/commons/9/91/Honey_gaurami.jpg
+- `copper-mahseer` — ভোরখোল মহাশোল: https://upload.wikimedia.org/wikipedia/commons/7/70/Neolissochilus_hexagonolepis.jpg
+- `one-stripe-spiny-eel` — তারা বাইম: https://upload.wikimedia.org/wikipedia/commons/6/69/Macrognathus_aral.jpg
+- `gangetic-loach` — রানি বৌমাছ: https://upload.wikimedia.org/wikipedia/commons/3/37/Botia_rostrata.jpg
+- `silver-hatchet-chela` — কেচি চেলা: https://upload.wikimedia.org/wikipedia/commons/8/88/Silver_hatchet_chela_in_Assam.jpg
+- `ariza-carp` — ভাঙনা মাছ: https://upload.wikimedia.org/wikipedia/commons/e/e9/Gymnostomus_ariza.jpg
+- `blue-panchax` — বেচি মাছ: https://upload.wikimedia.org/wikipedia/commons/c/cf/Aplocheilus_panchax_00849.jpg
+- `crazy-fish` — বাইলা মাছ: https://upload.wikimedia.org/wikipedia/commons/6/6e/Butis_butis_hi_res.jpg
+- `barca-snakehead` — তিলা শোল মাছ: https://upload.wikimedia.org/wikipedia/commons/4/4c/Channa_barca.jpg
+- `moustached-danio` — গোফি চেলা: https://upload.wikimedia.org/wikipedia/commons/e/ef/Danio_dangila.jpg
+- `spiketail-paradisefish` — কই বান্দি: https://upload.wikimedia.org/wikipedia/commons/e/e8/Pseudosphromenus_cupanus_209937000.jpg
+- `croaking-gourami` — বুনো খলিসা: https://upload.wikimedia.org/wikipedia/commons/d/dd/Trichopsis_vittata_2.jpg
+- `swamp-barb` — চোলা পুঁটি: https://upload.wikimedia.org/wikipedia/commons/1/1c/A_kind_of_fish%2CLakhimpur.jpg
+- `onespot-barb` — টেরি পুঁটি: https://upload.wikimedia.org/wikipedia/commons/a/a6/Puntius_terio.JPG
+- `knight-goby` — নাইট গুবি: https://upload.wikimedia.org/wikipedia/commons/f/f9/Stigmagobius_sadanundio.jpg
+- `wrestling-halfbeak` — এক থুটা: https://upload.wikimedia.org/wikipedia/commons/7/79/Dermogenys_pusill.jpg
+- `chapila-river-shad` — চাপিলা মাছ: https://upload.wikimedia.org/wikipedia/commons/1/11/Chapila_fish.jpg
+- `dusky-sleeper` — ভূত বেলে: https://upload.wikimedia.org/wikipedia/commons/1/1b/Eleot_fusc_160312-57339_rwg.JPG
+- `balitora-minnow` — বালিচুরা: https://upload.wikimedia.org/wikipedia/commons/8/81/Psilorhynchus_balitora.jpg
+- `cosuatis-barb` — কুসুয়াটি: https://upload.wikimedia.org/wikipedia/commons/c/c2/Oreichthys_cosuatis.jpg
+- `blue-spotted-mudskipper` — ডাহুক মাছ: https://upload.wikimedia.org/wikipedia/commons/6/60/Boleophthalmus_boddarti_-_Laem_Phak_Bia.jpg
+- `giant-mudskipper` — সাদা ফোঁটা ডাহুক: https://upload.wikimedia.org/wikipedia/commons/0/0b/Periophthalmodon_schlosseri.jpg
+- `walking-mudskipper` — ওয়াকিং গবি: https://upload.wikimedia.org/wikipedia/commons/7/7c/Scartelaos_histophorus.jpg
+- `bearded-worm-goby` — চেউয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/8/8c/Taenioides_cirratus.jpg
+- `gray-eel-catfish` — কান মাগুর: https://upload.wikimedia.org/wikipedia/commons/1/19/Plotosus-canius-under-water.jpg
+- `flathead-grey-mullet` — খরুল বাটা: https://upload.wikimedia.org/wikipedia/commons/a/ad/Bora201312.jpg
+- `slender-rasbora` — পাতি ডারকিনা: https://upload.wikimedia.org/wikipedia/commons/6/61/Slender_Rasbora.jpg
+- `paradise-threadfin` — তাপসি মাছ: https://upload.wikimedia.org/wikipedia/commons/9/9f/Polynemus_paradiseus_-_Paradise_threadfin_%28%E0%A6%A4%E0%A6%BE%E0%A6%AA%E0%A6%B8%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `bartail-flathead` — চর বেলে: https://upload.wikimedia.org/wikipedia/commons/d/d3/Platycephalus_indicus%2C_Taiwan.JPG
+- `berdmorei-loach` — পুইয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/1/15/Lepidocephalichthys_berdmorei.jpg
+- `cinnamon-loach` — কলি পুঁইয়া: https://upload.wikimedia.org/wikipedia/commons/e/eb/Pangio_pangia.jpg
+- `bengal-swamp-eel` — বামুশ মাছ: https://upload.wikimedia.org/wikipedia/commons/b/bf/Ophisternon_bengalense_49563621.jpg
+- `goldspotted-grenadier-anchovy` — অলুয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/6/63/Coilia_dussumieri.jpg
+- `ramcarat-grenadier-anchovy` — মেঘা অলুয়া: https://upload.wikimedia.org/wikipedia/commons/c/c7/Coilia_ramcarati_-_Ramcarat_grenadier_anchovy_%28%E0%A6%93%E0%A6%B2%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `chacunda-gizzard-shad` — কৈ পুটি মাছ: https://upload.wikimedia.org/wikipedia/commons/a/ae/Anodontostoma_chacunda%28Hamilton%2C_1822%29.jpg
+- `barred-baril` — বারালি মাছ: https://upload.wikimedia.org/wikipedia/commons/7/7c/Barilius_barila_Fish_Borali_in_Bengali.jpg
+- `squarehead-catfish` — চেকা মাছ: https://upload.wikimedia.org/wikipedia/commons/a/ad/Chaca_chaca.JPG
+- `milkspotted-puffer` — পটকা মাছ: https://upload.wikimedia.org/wikipedia/commons/6/64/Chelonodon_patoca.jpg
+- `goldspot-mullet` — পারশে বাটা: https://upload.wikimedia.org/wikipedia/commons/c/cc/Chelon_parsia.jpg
+- `rice-paddy-eel` — খারু মাছ: https://upload.wikimedia.org/wikipedia/commons/2/22/Pisodonophis_boro.jpg
+- `scaly-hairfin-anchovy` — তেলি ফাসা: https://upload.wikimedia.org/wikipedia/commons/9/99/Setipinna_taty.jpg
+- `gangetic-whiting` — তুলার ডান্ডি মাছ: https://upload.wikimedia.org/wikipedia/commons/1/1b/Sillaginopsis_panijus_-_Flathead_sillago_%28%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%B0_%E0%A6%A1%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `soldier-catfish` — আপুইয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/0/05/Osteogeneiosus_militaris.jpg
+- `largescale-tonguesole` — কুকুরজিব মাছ: https://upload.wikimedia.org/wikipedia/commons/0/03/Cynoglossus_arel_at_Indian_Museum%2C_Kolkata.jpg
+- `dwarf-zipper-loach` — বালিচাটা: https://upload.wikimedia.org/wikipedia/commons/2/26/Acanthocobitis_zonalternans.jpg
+- `guam-river-goby` — গুয়াম বেলে: https://upload.wikimedia.org/wikipedia/commons/3/30/Baila-bele-fish.jpg
+- `goonch-catfish` — বাঘা আইড়: https://upload.wikimedia.org/wikipedia/commons/8/82/Bagarius_yarrelli_India.png
+- `reticulate-loach` — বউ মাছ: https://upload.wikimedia.org/wikipedia/commons/5/56/B._lohachata.jpg
+- `bengal-tongue-sole` — কুকুর জিব মাছ: https://upload.wikimedia.org/wikipedia/commons/1/13/Cynoglossus_cynoglossus_-_Bengal_tongue_sole_%28%E0%A6%95%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%B0_%E0%A6%9C%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `glass-goby` — চুনা বেলে: https://upload.wikimedia.org/wikipedia/commons/3/39/Gobiopterus_chuno_hi_res.jpg
+- `bigeye-ilisha` — চৌখ্যা: https://upload.wikimedia.org/wikipedia/commons/e/e2/Ilisha_megaloptera.jpg
+- `greenback-mullet` — ভাঙ্গন বাটা: https://upload.wikimedia.org/wikipedia/commons/1/10/Parshe_fish_%28Chelon_subviridis%29.jpg
+- `doublelined-tonguesole` — দুইরেখা কুকুর জিব: https://upload.wikimedia.org/wikipedia/commons/d/dc/Paraplagusia_%2856758%29.jpg
+- `longfin-snake-eel` — পাখনা কামিলা: https://upload.wikimedia.org/wikipedia/commons/e/ec/Longfin_Snake-Eel_%28Pisodonophis_cancrivorus%29_%286099713531%29.jpg
+- `river-stone-carp` — তিতারি: https://upload.wikimedia.org/wikipedia/commons/d/d0/Psilorhynchus_sucatio_1.jpg
+- `toli-shad` — চন্দনা ইলিশ: https://upload.wikimedia.org/wikipedia/commons/7/71/Tenualosa_toli.jpg
+- `piali-jaya` — পিয়ালি: https://upload.wikimedia.org/wikipedia/commons/b/b9/Aspidoparia_jaya_%28%E0%A6%AA%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A6%BF%29_-_DSC02525.jpg
+- `grays-stone-loach` — বালিতোরা: https://upload.wikimedia.org/wikipedia/commons/7/7d/Balitora_brucei.jpg
+- `irregular-bar-devario` — মঞ্জু: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Devario_anomalus%2C_conserved_young_male%2C_adult_female_and_young_male_specimen.tif/lossy-page1-1280px-Devario_anomalus%2C_conserved_young_male%2C_adult_female_and_young_male_specimen.tif.jpg
+- `gangetic-erethistes` — কাটাকুন্তি: https://upload.wikimedia.org/wikipedia/commons/c/c3/Erethistes_Pusillus.JPG
+- `crocodile-tooth-pipefish` — কুনা কুমিরের খিল: https://upload.wikimedia.org/wikipedia/commons/d/d7/Crocodile-tooth_Pipefish_from_chennai.jpg
+- `longtail-catfish` — বট শিঙ্গি: https://upload.wikimedia.org/wikipedia/commons/0/0b/Olyra_longicaudata.jpg
+- `maned-goby` — কেশর বাইলা: https://upload.wikimedia.org/wikipedia/commons/f/f3/04638jfMantis_shrimp_Oxyurichthys_microlepis_Bulacanfvf_02.jpg
+- `java-loach` — পাঙ্গা: https://upload.wikimedia.org/wikipedia/commons/a/ab/Pangio_oblonga_acquarium.jpg
+- `painted-catfish` — কানি টেংরা: https://upload.wikimedia.org/wikipedia/commons/3/33/Pseudolaguvia_shawi_hi_res.jpg
+- `hovering-catfish` — ফুটকী গুড়ি: https://upload.wikimedia.org/wikipedia/commons/9/9f/Rama_chandramara.jpg
+- `sisor-catfish` — চেনুয়া: https://upload.wikimedia.org/wikipedia/commons/7/79/Sisor_rabdophorus.jpg
+- `tor-mahseer` — মহাশুল: https://upload.wikimedia.org/wikipedia/commons/f/fd/20140818-DSC_4495-2.jpg
+- `scalloped-perchlet` — কাঁটা চান্দা: https://upload.wikimedia.org/wikipedia/commons/6/67/Ambassis_nalua_%28Hamilton%2C_1822%29.jpg
+- `indian-torrent-catfish` — ছোট্ট শিংগি: https://upload.wikimedia.org/wikipedia/commons/5/51/Amblyceps_laticeps.jpg
+- `morar-carplet` — মোরারী: https://upload.wikimedia.org/wikipedia/commons/1/18/Cabdio_morar.jpg
+- `hard-lipped-barb` — থুইটা পুঁটি: https://upload.wikimedia.org/wikipedia/commons/3/39/Osteoc_hassel_120127-22853_tsm.JPG
+- `joli-cheowa-goby` — জলি চেওয়া: https://upload.wikimedia.org/wikipedia/commons/3/33/Parapocryptes_batoides_%28%E0%A6%9C%E0%A6%B2%E0%A6%BF_%E0%A6%9A%E0%A7%87%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%29_-_DSC02489.jpg
+- `glass-barb` — মলা পুঁটি: https://upload.wikimedia.org/wikipedia/commons/3/37/%E0%A6%AE%E0%A6%B2%E0%A6%BE_%E0%A6%AA%E0%A7%81%E0%A6%81%E0%A6%9F%E0%A6%BF.jpg
+- `finescale-razorbelly-minnow` — ফুলচেলা: https://upload.wikimedia.org/wikipedia/commons/9/96/Saphu_u2.jpg
+- `indian-glass-barb` — লাউবুচা: https://upload.wikimedia.org/wikipedia/commons/6/66/Laubuka_laubuca._A_NRM_57234%2C_53.1_mm_SL%2C_in_Formalin%2C_Indien%2C_Einzugsgebiet_des_Brahmaputra%2C_Dibrugarh._B_NRM_67317_mm_SL%2C_in_95%25_Ethanol_Bangladesh%2C_Dhaka.jpg
+- `kosi-hara` — চাকামাকা: https://upload.wikimedia.org/wikipedia/commons/b/bb/Erethistes_hara.jpg
+- `indian-freshwater-pipefish` — কুমিরের খিল: https://upload.wikimedia.org/wikipedia/commons/7/72/Ichthyocampus_carce.jpg
+- `cuja-bola` — কুঁজো পোয়া: https://upload.wikimedia.org/wikipedia/commons/9/94/Cujabola.png
+- `thick-lipped-gourami` — ঠোঁটমোটা খলিশা: https://upload.wikimedia.org/wikipedia/commons/8/8d/Colisa_labiosa_m.jpg
+- `burrowing-goby` — সাদা চেউয়া: https://upload.wikimedia.org/wikipedia/commons/5/55/Trypauchen_vagina.png
+- `indian-ricefish` — চক্কুনি: https://upload.wikimedia.org/wikipedia/commons/8/8d/Illustration_of_Oryzias_Dancena_%28Hamilton%2C_1822%29.png
+- `milk-shark` — কামোট হাঙর: https://upload.wikimedia.org/wikipedia/commons/8/8c/Rhizoprionodon_acutus_mangalore.jpg
+- `blackspotted-croaker` — কালা পোয়া: https://upload.wikimedia.org/wikipedia/commons/a/aa/Protonibea.png
+- `kawakawa` — বোম মাইট্টা: https://upload.wikimedia.org/wikipedia/commons/a/a4/Euthynnus_affinis.jpg
+- `bluespotted-maskray` — সাপলা পাতা: https://upload.wikimedia.org/wikipedia/commons/1/13/Blue-spotted_stingray_(Neotrygon_kuhlii)_(47040795144).jpg
+- `longjaw-thryssa` — লম্বা-থুতনি ফ্যাসা: https://upload.wikimedia.org/wikipedia/commons/6/6d/Thryssa_setirostris_(Broussonet,_1782).jpg
+- `estuary-seahorse` — সমুদ্র ঘোড়া: https://upload.wikimedia.org/wikipedia/commons/5/5f/Hippocampus_kuda_(Yellow_estuary_seahorse).jpg
+- `longtail-butterfly-ray` — পদ্মমনি: https://upload.wikimedia.org/wikipedia/commons/2/20/Gymnura_poecilura_pakistan.jpg
+- `bennetts-stingray` — হাউশ পাতা: https://upload.wikimedia.org/wikipedia/commons/d/de/Dasyatis_bennettii_kerala.jpg
+- `long-billed-halfbeak` — একঠ্যুঁইয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/1/14/Rhynchorhamphus_georgii_-_Georg's_halfbeak_(%E0%A6%8F%E0%A6%95%E0%A6%A0%E0%A7%81%E0%A6%81%E0%A6%87%E0%A6%9F%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B)_01.jpg
+- `banded-eagle-ray` — শঙ্কাচিল: https://upload.wikimedia.org/wikipedia/commons/0/0c/Dorsal_view_of_banded_eagle_ray._Taken_by_Hamid_Badar_Osmany._Retrieved_from_Fish_Base.png
+- `live-sharksucker` — হাঙর চ্যাট: https://upload.wikimedia.org/wikipedia/commons/0/06/Echeneis_naucrates_160686955.jpg
+- `winghead-shark` — হাতুরি হাঙ্গর: https://upload.wikimedia.org/wikipedia/commons/c/cb/Eusphyra_blochii_-_Winghead_shark_(%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A7%81%E0%A6%B0%E0%A6%BF_%E0%A6%B9%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B0_%E0%A6%AE%E0%A6%BE%E0%A6%9B)_05.jpg
+- `honeycomb-whipray` — চিত্র হাউস: https://upload.wikimedia.org/wikipedia/commons/5/55/Himantura_uarnak_egypt.jpg
+- `fringescale-sardinella` — খয়রা: https://upload.wikimedia.org/wikipedia/commons/7/7f/Sardinella_fimbriata_(10.3897-zookeys.829.30688)_Figure_3.jpg
+- `indian-mackerel` — ইন্ডিয়ান ম্যাকারেল: https://upload.wikimedia.org/wikipedia/commons/c/c5/Rastrelliger_kanagurta_-_Indian_mackerel_%28%E0%A6%86%E0%A6%87%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `torpedo-scad` — কাউয়া মৌরি মাছ: https://upload.wikimedia.org/wikipedia/commons/8/8a/Megalaspis_cordyla_-_Torpedo_scad_%28%E0%A6%95%E0%A6%BE%E0%A6%89%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%AE%E0%A7%8C%E0%A6%B0%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `talang-queenfish` — সুরমা মাছ: https://upload.wikimedia.org/wikipedia/commons/1/16/Scomberoides_commersonnianus_-_Talang_queenfish_%28%E0%A6%B8%E0%A7%81%E0%A6%B0%E0%A6%AE%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `whitecheek-shark` — কাটা হাঙ্গর মাছ: https://upload.wikimedia.org/wikipedia/commons/7/7b/Carcharhinus_dussumieri_-_Whitecheek_shark_%28%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BE_%E0%A6%B9%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B0_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `spadenose-shark` — ঠুট্টি হাঙ্গর মাছ: https://upload.wikimedia.org/wikipedia/commons/1/17/Scoliodon_laticaudus_-_Spadenose_shark_%28%E0%A6%A0%E0%A7%81%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BF_%E0%A6%B9%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B0_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `numbray` — বিদ্যুৎ মাছ: https://upload.wikimedia.org/wikipedia/commons/2/26/Narke_dipterygia_-_Numbray_%28%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A7%8E_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `jarbua-terapon` — বরগুনি মাছ: https://upload.wikimedia.org/wikipedia/commons/5/54/Terapon_jarbua_-_Jarbua_terapon_%28%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `spotted-scat` — বিশতারা মাছ: https://upload.wikimedia.org/wikipedia/commons/6/69/Scatophagus_argus_-_Spotted_scat_%28%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `johns-snapper` — রাঙ্গা চৌক্ষা মাছ: https://upload.wikimedia.org/wikipedia/commons/5/52/Lutjanus_johnii_-_John%27s_snapper_%28%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE_%E0%A6%9A%E0%A7%8C%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `russells-lionfish` — কুরা মাছ: https://upload.wikimedia.org/wikipedia/commons/2/21/Pterois_russelii_-_Russell%27s_lionfish_%28%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `longnose-seahorse` — তিন-ফোঁটা সিন্ধুঘোটক: https://upload.wikimedia.org/wikipedia/commons/9/9c/Hippocampus_trimaculatus_-_Longnose_seahorse_%28%E0%A6%B8%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%81%E0%A6%98%E0%A7%8B%E0%A6%9F%E0%A6%95%29_01.jpg
+- `starry-triggerfish` — সাদা বেলি মাছ: https://upload.wikimedia.org/wikipedia/commons/5/5d/Abalistes_stellatus_-_Starry_triggerfish_%28%E0%A6%B8%E0%A6%BE%E0%A6%A6%E0%A6%BE_%E0%A6%AC%E0%A7%87%E0%A6%B2%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `shaggy-frogfish` — ডোরা ব্যাং মাছ: https://upload.wikimedia.org/wikipedia/commons/d/d7/Antennarius_hispidus_-_Shaggy_frogfish_%28%E0%A6%A1%E0%A7%8B%E0%A6%B0%E0%A6%BE_%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `savalai-hairtail` — ছুরি মাছ: https://upload.wikimedia.org/wikipedia/commons/1/15/Lepturacanthus_savala_-_Savalai_hairtail_%28%E0%A6%9B%E0%A7%8B%E0%A6%9F_%E0%A6%9B%E0%A7%81%E0%A6%B0%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `banded-sicklefish` — পান মাছ: https://upload.wikimedia.org/wikipedia/commons/1/1b/Drepane_longimana_-_Banded_sicklefish_%28%E0%A6%AA%E0%A6%BE%E0%A6%A8_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `greater-lizardfish` — সাদা আঁচিলা মাছ: https://upload.wikimedia.org/wikipedia/commons/a/a9/Saurida_tumbil_-_Greater_lizardfish_%28%E0%A6%B8%E0%A6%BE%E0%A6%A6%E0%A6%BE_%E0%A6%86%E0%A6%81%E0%A6%9A%E0%A6%BF%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `tripletail` — সামুদ্রিক কৈ মাছ: https://upload.wikimedia.org/wikipedia/commons/2/27/Lobotes_surinamensis_-_Tripletail_%28%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%95_%E0%A6%95%E0%A7%88_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `red-cornetfish` — বংশী মাছ: https://upload.wikimedia.org/wikipedia/commons/8/80/Fistularia_petimba_-_Red_cornetfish_%28%E0%A6%AC%E0%A6%82%E0%A6%B6%E0%A7%80_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `sunrise-goatfish` — সোনালি বাটা মাছ: https://upload.wikimedia.org/wikipedia/commons/0/08/Upeneus_sulphureus_-_Sunrise_goatfish_%28%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B2%E0%A6%BF_%E0%A6%AC%E0%A6%BE%E0%A6%9F%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `emperor-red-snapper` — রাঙ্গা কৌরাল মাছ: https://upload.wikimedia.org/wikipedia/commons/c/cf/Lutjanus_sebae_-_Emperor_red_snapper_%28%E0%A6%B0%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%BE_%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A6%BE%E0%A6%B2_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `longfin-grouper` — বোল মাছ: https://upload.wikimedia.org/wikipedia/commons/2/26/Epinephelus_quoyanus_-_Longfin_grouper_%28%E0%A6%AC%E0%A7%8B%E0%A6%B2_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `sin-croaker` — ছোট কালো পোয়াল মাছ: https://upload.wikimedia.org/wikipedia/commons/b/bd/Johnius_dussumieri_-_Sin_croaker_%28%E0%A6%9B%E0%A7%8B%E0%A6%9F_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%8B_%E0%A6%AA%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `toothed-ponyfish` — দেঁতো চান্দা মাছ: https://upload.wikimedia.org/wikipedia/commons/3/36/Gazza_minuta_-_Common_toothed_ponyfish_%28%E0%A6%A6%E0%A7%87%E0%A6%81%E0%A6%A4%E0%A7%8B_%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `spotted-sicklefish` — ফোঁটা পান মাছ: https://upload.wikimedia.org/wikipedia/commons/b/b3/Drepane_punctata_-_Spotted_sicklefish_%28%E0%A6%AB%E0%A7%8B%E0%A6%81%E0%A6%9F%E0%A6%BE_%E0%A6%AA%E0%A6%BE%E0%A6%A8_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `bengal-sergeant` — পাথারী মাছ: https://upload.wikimedia.org/wikipedia/commons/0/07/Abudefduf_bengalensis_-_Bengal_sergeant-major_%28%E0%A6%AA%E0%A6%BE%E0%A6%A5%E0%A6%BE%E0%A6%B0%E0%A7%80_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `shortnose-tripodfish` — বোঁচা শুকুরা মাছ: https://upload.wikimedia.org/wikipedia/commons/9/94/Triacanthus_brevirostris_-_Shortnose_tripodfish_%28%E0%A6%AC%E0%A7%8B%E0%A6%81%E0%A6%9A%E0%A6%BE_%E0%A6%B6%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `malayan-flounder` — চ্যাপ্টা মাছ: https://upload.wikimedia.org/wikipedia/commons/2/28/Pseudorhombus_malayanus_-_Malayan_flounder_%28%E0%A6%9A%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%9F%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `longnosed-stargazer` — ভুতুম মাছ: https://upload.wikimedia.org/wikipedia/commons/1/13/Ichthyscopus_lebeck_-_Longnosed_stargazer_%28%E0%A6%AD%E0%A7%81%E0%A6%A4%E0%A7%81%E0%A6%AE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `barred-chest-grouper` — বোল কোরাল মাছ: https://upload.wikimedia.org/wikipedia/commons/b/bb/Epinephelus_faveatus_-_Barred-chest_grouper_%28%E0%A6%AC%E0%A7%8B%E0%A6%B2_%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A6%BE%E0%A6%B2_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `rhomboid-toothpony` — টেক চান্দা মাছ: https://upload.wikimedia.org/wikipedia/commons/b/b7/Gazza_rhombea_-_Rhomboid_toothpony_%28%E0%A6%9F%E0%A7%87%E0%A6%95_%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%be_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `squaretail-mullet` — বর্গলেজী বাটা মাছ: https://upload.wikimedia.org/wikipedia/commons/9/90/Ellochelon_vaigiensis_-_Squaretail_mullet_%28%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%B2%E0%A7%87%E0%A6%9C%E0%A7%80_%E0%A6%AC%E0%A6%BE%E0%A6%9F%E0%A6%BE%29_01.jpg
+- `whipfin-ponyfish` — লম্বা পাখনা টেক চান্দা: https://upload.wikimedia.org/wikipedia/commons/2/27/Equulites_leuciscus_-_Whipfin_ponyfish_%28%E0%A6%B2%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE_%E0%A6%AA%E0%A6%BE%E0%A6%96%E0%A6%A8%E0%A6%BE_%E0%A6%9F%E0%A7%87%E0%A6%95_%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE%29_01.jpg
+- `shoemaker-spinefoot` — খরগোশ মাছ: https://upload.wikimedia.org/wikipedia/commons/d/dc/Siganus_sutor_-_Shoemaker_spinefoot_%28%E0%A6%96%E0%A6%B0%E0%A6%97%E0%A7%8B%E0%A6%B6_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `challenger-monkfish` — সমুদ্র চেকা মাছ: https://upload.wikimedia.org/wikipedia/commons/5/50/Lophiodes_naresi_-_Challenger_monkfish_%28%E0%A6%B8%E0%A6%AE%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%9A%E0%A7%87%E0%A6%95%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `sharpnose-croaker` — নিবকা মাছ: https://upload.wikimedia.org/wikipedia/commons/4/45/Nibea_semifasciata_-_Sharpnose_croaker_%28%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%95%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `grey-stingfish` — কাঁটা কোরাল মাছ: https://upload.wikimedia.org/wikipedia/commons/7/76/Minous_monodactylus_-_Grey_stingfish_%28%E0%A6%95%E0%A6%BE%E0%A6%81%E0%A6%9F%E0%A6%BE_%E0%A6%95%E0%A7%8B%E0%A6%B0%E0%A6%BE%E0%A6%B2_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `stargazer-snake-eel` — সাপ-বাইন মাছ: https://upload.wikimedia.org/wikipedia/commons/0/0a/Brachysomophis_cirrocheilos_-_Stargazer_snake_eel_%28%E0%A6%B8%E0%A6%BE%E0%A6%AA-%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%A8_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `broadstriped-cardinalfish` — কার্ডিনাল মাছ: https://upload.wikimedia.org/wikipedia/commons/2/2b/Ostorhinchus_angustatus_-_Broadstriped_cardinalfish_%28%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%B2_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `longfin-mojarra` — জাগিরি মাছ: https://upload.wikimedia.org/wikipedia/commons/2/2a/Pentaprion_longimanus_-_Longfin_mojarra_%28%E0%A6%9C%E0%A6%BE%E0%A6%97%E0%A6%BF%E0%A6%B0%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `indian-humphead` — ছোট পয়সা মাছ: https://upload.wikimedia.org/wikipedia/commons/2/26/Kurtus_indicus_-_Indian_humphead_%28%E0%A6%9B%E0%A7%8B%E0%A6%9F_%E0%A6%AA%E0%A6%AF%E0%A6%BC%E0%A6%B8%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `arabian-gurnard` — কুমির মাছ: https://upload.wikimedia.org/wikipedia/commons/0/01/Pterygotrigla_arabica_-_Arabian_gurnard_%28%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BF%E0%A6%B0_%E0%A6%AE%E0%A6%BE%E0%A6%9B%29_01.jpg
+- `fringelip-mullet` — নুন্যা বাটা: https://upload.wikimedia.org/wikipedia/commons/4/44/Crenimugil_crenilabis_-_Fringelip_mullet_%28%E0%A6%A8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%AC%E0%A6%BE%E0%A6%9F%E0%A6%BE%29_01.jpg
+- `cleftbelly-trevally` — গেন্দা মৌরি মাছ: https://upload.wikimedia.org/wikipedia/commons/0/0a/Atropus_atropos_-_Cleftbelly_trevally_(%E0%A6%9F%E0%A7%87%E0%A6%95_%E0%A6%9A%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B)_01.jpg
+- `yellowtail-scad` — বম মাইত্তা মাছ: https://upload.wikimedia.org/wikipedia/commons/c/cf/Atule_mate_340437582.jpg
+- `longfin-trevally` — লংফিন ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/e/e6/Longfin_trevally.JPG
+- `longnose-trevally` — লংনোজ ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/e/ec/Carangoides_chrysophrys_Pakistan.JPG
+- `coastal-trevally` — কোস্টাল ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/4/42/Coastal_trevally_Bali.jpg
+- `blue-trevally` — ব্লু ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/1/11/Blue_trevally%2C_Micronesia.jpg
+- `bumpnose-trevally` — বাম্পনোজ ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/1/10/Bumpnose_trevally_exmouth.jpg
+- `malabar-trevally` — মালাবার ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/a/ad/Malabar_trevally_2.JPG
+- `blacktip-trevally` — ব্ল্যাকটিপ ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/5/59/Blacktip_Trevally_Caranx_heberi_01.jpg
+- `giant-trevally` — জায়ান্ট ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/7/72/Caranx_ignobilis_314597146.jpg
+- `bluefin-trevally` — ব্লুফিন ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/0/03/Caranx_melampygus_1.jpg
+- `bigeye-trevally` — বিগআই ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/b/bb/Caranx_sexfasciatus_in_Aceh.jpg
+- `shortfin-scad` — শর্টফিন স্ক্যাড মাছ: https://upload.wikimedia.org/wikipedia/commons/e/eb/Decapterus_macrosoma_(FDA_198).jpg
+- `japanese-scad` — জাপানিজ স্ক্যাড মাছ: https://upload.wikimedia.org/wikipedia/commons/a/a8/Decapterus_maruadsi.jpg
+- `rainbow-runner` — রেইনবো রানার মাছ: https://upload.wikimedia.org/wikipedia/commons/d/d3/Elagatis_bipinnulata.jpg
+- `golden-trevally` — গোল্ডেন ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/7/76/Gnathanodon_speciosus_361575196.jpg
+- `pilotfish` — পাইলটফিশ: https://upload.wikimedia.org/wikipedia/commons/e/e9/Naucrates_ductor_Croatia.JPG
+- `longrakered-trevally` — লংরেকার্ড ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/6/6f/Ulua_mentalis.JPG
+- `doublespotted-queenfish` — ডাবলস্পটেড কুইনফিশ: https://upload.wikimedia.org/wikipedia/commons/4/41/Scomberoides_lysan_by_NPS.jpg
+- `barred-queenfish` — বার্ড কুইনফিশ: https://upload.wikimedia.org/wikipedia/commons/0/00/Barred_queenfish.jpg
+- `oxeye-scad` — অক্সআই স্ক্যাড মাছ: https://upload.wikimedia.org/wikipedia/commons/0/04/Selar_boops%2C_Aceh.jpg
+- `bigeye-scad` — বিগআই স্ক্যাড মাছ: https://upload.wikimedia.org/wikipedia/commons/f/fc/Selar_crumenophthalmus_(S1079)_(23076471431).jpg
+- `yellowstripe-scad` — ইয়েলোস্ট্রাইপ স্ক্যাড মাছ: https://upload.wikimedia.org/wikipedia/commons/e/ea/Selaroides_leptolepis_(FDA_201).jpg
+- `longfin-yellowtail` — লংফিন ইয়েলোটেইল মাছ: https://upload.wikimedia.org/wikipedia/commons/f/fa/Seriola_rivoliana.JPG
+- `blackbanded-trevally` — ব্ল্যাকব্যান্ডেড ট্রেভ্যালি মাছ: https://upload.wikimedia.org/wikipedia/commons/5/51/Black_banded_kingfish.JPG
+- `small-spotted-dart` — স্মলস্পটেড ডার্ট মাছ: https://upload.wikimedia.org/wikipedia/commons/2/20/Small_spotted_dart_(Trachinotus_baillonii)%2C_Anse_Lazio%2C_Praslin%2C_Seychelles.jpg
+- `snubnose-pompano` — স্নাবনোজ পম্পানো মাছ: https://upload.wikimedia.org/wikipedia/commons/a/a6/Trachinotus_blochii%2C_Guam.jpg
+- `arabian-scad` — আরাবিয়ান স্ক্যাড মাছ: https://upload.wikimedia.org/wikipedia/commons/d/d4/Trachurus_indicus.jpg
+- `moonfish` — মুনফিশ মাছ: https://upload.wikimedia.org/wikipedia/commons/5/53/Pilok_Mene_maculata.jpg
+- `great-barracuda` — গ্রেট ব্যারাকুডা: https://upload.wikimedia.org/wikipedia/commons/d/d7/Banco_de_gran_barracudas_(Sphyraena_barracuda)%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-27%2C_DD_115.jpg
+- `yellowstripe-barracuda` — ইয়েলোস্ট্রাইপ ব্যারাকুডা: https://upload.wikimedia.org/wikipedia/commons/1/16/Sphyraena_chrysotaenia_Japan.jpg
+- `bigeye-barracuda` — বিগআই ব্যারাকুডা: https://upload.wikimedia.org/wikipedia/commons/f/f8/Sphyraena_forsteri_511174059.jpg
+- `pickhandle-barracuda` — পিকহ্যান্ডেল ব্যারাকুডা: https://upload.wikimedia.org/wikipedia/commons/0/0c/Pickhandle_barracuda_(Sphyraena_jello)_(46722836461).jpg
+- `obtuse-barracuda` — অবটিউজ ব্যারাকুডা: https://upload.wikimedia.org/wikipedia/commons/e/ed/Barracuda_(Sphyraena_obtusata)%2C_Anilao%2C_Filipinas%2C_2023-08-22%2C_DD_248.jpg
+- `sawtooth-barracuda` — সটুথ ব্যারাকুডা: https://upload.wikimedia.org/wikipedia/commons/b/ba/Sphyraena_putnamae_433812195.jpg
+- `blackfin-barracuda` — ব্ল্যাকফিন ব্যারাকুডা: https://upload.wikimedia.org/wikipedia/commons/6/6a/Sphyraena_qenie_366610655.jpg
+- `swordfish` — সোর্ডফিশ: https://upload.wikimedia.org/wikipedia/commons/9/99/Espadon_(Xiphias_gladius)_(Ifremer_00764-87622).jpg
+- `black-marlin` — ব্ল্যাক মার্লিন: https://upload.wikimedia.org/wikipedia/commons/5/5e/Istiompax_indica_1.png
+- `indo-pacific-sailfish` — ইন্দো-প্যাসিফিক সেলফিশ: https://upload.wikimedia.org/wikipedia/commons/d/dc/Istiophorus_platypterus_101956558.jpg
+- `margarets-dragonet` — মার্গারেটস ড্রাগনেট: https://upload.wikimedia.org/wikipedia/commons/7/74/Callionymus_margaretae_-_Margaret's_dragonet_(%E0%A6%B2%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%9C_%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%97%E0%A6%A8_%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%B2%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B)_01.jpg
+- `goram-dragonet` — গোরাম ড্রাগনেট: https://upload.wikimedia.org/wikipedia/commons/5/59/Goram_Dragonet_(Diplogrammus_goramensis)_(32423239166).jpg
+- `largehead-hairtail` — লার্জহেড হেয়ারটেইল: https://upload.wikimedia.org/wikipedia/commons/7/75/Trichiurus_lepturus_by_OpenCage.jpg
+- `bullet-tuna` — বুলেট টুনা: https://upload.wikimedia.org/wikipedia/commons/c/c3/Auxis_rochei_rochei_in_Greece.jpg
+- `frigate-tuna` — ফ্রিগেট টুনা: https://upload.wikimedia.org/wikipedia/commons/f/fd/Auxis_thazard_flank2.jpg
+- `skipjack-tuna` — স্কিপজ্যাক টুনা: https://upload.wikimedia.org/wikipedia/commons/a/af/Katsuwonus_pelamis_Dominican_Republic.jpg
+- `short-mackerel` — শর্ট ম্যাকারেল: https://upload.wikimedia.org/wikipedia/commons/0/0f/Rastrel_brachy_100812-6025_tdp.jpg
+- `island-mackerel` — আইল্যান্ড ম্যাকারেল: https://upload.wikimedia.org/wikipedia/commons/a/ab/Rastrelliger_faughni_01.jpg
+- `striped-bonito` — স্ট্রাইপড বোনিটো: https://upload.wikimedia.org/wikipedia/commons/2/2b/Sarda_orientalis_(Temminck_%26_Schlegel%2C_1844)_1321388758.jpg
+- `blue-mackerel` — ব্লু ম্যাকারেল: https://upload.wikimedia.org/wikipedia/commons/0/09/Scomber_australasicus_-_IMG_9102.jpg
+- `narrow-barred-spanish-mackerel` — ন্যারোবার্ড স্প্যানিশ ম্যাকারেল: https://upload.wikimedia.org/wikipedia/commons/5/5e/Scomberomorus_commerson_Philippines.jpg
+- `korean-seerfish` — কোরিয়ান সিয়ারফিশ: https://upload.wikimedia.org/wikipedia/commons/d/d2/Scomberomorus_koreanus.jpg
+- `bigeye-tuna` — বিগআই টুনা: https://upload.wikimedia.org/wikipedia/commons/3/37/Thunnus_obesus_on_sampling_table.jpg
+- `longtail-tuna` — লংটেইল টুনা: https://upload.wikimedia.org/wikipedia/commons/d/db/Thunnus_tonggol_(USNM-445331).jpg
+- `indian-driftfish` — মাখন চাঁদা: https://upload.wikimedia.org/wikipedia/commons/b/b8/Ariomma_indicum_Pakistan.png
+- `silver-pomfret` — ফালি চাঁদা: https://upload.wikimedia.org/wikipedia/commons/8/8a/Pampus_argenteus_at_Nanfangao_harbor.jpg
+- `latticed-sandperch` — ল্যাটিসড স্যান্ডপার্চ: https://upload.wikimedia.org/wikipedia/commons/0/04/Arenal_(Parapercis_clathrata)%2C_Anilao%2C_Filipinas%2C_2023-08-24%2C_DD_28.jpg
+- `dollfus-stargazer` — সাগর বাইল্লা: https://upload.wikimedia.org/wikipedia/commons/e/e2/Dollfus'_Stargazer_-_Uranoscopus_dollfusi.jpg
+- `bay-of-bengal-hogfish` — বে অব বেঙ্গল হগফিশ: https://upload.wikimedia.org/wikipedia/commons/d/d4/Bodianus_neilli_250504007.jpg
+- `floral-wrasse` — কালা সুন্দরী: https://upload.wikimedia.org/wikipedia/commons/3/37/L%C3%A1brido_floral_(Cheilinus_chlorourus)%2C_Anilao%2C_Filipinas%2C_2023-08-25%2C_DD_230.jpg
+- `robust-tuskfish` — রবাস্ট টাস্কফিশ: https://upload.wikimedia.org/wikipedia/commons/e/e8/Choerodon_robustus.jpg
+- `clown-coris` — কালা ক্লাউন: https://upload.wikimedia.org/wikipedia/commons/e/e4/Coris_Napole%C3%B3n_de_manchas_rojas_(Coris_aygula)%2C_mar_Rojo%2C_Egipto%2C_2023-04-17%2C_DD_101.jpg
+- `african-coris` — আফ্রিকান কোরিস: https://upload.wikimedia.org/wikipedia/commons/b/bd/L%C3%A1brido_(Coris_gaimard)%2C_Anilao%2C_Filipinas%2C_2023-08-23%2C_DD_68.jpg
+- `checkerboard-wrasse` — চেকারবোর্ড র‍্যাস: https://upload.wikimedia.org/wikipedia/commons/f/f4/L%C3%A1brido_tablero_a_cuadros_(Halichoeres_hortulanus)%2C_mar_Rojo%2C_Egipto%2C_2023-04-19%2C_DD_43.jpg
+- `barred-thicklip` — বার্ড থিকলিপ: https://upload.wikimedia.org/wikipedia/commons/9/97/L%C3%A1brido_(Hemigymnus_fasciatus)%2C_Anilao%2C_Filipinas%2C_2023-08-25%2C_DD_222.jpg
+- `bluestreak-cleaner-wrasse` — সুন্দরী মাছ: https://upload.wikimedia.org/wikipedia/commons/e/e6/L%C3%A1brido_limpiador_com%C3%BAn_(Labroides_dimidiatus)%2C_islas_Ad_Dimaniyat%2C_Om%C3%A1n%2C_2024-08-15%2C_DD_54.jpg
+- `moon-wrasse` — নিহোলা: https://upload.wikimedia.org/wikipedia/commons/2/2a/L%C3%A1brido_lunar_(Thalassoma_lunare)%2C_Nosy_Tanikely%2C_Madagascar%2C_2025-09-20%2C_DD_03.jpg
+- `green-humphead-parrotfish` — সবুজ কুজোমাথাতিয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/a/a0/Bumphead_parrotfish_(Bolbometopon_muricatum)_(49509140173).jpg
+- `raggedfin-parrotfish` — র‍্যাগডফিন টিয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/b/b9/Chlorurus_rhakoura%2C_Thailand_imported_from_iNaturalist_photo_254172491.jpg
+- `blue-barred-parrotfish` — নীল-ডোরি টিয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/7/76/Loro_barbazul_(Scarus_ghobban)%2C_La_Paz%2C_Baja_California%2C_M%C3%A9xico%2C_2024-12-20%2C_DD_55.jpg
+- `common-parrotfish` — সাধারণ টিয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/3/3d/Pez_loro_(Scarus_psittacus)%2C_Nosy_Antanimora%2C_Madagascar%2C_2025-09-15%2C_DD_71.jpg
+- `rivulated-parrotfish` — রেখা-ডোরা টিয়া মাছ: https://upload.wikimedia.org/wikipedia/commons/a/ac/Scarus_rivulatus%2C_Aborek_Island_imported_from_iNaturalist_photo_330177773.jpg
+- `whipfin-silver-biddy` — হুইপফিন রূপালি-বিডি: https://upload.wikimedia.org/wikipedia/commons/c/c7/Gerres_filamentosus_(Cuvier%2C_1829).jpg
+- `glowbelly` — আলোকোদরী মাছ: https://upload.wikimedia.org/wikipedia/commons/c/ca/Acropoma_japonicum.png
+- `yellowfin-goatfish` — হলুদ-পাখনার ছাগলমাছ: https://upload.wikimedia.org/wikipedia/commons/7/7f/Grupo_de_chivos_de_aleta_amarilla_(Mulloidichthys_vanicolensis)%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-05-31%2C_DD_72.jpg
+- `red-sea-goatfish` — লোহিত সাগরের ছাগলমাছ: https://upload.wikimedia.org/wikipedia/commons/c/cb/Parupeneus_forsskali%2C_Dibab%2C_Rode_Zee%2C_EG_imported_from_iNaturalist_photo_151388649.jpg
+- `cinnabar-goatfish` — সিনাবার ছাগলমাছ: https://upload.wikimedia.org/wikipedia/commons/f/f5/Cinnabar_goatfish_(Parupeneus_heptacanthus)_(38411454182).jpg
+- `japanese-goatfish` — জাপানি ছাগলমাছ: https://upload.wikimedia.org/wikipedia/commons/6/69/Upeneus_japonicus_by_OpenCage.jpg
+- `goldband-goatfish` — সোনালি-ফিতার ছাগলমাছ: https://upload.wikimedia.org/wikipedia/commons/3/38/Upeneus_moluccensis_Davao.jpg
+- `ochrebanded-goatfish` — গেরুয়া-ফিতার ছাগলমাছ: https://upload.wikimedia.org/wikipedia/commons/2/20/Ochrebanded_goatfish_(Upeneus_sundaicus)_(45259705962).jpg
+- `finstripe-goatfish` — ডোরাকাটা ছাগলমাছ: https://upload.wikimedia.org/wikipedia/commons/8/8a/Upeneus_taeniopterus.jpg
+- `freckled-goatfish` — ছোপযুক্ত ছাগলমাছ: https://upload.wikimedia.org/wikipedia/commons/2/27/Salmonete_oriental_(Upeneus_tragula)%2C_Anilao%2C_Filipinas%2C_2023-08-23%2C_DD_109.jpg
+- `blue-sea-chub` — কালাফুনি মাছ: https://upload.wikimedia.org/wikipedia/commons/8/81/Kyphosus_cinerascens_R%C3%A9union_2.jpg
+- `brassy-chub` — বিডা মাছ: https://upload.wikimedia.org/wikipedia/commons/f/fe/Chopa_(Kyphosus_vaigiensis)%2C_islas_Ad_Dimaniyat%2C_Om%C3%A1n%2C_2024-08-13%2C_DD_115.jpg
+- `fourlined-terapon` — চার-ডোরি বরগুনি: https://upload.wikimedia.org/wikipedia/commons/e/eb/Pelates_quadrilineatus_-_Fourlined_terapon_(%E0%A6%AC%E0%A6%B0%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%9B)_01.jpg
+- `largescaled-terapon` — বড়-আঁশি টেরাপন: https://upload.wikimedia.org/wikipedia/commons/2/23/Terapon_theraps_326862448.jpg
+- `chocolate-hind` — চকলেট হাইন্ড: https://upload.wikimedia.org/wikipedia/commons/a/a7/Serr%C3%A1nido_(Cephalopholis_boenak)%2C_Nosy_Tanikely%2C_Madagascar%2C_2025-09-20%2C_DD_09.jpg
+- `bluelined-hind` — নীল-রেখা হাইন্ড: https://upload.wikimedia.org/wikipedia/commons/3/3f/Cephalopholis_formosa_333914688.jpg
+- `vermillion-grouper` — ভার্মিলিয়ন গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/6/64/Cierva_coral_(Cephalopholis_miniata)%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-05-30%2C_DD_14.jpg
+- `tomato-hind` — টমেটো হাইন্ড: https://upload.wikimedia.org/wikipedia/commons/d/da/Cephalopholis_sonnerati_in_Mauritius.jpg
+- `humpback-grouper-cromileptes` — হাম্পব্যাক গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/5/5f/Humpback_grouper_(Cromileptes_altivelis)_(38933783460).jpg
+- `duskytail-grouper` — ডাস্কিটেইল গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/6/62/Epinephelus_bleekeri%2C_Indonesia_imported_from_iNaturalist_photo_361046125.jpg
+- `brownspotted-grouper` — বাদামি-ছোপ গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/7/70/Epinephelus_chlorostigma_2.JPG
+- `orangespotted-grouper` — কমলা-ছোপ গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/7/78/Epinephelus_coioides_(Orange_spotted_grouper)_in_the_Philippines.jpg
+- `cloudy-grouper` — মেঘলা গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/1/14/Epinephelus_erythrurus_340757330.jpg
+- `blacktip-grouper` — কালো-ডগা গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/3/32/Mero_de_punta_negra_(Epinephelus_fasciatus)%2C_Nosy_Kalakajoro%2C_Madagascar%2C_2025-09-14%2C_DD_37.jpg
+- `starspotted-grouper` — স্টারস্পটেড গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/1/1b/M%C3%A9rou_m%C3%A9lif%C3%A8re_(Epinephelus_hexagonatus)_(Ifremer_00756-86776).jpg
+- `giant-grouper` — জায়ান্ট গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/5/56/Epinephelus_lanceolatus_by_OpenCage.jpg
+- `malabar-grouper` — মালাবার গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/9/96/Epinephelus_malabaricus_in_UShaka_Sea_World_1098.jpg
+- `honeycomb-grouper` — হানিকম্ব গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/1/12/M%C3%A9rou_g%C3%A2teau_de_cire_(Epinephelus_merra)_(Ifremer_00764-87556).jpg
+- `comet-grouper` — কমেট গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/7/7a/M%C3%A9rou_com%C3%A8te_(Epinephelus_morrhua)_(Ifremer_00764-87557).jpg
+- `camouflage-grouper` — ক্যামোফ্লাজ গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/1/10/Camouflage_grouper_Epinephelus_polyphekadion_(5816836758).jpg
+- `oblique-banded-grouper` — ওব্লিক-ব্যান্ডেড গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/f/f6/M%C3%A9rou_z%C3%A9br%C3%A9_(Epinephelus_radiatus)_(Ifremer_00764-87558).jpg
+- `greasy-grouper` — গ্রিসি গ্রুপার: https://upload.wikimedia.org/wikipedia/commons/f/f0/Mero_crestado_gris_(Epinephelus_tauvina)%2C_mar_Rojo%2C_Egipto%2C_2023-04-18%2C_DD_68.jpg
+- `goldenstriped-soapfish` — গোল্ডেন-স্ট্রাইপড সোপফিশ: https://upload.wikimedia.org/wikipedia/commons/f/f7/Jabonero_de_seis_rayas_(Grammistes_sexlineatus)%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-06-01%2C_DD_131.jpg
+- `leopard-coral-grouper` — লেপার্ড কোরালগ্রুপার: https://upload.wikimedia.org/wikipedia/commons/c/cd/Plectropomus_leopardus_326868772.jpg
+- `roving-coral-grouper` — রোভিং কোরালগ্রুপার: https://upload.wikimedia.org/wikipedia/commons/3/3d/Mero_(Plectropomus_pessuliferus)%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-26%2C_DD_140.jpg
+- `false-trevally` — ফলস ট্রেভ্যালি: https://upload.wikimedia.org/wikipedia/commons/7/7f/FalseTrevally.jpg
+- `silver-moony` — সিলভার মুনি: https://upload.wikimedia.org/wikipedia/commons/0/03/Monodactylus_argenteus_173820575.jpg
+- `elongate-ponyfish` — লম্বা টাক চাঁদা: https://upload.wikimedia.org/wikipedia/commons/5/51/Equulites_elongatus.jpg
+- `ornate-ponyfish` — অর্নেট চাঁদা: https://upload.wikimedia.org/wikipedia/commons/a/ae/Leiognathus_lineolatus_karachi.jpg
+- `splendid-ponyfish` — স্প্লেন্ডিড পনি মাছ: https://upload.wikimedia.org/wikipedia/commons/1/18/Eubleekeria_splendens.jpg
+- `common-ponyfish` — কমন পনি মাছ: https://upload.wikimedia.org/wikipedia/commons/d/dd/Leiognathus_equula_Churaumi.jpg
+- `orangefin-ponyfish` — কমলা-পাখনা চাঁদা: https://upload.wikimedia.org/wikipedia/commons/8/84/Photopectoralis_bindus_-_Orangefin_ponyfish_(%E0%A6%95%E0%A6%AE%E0%A6%B2%E0%A6%BE_%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BE_%E0%A6%AE%E0%A6%BE%E0%A6%9B)_01.jpg
+- `deep-pugnose-ponyfish` — থুতুনি চাঁদা: https://upload.wikimedia.org/wikipedia/commons/a/a4/Secutor_ruconius%2C_Pulau_Santan%2C_Banyuwangi%2C_Indonesia.jpg
+- `redtail-butterflyfish` — লাল-লেজ প্রজাপতি মাছ: https://upload.wikimedia.org/wikipedia/commons/3/39/Chaetodon_collare_340437732.jpg
+- `indian-vagabond-butterflyfish` — ইন্ডিয়ান ভ্যাগাবন্ড প্রজাপতি মাছ: https://upload.wikimedia.org/wikipedia/commons/5/5b/Chaetodon_decussatus_340634100.jpg
+- `blackback-butterflyfish` — কালো-পিঠ প্রজাপতি মাছ: https://upload.wikimedia.org/wikipedia/commons/b/b2/Blackback_Butterflyfish_imported_from_iNaturalist_photo_420769003_on_22_August_2024.jpg
+- `eightband-butterflyfish` — আট-ডোরা প্রজাপতি মাছ: https://upload.wikimedia.org/wikipedia/commons/f/f1/Pez_mariposa_de_ocho_franjas_(Chaetodon_octofasciatus)%2C_Anilao%2C_Filipinas%2C_2023-08-21%2C_DD_55.jpg
+- `vagabond-butterflyfish` — ভ্যাগাবন্ড প্রজাপতি মাছ: https://upload.wikimedia.org/wikipedia/commons/c/ce/Chaetodon_vagabundus_R%C3%A9union.JPG
+- `pennant-coralfish` — পেনান্ট কোরালফিশ: https://upload.wikimedia.org/wikipedia/commons/a/ab/Heniochus_acuminatus_325519380.jpg
+- `singular-bannerfish` — সিঙ্গুলার ব্যানারফিশ: https://upload.wikimedia.org/wikipedia/commons/a/a9/Heniochus_singularius_340761567.jpg
+- `sixspine-butterflyfish` — ছয়-কাঁটা প্রজাপতি মাছ: https://upload.wikimedia.org/wikipedia/commons/5/59/Parachaetodon_ocellatusRLS.jpg
+- `bluering-angelfish` — নীল-চক্র এঞ্জেলফিশ: https://upload.wikimedia.org/wikipedia/commons/8/87/Pomacanthus_annularis_189391634.jpg
+- `emperor-angelfish` — সম্রাট এঞ্জেলফিশ: https://upload.wikimedia.org/wikipedia/commons/2/2c/Pez_%C3%A1ngel_emperador_(Pomacanthus_imperator)%2C_islas_Ad_Dimaniyat%2C_Om%C3%A1n%2C_2024-08-14%2C_DD_47.jpg
+- `semicircle-angelfish` — অর্ধবৃত্ত এঞ্জেলফিশ: https://upload.wikimedia.org/wikipedia/commons/c/c6/Semicircle_angelfish_(Pomacanthus_semicirculatus)_(46982094644).jpg
+- `sixbar-angelfish` — ছয়-ডোরা এঞ্জেলফিশ: https://upload.wikimedia.org/wikipedia/commons/d/d9/Maratua_Pomacanthus_sexstriatus_(33).jpg
+- `banded-sergeant` — সাত-ডোরা সার্জেন্ট: https://upload.wikimedia.org/wikipedia/commons/0/06/Abudefduf_septemfasciatus_582210382.jpg
+- `scissortail-sergeant` — কাঁচি-লেজ সার্জেন্ট: https://upload.wikimedia.org/wikipedia/commons/f/fb/Abudefduf_sexfasciatus_341062205.jpg
+- `blackspot-sergeant` — কালো-ছোপ সার্জেন্ট: https://upload.wikimedia.org/wikipedia/commons/a/a9/Blackspot_Sergeant_imported_from_iNaturalist_photo_420766459_on_23_August_2024.jpg
+- `indo-pacific-sergeant` — ইন্দো-প্যাসিফিক সার্জেন্ট: https://upload.wikimedia.org/wikipedia/commons/8/80/Sargento_mayor_del_Pac%C3%ADfico_(Abudefduf_vaigiensis)%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-05-31%2C_DD_84.jpg
+- `saddle-anemonefish` — স্যাডল অ্যানিমোনফিশ: https://upload.wikimedia.org/wikipedia/commons/6/60/Amphiprion_ephippium_341445553.jpg
+- `orange-clownfish` — কমলা ক্লাউনফিশ: https://upload.wikimedia.org/wikipedia/commons/e/e6/Clown_anemonefish_(Amphiprion_percula)_at_Sea_Life_Melbourne_Aquarium.jpg
+- `big-lip-damsel` — বড়-ঠোঁট ড্যামসেল: https://upload.wikimedia.org/wikipedia/commons/0/00/Cheiloprion_labiatus_564517253.jpg
+- `green-puller` — সবুজ পুলার: https://upload.wikimedia.org/wikipedia/commons/e/e3/Chromis_cinerascens_329916637.jpg
+- `ternate-chromis` — তের্নাতে ক্রোমিস: https://upload.wikimedia.org/wikipedia/commons/f/fb/Chromis_ternatensis_329666517.jpg
+- `blue-green-chromis` — নীল-সবুজ ক্রোমিস: https://upload.wikimedia.org/wikipedia/commons/1/12/Blue-green_Chromis%2C_Kiribati_imported_from_iNaturalist_photo_345755248.jpg
+- `surge-damselfish` — সার্জ ড্যামসেলফিশ: https://upload.wikimedia.org/wikipedia/commons/e/ed/Chrysiptera_brownriggii_R%C3%A9union.jpg
+- `onespot-demoiselle` — এক-ছোপ ডেমোয়াজেল: https://upload.wikimedia.org/wikipedia/commons/8/88/Chrysiptera_unimaculata.JPG
+
+*(বাকি 6282টি একই ধরনের বাইরের লিংক)*

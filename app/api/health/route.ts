@@ -35,6 +35,14 @@ export async function GET(req: Request) {
     // (ক্যাশ-হিট হলেও বয়স দেখায়); প্রোবই ক্যাশকে উষ্ণ করে।
     const url = new URL(req.url)
     let home: { ms: number; cache: ReturnType<typeof homeCacheInfo>; queries: Record<string, number> } | null = null
+    // ?probe=corpus — AI কর্পাস বিল্ডের সময় (504-ফিক্সের লাইভ যাচাই)
+    let corpus: { ms: number; docs: number; species: number } | null = null
+    if (url.searchParams.get('probe') === 'corpus') {
+      const c0 = Date.now()
+      const { getCorpus } = await import('@/lib/ai/corpus')
+      const built = await getCorpus(getRepo())
+      corpus = { ms: Date.now() - c0, docs: built.docs.length, species: built.species.length }
+    }
     if (url.searchParams.get('probe') === 'home') {
       const h0 = Date.now()
       await getHomeData()
@@ -44,6 +52,7 @@ export async function GET(req: Request) {
     return NextResponse.json({
       ok: true,
       home,
+      corpus,
       steps: hasDb() ? getStepTimings() : null,
       uptimeSec: Math.round(process.uptime()),
       bootAt: new Date(BOOT_AT).toISOString(),
