@@ -26,7 +26,22 @@ export type FeedParams = {
 const POP = 'pop:'
 /** কমিউনিটি পোস্ট না থাকলে প্রজাতির শাফল করা তালিকার কার্সার */
 const SPECIES = 'sp:'
-const SPECIES_FETCH_LIMIT = 10000
+/**
+ * ফিডের ইন্টারলিউভ পুল — পুরো টেবিল (৮,৭৫৮ রো) টানলে কোল্ড-ফিলে ~২১ সেকেন্ড
+ * (লাইভে মাপা: feed=21573ms, অন্য কোয়েরি সব ≤৭৮৬ms)। ৫০০টি শাফল-পুল ফিড
+ * ইন্টারলিউভের জন্য যথেষ্ট এবং পেলোড ~৩০ গুণ ছোট।
+ */
+const SPECIES_FETCH_LIMIT = 500
+/** পুল ক্যাশ — প্রতি ফিলে নয়, প্রতি ৫ মিনিটে একবার রিফ্রেশ */
+const POOL_TTL_MS = 300_000
+let poolCache: { t: number; all: Species[] } | null = null
+
+async function feedSpeciesPool(repo: ReturnType<typeof getRepo>): Promise<Species[]> {
+  if (poolCache && Date.now() - poolCache.t < POOL_TTL_MS) return poolCache.all
+  const all = await repo.listSpecies({ limit: SPECIES_FETCH_LIMIT, fields: 'lite' })
+  poolCache = { t: Date.now(), all }
+  return all
+}
 
 /** প্রথম পৃষ্ঠার এলোমেলো ক্রম পরের পৃষ্ঠাগুলোতেও একই রাখতে seed-ভিত্তিক shuffle */
 function shuffleWithSeed<T>(items: T[], seed: number): T[] {
@@ -113,7 +128,7 @@ export async function buildFeedPage(params: FeedParams = {}): Promise<{ items: F
   // কমিউনিটি ফিড পুরোপুরি ফাঁকা হলে তথ্যভাণ্ডারই হবে scroll-এর ধারাবাহিক
   // fallback; shuffled order-এর seed cursor-এ থাকে, তাই পৃষ্ঠা বদলালে পুনরাবৃত্তি হয় না।
   if (mixSpecies && posts.length === 0) {
-    const all = await repo.listSpecies({ limit: SPECIES_FETCH_LIMIT, fields: 'lite' })
+    const all = await feedSpeciesPool(repo)
     const withImages = all.filter((s) => !!s.image)
     const pool = withImages.length ? withImages : all
     const seed = speciesCursor?.seed ?? randomSeed()
@@ -134,7 +149,7 @@ export async function buildFeedPage(params: FeedParams = {}): Promise<{ items: F
   let speciesPool: Species[] = []
 
   if (mixSpecies) {
-    const all = await repo.listSpecies({ limit: SPECIES_FETCH_LIMIT, fields: 'lite' })
+    const all = await feedSpeciesPool(repo)
     speciesPool = all.filter((s) => !!s.image)
     if (!speciesPool.length) speciesPool = all.slice(0, 40)
     const start = Number((cursor || '0').replace(/\D/g, '').slice(0, 6) || posts.length)
