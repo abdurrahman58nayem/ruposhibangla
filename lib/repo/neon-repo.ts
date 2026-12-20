@@ -434,13 +434,26 @@ export function getBootSyncStatus() {
   return bootSyncStatus
 }
 
+/** init() ও syncSpecies()-এর প্রতিটি ধাপের সময় — /api/health ডায়াগনস্টিক */
+const stepTimings: { init: Record<string, number>; sync: Record<string, number> } = {
+  init: {},
+  sync: {},
+}
+export function getStepTimings() {
+  return stepTimings
+}
+
 export const neonRepo: Repo = {
   kind: 'neon',
 
   async init() {
     const sql = getSql()
+    let t = Date.now()
     await sql`select 1`
+    stepTimings.init.select1Ms = Date.now() - t
+    t = Date.now()
     await seedIfEmptyNeon(neonRepo)
+    stepTimings.init.seedCheckMs = Date.now() - t
     // অটো-সিঙ্ক এখনও চলে — কিন্তু প্রথম রেসপন্স ও সাব-রিসোর্স লোড শেষ হওয়ার পরে।
     // সিড ইম্পোর্ট এখন প্রি-বিল্ড `.br` থেকে (≈০.৭ সে. ব্লক), তবু ১০ সেকেন্ড দেরিতে —
     // প্রথম পেইন্টে কোনো হিচকিই না পড়ুক।
@@ -1341,12 +1354,16 @@ export const neonRepo: Repo = {
   async syncSpecies(opts: SpeciesSyncOptions = {}) {
     try {
       const sql = getSql()
+      let t = Date.now()
       const rows = asRows(await sql`select slug from species`)
+      stepTimings.sync.slugsMs = Date.now() - t
       const before = rows.length
+      t = Date.now()
       const { toAdd, toUpdate } = await pendingSeedSpecies(
         rows.map((r: any) => String(r.slug)),
         !!opts.overwrite,
       )
+      stepTimings.sync.seedMs = Date.now() - t
 
       if (opts.dryRun) return await makeSyncResult({ before, toAdd, toUpdate, dryRun: true })
 

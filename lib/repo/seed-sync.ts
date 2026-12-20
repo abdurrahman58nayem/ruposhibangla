@@ -58,19 +58,25 @@ export type SpeciesSyncResult = {
  */
 const GENERATED_BR = path.join(process.cwd(), 'data/generated/db.json.br')
 
+let seedCache: Species[] | null = null
 async function seedSpecies(): Promise<Species[]> {
+  if (seedCache) return seedCache
   try {
     if (fs.existsSync(GENERATED_BR)) {
       const db = JSON.parse(
         zlib.brotliDecompressSync(fs.readFileSync(GENERATED_BR)).toString('utf8'),
       ) as { species?: Species[] }
-      if (Array.isArray(db.species) && db.species.length) return db.species
+      if (Array.isArray(db.species) && db.species.length) {
+        seedCache = db.species
+        return seedCache
+      }
     }
   } catch {
     // আর্টিফ্যাক্ট নষ্ট হলে নিচের বারেল-পাথে নামুন
   }
   const { SPECIES } = await import('@/data/seed')
-  return SPECIES
+  seedCache = SPECIES
+  return seedCache
 }
 
 /** সিডের অনন্য স্লাগ-সংখ্যা */
