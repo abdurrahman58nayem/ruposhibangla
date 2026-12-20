@@ -5,6 +5,8 @@ out
 .env.local
 .env*.local
 .data
+# prebuild-এ তৈরি ডাটাবেজ আর্টিফ্যাক্ট (scripts/gen-db.cjs) — কমিট হয় না
+data/generated/
 public/uploads/*
 !public/uploads/.gitkeep
 .DS_Store
