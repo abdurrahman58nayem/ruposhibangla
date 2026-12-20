@@ -6,14 +6,27 @@ import { buildFeedPage } from '@/lib/feed'
  * প্রতি রেন্ডারে ডাটাবেজ ছোঁয় না (TTFB কমে); `/api/health?probe=home`
  * একই পাথ মাপে ফলে প্রোব ক্যাশকেই আসল হোমপেজের মতো উষ্ণ করে।
  */
+/** প্রতিটি কোয়েরির সময় — কোল্ড-ফিল কোথায় ধীর তা জানতে ডায়াগনস্টিক */
+const queryTimings: Record<string, number> = {}
+export function homeQueryTimings(): Record<string, number> {
+  return { ...queryTimings }
+}
+function tm<T>(key: string, p: Promise<T>): Promise<T> {
+  const t = Date.now()
+  return p.then((v) => {
+    queryTimings[key] = Date.now() - t
+    return v
+  })
+}
+
 async function buildHomeData(repo: ReturnType<typeof getRepo>) {
   return Promise.all([
-    repo.getSettings(),
-    repo.stats(),
-    repo.listSpecies({ featured: true, limit: 50 }),
-    repo.listNews({ publishedOnly: true, limit: 3 }),
-    buildFeedPage({ limit: 12, withSpecies: true }),
-    repo.listSpecies({ limit: 200, fields: 'lite' }),
+    tm('settings', repo.getSettings()),
+    tm('stats', repo.stats()),
+    tm('featured', repo.listSpecies({ featured: true, limit: 50 })),
+    tm('news', repo.listNews({ publishedOnly: true, limit: 3 })),
+    tm('feed', buildFeedPage({ limit: 12, withSpecies: true })),
+    tm('lite', repo.listSpecies({ limit: 200, fields: 'lite' })),
   ])
 }
 

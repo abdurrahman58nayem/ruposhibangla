@@ -5,7 +5,7 @@ import { getRepo, getInitStatus } from '@/lib/repo'
 import { getDbSource } from '@/lib/repo/json'
 import { getSql, hasDb } from '@/lib/db/client'
 import { getBootSyncStatus, getStepTimings } from '@/lib/repo/neon-repo'
-import { getHomeData, homeCacheInfo } from '@/lib/home-data'
+import { getHomeData, homeCacheInfo, homeQueryTimings } from '@/lib/home-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,11 +34,11 @@ export async function GET(req: Request) {
     // ঐচ্ছিক: ?probe=home — আসল হোমপেজের ৬ কোয়েরি চালিয়ে সময় মাপে
     // (ক্যাশ-হিট হলেও বয়স দেখায়); প্রোবই ক্যাশকে উষ্ণ করে।
     const url = new URL(req.url)
-    let home: { ms: number; cache: ReturnType<typeof homeCacheInfo> } | null = null
+    let home: { ms: number; cache: ReturnType<typeof homeCacheInfo>; queries: Record<string, number> } | null = null
     if (url.searchParams.get('probe') === 'home') {
       const h0 = Date.now()
       await getHomeData()
-      home = { ms: Date.now() - h0, cache: homeCacheInfo() }
+      home = { ms: Date.now() - h0, cache: homeCacheInfo(), queries: homeQueryTimings() }
     }
     const cwd = process.cwd()
     return NextResponse.json({
