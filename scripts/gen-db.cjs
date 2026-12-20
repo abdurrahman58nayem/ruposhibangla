@@ -37,10 +37,27 @@ async function main() {
   const outFile = path.join(outDir, 'db.json.br')
   fs.writeFileSync(outFile, br)
 
+  // বান্ডেল-নির্ভর কপি: base64(brotli) একটি টাইপস্ক্রিপ্ট কনস্ট্যান্ট হিসেবে —
+  // fs/NFT-ট্রেসিং না চললেও webpack এটিকে কোডের অংশ করে বান্ডেলে রাখে।
+  const b64 = br.toString('base64')
+  const CHUNK = 64 * 1024
+  const parts = []
+  for (let i = 0; i < b64.length; i += CHUNK) parts.push(JSON.stringify(b64.slice(i, i + CHUNK)))
+  const tsFile = path.join(__dirname, '..', 'data', 'seed', 'db-embedded.gen.ts')
+  fs.writeFileSync(
+    tsFile,
+    '/* eslint-disable */\n' +
+      '// স্বয়ংক্রিয়ভাবে scripts/gen-db.cjs তৈরি করে — হাতে সম্পাদনা করবেন না।\n' +
+      '// base64(brotli(db.json)) — কোল্ড-স্টার্টে fs-ট্রেস ছাড়াই বান্ডেল থেকে ডাটাবেজ লোড হয়।\n' +
+      'export const DB_B64 = [\n' +
+      parts.join(',\n') +
+      "\n].join('')\n",
+  )
+
   const mb = (n) => (n / 1e6).toFixed(1) + ' MB'
   console.log(
     `[gen-db] ${db.species.length} প্রজাতি · সিড ${t1 - t0}ms · stringify ${t2 - t1}ms · ` +
-      `brotli(q7) ${t3 - t2}ms · ${mb(json.length)} → ${mb(br.length)} → ${outFile}`,
+      `brotli(q7) ${t3 - t2}ms · ${mb(json.length)} → ${mb(br.length)} → ${outFile} + ${mb(tsFile.length) && ''}embedded ${mb(b64.length)}`,
   )
 }
 
