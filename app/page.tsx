@@ -44,9 +44,13 @@ const ICONIC_FEATURED_SLUGS = [
   'shapla',
 ]
 
-export default async function HomePage() {
-  const repo = getRepo()
-  const [settings, stats, allFeatured, news, feed, poetSpecies] = await Promise.all([
+/**
+ * হোমপেজের ৬টি কোয়েরির স্ন্যাপশট — ৬০ সেকেন্ড TTL। উষ্ণ ইনস্ট্যান্সে
+ * প্রতি রেন্ডারে ডাটাবেজ ছোঁয় না (TTFB কমে) এবং কোল্ড-স্টার্টে প্রথম
+ * অনুরোধ শেষ হলেই পরেরগুলো ক্যাশ থেকে চলে।
+ */
+async function buildHomeData(repo: ReturnType<typeof getRepo>) {
+  return Promise.all([
     repo.getSettings(),
     repo.stats(),
     repo.listSpecies({ featured: true, limit: 50 }),
@@ -54,6 +58,18 @@ export default async function HomePage() {
     buildFeedPage({ limit: 12, withSpecies: true }),
     repo.listSpecies({ limit: 200, fields: 'lite' }),
   ])
+}
+
+type HomeData = Awaited<ReturnType<typeof buildHomeData>>
+let homeSnap: { t: number; data: HomeData } | null = null
+const HOME_TTL_MS = 60_000
+
+export default async function HomePage() {
+  const repo = getRepo()
+  if (!homeSnap || Date.now() - homeSnap.t > HOME_TTL_MS) {
+    homeSnap = { t: Date.now(), data: await buildHomeData(repo) }
+  }
+  const [settings, stats, allFeatured, news, feed, poetSpecies] = homeSnap.data
 
   // বাংলাদেশের বিভিন্ন দলের বিশিষ্ট প্রজাতিগুলো সামনে রাখা — পাখি, বাঘ, তিমি, শুশুক, মাছ ও ফুল
   const iconicMap = new Map(allFeatured.map((s) => [s.slug, s]))
