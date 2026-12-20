@@ -1,3 +1,6 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import zlib from 'node:zlib'
 import type { Species } from '@/lib/types'
 
 /**
@@ -46,8 +49,26 @@ export type SpeciesSyncResult = {
 }
 
 /** সিডের অনন্য স্লাগ-সংখ্যা (একই স্লাগ দুবার থাকলে একবার ধরা হয়) */
-/** সিড ডাইনামিক ইম্পোর্ট — স্থির ইম্পোর্ট করলে প্রতিটি রুটের বান্ডেলে পুরো ৬০ এমবি সিড ঢুকে যেত (কোল্ড-স্টার্ট ~১৯ সে.) */
+/**
+ * সিডের প্রজাতিতালিকা — প্রি-বিল্ড `.br` আর্টিফ্যাক্ট আগে (≈০.৭ সে.), না থাকলে
+ * বারেল ডাইনামিক ইম্পোর্ট (≈৬ সে. ইভেন্ট-লুপ-ব্লকিং)। কেন: প্রতি কোল্ড-স্টার্টে
+ * `syncSpeciesOnBoot` এটি ডাকে — বারেল ইম্পোর্ট ঘটলে সেকেন্ডের ব্যাক কেবল
+ * পরবর্তী রিকোয়েস্টগুলো জ্যাম হয় (লোডিং জ্যামের আসল কারণ)। রেকর্ড-সমতা
+ * যাচাই করা: উভয়ে ৮৭৫৮ স্লাগ, পার্থক্য কেবল অতিরিক্ত `views: 0`।
+ */
+const GENERATED_BR = path.join(process.cwd(), 'data/generated/db.json.br')
+
 async function seedSpecies(): Promise<Species[]> {
+  try {
+    if (fs.existsSync(GENERATED_BR)) {
+      const db = JSON.parse(
+        zlib.brotliDecompressSync(fs.readFileSync(GENERATED_BR)).toString('utf8'),
+      ) as { species?: Species[] }
+      if (Array.isArray(db.species) && db.species.length) return db.species
+    }
+  } catch {
+    // আর্টিফ্যাক্ট নষ্ট হলে নিচের বারেল-পাথে নামুন
+  }
   const { SPECIES } = await import('@/data/seed')
   return SPECIES
 }

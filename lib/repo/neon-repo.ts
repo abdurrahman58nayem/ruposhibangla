@@ -397,21 +397,42 @@ async function seedIfEmptyNeon(repo: any): Promise<void> {
  */
 async function syncSpeciesOnBoot(repo: any): Promise<void> {
   if ((process.env.AUTO_SYNC_SPECIES || '1') === '0') return
+  bootSyncStatus = { ...bootSyncStatus, startedMs: Date.now() }
   try {
     const check = await repo.syncSpecies({ dryRun: true })
-    if (!check?.missing) return
+    if (!check?.missing) {
+      bootSyncStatus = { ...bootSyncStatus, doneMs: Date.now(), missing: 0 }
+      return
+    }
+    bootSyncStatus = { ...bootSyncStatus, missing: check.missing }
     console.log(
-      `[neon] সিডে ${check.missing}টি রেকর্ড বেশি পাওয়া গেছে — ডেটাবেজে যোগ করা হচ্ছে (মুছে ফেলা হচ্ছে না)…`,
+      `[neon] সিডে ${check.missing}টি রেকর্ড বেশি পাওয়া গেছে — ডাটাবেজে যোগ করা হচ্ছে (মুছে ফেলা হচ্ছে না)…`,
     )
     const done = await repo.syncSpecies()
+    bootSyncStatus = { ...bootSyncStatus, doneMs: Date.now() }
     console.log(`[neon] জ্ঞানভান্ডার সিঙ্ক: ${syncSummary(done)}`)
   } catch (e) {
+    bootSyncStatus = { ...bootSyncStatus, doneMs: Date.now(), error: String(e) }
     console.error('[neon] সিড সিঙ্ক চলতে সমস্যা:', e)
   }
 }
 
-// প্রথম রেসপন্সের আগে সিড-পার্স (≈৫ সে.) না চালাতে — কোল্ড-স্টার্ট দ্রুত শেষ হোক
+
+// প্রথম রেসপন্সের আগে সিড-পার্স না চালাতে — কোল্ড-স্টার্ট দ্রুত শেষ হোক
 let bootSyncScheduled = false
+/** বুট-সিঙ্কের অবস্থা — `/api/health` ডায়াগনস্টিকে দেখানো হয় */
+let bootSyncStatus: {
+  scheduled: boolean
+  delayMs: number
+  startedMs?: number
+  doneMs?: number
+  missing?: number
+  error?: string
+} = { scheduled: false, delayMs: 0 }
+
+export function getBootSyncStatus() {
+  return bootSyncStatus
+}
 
 export const neonRepo: Repo = {
   kind: 'neon',
@@ -420,11 +441,13 @@ export const neonRepo: Repo = {
     const sql = getSql()
     await sql`select 1`
     await seedIfEmptyNeon(neonRepo)
-    // অটো-সিঙ্ক এখনও চলে — কিন্তু প্রথম রেসপন্স পাঠানোর পরে (সিড বারেল ডাইনামিক ইম্পোর্ট,
-    // ঘটলে ইভেন্ট-লুপ কয়েক সেকেন্ড ব্লক হয় — তাই ব্যাকগ্রাউন্ডে দেরিতে)।
+    // অটো-সিঙ্ক এখনও চলে — কিন্তু প্রথম রেসপন্স ও সাব-রিসোর্স লোড শেষ হওয়ার পরে।
+    // সিড ইম্পোর্ট এখন প্রি-বিল্ড `.br` থেকে (≈০.৭ সে. ব্লক), তবু ১০ সেকেন্ড দেরিতে —
+    // প্রথম পেইন্টে কোনো হিচকিই না পড়ুক।
     if (!bootSyncScheduled) {
       bootSyncScheduled = true
-      setTimeout(() => void syncSpeciesOnBoot(neonRepo), 3000)
+      bootSyncStatus = { scheduled: true, delayMs: 10000 }
+      setTimeout(() => void syncSpeciesOnBoot(neonRepo), 10000)
     }
   },
 

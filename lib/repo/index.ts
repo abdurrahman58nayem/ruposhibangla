@@ -15,6 +15,14 @@ export function getRepo(): Repo {
 
 let readyPromise: Promise<Repo> | null = null
 
+/** init() এর অবস্থা — `/api/health` ডায়াগনস্টিকে দেখানো হয় */
+let initStatus: { state: 'idle' | 'running' | 'done' | 'error'; ms?: number; error?: string } = {
+  state: 'idle',
+}
+export function getInitStatus() {
+  return initStatus
+}
+
 /**
  * প্রথম রেসপন্সের ~৫ সেকেন্ড পর এআই কর্পাস (ইনডেক্স নির্মাণ) পটভূমিতে চালু করে —
  * তাহলে দ্রুত চ্যাট করলে ইউজারকে কোল্ড-স্টার্টের নির্মাণ-সময় অপেক্ষা করতে হয় না
@@ -27,11 +35,17 @@ let readyPromise: Promise<Repo> | null = null
 export function getReadyRepo(): Promise<Repo> {
   if (!readyPromise) {
     const repo = rawRepo()
+    const t0 = Date.now()
+    initStatus = { state: 'running' }
     readyPromise = repo
       .init()
-      .then(() => repo)
+      .then(() => {
+        initStatus = { state: 'done', ms: Date.now() - t0 }
+        return repo
+      })
       .catch((e) => {
         console.error('[repo] init ব্যর্থ:', e)
+        initStatus = { state: 'error', ms: Date.now() - t0, error: String(e) }
         readyPromise = null
         return repo
       })
