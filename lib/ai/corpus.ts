@@ -39,11 +39,23 @@ export async function getCorpus(repo: Repo, ttlMs = CORPUS_TTL_MS): Promise<Corp
   const current = slot
   current.inflight = (async () => {
     // Pagination avoids silently cutting counts at the repository's 10,000-row default.
+    // কোল্ড Neon-এ আগে সিলিয়েন্টলি ৯টি ধাপে ~২০ এমবি টানত (~৩০–৫৫ সে.) — maxDuration
+    // ৬০সে ছাড়িয়ে /api/ai → HTTP 504। এখন: প্রথম পৃষ্ঠা ধারাবাহিক (ওয়েক + ছোট
+    // ডাটাবেজে এক কল), তারপর প্রতি রাউন্ডে বাকি ৯টি পৃষ্ঠা সমান্তরালে — দেয়াল-সময়
+    // দুই রাউন্ড-ট্রিপ (~৩–৭ সে.)।
     const species: Species[] = []
-    for (let offset = 0; ; offset += PAGE_SIZE) {
+    let offset = 0
+    for (;;) {
       const batch = await repo.listSpecies({ fields: 'full', limit: PAGE_SIZE, offset })
       species.push(...batch)
       if (batch.length < PAGE_SIZE) break
+      const wave = Array.from({ length: 9 }, (_, i) => offset + PAGE_SIZE * (i + 1))
+      const batches = await Promise.all(
+        wave.map((o) => repo.listSpecies({ fields: 'full', limit: PAGE_SIZE, offset: o })),
+      )
+      for (const b of batches) species.push(...b)
+      if (batches[batches.length - 1].length < PAGE_SIZE) break
+      offset += PAGE_SIZE * 10
     }
     const docs = buildSpeciesDocs(species)
     const fresh = { docs, engine: new Engine(docs), species, builtAt: Date.now() }
