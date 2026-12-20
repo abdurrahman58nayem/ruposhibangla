@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import ReelsFeed from '@/components/ReelsFeed'
-import { SPECIES } from '@/data/seed'
 import { CURATED_REELS, speciesMediaReels, type ReelPost } from '@/lib/curated-reels'
 import { getRepo } from '@/lib/repo'
 
@@ -26,6 +25,8 @@ export default async function Page() {
   // no post, author, or engagement is inserted into the database. Avoid showing
   // a video twice when it already has a dedicated Commons editorial reel.
   const curatedUrls = new Set(CURATED_REELS.map((item) => item.mediaUrl).filter(Boolean))
+  // সিড-বারেল ডাইনামিক ইম্পোর্ট — স্থির ইম্পোর্ট করলে এই রুটের কোল্ড-স্টার্টে ~৬০ এমবি JS পার্স হত
+  const { SPECIES } = await import('@/data/seed')
   const speciesVideos = speciesMediaReels(SPECIES).filter((item) => !curatedUrls.has(item.mediaUrl || ''))
   const seenUrls = new Set([...curatedUrls, ...speciesVideos.map((item) => item.mediaUrl || '')])
   const dbSpeciesVideos = speciesMediaReels(dbVideoSpecies).filter((item) => {

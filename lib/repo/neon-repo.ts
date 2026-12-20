@@ -7,10 +7,10 @@ import type {
 import { normalizeCategoryName } from '@/lib/categories'
 import { mapCoverageAggregates } from '@/lib/coverage'
 import { normalizeConservationBn } from '@/lib/utils'
-import { DEFAULT_SETTINGS, SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } from '@/data/seed'
+import { DEFAULT_SETTINGS } from '@/data/seed/site-defaults'
 import { verifySpeciesRecord } from '@/data/seed/verification'
 import type { Repo, SpeciesQuery, PostQuery, PostPage, SpeciesFacet } from './types'
-import { pendingSeedSpecies, makeSyncResult, syncSummary, SEED_SPECIES_COUNT } from './seed-sync'
+import { pendingSeedSpecies, makeSyncResult, syncSummary, seedSpeciesCount } from './seed-sync'
 import { toLiteSpecies } from './lite'
 import type { SpeciesSyncOptions } from './seed-sync'
 
@@ -376,7 +376,7 @@ async function seedIfEmptyNeon(repo: any): Promise<void> {
     const s = asRows(await sql`select count(*)::int as c from species`)
     const p = asRows(await sql`select count(*)::int as c from posts`)
     if (Number(s[0]?.c || 0) === 0 && Number(p[0]?.c || 0) === 0) {
-      console.log(`[neon] ডেটাবেজ ফাঁকা — ${SEED_SPECIES_COUNT}টি প্রজাতি, চ্যানেল, পোস্ট ও খবর বসানো হচ্ছে…`)
+      console.log(`[neon] ডেটাবেজ ফাঁকা — ${await seedSpeciesCount()}টি প্রজাতি, চ্যানেল, পোস্ট ও খবর বসানো হচ্ছে…`)
       await repo.reseed()
       console.log('[neon] সিড সম্পন্ন')
     }
@@ -410,6 +410,9 @@ async function syncSpeciesOnBoot(repo: any): Promise<void> {
   }
 }
 
+// প্রথম রেসপন্সের আগে সিড-পার্স (≈৫ সে.) না চালাতে — কোল্ড-স্টার্ট দ্রুত শেষ হোক
+let bootSyncScheduled = false
+
 export const neonRepo: Repo = {
   kind: 'neon',
 
@@ -417,7 +420,12 @@ export const neonRepo: Repo = {
     const sql = getSql()
     await sql`select 1`
     await seedIfEmptyNeon(neonRepo)
-    await syncSpeciesOnBoot(neonRepo)
+    // অটো-সিঙ্ক এখনও চলে — কিন্তু প্রথম রেসপন্স পাঠানোর পরে (সিড বারেল ডাইনামিক ইম্পোর্ট,
+    // ঘটলে ইভেন্ট-লুপ কয়েক সেকেন্ড ব্লক হয় — তাই ব্যাকগ্রাউন্ডে দেরিতে)।
+    if (!bootSyncScheduled) {
+      bootSyncScheduled = true
+      setTimeout(() => void syncSpeciesOnBoot(neonRepo), 3000)
+    }
   },
 
   // ---------- species ----------
@@ -1287,6 +1295,7 @@ export const neonRepo: Repo = {
    * সাধারণ ক্ষেত্রে এর বদলে `syncSpecies()` ব্যবহার করুন।
    */
   async reseed() {
+    const { SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } = await import('@/data/seed')
     const sql = getSql()
     await sql`truncate species, posts, comments, likes, follows, news, jeno, observations, reports, saves, notifications restart identity`
     await sql`delete from audit_logs`
@@ -1311,12 +1320,12 @@ export const neonRepo: Repo = {
       const sql = getSql()
       const rows = asRows(await sql`select slug from species`)
       const before = rows.length
-      const { toAdd, toUpdate } = pendingSeedSpecies(
+      const { toAdd, toUpdate } = await pendingSeedSpecies(
         rows.map((r: any) => String(r.slug)),
         !!opts.overwrite,
       )
 
-      if (opts.dryRun) return makeSyncResult({ before, toAdd, toUpdate, dryRun: true })
+      if (opts.dryRun) return await makeSyncResult({ before, toAdd, toUpdate, dryRun: true })
 
       // ৮টি করে সমান্তরালে — ৬৬০টি রেকর্ডও কয়েক সেকেন্ডেই শেষ হয়
       const CHUNK = 8
@@ -1324,9 +1333,9 @@ export const neonRepo: Repo = {
       for (let i = 0; i < targets.length; i += CHUNK) {
         await Promise.all(targets.slice(i, i + CHUNK).map((s) => this.upsertSpecies(s)))
       }
-      return makeSyncResult({ before, toAdd, toUpdate })
+      return await makeSyncResult({ before, toAdd, toUpdate })
     } catch (e: any) {
-      return makeSyncResult({
+      return await makeSyncResult({
         before: 0,
         toAdd: [],
         toUpdate: [],

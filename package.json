@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
+    "prebuild": "node scripts/gen-species-fallbacks.cjs",
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "lint": "eslint .",
     "seed": "node --experimental-strip-types scripts/seed.mjs",
     "reset:admin": "node scripts/reset-admin.mjs",
+    "pretest": "node scripts/gen-species-fallbacks.cjs",
     "test": "npm run test:unit && npm run test:contract",
     "audit:images": "node scripts/audit-species-images.cjs",
     "test:unit": "vitest run",
