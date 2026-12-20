@@ -8,7 +8,7 @@ import type {
 import { normalizeCategoryName } from '@/lib/categories'
 import { buildCoverageRows } from '@/lib/coverage'
 import { iucnInfo, normalizeConservationBn } from '@/lib/utils'
-import { DEFAULT_SETTINGS, SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } from '@/data/seed'
+import { DEFAULT_SETTINGS } from '@/data/seed/site-defaults'
 import { verifySpeciesRecord } from '@/data/seed/verification'
 import type { Repo, SpeciesQuery, PostQuery, PostPage, SpeciesFacet } from './types'
 import { pendingSeedSpecies, makeSyncResult } from './seed-sync'
@@ -71,7 +71,8 @@ function emptyDb(): DB {
   }
 }
 
-function seedDb(): DB {
+async function seedDb(): Promise<DB> {
+  const { SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } = await import('@/data/seed')
   return {
     species: SPECIES.map((s) => ({ ...s, views: 0 })),
     posts: SEED_POSTS.map((p) => ({ ...p })),
@@ -147,18 +148,18 @@ function attachAuthors(db: DB, rows: Post[]): Post[] {
   })
 }
 
-function read(): DB {
+async function read(): Promise<DB> {
   if (globalAny.__pb_db) return globalAny.__pb_db
   let db: DB
   try {
     if (fs.existsSync(DATA_FILE)) {
       db = migrate(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) as DB)
     } else {
-      db = seedDb()
+      db = await seedDb()
       write(db)
     }
   } catch {
-    db = seedDb()
+    db = await seedDb()
   }
   globalAny.__pb_db = migrate(db)
   return globalAny.__pb_db
@@ -339,12 +340,12 @@ export const jsonRepo: Repo = {
   kind: 'json',
 
   async init() {
-    read()
+    await read()
   },
 
   // ---------- species ----------
   async listSpecies(q: SpeciesQuery): Promise<Species[]> {
-    const db = read()
+    const db = await read()
     let rows = db.species.filter((s) => speciesPasses(s, q))
     rows = [...rows].sort((a, b) => {
       if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1
@@ -356,12 +357,12 @@ export const jsonRepo: Repo = {
   },
 
   async countSpecies(q: SpeciesQuery): Promise<number> {
-    return read().species.filter((s) => speciesPasses(s, q)).length
+    return (await read()).species.filter((s) => speciesPasses(s, q)).length
   },
 
   async countSpeciesFacets(q: SpeciesQuery): Promise<SpeciesFacet[]> {
     const map = new Map<string, SpeciesFacet>()
-    for (const s of read().species) {
+    for (const s of (await read()).species) {
       if (!speciesPasses(s, q)) continue
       const dataStatus = s.dataStatus || 'partial'
       const key = `${s.type}|${s.conservation}|${dataStatus}`
@@ -373,11 +374,11 @@ export const jsonRepo: Repo = {
   },
 
   async getSpecies(slug) {
-    return read().species.find((s) => s.slug === slug) || null
+    return (await read()).species.find((s) => s.slug === slug) || null
   },
 
   async upsertSpecies(s) {
-    const db = read()
+    const db = await read()
     const i = db.species.findIndex((x) => x.slug === s.slug)
     const next: Species = { ...s, updatedAt: new Date().toISOString() }
     if (i >= 0) db.species[i] = { ...db.species[i], ...next }
@@ -387,7 +388,7 @@ export const jsonRepo: Repo = {
   },
 
   async setSpeciesMedia(slug, media) {
-    const db = read()
+    const db = await read()
     const i = db.species.findIndex((x) => x.slug === slug)
     if (i < 0) return null
     db.species[i] = { ...db.species[i], media: media || [], updatedAt: new Date().toISOString() }
@@ -396,13 +397,13 @@ export const jsonRepo: Repo = {
   },
 
   async deleteSpecies(slug) {
-    const db = read()
+    const db = await read()
     db.species = db.species.filter((s) => s.slug !== slug)
     write(db)
   },
 
   async bumpSpeciesViews(slug) {
-    const db = read()
+    const db = await read()
     const s = db.species.find((x) => x.slug === slug)
     if (s) {
       s.views = (s.views || 0) + 1
@@ -414,7 +415,7 @@ export const jsonRepo: Repo = {
   },
 
   async listCategories(type) {
-    const db = read()
+    const db = await read()
     const map = new Map<string, number>()
     db.species
       .filter((s) => !type || s.type === type)
@@ -427,7 +428,7 @@ export const jsonRepo: Repo = {
 
   // ---------- posts ----------
   async listPosts(q: PostQuery): Promise<PostPage> {
-    const db = read()
+    const db = await read()
     let rows = db.posts.filter((p) => postPasses(p, q))
     rows = sortPostsDesc(rows)
     const limit = q.limit ?? 12
@@ -442,24 +443,24 @@ export const jsonRepo: Repo = {
   },
 
   async countPosts(q: PostQuery): Promise<number> {
-    return read().posts.filter((p) => postPasses(p, q)).length
+    return (await read()).posts.filter((p) => postPasses(p, q)).length
   },
 
   async getPost(id) {
-    const db = read()
+    const db = await read()
     const p = db.posts.find((x) => x.id === id)
     return p ? attachAuthors(db, [p])[0] : null
   },
 
   async createPost(p) {
-    const db = read()
+    const db = await read()
     db.posts.push(p)
     write(db)
     return p
   },
 
   async updatePost(id, patch) {
-    const db = read()
+    const db = await read()
     const i = db.posts.findIndex((p) => p.id === id)
     if (i < 0) return null
     db.posts[i] = { ...db.posts[i], ...patch }
@@ -468,7 +469,7 @@ export const jsonRepo: Repo = {
   },
 
   async deletePost(id) {
-    const db = read()
+    const db = await read()
     db.posts = db.posts.filter((p) => p.id !== id)
     db.comments = db.comments.filter((c) => c.postId !== id)
     db.likes = db.likes.filter((l) => l.postId !== id)
@@ -476,7 +477,7 @@ export const jsonRepo: Repo = {
   },
 
   async toggleLike(postId, key) {
-    const db = read()
+    const db = await read()
     const i = db.likes.findIndex((l) => l.postId === postId && l.key === key)
     const post = db.posts.find((p) => p.id === postId)
     let liked = false
@@ -493,17 +494,17 @@ export const jsonRepo: Repo = {
   },
 
   async hasLiked(postId, key) {
-    return read().likes.some((l) => l.postId === postId && l.key === key)
+    return (await read()).likes.some((l) => l.postId === postId && l.key === key)
   },
 
   async listComments(postId) {
-    return read()
+    return (await read())
       .comments.filter((c) => c.postId === postId)
       .sort((a, b) => +new Date(a.createdAt) - +new Date(b.createdAt))
   },
 
   async addComment(c) {
-    const db = read()
+    const db = await read()
     db.comments.push(c)
     const post = db.posts.find((p) => p.id === c.postId)
     if (post) post.comments += 1
@@ -512,7 +513,7 @@ export const jsonRepo: Repo = {
   },
 
   async updateComment(id, patch) {
-    const db = read()
+    const db = await read()
     const c = db.comments.find((x) => x.id === id)
     if (!c) return null
     Object.assign(c, patch)
@@ -521,7 +522,7 @@ export const jsonRepo: Repo = {
   },
 
   async deleteComment(id) {
-    const db = read()
+    const db = await read()
     const c = db.comments.find((x) => x.id === id)
     db.comments = db.comments.filter((x) => x.id !== id)
     if (c) {
@@ -533,27 +534,27 @@ export const jsonRepo: Repo = {
 
   // ---------- users ----------
   async createUser(u) {
-    const db = read()
+    const db = await read()
     db.users.push(u)
     write(db)
     return u
   },
   async getUserByUsername(username) {
     const u = username.trim().toLowerCase()
-    return read().users.find((x) => x.username.toLowerCase() === u) || null
+    return (await read()).users.find((x) => x.username.toLowerCase() === u) || null
   },
   async getUserById(id) {
-    return read().users.find((x) => x.id === id) || null
+    return (await read()).users.find((x) => x.id === id) || null
   },
   async getUserByEmail(email) {
     const e = email.trim().toLowerCase()
-    return read().users.find((x) => (x.email || '').toLowerCase() === e) || null
+    return (await read()).users.find((x) => (x.email || '').toLowerCase() === e) || null
   },
   async listUsers() {
-    return [...read().users].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
+    return [...(await read()).users].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
   },
   async updateUser(id, patch) {
-    const db = read()
+    const db = await read()
     const i = db.users.findIndex((u) => u.id === id)
     if (i < 0) return null
     db.users[i] = { ...db.users[i], ...patch }
@@ -561,7 +562,7 @@ export const jsonRepo: Repo = {
     return db.users[i]
   },
   async deleteUser(id) {
-    const db = read()
+    const db = await read()
     db.users = db.users.filter((u) => u.id !== id)
     db.follows = db.follows.filter((f) => f.userId !== id)
     db.passwordResets = (db.passwordResets || []).filter((r) => r.userId !== id)
@@ -570,16 +571,16 @@ export const jsonRepo: Repo = {
 
   // ---------- password reset ----------
   async createPasswordReset(r) {
-    const db = read()
+    const db = await read()
     db.passwordResets ||= []
     db.passwordResets.push(r)
     write(db)
   },
   async getPasswordResetByHash(tokenHash) {
-    return (read().passwordResets || []).find((r) => r.tokenHash === tokenHash) || null
+    return ((await read()).passwordResets || []).find((r) => r.tokenHash === tokenHash) || null
   },
   async consumePasswordReset(id) {
-    const db = read()
+    const db = await read()
     const r = (db.passwordResets || []).find((x) => x.id === id)
     if (!r || r.usedAt) return false
     r.usedAt = new Date().toISOString()
@@ -587,14 +588,14 @@ export const jsonRepo: Repo = {
     return true
   },
   async deletePasswordResetsForUser(userId) {
-    const db = read()
+    const db = await read()
     db.passwordResets = (db.passwordResets || []).filter((r) => r.userId !== userId)
     write(db)
   },
 
   // ---------- follows ----------
   async toggleFollow(followerKey, userId) {
-    const db = read()
+    const db = await read()
     const i = db.follows.findIndex((f) => f.followerKey === followerKey && f.userId === userId)
     let following = false
     if (i >= 0) db.follows.splice(i, 1)
@@ -611,17 +612,17 @@ export const jsonRepo: Repo = {
     return following
   },
   async isFollowing(followerKey, userId) {
-    return read().follows.some((f) => f.followerKey === followerKey && f.userId === userId)
+    return (await read()).follows.some((f) => f.followerKey === followerKey && f.userId === userId)
   },
   async followingIds(followerKey) {
-    return read()
+    return (await read())
       .follows.filter((f) => f.followerKey === followerKey)
       .map((f) => f.userId)
   },
 
   // ---------- news ----------
   async listNews(opts) {
-    let rows = [...read().news].sort((a, b) => {
+    let rows = [...(await read()).news].sort((a, b) => {
       if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1
       return +new Date(b.createdAt) - +new Date(a.createdAt)
     })
@@ -630,10 +631,10 @@ export const jsonRepo: Repo = {
     return rows
   },
   async getNews(slug) {
-    return read().news.find((n) => n.slug === slug) || null
+    return (await read()).news.find((n) => n.slug === slug) || null
   },
   async upsertNews(n) {
-    const db = read()
+    const db = await read()
     const i = db.news.findIndex((x) => x.slug === n.slug)
     if (i >= 0) db.news[i] = { ...db.news[i], ...n }
     else db.news.push(n)
@@ -641,23 +642,23 @@ export const jsonRepo: Repo = {
     return n
   },
   async deleteNews(id) {
-    const db = read()
+    const db = await read()
     db.news = db.news.filter((n) => n.id !== id)
     write(db)
   },
 
   // ---------- jeno ----------
   async listJeno() {
-    return [...read().jeno].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
+    return [...(await read()).jeno].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
   },
   async createJeno(j) {
-    const db = read()
+    const db = await read()
     db.jeno.push(j)
     write(db)
     return j
   },
   async updateJeno(id, patch) {
-    const db = read()
+    const db = await read()
     const i = db.jeno.findIndex((j) => j.id === id)
     if (i < 0) return null
     db.jeno[i] = { ...db.jeno[i], ...patch }
@@ -665,25 +666,25 @@ export const jsonRepo: Repo = {
     return db.jeno[i]
   },
   async deleteJeno(id) {
-    const db = read()
+    const db = await read()
     db.jeno = db.jeno.filter((j) => j.id !== id)
     write(db)
   },
 
   // ---------- settings ----------
   async getSettings() {
-    return { ...DEFAULT_SETTINGS, ...read().settings }
+    return { ...DEFAULT_SETTINGS, ...(await read()).settings }
   },
   async saveSettings(s) {
-    const db = read()
+    const db = await read()
     db.settings = s
     write(db)
   },
   async getSecret(name) {
-    return read().secrets?.[name] || ''
+    return (await read()).secrets?.[name] || ''
   },
   async setSecret(name, value) {
-    const db = read()
+    const db = await read()
     db.secrets = db.secrets || {}
     if (value) db.secrets[name] = value
     else delete db.secrets[name]
@@ -693,12 +694,12 @@ export const jsonRepo: Repo = {
   // ---------- coverage ----------
   async coverage(): Promise<CoverageRow[]> {
     // ছাতা-ক্যাটাগরি (প্রাণীজগৎ) আলাদা রো-তে থাকে, কিন্তু মোটে গোনা হয় না — lib/coverage.ts দেখুন
-    return buildCoverageRows(read().species)
+    return buildCoverageRows((await read()).species)
   },
 
   // ---------- save ----------
   async toggleSave(item) {
-    const db = read()
+    const db = await read()
     const i = db.saves.findIndex((x) => x.userKey === item.userKey && x.targetType === item.targetType && x.targetId === item.targetId)
     if (i >= 0) {
       db.saves.splice(i, 1)
@@ -710,21 +711,21 @@ export const jsonRepo: Repo = {
     return true
   },
   async listSaves(userKey) {
-    return read().saves.filter((s) => s.userKey === userKey).sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
+    return (await read()).saves.filter((s) => s.userKey === userKey).sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
   },
 
   // ---------- report ----------
   async createReport(r) {
-    const db = read()
+    const db = await read()
     db.reports.push(r)
     write(db)
     return r
   },
   async listReports() {
-    return [...read().reports].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
+    return [...(await read()).reports].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
   },
   async updateReport(id, patch) {
-    const db = read()
+    const db = await read()
     const i = db.reports.findIndex((r) => r.id === id)
     if (i < 0) return null
     db.reports[i] = { ...db.reports[i], ...patch }
@@ -734,13 +735,13 @@ export const jsonRepo: Repo = {
 
   // ---------- observation ----------
   async createObservation(o) {
-    const db = read()
+    const db = await read()
     db.observations.push(o)
     write(db)
     return o
   },
   async listObservations(opts = {}) {
-    let rows = [...read().observations]
+    let rows = [...(await read()).observations]
     if (opts.status && opts.status !== 'all') rows = rows.filter((o) => o.status === opts.status)
     if (opts.userKey) rows = rows.filter((o) => o.authorKey === opts.userKey)
     if (opts.speciesSlug) rows = rows.filter((o) => o.speciesSlug === opts.speciesSlug)
@@ -748,7 +749,7 @@ export const jsonRepo: Repo = {
     return opts.limit ? rows.slice(0, opts.limit) : rows
   },
   async updateObservation(id, patch) {
-    const db = read()
+    const db = await read()
     const i = db.observations.findIndex((o) => o.id === id)
     if (i < 0) return null
     db.observations[i] = { ...db.observations[i], ...patch }
@@ -758,16 +759,16 @@ export const jsonRepo: Repo = {
 
   // ---------- notification ----------
   async addNotification(n) {
-    const db = read()
+    const db = await read()
     db.notifications.push(n)
     write(db)
     return n
   },
   async listNotifications(userKey) {
-    return read().notifications.filter((n) => n.userKey === userKey).sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, 50)
+    return (await read()).notifications.filter((n) => n.userKey === userKey).sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, 50)
   },
   async markNotificationsRead(userKey) {
-    const db = read()
+    const db = await read()
     db.notifications.forEach((n) => {
       if (n.userKey === userKey) n.read = true
     })
@@ -776,25 +777,25 @@ export const jsonRepo: Repo = {
 
   // ---------- AI questions ----------
   async createAiQuestion(q) {
-    const db = read()
+    const db = await read()
     db.aiQuestions.push(q)
     write(db)
     return q
   },
   async listAiQuestions(opts = {}) {
-    let rows = [...read().aiQuestions]
+    let rows = [...(await read()).aiQuestions]
     if (opts.status && opts.status !== 'all') rows = rows.filter((q) => q.status === opts.status)
     if (opts.userKey) rows = rows.filter((q) => q.userKey === opts.userKey)
     return rows.sort((a, b) => +new Date(a.createdAt) - +new Date(b.createdAt))
   },
   async getAiQuestion(id) {
-    return read().aiQuestions.find((q) => q.id === id) || null
+    return (await read()).aiQuestions.find((q) => q.id === id) || null
   },
   async getAiQuestionByCode(code) {
-    return read().aiQuestions.find((q) => q.trackCode === code) || null
+    return (await read()).aiQuestions.find((q) => q.trackCode === code) || null
   },
   async updateAiQuestion(id, patch) {
-    const db = read()
+    const db = await read()
     const i = db.aiQuestions.findIndex((q) => q.id === id)
     if (i < 0) return null
     db.aiQuestions[i] = { ...db.aiQuestions[i], ...patch }
@@ -817,18 +818,18 @@ export const jsonRepo: Repo = {
 
   // ---------- audit ----------
   async addAudit(log) {
-    const db = read()
+    const db = await read()
     db.auditLogs.push(log)
     if (db.auditLogs.length > 500) db.auditLogs = db.auditLogs.slice(-500)
     write(db)
   },
   async listAudit(limit = 100) {
-    return [...read().auditLogs].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, limit)
+    return [...(await read()).auditLogs].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, limit)
   },
 
   // ---------- block ----------
   async toggleBlock(blockerKey, userId) {
-    const db = read()
+    const db = await read()
     const i = db.blocks.findIndex((b) => b.blockerKey === blockerKey && b.userId === userId)
     if (i >= 0) {
       db.blocks.splice(i, 1)
@@ -840,12 +841,12 @@ export const jsonRepo: Repo = {
     return true
   },
   async blockedIds(blockerKey) {
-    return read().blocks.filter((b) => b.blockerKey === blockerKey).map((b) => b.userId)
+    return (await read()).blocks.filter((b) => b.blockerKey === blockerKey).map((b) => b.userId)
   },
 
   // ---------- stats / search ----------
   async stats(): Promise<Stats> {
-    const db = read()
+    const db = await read()
     return {
       species: db.species.length,
       birds: db.species.filter((s) => s.category === 'পাখি').length,
@@ -869,7 +870,7 @@ export const jsonRepo: Repo = {
   },
 
   async search(q) {
-    const db = read()
+    const db = await read()
     const needle = q.trim().toLowerCase()
     if (!needle) return { species: [], posts: [], news: [] }
     const species = db.species.filter((s) => matchesSpecies(s, needle)).slice(0, 12)
@@ -887,7 +888,7 @@ export const jsonRepo: Repo = {
   },
 
   async reseed() {
-    write(seedDb())
+    write(await seedDb())
   },
 
   /**
@@ -896,14 +897,14 @@ export const jsonRepo: Repo = {
    * (`overwrite: true` দিলে কেবল রিফ্রেশ হয়)।
    */
   async syncSpecies(opts: SpeciesSyncOptions = {}) {
-    const db = read()
+    const db = await read()
     const before = db.species.length
-    const { toAdd, toUpdate } = pendingSeedSpecies(
+    const { toAdd, toUpdate } = await pendingSeedSpecies(
       db.species.map((s) => s.slug),
       !!opts.overwrite,
     )
 
-    if (opts.dryRun) return makeSyncResult({ before, toAdd, toUpdate, dryRun: true })
+    if (opts.dryRun) return await makeSyncResult({ before, toAdd, toUpdate, dryRun: true })
 
     try {
       for (const s of toAdd) db.species.push({ ...s, views: 0 })
@@ -914,9 +915,9 @@ export const jsonRepo: Repo = {
         db.species[i] = { ...db.species[i], ...s, views }
       }
       write(db)
-      return makeSyncResult({ before, toAdd, toUpdate })
+      return await makeSyncResult({ before, toAdd, toUpdate })
     } catch (e: any) {
-      return makeSyncResult({ before, toAdd, toUpdate, error: e?.message || 'সিঙ্ক ব্যর্থ' })
+      return await makeSyncResult({ before, toAdd, toUpdate, error: e?.message || 'সিঙ্ক ব্যর্থ' })
     }
   },
 }

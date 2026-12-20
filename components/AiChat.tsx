@@ -7,6 +7,23 @@ import type { SiteSettings } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { MAX_AI_HISTORY, MAX_AI_MESSAGE, MAX_AI_TURN } from '@/lib/ai/limits'
 
+/**
+ * API রেসপন্স পড়ে JSON হিসেবে ফেরত দেয়। সার্ভার/প্ল্যাটফর্ম-স্তরের ত্রুটির কাঁচা
+ * টেক্সট (যেমন "An error o…") JSON.parse-এর SyntaxError তৈরি করে যা ইউজারকে
+ * কাঁচা এরর দেখাত — এখানে সেটি বাংলা বার্তায় রূপান্তর হয়।
+ */
+type JsonLike = Awaited<ReturnType<Response['json']>>
+async function readJson(res: Response): Promise<JsonLike> {
+  const text = await res.text().catch(() => '')
+  try {
+    const parsed = JSON.parse(text)
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch {
+    if (!res.ok) throw new Error(`সার্ভার সমস্যা হয়েছে (HTTP ${res.status})। কিছুক্ষণ পর আবার চেষ্টা করুন।`)
+    throw new Error('সার্ভার থেকে অপ্রত্যাশিত উত্তর এসেছে। কিছুক্ষণ পর আবার চেষ্টা করুন।')
+  }
+}
+
 type Msg = {
   id: string
   role: 'ai' | 'user'
@@ -168,7 +185,7 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
         const fd = new FormData()
         fd.append('file', image)
         const res = await fetch('/api/upload', { method: 'POST', body: fd })
-        const data = await res.json()
+        const data = await readJson(res)
         if (!res.ok || typeof data?.url !== 'string' || !data.url) throw new Error('upload failed')
         uploadedImage = data.url
         setMessages((m) => m.map((x) => (x.id === userMsg.id ? { ...x, image: data.url } : x)))
@@ -189,7 +206,7 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ message, palette, history }),
       })
-      const data = await res.json()
+      const data = await readJson(res)
       if (!res.ok) throw new Error(data.error || 'এখন উত্তর দেওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।')
       const previous = [...history].reverse().find((h) => h.role === 'user')?.content
       const question = message || (image ? 'এই ছবির প্রাণী বা উদ্ভিদটি চিনতে পারছি না' : '')
@@ -237,7 +254,7 @@ export default function AiChat({ settings }: { settings: SiteSettings }) {
           missingInfo: (msg.missingInfo || 'তথ্যভাণ্ডারে যথেষ্ট প্রসঙ্গ পাওয়া যায়নি').slice(0, 1500),
         }),
       })
-      const data = await res.json()
+      const data = await readJson(res)
       if (!res.ok || !data?.trackCode) throw new Error(data.error || 'প্রশ্ন পাঠানো যায়নি। আবার চেষ্টা করুন।')
       if (data.trackCode) {
         setMessages((m) => m.map((x) => (x.id === msgId ? { ...x, escalated: data.trackCode } : x)))

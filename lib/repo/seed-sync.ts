@@ -1,5 +1,4 @@
 import type { Species } from '@/lib/types'
-import { SPECIES } from '@/data/seed'
 
 /**
  * সিড (কোড) ↔ ডেটাবেজ সিঙ্ক — কেন দরকার?
@@ -47,14 +46,23 @@ export type SpeciesSyncResult = {
 }
 
 /** সিডের অনন্য স্লাগ-সংখ্যা (একই স্লাগ দুবার থাকলে একবার ধরা হয়) */
-export const SEED_SLUGS: string[] = Array.from(new Set(SPECIES.map((s) => s.slug)))
-export const SEED_SPECIES_COUNT = SEED_SLUGS.length
+/** সিড ডাইনামিক ইম্পোর্ট — স্থির ইম্পোর্ট করলে প্রতিটি রুটের বান্ডেলে পুরো ৬০ এমবি সিড ঢুকে যেত (কোল্ড-স্টার্ট ~১৯ সে.) */
+async function seedSpecies(): Promise<Species[]> {
+  const { SPECIES } = await import('@/data/seed')
+  return SPECIES
+}
+
+/** সিডের অনন্য স্লাগ-সংখ্যা */
+export async function seedSpeciesCount(): Promise<number> {
+  return new Set((await seedSpecies()).map((s) => s.slug)).size
+}
 
 /** সিডের যে রেকর্ডগুলো ডেটাবেজে নেই (এবং চাইলে যেগুলো রিফ্রেশ হবে) */
-export function pendingSeedSpecies(
+export async function pendingSeedSpecies(
   existingSlugs: Iterable<string>,
   overwrite = false,
-): { toAdd: Species[]; toUpdate: Species[] } {
+): Promise<{ toAdd: Species[]; toUpdate: Species[] }> {
+  const SPECIES = await seedSpecies()
   const have = new Set(existingSlugs)
   const toAdd: Species[] = []
   const toUpdate: Species[] = []
@@ -68,18 +76,18 @@ export function pendingSeedSpecies(
   return { toAdd, toUpdate }
 }
 
-export function makeSyncResult(params: {
+export async function makeSyncResult(params: {
   before: number
   toAdd: Species[]
   toUpdate: Species[]
   dryRun?: boolean
   error?: string
-}): SpeciesSyncResult {
+}): Promise<SpeciesSyncResult> {
   const { before, toAdd, toUpdate, dryRun = false, error } = params
   const added = toAdd.map((s) => s.slug)
   const updated = toUpdate.map((s) => s.slug)
   return {
-    seedCount: SEED_SPECIES_COUNT,
+    seedCount: await seedSpeciesCount(),
     before,
     after: before + added.length,
     added,

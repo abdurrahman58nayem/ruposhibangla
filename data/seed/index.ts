@@ -1,4 +1,4 @@
-import type { Species, SpeciesSeed, News, Post, UserRecord, SiteSettings, GroupId } from '@/lib/types'
+import type { Species, SpeciesSeed, News, Post, UserRecord, GroupId } from '@/lib/types'
 import { normalizeCategoryName } from '@/lib/categories'
 import { verifySpeciesRecord } from './verification'
 import { BIRDS } from './birds'
@@ -326,27 +326,7 @@ export const SPECIES_STATS = {
   details: DETAILS_COUNT,
 }
 
-export const DEFAULT_SETTINGS: SiteSettings = {
-  siteName: 'রূপসী বাংলা',
-  siteNameEn: 'Ruposhi Bangla',
-  tagline: 'বাংলাদেশের প্রকৃতি ও জীববৈচিত্র্যের ডিজিটাল মিলনমেলা',
-  logoUrl: '/brand/logo-mark.png',
-  headerNotice: 'বাংলাদেশের প্রাণী ও উদ্ভিদের তথ্য জানুন, ছবি শেয়ার করুন — সব এক জায়গায়।',
-  headerNoticeActive: true,
-  about:
-    'রূপসী বাংলা বাংলাদেশের প্রাণী, পাখি, উদ্ভিদ, গ্রাম-প্রকৃতি ও মানুষের এক জীবন্ত ডিজিটাল আর্কাইভ। এখানে দেশের জীববৈচিত্র্য সম্পর্কে তথ্য পাবেন, নিজের তোলা ছবি-ভিডিও শেয়ার করতে পারবেন এবং দেশ ও প্রকৃতি নিয়ে কাজ করা মানুষদের সাথে যুক্ত হতে পারবেন।',
-  socials: [
-    { label: 'Facebook', url: 'https://facebook.com/', icon: 'facebook' },
-    { label: 'YouTube', url: 'https://youtube.com/', icon: 'youtube' },
-    { label: 'X', url: 'https://x.com/', icon: 'x' },
-    { label: 'Instagram', url: 'https://instagram.com/', icon: 'instagram' },
-  ],
-  contactEmail: 'hello@ruposhibangla.org',
-  aiName: 'রূপসী সহচর',
-  aiIntro:
-    'আমি এই সাইটের নিজস্ব সহচর। বাংলাদেশের প্রাণী, পাখি, উদ্ভিদ, গ্রামবাংলা ও প্রকৃতি-সংরক্ষণ — যেকোনো বিষয়ে জিজ্ঞেস করুন।',
-  footerNote: 'রূপসী বাংলা — বাংলাদেশের প্রকৃতি ও জীববৈচিত্র্যের জন্য একটি উন্মুক্ত উদ্যোগ।',
-}
+export { DEFAULT_SETTINGS } from './site-defaults'
 
 /** মূল চ্যানেল — রূপসী বাংলা (ব্লু-টিক যাচাইকৃত, আমাদের নিজস্ব চ্যানেল) */
 export const CHANNEL_USER = {
