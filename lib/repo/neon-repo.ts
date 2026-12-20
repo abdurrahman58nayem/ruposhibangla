@@ -451,16 +451,20 @@ export const neonRepo: Repo = {
     let t = Date.now()
     await sql`select 1`
     stepTimings.init.select1Ms = Date.now() - t
-    t = Date.now()
-    await seedIfEmptyNeon(neonRepo)
-    stepTimings.init.seedCheckMs = Date.now() - t
-    // অটো-সিঙ্ক এখনও চলে — কিন্তু প্রথম রেসপন্স ও সাব-রিসোর্স লোড শেষ হওয়ার পরে।
-    // সিড ইম্পোর্ট এখন প্রি-বিল্ড `.br` থেকে (≈০.৭ সে. ব্লক), তবু ১০ সেকেন্ড দেরিতে —
-    // প্রথম পেইন্টে কোনো হিচকিই না পড়ুক।
+    // গুরুত্বপূর্ণ সিদ্ধান্ত (খালি-ডাব সিড-চেক, count(*) ≈ ৫৪ সে. কোল্ড-ওয়েকে)
+    // এবং অটো-সিঙ্ক — সবই ১০ সেকেন্ড টাইমারে, যাতে প্রথম রেসপন্স/পেইন্টের
+    // পাথে কোনো ভারী কোয়েরি না আসে। প্রথম কলে কেবল সংযোগ-যাচাই চলে।
     if (!bootSyncScheduled) {
       bootSyncScheduled = true
       bootSyncStatus = { scheduled: true, delayMs: 10000 }
-      setTimeout(() => void syncSpeciesOnBoot(neonRepo), 10000)
+      setTimeout(() => {
+        void (async () => {
+          const t2 = Date.now()
+          await seedIfEmptyNeon(neonRepo)
+          stepTimings.init.seedCheckMs = Date.now() - t2
+          await syncSpeciesOnBoot(neonRepo)
+        })()
+      }, 10000)
     }
   },
 
