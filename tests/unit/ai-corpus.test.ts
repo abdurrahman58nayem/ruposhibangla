@@ -48,8 +48,13 @@ describe('corpus cache isolation and concurrency', () => {
   it('loads subsequent pages instead of silently truncating the catalogue', async () => {
     const repo = fakeRepo(async () => [])
     const fullPage = Array.from({ length: 1000 }, (_, i) => fixtureSpecies({ slug: `item-${i}` }))
-    vi.mocked(repo.listSpecies).mockResolvedValueOnce(fullPage).mockResolvedValueOnce([fixtureSpecies({ slug: 'last' })])
+    // প্রথম পৃষ্ঠা ধারাবাহিক, তারপর বাকি ৯টি পৃষ্ঠা একসাথে (সমান্তরাল ওয়েভ)।
+    vi.mocked(repo.listSpecies).mockImplementation(async (q: any) => {
+      if (!q.offset) return fullPage
+      if (q.offset === 1000) return [fixtureSpecies({ slug: 'last' })]
+      return []
+    })
     expect((await getCorpus(repo)).species).toHaveLength(1001)
-    expect(repo.listSpecies).toHaveBeenLastCalledWith({ fields: 'full', limit: 1000, offset: 1000 })
+    expect(repo.listSpecies).toHaveBeenCalledWith({ fields: 'full', limit: 1000, offset: 1000 })
   })
 })
