@@ -54,6 +54,12 @@ const DATA_FILE = path.join(DATA_DIR, 'db.json')
  */
 const GENERATED_FILE = path.join(process.cwd(), 'data/generated/db.json.br')
 
+/** সর্বশেষ কোল্ড-লোড কোন পাথ থেকে হয়েছে — /api/health ডায়াগনস্টিকে দেখায় */
+let dbSource = 'unset'
+export function getDbSource(): string {
+  return dbSource
+}
+
 const globalAny = globalThis as unknown as { __pb_db?: DB }
 
 function emptyDb(): DB {
@@ -161,18 +167,30 @@ async function read(): Promise<DB> {
   let db: DB
   try {
     if (fs.existsSync(DATA_FILE)) {
+      dbSource = 'data'
       db = migrate(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) as DB)
     } else if (fs.existsSync(GENERATED_FILE)) {
       // প্রি-বিল্ড আর্টিফ্যাক্ট — সিড বারেল ইম্পোর্ট ছাড়াই পূর্ণ ডাটাবেজ (~১ সে.)।
       // ইচ্ছাকৃতভাবে write() করা হয় না: সার্ভারলেসে ফাইলসিস্টেম রিড-অনলি (ব্যর্থ হয়),
       // আর স্থানীয়ে প্রথম যেকোনো মিউটেশনই .data তৈরি করে — প্রতি কোল্ড-স্টার্টে
       // ৪০ এমবি পুনরায় লেখার দরকার নেই।
+      dbSource = 'generated-br'
       db = JSON.parse(brotliDecompressSync(fs.readFileSync(GENERATED_FILE)).toString('utf8')) as DB
     } else {
-      db = await seedDb()
-      write(db)
+      try {
+        // বান্ডেলে এমবেড করা কপি (data/seed/db-embedded.gen.ts) — fs-ট্রেস না
+        // পৌঁছালেও webpack কোড হিসেবে এনে দেয়, তাই সার্ভারলেসেও নিরাপদ।
+        const { DB_B64 } = await import('@/data/seed/db-embedded.gen')
+        dbSource = 'embedded'
+        db = JSON.parse(brotliDecompressSync(Buffer.from(DB_B64, 'base64')).toString('utf8')) as DB
+      } catch {
+        dbSource = 'seed'
+        db = await seedDb()
+        write(db)
+      }
     }
   } catch {
+    dbSource = 'seed'
     db = await seedDb()
   }
   globalAny.__pb_db = migrate(db)
