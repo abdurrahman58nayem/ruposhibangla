@@ -2,7 +2,7 @@ import { getRepo } from '@/lib/repo'
 import { buildFeedPage } from '@/lib/feed'
 
 /**
- * হোমপেজের ৬টি কোয়েরির স্ন্যাপশট — ৬০ সেকেন্ড TTL। উষ্ণ ইনস্ট্যান্সে
+ * হোমপেজের ৬টি কোয়েরির স্ন্যাপশট — ৫ মিনিট TTL (ক্রন প্রতি ৫ মিনিটে রিফ্রেশ করে)। উষ্ণ ইনস্ট্যান্সে
  * প্রতি রেন্ডারে ডাটাবেজ ছোঁয় না (TTFB কমে); `/api/health?probe=home`
  * একই পাথ মাপে ফলে প্রোব ক্যাশকেই আসল হোমপেজের মতো উষ্ণ করে।
  */
@@ -20,7 +20,7 @@ async function buildHomeData(repo: ReturnType<typeof getRepo>) {
 export type HomeData = Awaited<ReturnType<typeof buildHomeData>>
 
 let homeSnap: { t: number; data: HomeData } | null = null
-const HOME_TTL_MS = 60_000
+const HOME_TTL_MS = 300_000
 
 /** হোমপেজের ডেটা (ক্যাশ-হিট হলে কোয়েরি ছাড়াই) */
 export async function getHomeData(): Promise<HomeData> {
