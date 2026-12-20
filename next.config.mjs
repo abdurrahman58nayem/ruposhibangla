@@ -4,6 +4,11 @@ import { imageRemoteHosts } from './lib/image-hosts.mjs'
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // সার্ভার-সাইড বান্ডেলে প্রি-বিল্ড ডাটাবেজ আর্টিফ্যাক্ট অন্তর্ভুক্ত থাকে —
+  // কোল্ড-স্টার্টে read() এটি পড়ে (fs-পাথ স্থির না হওয়ায় ট্রেসিং নিজে ধরতে পারে না)।
+  outputFileTracingIncludes: {
+    '/**': ['./data/generated/**'],
+  },
   // Preview / dev on proxied hosts (e2b.app, vercel preview etc.)
   allowedDevOrigins: ['*.e2b.app', '*.vercel.app', '*.localhost'],
   images: {

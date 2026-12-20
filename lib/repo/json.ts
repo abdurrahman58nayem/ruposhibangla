@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import { resolveSpeciesImage, resolveSpeciesMedia } from '@/lib/species-image'
 import path from 'node:path'
+import { brotliDecompressSync } from 'node:zlib'
 import type {
   Species, Post, Comment, UserRecord, News, Jeno, SiteSettings, Stats,
   AiQuestion, Notification, SavedItem, Report, Observation, AuditLog, CoverageRow, PasswordReset,
@@ -46,6 +47,12 @@ function groupMatches(s: Species, group?: string): boolean {
 
 const DATA_DIR = path.join(process.cwd(), '.data')
 const DATA_FILE = path.join(DATA_DIR, 'db.json')
+/**
+ * প্রি-বিল্ডে তৈরি করা ডাটাবেজ (`scripts/gen-db.cjs`) — কোল্ড-স্টার্টে
+ * ৬০ এমবি সিড বারেল ইম্পোর্ট না করে সরাসরি ব্রটলি-ডিকম্প্রেস করে পড়া হয়।
+ * ফাইলটি বান্ডেলে অন্তর্ভুক্ত থাকে (next.config outputFileTracingIncludes)।
+ */
+const GENERATED_FILE = path.join(process.cwd(), 'data/generated/db.json.br')
 
 const globalAny = globalThis as unknown as { __pb_db?: DB }
 
@@ -71,7 +78,8 @@ function emptyDb(): DB {
   }
 }
 
-async function seedDb(): Promise<DB> {
+/** সিড থেকে সম্পূর্ণ ডাটাবেজ তৈরি — gen-db.cjs এটি প্রি-বিল্ড আর্টিফ্যাক্ট হিসেবেও ব্যবহার করে */
+export async function seedDb(): Promise<DB> {
   const { SPECIES, SEED_POSTS, SEED_USERS, SEED_NEWS } = await import('@/data/seed')
   return {
     species: SPECIES.map((s) => ({ ...s, views: 0 })),
@@ -154,6 +162,12 @@ async function read(): Promise<DB> {
   try {
     if (fs.existsSync(DATA_FILE)) {
       db = migrate(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) as DB)
+    } else if (fs.existsSync(GENERATED_FILE)) {
+      // প্রি-বিল্ড আর্টিফ্যাক্ট — সিড বারেল ইম্পোর্ট ছাড়াই পূর্ণ ডাটাবেজ (~১ সে.)।
+      // ইচ্ছাকৃতভাবে write() করা হয় না: সার্ভারলেসে ফাইলসিস্টেম রিড-অনলি (ব্যর্থ হয়),
+      // আর স্থানীয়ে প্রথম যেকোনো মিউটেশনই .data তৈরি করে — প্রতি কোল্ড-স্টার্টে
+      // ৪০ এমবি পুনরায় লেখার দরকার নেই।
+      db = JSON.parse(brotliDecompressSync(fs.readFileSync(GENERATED_FILE)).toString('utf8')) as DB
     } else {
       db = await seedDb()
       write(db)

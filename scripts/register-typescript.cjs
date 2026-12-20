@@ -10,6 +10,13 @@ Module._resolveFilename = function (id, ...args) {
 }
 require.extensions['.ts'] = (module, filename) => {
   module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      // Next.js-এর tsconfig-এর মতোই — `import path from 'node:path'`-এর মতো
+      // ডিফল্ট-ইম্পোর্ট সাপোর্ট ছাড়া json.ts-এর মতো মডিউল লোড হয় না।
+      esModuleInterop: true,
+      allowSyntheticDefaultImports: true,
+    },
   }).outputText, filename)
 }

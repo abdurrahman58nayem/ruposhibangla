@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
-    "prebuild": "node scripts/gen-species-fallbacks.cjs",
+    "prebuild": "node scripts/gen-species-fallbacks.cjs && node scripts/gen-db.cjs",
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "lint": "eslint .",
