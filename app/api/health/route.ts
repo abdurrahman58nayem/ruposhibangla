@@ -36,12 +36,18 @@ export async function GET(req: Request) {
     const url = new URL(req.url)
     let home: { ms: number; cache: ReturnType<typeof homeCacheInfo>; queries: Record<string, number> } | null = null
     // ?probe=corpus — AI কর্পাস বিল্ডের সময় (504-ফিক্সের লাইভ যাচাই)
-    let corpus: { ms: number; docs: number; species: number } | null = null
+    let corpus: { ms: number; docs: number; species: number; source?: string; buildMs?: number } | null = null
     if (url.searchParams.get('probe') === 'corpus') {
       const c0 = Date.now()
       const { getCorpus } = await import('@/lib/ai/corpus')
       const built = await getCorpus(getRepo())
-      corpus = { ms: Date.now() - c0, docs: built.docs.length, species: built.species.length }
+      corpus = {
+        ms: Date.now() - c0,
+        docs: built.docs.length,
+        species: built.species.length,
+        source: built.source,
+        buildMs: built.buildMs,
+      }
     }
     if (url.searchParams.get('probe') === 'home') {
       const h0 = Date.now()
