@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import PortalCategoryGrid from '@/components/PortalCategoryGrid'
 import { ArrowRight, Sparkles, Camera, Bird, Leaf, Map as MapIcon, Quote, Newspaper } from 'lucide-react'
@@ -42,6 +43,8 @@ const ICONIC_FEATURED_SLUGS = [
   'shundori',
   'shapla',
 ]
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default async function HomePage() {
   const [settings, stats, allFeatured, news, feed, poetSpecies] = await getHomeData()

@@ -10,6 +10,7 @@ import SpeciesCard from './SpeciesCard'
 import { getRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
 import { iucnInfo, extraConservationNote, toBn, bnDate } from '@/lib/utils'
+import { siteUrl } from '@/lib/site-url'
 import { speciesPath, typeLabel, isCetaceanOrMarine, isBatSpecies } from '@/lib/categories'
 import SpeciesActions from '@/components/SpeciesActions'
 import SpeciesSections from '@/components/SpeciesSections'
@@ -141,16 +142,29 @@ export default async function SpeciesDetail({ slug, type }: { slug: string; type
   const gallery = galleryItems.slice(0, 12)
 
   const allImages = gallery.map((g) => g.src)
-  const jsonLd = {
+  const pageUrl = `${siteUrl()}${speciesPath(s)}`
+  const absUrl = (u: string) => (u.startsWith('/') ? siteUrl() + u : u)
+  const entityLd = {
     '@context': 'https://schema.org',
-    '@type': type === 'prani' ? 'Animal' : 'Plant',
+    '@type': type === 'prani' ? 'Animal' : type === 'udbhid' ? 'Plant' : type === 'sthan' ? 'Place' : 'Article',
     name: s.nameBn,
     alternateName: [s.nameEn, ...(s.otherNames || [])].filter(Boolean),
-    scientificName: s.scientificName,
+    ...(type === 'prani' || type === 'udbhid' ? { scientificName: s.scientificName } : {}),
     description: s.summary,
-    image: allImages.length > 1 ? allImages : allImages[0] || undefined,
-    url: `/${type}/${s.slug}`,
+    image: allImages.length > 1 ? allImages.map(absUrl) : allImages[0] ? absUrl(allImages[0]) : undefined,
+    url: pageUrl,
+    inLanguage: 'bn',
   }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'হোম', item: `${siteUrl()}/` },
+      { '@type': 'ListItem', position: 2, name: typeLabel(type), item: `${siteUrl()}${base}` },
+      { '@type': 'ListItem', position: 3, name: s.nameBn, item: pageUrl },
+    ],
+  }
+  const jsonLd = [entityLd, breadcrumbLd]
 
   return (
     <article className="pb-10">

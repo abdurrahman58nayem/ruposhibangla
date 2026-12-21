@@ -7,6 +7,7 @@ import { Leaf, Users, Sparkles, Camera } from 'lucide-react'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'আমাদের সম্পর্কে',
   description: 'রূপসী বাংলা — বাংলাদেশের প্রকৃতি, প্রাণী, উদ্ভিদ ও গ্রাম-মানুষ নিয়ে একটি উন্মুক্ত ডিজিটাল উদ্যোগ।',
 }

@@ -4,7 +4,10 @@ import { getReadyRepo } from '@/lib/repo'
 import { isSetupOpen } from '@/lib/setup'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'অ্যাকাউন্ট খুলুন' }
+export const metadata: Metadata = {
+  title: 'অ্যাকাউন্ট খুলুন',
+  robots: { index: false, follow: true },
+}
 
 export default async function Page() {
   const setupOpen = isSetupOpen(await (await getReadyRepo()).listUsers())

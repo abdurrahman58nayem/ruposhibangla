@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { headers } from 'next/headers'
+import { siteUrl } from '@/lib/site-url'
 import { notFound } from 'next/navigation'
 import SmartImage from '@/components/SmartImage'
 import { getRepo } from '@/lib/repo'
@@ -25,9 +27,23 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const news = await repo.getNews(slug)
   if (!news) notFound()
   const more = (await repo.listNews({ publishedOnly: true, limit: 8 })).filter((n) => n.slug !== slug).slice(0, 3)
+  const nonce = (await headers()).get('x-nonce') || undefined
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: news.title,
+    description: excerpt(news.excerpt || news.body, 160),
+    image: news.cover || undefined,
+    datePublished: new Date(news.createdAt).toISOString(),
+    mainEntityOfPage: `${siteUrl()}/khobor/${news.slug}`,
+    inLanguage: 'bn',
+    author: { '@type': 'Organization', name: 'রূপসী বাংলা', url: siteUrl() },
+    publisher: { '@type': 'Organization', name: 'রূপসী বাংলা', url: siteUrl() },
+  }
 
   return (
     <article className="container-pb py-6">
+      <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="mb-3 text-xs text-black/50">
         <Link href="/" className="hover:text-forest-700">হোম</Link> / <Link href="/khobor" className="hover:text-forest-700">খবর</Link>
       </nav>

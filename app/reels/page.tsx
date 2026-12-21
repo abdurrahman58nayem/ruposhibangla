@@ -4,7 +4,10 @@ import { CURATED_REELS, speciesMediaReels, type ReelPost } from '@/lib/curated-r
 import { getRepo } from '@/lib/repo'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'রিলস — প্রকৃতির ছোট ভিডিও' }
+export const metadata: Metadata = {
+  title: 'রিলস — প্রকৃতির ছোট ভিডিও',
+  alternates: { canonical: '/reels' },
+}
 
 export default async function Page() {
   const repo = getRepo()

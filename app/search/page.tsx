@@ -10,6 +10,7 @@ import { bnDate, toBn } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: 'খুঁজুন',
   description: 'বাংলাদেশের প্রাণী, উদ্ভিদ, প্রাকৃতিক স্থান, সংবাদ ও সম্প্রদায়ের পোস্ট — বাংলা বা ইংরেজি নাম দিয়ে খুঁজুন।',
 }

@@ -46,7 +46,9 @@ export default async function sitemap({ id }: { id?: number } = {}): Promise<Met
             '/share',
             '/jeno',
             '/about',
-            '/search',
+            '/privacy',
+            '/terms',
+            '/sahitto',
             '/credits',
           ].map((p) => ({ url: `${base}${p}`, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.8 }))
         : []

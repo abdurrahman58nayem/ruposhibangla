@@ -13,6 +13,7 @@ import type { Conservation, DataStatus, GroupId, SpeciesType } from '@/lib/types
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
+  alternates: { canonical: '/gyan' },
   title: 'জ্ঞানভান্ডার — প্রাণী, উদ্ভিদ, স্থান ও সাহিত্য',
   description:
     'বাংলাদেশের সমগ্র জীববৈচিত্র্য, প্রকৃতির স্থান ও সাহিত্যের একক জ্ঞানভান্ডার — যাচাইকৃত রেকর্ড ও যেগুলো যাচাই করা যায়নি সেগুলোর সুনির্দিষ্ট কারণসহ।',

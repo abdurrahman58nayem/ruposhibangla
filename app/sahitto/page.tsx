@@ -6,7 +6,8 @@ import { excerpt } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
-  title: 'কবির চোখে প্রকৃতি — প্রকৃতি ও সাহিত্য',
+  alternates: { canonical: '/sahitto' },
+  title: 'সাহিত্যে প্রকৃতি — বাংলা সাহিত্যে নদী, পাখি ও ঋতু',
   description: 'রবীন্দ্রনাথ, নজরুল, জীবনানন্দ, জসীম উদ্‌দীন ও আরও অনেকের চোখে বাংলাদেশের প্রকৃতি।',
 }
 

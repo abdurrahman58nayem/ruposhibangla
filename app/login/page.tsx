@@ -4,7 +4,10 @@ import { getReadyRepo } from '@/lib/repo'
 import { isSetupOpen } from '@/lib/setup'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'লগইন' }
+export const metadata: Metadata = {
+  title: 'লগইন',
+  robots: { index: false, follow: true },
+}
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string; reset?: string }> }) {
   const sp = await searchParams

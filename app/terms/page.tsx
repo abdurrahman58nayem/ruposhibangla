@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'ব্যবহারের শর্তাবলি' }
+export const metadata: Metadata = {
+  title: 'ব্যবহারের শর্তাবলি',
+  alternates: { canonical: '/terms' },
+}
 
 export default function Page() {
   return (

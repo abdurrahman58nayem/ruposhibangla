@@ -7,7 +7,10 @@ import CategoryIcon, { toneOf } from '@/components/icons/CategoryIcon'
 import PortalCategoryGrid from '@/components/PortalCategoryGrid'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'সব ক্যাটাগরি — রূপসী বাংলা' }
+export const metadata: Metadata = {
+  title: 'সব ক্যাটাগরি — রূপসী বাংলা',
+  alternates: { canonical: '/categories' },
+}
 
 export default async function Page() {
   const coverage = await getRepo().coverage()
