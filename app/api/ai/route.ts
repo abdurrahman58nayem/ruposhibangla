@@ -34,8 +34,22 @@ export async function POST(req: Request) {
        * প্রজাতির ইনডেক্স কিছুক্ষণের জন্য ক্যাশ করা থাকে (lib/ai/corpus) — পূর্ণ রেকর্ডসহ।
        * খবর, পোস্ট ও সেটিংস প্রতি অনুরোধে নতুন করে আনা হয়।
        */
+      // নিরাপত্তা-জাল: কর্পাস যেকোনো কারণে আটকলে ৪৫সে-পর 503 (গেটওয়ে 504 নয়)
+      const corpusWithGuard = async (): Promise<Awaited<ReturnType<typeof getCorpus>>> => {
+        let timer: ReturnType<typeof setTimeout> | undefined
+        try {
+          return await Promise.race([
+            getCorpus(repo),
+            new Promise<never>((_, reject) => {
+              timer = setTimeout(() => reject(new Error('corpus timeout after 45s')), 45_000)
+            }),
+          ])
+        } finally {
+          clearTimeout(timer)
+        }
+      }
       const [corpus, news, posts, settings] = await Promise.all([
-        getCorpus(repo),
+        corpusWithGuard(),
         repo.listNews({ publishedOnly: true, limit: 50 }),
         repo.listPosts({ status: 'approved', limit: 60 }),
         repo.getSettings(),

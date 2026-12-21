@@ -260,13 +260,13 @@ describe('রূপসী সহচর — কর্পাস ক্যাশ', 
       },
     } as unknown as Repo
     invalidateCorpus()
-    const a = await getCorpus(fake, 60_000)
-    const b = await getCorpus(fake, 60_000)
+    const a = await getCorpus(fake, 60_000, { seedLoader: () => null, refresh: false })
+    const b = await getCorpus(fake, 60_000, { seedLoader: () => null, refresh: false })
     expect(b).toBe(a)
     expect(calls).toBe(1)
     expect(a.species).toHaveLength(40)
     invalidateCorpus()
-    const c = await getCorpus(fake, 60_000)
+    const c = await getCorpus(fake, 60_000, { seedLoader: () => null, refresh: false })
     expect(c).not.toBe(a)
     expect(calls).toBe(2)
   })
@@ -280,8 +280,8 @@ describe('রূপসী সহচর — কর্পাস ক্যাশ', 
       },
     } as unknown as Repo
     invalidateCorpus()
-    await getCorpus(fake, 0)
-    await getCorpus(fake, 0)
+    await getCorpus(fake, 0, { seedLoader: () => null, refresh: false })
+    await getCorpus(fake, 0, { seedLoader: () => null, refresh: false })
     expect(calls).toBe(2)
   })
 })
