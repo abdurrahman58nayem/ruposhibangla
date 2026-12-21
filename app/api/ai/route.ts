@@ -5,8 +5,10 @@ import { guard as rateGuard, tooManyRequests, RULES } from '@/lib/rate-limit'
 import { Engine, ask, buildDocs, describeImage, fallbackText, llmAnswer, matchByColors } from '@/lib/ai'
 import { getCorpus } from '@/lib/ai/corpus'
 import { chatInput } from '@/lib/ai/input'
-import type { Hit } from '@/lib/ai/types'
-import type { Species } from '@/lib/types'
+import type { AskResult, Hit } from '@/lib/ai/types'
+import type { News, Species } from '@/lib/types'
+import type { PostPage } from '@/lib/repo/types'
+import { DEFAULT_SETTINGS } from '@/data/seed'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -17,6 +19,21 @@ type ImageMatch = { slug: string; name: string; scientificName: string; score: n
 function uniqueHits(hits: Hit[]): Hit[] {
   const seen = new Set<string>()
   return hits.filter((h) => !seen.has(h.doc.id) && !!seen.add(h.doc.id))
+}
+
+/** কোয়েরি হ্যাঙ্গ/ফেল করলেও ফলব্যাক ফিরায় — টাইমার পরিষ্কার করে */
+async function withFallback<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try {
+    return await Promise.race([
+      p.catch(() => fallback),
+      new Promise<T>((resolve) => {
+        timer = setTimeout(() => resolve(fallback), ms)
+      }),
+    ])
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export async function POST(req: Request) {
@@ -48,14 +65,22 @@ export async function POST(req: Request) {
           clearTimeout(timer)
         }
       }
+      // প্রতিটি সহায়ক কোয়েরি নিজস্ব ফলব্যাকসহ — খবর/পোস্ট/সেটিংস ফেললে বা আটকলেও
+      // প্রজাতি-কর্পাস দিয়ে চ্যাট চলতে থাকে (আগে একটি রেজেকশনেই পুরো অনুরোধ 503 হতো)।
       const [corpus, news, posts, settings] = await Promise.all([
         corpusWithGuard(),
-        repo.listNews({ publishedOnly: true, limit: 50 }),
-        repo.listPosts({ status: 'approved', limit: 60 }),
-        repo.getSettings(),
+        withFallback(repo.listNews({ publishedOnly: true, limit: 50 }), 10_000, [] as News[]),
+        withFallback(repo.listPosts({ status: 'approved', limit: 60 }), 10_000, { items: [], nextCursor: null } as PostPage),
+        withFallback(repo.getSettings(), 10_000, { ...DEFAULT_SETTINGS }),
       ])
       const postItems = posts.items
-      const extra = new Engine(buildDocs([], news, postItems, settings))
+      let extra: Engine
+      try {
+        extra = new Engine(buildDocs([], news, postItems, settings))
+      } catch {
+        // খবর/পোস্ট ইনডেক্স বানানো গেলেও প্রশ্নের উত্তর চলবে
+        extra = new Engine([])
+      }
 
       // ---- ছবি দেওয়া হলে রঙের মিল থেকে সম্ভাব্য প্রজাতি ----
       let colors: string[] = []
@@ -85,9 +110,14 @@ export async function POST(req: Request) {
 
       // ---- পাঠ্য প্রশ্ন ----
       const question = message || (imageRaw.length ? 'এই ছবির প্রাণী বা উদ্ভিদটি সম্পর্কে বলুন' : '')
-      const local = question
-        ? ask(corpus.engine, question, { history, extra, aiName: settings.aiName, intro: settings.aiIntro })
-        : null
+      let local: AskResult | null = null
+      if (question) {
+        try {
+          local = ask(corpus.engine, question, { history, extra, aiName: settings.aiName, intro: settings.aiIntro })
+        } catch {
+          local = null
+        }
+      }
       // ছবির সাথে “এটি কী?” রকম প্রশ্ন, কিংবা কোনো লেখা নেই — উত্তর ছবির রঙের বিশ্লেষণ
       const identify =
         palette.length > 0 &&
