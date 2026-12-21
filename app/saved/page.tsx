@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import SavedList from '@/components/SavedList'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'সংরক্ষিত' }
+export const metadata: Metadata = {
+  title: 'সংরক্ষিত',
+  robots: { index: false, follow: true },
+}
 
 export default function Page() {
   return (

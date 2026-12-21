@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'গোপনীয়তা নীতি' }
+export const metadata: Metadata = {
+  title: 'গোপনীয়তা নীতি',
+  alternates: { canonical: '/privacy' },
+}
 
 export default function Page() {
   return (

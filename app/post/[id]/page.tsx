@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: p.title || excerpt(p.body || 'পোস্ট', 60),
     description: excerpt(p.body || p.title || '', 160),
+    alternates: { canonical: `/post/${id}` },
     openGraph: { images: p.mediaUrl && p.mediaType === 'image' ? [p.mediaUrl] : undefined },
   }
 }

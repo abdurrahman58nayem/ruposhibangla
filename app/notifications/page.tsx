@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import NotificationsList from '@/components/NotificationsList'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'নোটিফিকেশন' }
+export const metadata: Metadata = {
+  title: 'নোটিফিকেশন',
+  robots: { index: false, follow: true },
+}
 
 export default function Page() {
   return (

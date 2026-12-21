@@ -4,7 +4,10 @@ import { getRepo } from '@/lib/repo'
 import { getSession } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'সেটিংস' }
+export const metadata: Metadata = {
+  title: 'সেটিংস',
+  robots: { index: false, follow: true },
+}
 
 export default async function Page() {
   const session = await getSession()

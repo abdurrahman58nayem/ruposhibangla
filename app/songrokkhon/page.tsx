@@ -9,6 +9,7 @@ import { DATA_STATUS_LABEL } from '@/lib/i18n'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
+  alternates: { canonical: '/songrokkhon' },
   title: 'পরিবেশ, সংরক্ষণ ও IUCN শ্রেণিবিভাগ',
   description:
     'IUCN রেড লিস্টের ৯টি শ্রেণিবিভাগ (EX, EW, CR, EN, VU, NT, LC, DD, NE)-এর ইংরেজি নাম ও বাংলা অর্থ, যাচাইকৃত প্রজাতি ও যেগুলো যাচাই করা যায়নি সেগুলোর সুনির্দিষ্ট কারণ।',

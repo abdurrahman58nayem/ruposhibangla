@@ -50,8 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: DEFAULT_DESC,
       images: ['/brand/og-cover.jpg'],
     },
-    twitter: { card: 'summary_large_image', title: name, description: DEFAULT_DESC },
-    alternates: { canonical: '/' },
+    twitter: { card: 'summary_large_image', title: name, description: DEFAULT_DESC, images: ['/brand/og-cover.jpg'] },
     icons: {
       icon: [
         { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
@@ -73,14 +72,17 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   let notice: string | null = null
+  let siteName = DEFAULT_NAME
   try {
-    const s = await getRepo().getSettings()
-    if (s.headerNoticeActive && s.headerNotice) notice = s.headerNotice
+    const settings = await getRepo().getSettings()
+    if (settings.headerNoticeActive && settings.headerNotice) notice = settings.headerNotice
+    if (settings.siteName) siteName = settings.siteName
   } catch {
     notice = null
   }
 
   // CSP ননস — মিডলওয়্যার প্রতি রিকোয়েস্টে `x-nonce` হেডারে পাঠায় (CSP বন্ধ থাকলে null)
+  const url = siteUrl()
   const nonce = (await headers()).get('x-nonce') || undefined
 
   return (
@@ -91,6 +93,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('pb_theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var c=document.documentElement.classList;d?c.add('dark'):c.remove('dark');c.style.colorScheme=d?'dark':'light';if(localStorage.getItem('pb_reduce_motion')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('reduce-motion');var l=localStorage.getItem('pb_lang');if(l)document.documentElement.lang=l==='bn'?'bn-BD':'en';}catch(e){}})()`,
+          }}
+        />
+        <script
+          nonce={nonce}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: siteName,
+              url: url,
+              inLanguage: 'bn-BD',
+              potentialAction: {
+                '@type': 'SearchAction',
+                target: url + '/search?q={search_term_string}',
+                'query-input': 'required name=search_term_string',
+              },
+            }),
           }}
         />
       </head>

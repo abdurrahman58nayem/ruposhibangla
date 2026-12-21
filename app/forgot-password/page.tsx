@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import PasswordResetForm from '@/components/PasswordResetForm'
 
-export const metadata: Metadata = { title: 'পাসওয়ার্ড ভুলে গেছেন?' }
+export const metadata: Metadata = {
+  title: 'পাসওয়ার্ড ভুলে গেছেন?',
+  robots: { index: false, follow: true },
+}
 
 export default function Page() {
   return (

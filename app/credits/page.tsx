@@ -4,6 +4,7 @@ import { allMediaLicenses } from '@/data/seed/media-licenses'
 import { toBn } from '@/lib/utils'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/credits' },
   title: 'মিডিয়া ক্রেডিট ও লাইসেন্স',
   description: 'রূপসী বাংলা প্ল্যাটফর্মে ব্যবহৃত ছবি ও মিডিয়ার উৎস, ফটোগ্রাফার, লাইসেন্স ও যাচাইয়ের কারণ।',
 }

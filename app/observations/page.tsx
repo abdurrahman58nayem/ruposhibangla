@@ -7,7 +7,10 @@ import { decodeQuery, searchHref } from '@/lib/navigation'
 import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'আমি কী দেখলাম? — পর্যবেক্ষণ' }
+export const metadata: Metadata = {
+  title: 'আমি কী দেখলাম? — পর্যবেক্ষণ',
+  alternates: { canonical: '/observations' },
+}
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q: rawQ = '' } = await searchParams
